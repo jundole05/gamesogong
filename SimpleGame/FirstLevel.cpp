@@ -222,6 +222,7 @@ namespace tutorial
             {
                 Vec2 candidate = candidates[random() % candidates.size()];
                 if (Length(candidate - enemy.home) < 8 || Length(candidate - enemy.firstSpawn) < 8 ||
+                    Length(candidate - enemy.GetPosition()) < 8 ||
                     Length(candidate - player.GetPosition()) < 12)
                 {
                     continue;
@@ -686,7 +687,7 @@ namespace tutorial
             float speed = 1.5f + enemy.kind * .23f;
             float step = (std::min)(Length(delta), speed * dt);
             Vec2 next = map.Move(enemy.GetPosition(), Unit(delta) * step);
-            if (next.x >= 13)
+            if (VillageAt(next) < 0)
             {
                 enemy.SetPosition(next);
             }
