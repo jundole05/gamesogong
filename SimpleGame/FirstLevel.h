@@ -1,0 +1,239 @@
+#pragma once
+
+#include "LevelMap.h"
+#include "Actor.h"
+#include "RpgProgress.h"
+#include "OpenWorldState.h"
+#include <random>
+#include <utility>
+
+namespace tutorial
+{
+    class FirstLevel
+    {
+    public:
+        void Reset();
+        void Update(float dt);
+        void Draw(TutorialRenderer& renderer);
+        void KeyDown(unsigned char key);
+        void KeyUp(unsigned char key);
+        void ClearInput();
+        void Attack();
+        void PointerMove(Vec2 position);
+        void PointerLeave();
+        void PointerDown(Vec2 position);
+        void PointerUp();
+        std::string MonitoringSnapshot(bool focused) const;
+        void VisitActors(const ActorVisitor& visitor);
+        Actor* FindActor(ActorId id);
+
+    private:
+        struct Enemy : Actor
+        {
+            Enemy() : Actor(ActorKind::Enemy, {}, L"사냥터 몬스터")
+            {
+            }
+
+            Vec2 home;
+            Vec2 aim;
+            int kind = 0;
+            int level = 1;
+            int health = 40;
+            int maxHealth = 40;
+            float windup = 0;
+            float cooldown = 0;
+            float respawn = 0;
+            float flash = 0;
+        };
+
+        struct Loot : Actor
+        {
+            Loot(Vec2 position, ItemKind kind, int value, float lifetime = 180)
+                : Actor(ActorKind::Loot, position, L"전리품"), kind(kind), value(value)
+            {
+                SetLifetime(lifetime);
+                if (kind == ItemKind::Weapon || kind == ItemKind::Armor)
+                {
+                    equipment = EquipmentItem::Create(kind, value, static_cast<unsigned>(GetId()));
+                }
+            }
+
+            ItemKind kind;
+            int value;
+            EquipmentItem equipment;
+        };
+
+        struct Effect : Actor
+        {
+            Effect(Vec2 position, std::wstring label, unsigned color, float life)
+                : Actor(ActorKind::Effect, position, std::move(label)), color(color)
+            {
+                SetLifetime(life);
+            }
+
+            unsigned color;
+        };
+
+        enum class Screen
+        {
+            Intro,
+            Play,
+            Pause,
+            Stats,
+            Inventory
+        };
+
+        enum class UIAction
+        {
+            Attack,
+            Dodge,
+            Pickup,
+            Potion,
+            Stats,
+            Inventory,
+            Rest,
+            Strength,
+            Vitality,
+            Agility,
+            CloseStats
+        };
+
+        struct ActionButton : Actor
+        {
+            ActionButton(UIAction action, Vec2 position, float size, const wchar_t* title, const wchar_t* key)
+                : Actor(ActorKind::Overlay, position, title, ActorSpace::Screen), action(action), size(size),
+                  key(key)
+            {
+            }
+
+            UIAction action;
+            float size;
+            std::wstring key;
+
+            bool Contains(Vec2 point) const
+            {
+                Vec2 p = GetPosition();
+                return IsVisible() && IsActive() && point.x >= p.x && point.x < p.x + size &&
+                       point.y >= p.y && point.y < p.y + size;
+            }
+        };
+
+        std::vector<ActionButton> actionButtons;
+        std::vector<ActionButton> statButtons;
+        // Inventory hit targets share the same screen Actor and logical coordinates as rendering.
+        std::vector<ActionButton> inventoryButtons;
+        int pressedInventory = -1;
+        Vec2 inventoryPress;
+        bool inventoryDragging = false;
+        void InitializeInventory();
+        void DrawInventory(TutorialRenderer& renderer);
+        void DrawEquipmentIcon(TutorialRenderer& renderer, const EquipmentItem& item, float size);
+        void FinishInventoryClick(int source);
+        int pressedStat = -1;
+        Actor statusFrame{ActorKind::Overlay, {0, -537}, L"플레이어 상태", ActorSpace::Screen};
+        Actor actionBar{ActorKind::Overlay, {}, L"행동 단축바", ActorSpace::Screen};
+        Vec2 pointer{-1, -1};
+        int pressedAction = -1;
+        bool pointerValid = false;
+        void InitializeActions();
+        void ActivateAction(UIAction action);
+        bool ActionEnabled(UIAction action) const;
+        void Dodge();
+        void DrawActionBar(TutorialRenderer& renderer);
+        void DrawStats(TutorialRenderer& renderer);
+        void DrawActionIcon(TutorialRenderer& renderer, UIAction action, float size);
+
+        LevelMap map;
+        RpgProgress progress;
+        OpenWorldState world;
+        std::vector<Resident> residents;
+        std::vector<Actor> villageBuildings;
+        Actor herbSite{ActorKind::Prop, {28.5f, 18.5f}, L"약초 길 · 오래된 표식"};
+        Actor relicSite{ActorKind::Prop, {44.5f, 18.5f}, L"세라프 잔해 관측 지점"};
+        std::string talkingTo;
+        std::wstring conversation;
+        float herbRegrow = 0;
+
+        void InitializeWorld();
+        void UpdateWorld(float dt);
+        void UpdateResidentMotion(float dt);
+        void PlanRoute(Resident& npc, Vec2 destination);
+        bool WorldInteract();
+        void WorldChoice(int choice);
+        void AttackResident();
+        void StartResidentAttack(Resident& npc, Actor& target);
+        void UpdateResidentAttacks(float dt);
+        void ResolveResidentAttack(Resident& npc);
+        void ResolvePlayerAttack();
+        void WorldInterface(TutorialRenderer& renderer);
+        void DrawWorldActor(TutorialRenderer& renderer, int kind, int index, Vec2 position);
+        void RecordWorld(const std::string& id, const std::wstring& message);
+        Resident* ResidentById(const std::string& id);
+        std::mt19937 random;
+        std::vector<Enemy> enemies;
+        std::vector<Loot> loot;
+        std::vector<Effect> effects;
+        std::array<int, LevelMap::CellCount> flow{};
+        std::vector<Actor> terrain;
+
+        struct Scenery : Actor
+        {
+            Scenery(Vec2 position, Ground tile)
+                : Actor(ActorKind::Prop, position, tile == Ground::Tree ? L"나무" : L"바위"), tile(tile)
+            {
+            }
+
+            Ground tile;
+        };
+
+        std::vector<Scenery> scenery;
+        Actor player{ActorKind::Player, {}, L"모험가"};
+        Actor shelter{ActorKind::Prop, {6.5f, 14.5f}, L"야영지 천막"};
+        Actor campfire{ActorKind::Prop, {10.5f, 18.5f}, L"야영지 모닥불"};
+        Actor keeper{ActorKind::NPC, {7.5f, 16.5f}, L"야영지 관리인"};
+        Actor background{ActorKind::Overlay, {}, L"배경", ActorSpace::Screen};
+        Actor hud{ActorKind::Overlay, {}, L"사냥터 HUD", ActorSpace::Screen};
+        Vec2 camera;
+        Vec2 facing{1, 0};
+        Vec2 dashDirection{1, 0};
+        bool keys[256] = {};
+        bool moving = false;
+        bool allocatedPoint = false;
+        Screen screen = Screen::Intro;
+        int health = 100;
+        float time = 0;
+        float attackCooldown = 0;
+        AttackAnimation playerAttack;
+        float slash = 0;
+        float dash = 0;
+        float dashCooldown = 0;
+        float invulnerable = 0;
+        float flowTimer = 0;
+        float noticeTimer = 0;
+        std::wstring notice;
+
+        void GenerateMap();
+        void CreateActors();
+        void WorldLabels(TutorialRenderer& renderer);
+        void Respawn(Enemy& enemy);
+        void Defeat(Enemy& enemy);
+        void UpdateEnemies(float dt);
+        void Interact();
+        void UsePotion();
+        void Notify(const std::wstring& message);
+        void ChangeScreen(Screen next);
+        bool ClearLine(Vec2 from, Vec2 to) const;
+        Vec2 Project(Vec2 position, float elevation = 0) const;
+        void Terrain(TutorialRenderer& renderer);
+        void Actors(TutorialRenderer& renderer);
+        void Interface(TutorialRenderer& renderer);
+        void PlayerStatusFrame(TutorialRenderer& renderer);
+        void Panel(TutorialRenderer& renderer, float x, float y, float width, float height);
+        void EffectQuad(TutorialRenderer& renderer,
+                        Vec2 centre,
+                        Vec2 size,
+                        int material,
+                        Color color,
+                        float angle = 0);
+    };
+} // namespace tutorial

@@ -1,0 +1,550 @@
+#include "FirstLevel.h"
+#include <algorithm>
+#include <cmath>
+
+namespace tutorial
+{
+    void FirstLevel::InitializeActions()
+    {
+        statusFrame.ResetState({0, -537});
+        statusFrame.SetScale({.75f, .75f});
+        actionBar.ResetState({});
+        actionButtons.clear();
+        actionButtons.emplace_back(UIAction::Attack, Vec2(388, 640), 58, L"일반공격", L"J");
+        actionButtons.emplace_back(UIAction::Dodge, Vec2(454, 640), 58, L"회피", L"Space");
+        actionButtons.emplace_back(UIAction::Pickup, Vec2(520, 640), 58, L"줍기 · 대화", L"E");
+        actionButtons.emplace_back(UIAction::Potion, Vec2(586, 640), 58, L"물약", L"Q");
+        actionButtons.emplace_back(UIAction::Stats, Vec2(758, 660), 38, L"능력치", L"C");
+        actionButtons.emplace_back(UIAction::Inventory, Vec2(804, 660), 38, L"가방", L"I");
+        actionButtons.emplace_back(UIAction::Rest, Vec2(850, 660), 38, L"휴식", L"Esc");
+        statButtons.clear();
+        statButtons.emplace_back(UIAction::Strength, Vec2(962, 255), 44, L"힘 투자", L"");
+        statButtons.emplace_back(UIAction::Vitality, Vec2(962, 343), 44, L"체력 투자", L"");
+        statButtons.emplace_back(UIAction::Agility, Vec2(962, 431), 44, L"민첩 투자", L"");
+        statButtons.emplace_back(UIAction::CloseStats, Vec2(1004, 140), 32, L"닫기", L"C / Esc");
+        InitializeInventory();
+        PointerLeave();
+    }
+
+    void FirstLevel::Dodge()
+    {
+        if (!player.IsActive() || screen != Screen::Play || dashCooldown > 0 || playerAttack.active)
+        {
+            return;
+        }
+        dashDirection = facing;
+        dash = .20f;
+        invulnerable = (std::max)(invulnerable, .28f);
+        dashCooldown = progress.DodgeInterval();
+    }
+
+    bool FirstLevel::ActionEnabled(UIAction action) const
+    {
+        if (action >= UIAction::Strength)
+        {
+            return screen == Screen::Stats && (action == UIAction::CloseStats || progress.points > 0);
+        }
+        if (screen == Screen::Intro)
+        {
+            return false;
+        }
+        if (action == UIAction::Stats || action == UIAction::Inventory || action == UIAction::Rest)
+        {
+            return true;
+        }
+        if (!player.IsActive() || health <= 0)
+        {
+            return false;
+        }
+        if (action == UIAction::Potion)
+        {
+            return (screen == Screen::Play || screen == Screen::Inventory) && progress.potions > 0 &&
+                   health < progress.MaxHealth();
+        }
+        if (screen != Screen::Play)
+        {
+            return false;
+        }
+        if (action == UIAction::Attack)
+        {
+            return attackCooldown <= 0 && !playerAttack.active && dash <= 0;
+        }
+        if (action == UIAction::Dodge)
+        {
+            return dashCooldown <= 0 && !playerAttack.active;
+        }
+        return true;
+    }
+
+    void FirstLevel::ActivateAction(UIAction action)
+    {
+        if (!ActionEnabled(action))
+        {
+            return;
+        }
+        switch (action)
+        {
+        case UIAction::Attack:
+            Attack();
+            break;
+        case UIAction::Dodge:
+            Dodge();
+            break;
+        case UIAction::Pickup:
+            Interact();
+            break;
+        case UIAction::Potion:
+            UsePotion();
+            break;
+        case UIAction::Stats:
+            ChangeScreen(screen == Screen::Stats ? Screen::Play : Screen::Stats);
+            break;
+        case UIAction::Inventory:
+            ChangeScreen(screen == Screen::Inventory ? Screen::Play : Screen::Inventory);
+            break;
+        case UIAction::Rest:
+            ChangeScreen(screen == Screen::Play ? Screen::Pause : Screen::Play);
+            break;
+        case UIAction::Strength:
+        case UIAction::Vitality:
+        case UIAction::Agility:
+        {
+            int previousHealth = progress.MaxHealth();
+            if (progress.Allocate(int(action) - int(UIAction::Strength)))
+            {
+                health += progress.MaxHealth() - previousHealth;
+                allocatedPoint = true;
+            }
+            break;
+        }
+        case UIAction::CloseStats:
+            ChangeScreen(Screen::Play);
+            break;
+        }
+    }
+
+    void FirstLevel::PointerMove(Vec2 position)
+    {
+        pointer = position;
+        pointerValid = true;
+        if (screen == Screen::Inventory && pressedInventory >= 0 && pressedInventory < 26 &&
+            (std::abs(position.x - inventoryPress.x) > 6 || std::abs(position.y - inventoryPress.y) > 6))
+        {
+            inventoryDragging = true;
+        }
+    }
+
+    void FirstLevel::PointerLeave()
+    {
+        pointerValid = false;
+        pressedAction = -1;
+        pressedStat = -1;
+        pressedInventory = -1;
+        inventoryDragging = false;
+    }
+
+    void FirstLevel::PointerDown(Vec2 position)
+    {
+        PointerMove(position);
+        pressedAction = -1;
+        pressedStat = -1;
+        pressedInventory = -1;
+        inventoryDragging = false;
+        if (screen == Screen::Inventory)
+        {
+            for (int i = 0; i < int(inventoryButtons.size()); ++i)
+            {
+                if (inventoryButtons[i].Contains(position))
+                {
+                    pressedInventory = i;
+                    inventoryPress = position;
+                    return;
+                }
+            }
+        }
+        if (screen == Screen::Stats)
+        {
+            for (int i = 0; i < int(statButtons.size()); ++i)
+            {
+                if (statButtons[i].Contains(position))
+                {
+                    pressedStat = i;
+                    return;
+                }
+            }
+        }
+        for (int i = 0; i < int(actionButtons.size()); ++i)
+        {
+            if (actionButtons[i].Contains(position))
+            {
+                pressedAction = i;
+                return;
+            }
+        }
+        // The entire bar and other visible UI consume clicks, including gaps and disabled controls.
+        auto inside = [&](float x, float y, float width, float height)
+        {
+            return position.x >= x && position.x < x + width && position.y >= y && position.y < y + height;
+        };
+        if (screen != Screen::Play || inside(368, 630, 544, 82) || inside(16, 16, 320, 90) ||
+            inside(376, 22, 548, 88) || inside(938, 22, 318, 156) || inside(1048, 444, 208, 202) ||
+            (noticeTimer > 0 && inside(452, 549, 577, 75)) ||
+            (!talkingTo.empty() && inside(100, 340, 920, 208)) ||
+            (world.journalOpen && inside(100, 182, 935, 363)))
+        {
+            return;
+        }
+        Attack();
+    }
+
+    void FirstLevel::PointerUp()
+    {
+        int inventory = pressedInventory;
+        pressedInventory = -1;
+        if (pointerValid && screen == Screen::Inventory && inventory >= 0)
+        {
+            FinishInventoryClick(inventory);
+            inventoryDragging = false;
+            return;
+        }
+        inventoryDragging = false;
+        int stat = pressedStat;
+        pressedStat = -1;
+        if (pointerValid && stat >= 0 && stat < int(statButtons.size()) &&
+            statButtons[stat].Contains(pointer))
+        {
+            ActivateAction(statButtons[stat].action);
+            return;
+        }
+        int index = pressedAction;
+        pressedAction = -1;
+        if (pointerValid && index >= 0 && index < int(actionButtons.size()) &&
+            actionButtons[index].Contains(pointer))
+        {
+            ActivateAction(actionButtons[index].action);
+        }
+    }
+
+    void FirstLevel::DrawStats(TutorialRenderer& renderer)
+    {
+        renderer.Text(224, 140, L"모험가의 능력치", 28, Color(0xf1d39c));
+        renderer.Text(224, 182, L"레벨 " + std::to_wstring(progress.level), 18, Color(0xb9c9ce));
+        renderer.Rect(740, 180, 296, 36, Color(0x302b21));
+        renderer.Text(888,
+                      186,
+                      L"사용 가능  " + std::to_wstring(progress.points) + L" 포인트",
+                      19,
+                      Color(0xf3d580),
+                      true);
+
+        const wchar_t* names[] = {L"힘", L"체력", L"민첩"};
+        const wchar_t* descriptions[] = {L"공격력 +3",
+                                         L"최대 체력 +15 · 2포인트마다 방어력 +1",
+                                         L"이동 속도 · 공격 속도 · 회피 회복 향상"};
+        int values[] = {progress.strength + progress.Bonus(&EquipmentItem::strength),
+                        progress.vitality + progress.Bonus(&EquipmentItem::vitality),
+                        progress.agility + progress.Bonus(&EquipmentItem::agility)};
+        unsigned accents[] = {0xc78561, 0x76b99e, 0x7eaed4};
+        for (int i = 0; i < 3; ++i)
+        {
+            float y = 240.f + i * 88;
+            renderer.Rect(224, y, 812, 76, Color(0x101e29));
+            renderer.Rect(224, y, 3, 76, Color(accents[i]));
+            renderer.Rect(228, y, 808, 1, Color(0x42525a));
+            renderer.PushActorTransform({}, {1, 1}, 0, {238, y + 9});
+            DrawActionIcon(renderer, static_cast<UIAction>(int(UIAction::Strength) + i), 58);
+            renderer.PopActorTransform();
+            renderer.Text(314, y + 10, names[i], 23, Color(0xf1d39c));
+            renderer.Text(314, y + 43, descriptions[i], 16, Color(0xb9c9ce));
+            renderer.Text(908, y + 18, std::to_wstring(values[i]), 27, Color(), true);
+        }
+        for (int i = 0; i < int(statButtons.size()); ++i)
+        {
+            const auto& button = statButtons[i];
+            bool enabled = ActionEnabled(button.action);
+            bool hover = pointerValid && button.Contains(pointer);
+            button.Render(renderer,
+                          {},
+                          [&]()
+                          {
+                              float size = button.size;
+                              renderer.Rect(0,
+                                            0,
+                                            size,
+                                            size,
+                                            Color(enabled ? (hover ? 0xf0d58d : 0x9d8354) : 0x435059));
+                              renderer.Rect(
+                                  2,
+                                  2,
+                                  size - 4,
+                                  size - 4,
+                                  Color(enabled ? (pressedStat == i ? 0x26382d : 0x3d5144) : 0x202a30));
+                              renderer.Text(size * .5f,
+                                            size * .5f - 16,
+                                            i == 3 ? L"×" : L"+",
+                                            28,
+                                            Color(enabled ? 0xf4e3b1 : 0x75818a),
+                                            true);
+                          });
+        }
+        renderer.Text(224,
+                      516,
+                      L"공격력 " + std::to_wstring(progress.AttackPower()) + L"     방어력 " +
+                          std::to_wstring(progress.Defense()) + L"     최대 체력 " +
+                          std::to_wstring(progress.MaxHealth()),
+                      19,
+                      Color(0xa7d2b5));
+        renderer.Text(224,
+                      552,
+                      progress.points > 0 ? L"표시 수치는 장비 포함 · + 클릭으로 기본 능력치에 1포인트 투자"
+                                          : L"표시 수치는 장비 포함 · 레벨업하면 3포인트를 얻습니다.",
+                      16,
+                      Color(0xb9c9ce));
+    }
+
+    void FirstLevel::DrawActionIcon(TutorialRenderer& renderer, UIAction action, float size)
+    {
+        float scale = size / 58;
+        auto p = [&](float x, float y)
+        {
+            return Vec2(x * scale, y * scale);
+        };
+        auto line = [&](float x1, float y1, float x2, float y2, float width, unsigned color)
+        {
+            renderer.Line(p(x1, y1), p(x2, y2), width * scale, Color(color));
+        };
+        auto ellipse = [&](float x, float y, float rx, float ry, unsigned color)
+        {
+            renderer.Ellipse(p(x, y), rx * scale, ry * scale, Color(color), 24);
+        };
+        auto quad = [&](Vec2 a, Vec2 b, Vec2 c, Vec2 d, unsigned color)
+        {
+            renderer.Quad(p(a.x, a.y), p(b.x, b.y), p(c.x, c.y), p(d.x, d.y), Color(color));
+        };
+        unsigned glow = action == UIAction::Potion || action == UIAction::Strength   ? 0x623039
+                        : action == UIAction::Vitality || action == UIAction::Pickup ? 0x294d3e
+                                                                                     : 0x253c58;
+        renderer.Rect(3 * scale, 3 * scale, 52 * scale, 52 * scale, Color(0x0b111c));
+        for (int ring = 0; ring < 6; ++ring)
+        {
+            renderer.Ellipse(p(28, 30),
+                             (25 - ring * 3.f) * scale,
+                             (25 - ring * 3.f) * scale,
+                             Color(glow, .24f),
+                             24);
+        }
+        switch (action)
+        {
+        case UIAction::Attack:
+        case UIAction::Strength:
+            line(15, 45, 42, 13, 7, 0x354952);
+            line(20, 39, 43, 13, 4, 0xcadbd6);
+            line(22, 37, 42, 13, 1.5f, 0xf1ead0);
+            line(14, 34, 28, 46, 4, 0xd1a960);
+            line(12, 48, 22, 38, 4, 0x97613d);
+            renderer.Ellipse(p(12, 48), 3 * scale, 3 * scale, Color(0xe0bd76), 12);
+            quad({23, 35}, {40, 12}, {47, 9}, {42, 21}, 0x819cb3);
+            renderer.Triangle(p(23, 35), p(47, 9), p(27, 39), Color(0xe5edf0));
+            line(25, 35, 44, 13, 1, 0xffffff);
+            for (int i = 0; i < 4; ++i)
+            {
+                line(12 + i * 2, 45 - i * 2, 16 + i * 2, 48 - i * 2, 1, 0xd4a373);
+            }
+            ellipse(21, 40, 2, 2, 0x58bbd2);
+            break;
+        case UIAction::Dodge:
+        case UIAction::Agility:
+            renderer.Ellipse(p(35, 15), 5 * scale, 5 * scale, Color(0xb9e4e9), 16);
+            line(33, 24, 25, 35, 6, 0x87b9c7);
+            line(28, 31, 41, 32, 4, 0xc4e1e0);
+            line(41, 32, 46, 40, 4, 0xc4e1e0);
+            line(25, 35, 19, 44, 4, 0xd7e7d4);
+            line(19, 44, 10, 46, 4, 0xd7e7d4);
+            line(32, 24, 42, 26, 3, 0xa9d2dc);
+            line(8, 23, 22, 23, 2, 0x537f9b);
+            line(6, 30, 17, 30, 2, 0x537f9b);
+            quad({26, 26}, {33, 22}, {32, 34}, {20, 39}, 0x42738d);
+            line(28, 26, 24, 34, 2, 0xe2eff0);
+            line(7, 38, 16, 36, 1, 0x7bb1cd);
+            line(13, 17, 26, 19, 1, 0xb3d9e8);
+            ellipse(35, 13, 4, 2, 0xf2e1bc);
+            break;
+        case UIAction::Pickup:
+            for (int i = 0; i < 3; ++i)
+            {
+                ellipse(20 + i * 6.f, 45 - i * 4.f, 11, 4, 0x875525);
+                ellipse(20 + i * 6.f, 43 - i * 4.f, 11, 4, 0xe3b85d);
+            }
+            renderer.Ellipse(p(24, 38), 13 * scale, 10 * scale, Color(0xb98e42), 20);
+            renderer.Ellipse(p(24, 36), 10 * scale, 7 * scale, Color(0xf1d17b), 20);
+            line(20, 36, 29, 36, 2, 0x8e602e);
+            line(40, 13, 40, 30, 4, 0xc4dfb4);
+            renderer.Triangle(p(33, 26), p(47, 26), p(40, 35), Color(0xc4dfb4));
+            line(12, 16, 12, 26, 1, 0xffe5a4);
+            line(7, 21, 17, 21, 1, 0xffe5a4);
+            break;
+        case UIAction::Potion:
+            renderer.Ellipse(p(29, 38), 13 * scale, 14 * scale, Color(0xa9cad1), 24);
+            renderer.Ellipse(p(29, 40), 10 * scale, 10 * scale, Color(0xaa3b45), 24);
+            renderer.Ellipse(p(25, 38), 3 * scale, 7 * scale, Color(0xf2a0a5, .55f), 16);
+            renderer.Rect(24 * scale, 17 * scale, 10 * scale, 10 * scale, Color(0xc2d4c9));
+            renderer.Rect(23 * scale, 13 * scale, 12 * scale, 5 * scale, Color(0xaa7949));
+            ellipse(29, 40, 8, 6, 0xc82e53);
+            ellipse(28, 34, 8, 2, 0xf37083);
+            line(19, 32, 19, 42, 2, 0xe6ffff);
+            ellipse(34, 45, 3, 2, 0xf8989d);
+            line(23, 21, 35, 21, 2, 0xe7bd6a);
+            line(25, 14, 33, 14, 1, 0xe4c192);
+            break;
+        case UIAction::Stats:
+        case UIAction::Vitality:
+            quad({12, 14}, {29, 10}, {46, 14}, {43, 36}, 0xc7ae73);
+            renderer.Triangle(p(12, 14), p(43, 36), p(29, 51), Color(0xc7ae73));
+            quad({16, 18}, {29, 14}, {42, 18}, {39, 34}, 0x3d756d);
+            renderer.Triangle(p(16, 18), p(39, 34), p(29, 46), Color(0x3d756d));
+            renderer.Triangle(p(29, 14), p(39, 34), p(29, 46), Color(0x234f53));
+            line(29, 20, 29, 38, 4, 0xefdb9f);
+            line(22, 27, 36, 27, 4, 0xefdb9f);
+            ellipse(29, 27, 2, 2, 0xffffff);
+            break;
+        case UIAction::Inventory:
+            renderer.Ellipse(p(29, 19), 9 * scale, 8 * scale, Color(0xa98250), 20);
+            renderer.Ellipse(p(29, 19), 5 * scale, 4 * scale, Color(0x302927), 20);
+            renderer.Rect(11 * scale, 22 * scale, 36 * scale, 27 * scale, Color(0x936844));
+            renderer.Rect(14 * scale, 24 * scale, 30 * scale, 9 * scale, Color(0xbe915f));
+            renderer.Rect(26 * scale, 31 * scale, 6 * scale, 8 * scale, Color(0xe0c78d));
+            line(14, 46, 44, 46, 2, 0x533626);
+            line(17, 35, 17, 44, 3, 0xc09562);
+            line(41, 35, 41, 44, 3, 0xc09562);
+            for (int i = 0; i < 6; ++i)
+            {
+                line(16 + i * 5.f, 27, 18 + i * 5.f, 27, 1, 0xe0b984);
+            }
+            renderer.Rect(28 * scale, 33 * scale, 2 * scale, 4 * scale, Color(0x533626));
+            break;
+        case UIAction::Rest:
+            renderer.Triangle(p(10, 46), p(28, 13), p(47, 46), Color(0xc2ab7b));
+            renderer.Triangle(p(22, 46), p(29, 29), p(36, 46), Color(0x423a31));
+            line(9, 46, 48, 46, 2, 0xe6c983);
+            renderer.Triangle(p(28, 13), p(47, 46), p(36, 46), Color(0x8e6847));
+            line(28, 15, 12, 44, 1, 0xffe2a4);
+            line(30, 18, 41, 42, 1, 0xe9c186);
+            ellipse(44, 15, 6, 6, 0xf7e4ac);
+            ellipse(47, 13, 5, 5, 0x152435);
+            break;
+        case UIAction::CloseStats:
+            break;
+        }
+    }
+
+    void FirstLevel::DrawActionBar(TutorialRenderer& renderer)
+    {
+        if (screen == Screen::Intro)
+        {
+            return;
+        }
+        actionBar.Render(renderer,
+                         {},
+                         [&]()
+                         {
+                             renderer.Rect(368, 630, 544, 82, Color(0x111b23, .94f));
+                             renderer.Rect(370, 631, 540, 2, Color(0xa38c5b));
+                             renderer.Rect(370, 709, 540, 3, Color(0x54493b));
+                             renderer.Line({701, 647}, {701, 701}, 2, Color(0x776546));
+                         });
+        int hovered = -1;
+        for (int i = 0; i < int(actionButtons.size()); ++i)
+        {
+            const auto& button = actionButtons[i];
+            bool hover = pointerValid && button.Contains(pointer);
+            bool enabled = ActionEnabled(button.action);
+            if (hover)
+            {
+                hovered = i;
+            }
+            button.Render(
+                renderer,
+                {},
+                [&]()
+                {
+                    float size = button.size;
+                    renderer.Rect(0, 0, size, size, Color(hover ? 0xe5c77d : 0x9c8556));
+                    renderer.Rect(2, 2, size - 4, size - 4, Color(pressedAction == i ? 0x1a242b : 0x263846));
+                    renderer.Rect(3, 3, size - 6, size * .36f, Color(0x526578, .35f));
+                    DrawActionIcon(renderer, button.action, size);
+                    renderer.Line({2, 2}, {size - 2, 2}, 1, Color(0xf1d69b));
+                    renderer.Line({2, 2}, {2, size - 2}, 1, Color(0xc0a273));
+                    renderer.Line({3, size - 2}, {size - 2, size - 2}, 2, Color(0x3d3026));
+                    renderer.Line({size - 2, 3}, {size - 2, size - 2}, 2, Color(0x3d3026));
+                    if (hover)
+                    {
+                        renderer.Rect(4, 4, size - 8, size - 8, Color(0xfce5ac, .09f));
+                    }
+                    if (!enabled)
+                    {
+                        renderer.Rect(3, 3, size - 6, size - 6, Color(0x071016, .55f));
+                    }
+                    float cooldown = button.action == UIAction::Attack  ? attackCooldown
+                                     : button.action == UIAction::Dodge ? dashCooldown
+                                                                        : 0;
+                    float duration = button.action == UIAction::Attack ? progress.AttackInterval()
+                                                                       : progress.DodgeInterval();
+                    if (cooldown > 0)
+                    {
+                        float ratio = (std::min)(1.f, cooldown / duration);
+                        renderer.Rect(3, 3, size - 6, (size - 6) * ratio, Color(0x071016, .58f));
+                        renderer.Text(size * .5f,
+                                      size * .35f,
+                                      std::to_wstring(int(std::ceil(cooldown))),
+                                      16,
+                                      Color(),
+                                      true);
+                    }
+                    if (size > 40)
+                    {
+                        float keyWidth = button.action == UIAction::Dodge ? 36.f : 18.f;
+                        renderer.Rect(size - keyWidth - 2, 2, keyWidth, 17, Color(0x101820, .92f));
+                        renderer.Text(size - keyWidth * .5f - 2,
+                                      1,
+                                      button.key,
+                                      button.action == UIAction::Dodge ? 10 : 12,
+                                      Color(0xf4e4b9),
+                                      true);
+                    }
+                    if (button.action == UIAction::Potion)
+                    {
+                        renderer.Text(size - 7,
+                                      size - 22,
+                                      std::to_wstring(progress.potions),
+                                      14,
+                                      Color(0xf4e4b9),
+                                      true);
+                    }
+                    if (button.action == UIAction::Stats && progress.points > 0)
+                    {
+                        renderer.Ellipse({size - 7, 7}, 4, 4, Color(0xf2cc67), 12);
+                    }
+                    bool selected = (button.action == UIAction::Stats && screen == Screen::Stats) ||
+                                    (button.action == UIAction::Inventory && screen == Screen::Inventory) ||
+                                    (button.action == UIAction::Rest && screen == Screen::Pause);
+                    if (selected)
+                    {
+                        renderer.Rect(3, size - 5, size - 6, 2, Color(0xf0d287));
+                    }
+                });
+        }
+        if (hovered >= 0)
+        {
+            const auto& button = actionButtons[hovered];
+            float x = button.GetPosition().x - 20;
+            actionBar.Render(renderer,
+                             {},
+                             [&]()
+                             {
+                                 Panel(renderer, x, 568, 216, 57);
+                                 renderer.Text(x + 12, 576, button.GetName(), 16, Color(0xf1d393));
+                                 renderer.Text(x + 12, 601, L"단축키: " + button.key, 13, Color(0xb9c9ce));
+                             });
+        }
+    }
+} // namespace tutorial
