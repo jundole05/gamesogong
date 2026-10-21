@@ -8,3 +8,13 @@
 .vs/SimpleGame/v17/.suo
 .vs/SimpleGame/v17/Browse.VC.db
 .build/
+model-cache/
+performance-logs/
+monitoring/world-state*.json
+monitoring/world-state*.tmp
+
+# Local IDE state and generated build output (keep files on disk).
+/.vs/
+/SimpleGame/x64/
+/x64/
+*.cpp~*.TMP
