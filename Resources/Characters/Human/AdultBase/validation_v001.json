@@ -1,0 +1,229 @@
+{
+  "blender_version": "5.2.2 LTS",
+  "family": "hum_adult_standard_v001",
+  "parts": {
+    "torso": {
+      "vertices": 493,
+      "triangles": 880,
+      "max_influences": 2,
+      "boundary_edges": 112,
+      "unexpected_nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "loose_vertices": 0,
+      "uv_layer": "UV_Base_v001"
+    },
+    "head": {
+      "vertices": 1001,
+      "triangles": 1952,
+      "max_influences": 2,
+      "boundary_edges": 32,
+      "unexpected_nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "loose_vertices": 0,
+      "uv_layer": "UV_Base_v001"
+    },
+    "arm.L": {
+      "vertices": 160,
+      "triangles": 288,
+      "max_influences": 2,
+      "boundary_edges": 32,
+      "unexpected_nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "loose_vertices": 0,
+      "uv_layer": "UV_Base_v001"
+    },
+    "arm.R": {
+      "vertices": 160,
+      "triangles": 288,
+      "max_influences": 2,
+      "boundary_edges": 32,
+      "unexpected_nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "loose_vertices": 0,
+      "uv_layer": "UV_Base_v001"
+    },
+    "hand.L": {
+      "vertices": 294,
+      "triangles": 570,
+      "max_influences": 2,
+      "boundary_edges": 16,
+      "unexpected_nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "loose_vertices": 0,
+      "uv_layer": "UV_Base_v001"
+    },
+    "hand.R": {
+      "vertices": 294,
+      "triangles": 570,
+      "max_influences": 2,
+      "boundary_edges": 16,
+      "unexpected_nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "loose_vertices": 0,
+      "uv_layer": "UV_Base_v001"
+    },
+    "leg.L": {
+      "vertices": 336,
+      "triangles": 624,
+      "max_influences": 2,
+      "boundary_edges": 48,
+      "unexpected_nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "loose_vertices": 0,
+      "uv_layer": "UV_Base_v001"
+    },
+    "leg.R": {
+      "vertices": 336,
+      "triangles": 624,
+      "max_influences": 2,
+      "boundary_edges": 48,
+      "unexpected_nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "loose_vertices": 0,
+      "uv_layer": "UV_Base_v001"
+    },
+    "foot.L": {
+      "vertices": 145,
+      "triangles": 264,
+      "max_influences": 2,
+      "boundary_edges": 24,
+      "unexpected_nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "loose_vertices": 0,
+      "uv_layer": "UV_Base_v001"
+    },
+    "foot.R": {
+      "vertices": 145,
+      "triangles": 264,
+      "max_influences": 2,
+      "boundary_edges": 24,
+      "unexpected_nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "loose_vertices": 0,
+      "uv_layer": "UV_Base_v001"
+    }
+  },
+  "seams": [
+    {
+      "id": "join_arm.L_hand.L",
+      "vertex_count": 16
+    },
+    {
+      "id": "join_arm.L_torso",
+      "vertex_count": 16
+    },
+    {
+      "id": "join_arm.R_hand.R",
+      "vertex_count": 16
+    },
+    {
+      "id": "join_arm.R_torso",
+      "vertex_count": 16
+    },
+    {
+      "id": "join_foot.L_leg.L",
+      "vertex_count": 24
+    },
+    {
+      "id": "join_foot.R_leg.R",
+      "vertex_count": 24
+    },
+    {
+      "id": "join_head_torso",
+      "vertex_count": 32
+    },
+    {
+      "id": "join_leg.L_torso",
+      "vertex_count": 24
+    },
+    {
+      "id": "join_leg.R_torso",
+      "vertex_count": 24
+    }
+  ],
+  "pose_checks": [
+    {
+      "frame": 1,
+      "max_seam_gap_m": 0
+    },
+    {
+      "frame": 20,
+      "max_seam_gap_m": 0
+    },
+    {
+      "frame": 40,
+      "max_seam_gap_m": 0
+    },
+    {
+      "frame": 60,
+      "max_seam_gap_m": 0
+    }
+  ],
+  "bone_count": 49,
+  "deform_bone_count": 42,
+  "total_triangles": 6324,
+  "rest_seam_normals": [
+    {
+      "id": "join_arm.L_hand.L",
+      "max_vector_difference": 0.00012363059438822568,
+      "max_weight_difference": 0
+    },
+    {
+      "id": "join_arm.L_torso",
+      "max_vector_difference": 0.0001140576033364276,
+      "max_weight_difference": 0
+    },
+    {
+      "id": "join_arm.R_hand.R",
+      "max_vector_difference": 0.0001078373099171867,
+      "max_weight_difference": 0
+    },
+    {
+      "id": "join_arm.R_torso",
+      "max_vector_difference": 0.0001153625572691169,
+      "max_weight_difference": 0
+    },
+    {
+      "id": "join_foot.L_leg.L",
+      "max_vector_difference": 0.00010983347524821335,
+      "max_weight_difference": 0
+    },
+    {
+      "id": "join_foot.R_leg.R",
+      "max_vector_difference": 0.00010852079528472989,
+      "max_weight_difference": 0
+    },
+    {
+      "id": "join_head_torso",
+      "max_vector_difference": 0.00012852838837984409,
+      "max_weight_difference": 0
+    },
+    {
+      "id": "join_leg.L_torso",
+      "max_vector_difference": 0.00012866463698658966,
+      "max_weight_difference": 0
+    },
+    {
+      "id": "join_leg.R_torso",
+      "max_vector_difference": 0.00012726469733393854,
+      "max_weight_difference": 0
+    }
+  ],
+  "measured_height_m": 1.75,
+  "crown_z_m": 1.75,
+  "chin_z_m": 1.5,
+  "head_units": 7.0,
+  "review_status": "사용자 검수 대기",
+  "not_tested": [
+    "게임 빌드·실행·엔진 불러오기",
+    "보행·달리기 등 게임용 애니메이션",
+    "다른 체형·의복과의 조합",
+    "얼굴 표정·최종 피부 텍스처"
+  ],
+  "internal_reference": {
+    "name": "INTERNAL_normal_reference_DO_NOT_EXPORT",
+    "export": false,
+    "purpose": "Blender posed seam shading",
+    "vertices": 3172
+  }
+}
