@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>에르마린 월드 모니터</title>
+    <style>
+        :root { color-scheme: dark; font-family: "Malgun Gothic", sans-serif; background: #101820; color: #e6edf3; }
+        body { max-width: 1600px; margin: auto; padding: 28px; }
+        h1 { font-size: 27px; margin-bottom: 8px; }
+        h2 { font-size: 19px; }
+        .muted { color: #9baebd; font-size: 13px; }
+        .toolbar, .cards { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin: 22px 0; }
+        .card, section { background: #192630; border: 1px solid #31424e; border-radius: 12px; padding: 18px; }
+        .card { min-width: 145px; flex: 1; }
+        .number { display: block; font-size: 32px; color: #9bdfca; margin-top: 8px; }
+        select, input, button { background: #233744; color: inherit; border: 1px solid #4c6778; border-radius: 6px; padding: 9px; }
+        #connection { padding: 8px 12px; border-radius: 8px; background: #584628; }
+        #connection.live { background: #194a3f; }
+        #villages { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+        .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .metric { border-bottom: 1px solid #364753; padding: 8px 0; }
+        .table-wrap { overflow: auto; max-height: 580px; }
+        table { border-collapse: collapse; width: 100%; font-size: 13px; white-space: nowrap; }
+        th, td { text-align: left; padding: 12px 9px; border-bottom: 1px solid #354550; }
+        th { background: #20333e; position: sticky; top: 0; }
+        tr.dead { opacity: .55; }
+        progress { width: 65px; height: 8px; accent-color: #8bdbc0; }
+        section { margin: 16px 0; }
+        pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 340px; overflow: auto; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <h1>에르마린 · 월드 모니터</h1>
+    <div class="muted">읽기 전용 · JSON 스냅샷 / 1초 갱신 · 게임 창의 포커스를 잃으면 시뮬레이션은 정지합니다.</div>
+    <div class="toolbar">
+        <span id="connection" role="status">게임 데이터 대기 중</span>
+        <label>월드 <select id="world"></select></label>
+        <span id="clock" class="muted"></span>
+        <button id="refresh">지금 갱신</button>
+    </div>
+    <div id="counts" class="cards"></div>
+    <h2>마을별 상태</h2>
+    <div id="villages"></div>
+    <section>
+        <h2>NPC 상태</h2>
+        <div class="toolbar">
+            <input id="search" aria-label="NPC 검색" placeholder="이름 · ID · 직업 검색">
+            <label>소속 마을 <select id="village"><option value="">모든 마을</option></select></label>
+            <label><input type="checkbox" id="alive"> 생존자만</label>
+            <span class="muted">마을은 소속 기준, 현재 지역은 별도 표시 · 수치는 디버그 관측값입니다.</span>
+        </div>
+        <div class="table-wrap"><table><thead><tr>
+            <th>이름 / ID</th><th>직업</th><th>체력</th><th>상태 / 활동</th><th>현재 지역</th><th>위치</th>
+            <th>금화</th><th>물품</th><th>깨달음</th><th>약탈</th><th>친화</th><th>신뢰</th><th>공포</th><th>원한</th>
+        </tr></thead><tbody id="npcs"></tbody></table></div>
+    </section>
+    <section><h2>진행 중인 세계의 사건</h2><div id="events"></div></section>
+    <details><summary>수신 JSON 원문</summary><pre id="raw"></pre></details>
+    <script>
+        'use strict';
+        const $ = id => document.getElementById(id);
+        let snapshot = null;
+        let inFlight = false;
+        const names = {
+            REGION_RIVERFORD: '여울목', REGION_CAMP: '야영지', REGION_STARWOOD: '별빛 숲',
+            running: '진행 중', paused: '일시정지', intro: '시작 화면', unfocused: '게임 창 비활성',
+            preparing: '준비 중', held_small: '작은 축제 개최', held_tense: '긴장 속 개최',
+            postponed: '연기', cancelled: '취소', held_later: '재예약 후 개최',
+            open: '개방', restricted: '제한', community_rules: '공동 규칙', closed_temporarily: '채집 임시 중단',
+            inactive: '비활성', active: '진행 중', npc_resolved: '주민 대응', player_resolved: '플레이어 대응', observed: '관측됨',
+            EVENT_HERB_PATH: '사라진 약초 길', EVENT_LANTERN_FESTIVAL: '등불 축제', EVENT_RELIC_OBSERVATION: '잔해 관측'
+        };
+        const label = value => names[value] ?? value ?? '—';
+        function el(tag, text, className) {
+            const node = document.createElement(tag);
+            if (text !== undefined) node.textContent = text === null ? '—' : String(text);
+            if (className) node.className = className;
+            return node;
+        }
+        function options(select, values, all = false) {
+            const previous = select.value;
+            select.replaceChildren();
+            if (all) select.append(new Option('모든 마을', ''));
+            values.forEach(([id, name]) => select.append(new Option(name, id)));
+            if ([...select.options].some(option => option.value === previous)) select.value = previous;
+        }
+        function render() {
+            if (!snapshot) return;
+            const world = snapshot.worlds.find(item => item.world_id === $('world').value);
+            if (!world) return;
+            $('clock').textContent = `${world.world_day}일 · ${['새벽', '아침', '낮', '저녁', '밤'][world.time_segment] ?? '—'} · ${label(world.simulation_status)} · 메시지 #${snapshot.sequence}`;
+            $('counts').replaceChildren();
+            for (const [key, title] of [['npc_total', '등록 NPC'], ['npc_alive', '생존 NPC'], ['npc_dead', '사망 NPC'], ['mob_alive', '살아 있는 몹'], ['mob_respawning', '재등장 대기 몹'], ['mob_total', '전체 몹 슬롯']]) {
+                const card = el('div', title, 'card');
+                card.append(el('strong', world.counts[key], 'number'));
+                $('counts').append(card);
+            }
+            $('villages').replaceChildren();
+            for (const village of world.villages) {
+                const card = el('section');
+                card.append(el('h2', village.name), el('div', village.village_id, 'muted'));
+                const metrics = el('div', undefined, 'metrics');
+                for (const [key, title] of [['safety', '안전'], ['food', '식량'], ['medicine', '의약'], ['border_tension', '국경 긴장'], ['morale', '사기'], ['forest_corruption', '주변 숲 오염']]) {
+                    metrics.append(el('div', `${title}  ${village[key]} / 100`, 'metric'));
+                }
+                const residents = world.npcs.filter(npc => npc.home_village_id === village.village_id);
+                card.append(metrics, el('p', `소속 NPC ${residents.length}명 · 생존 ${residents.filter(npc => npc.alive).length}명`),
+                    el('p', `축제: ${label(village.festival_status)} / 약초 길: ${label(village.path_access)}`));
+                $('villages').append(card);
+            }
+            options($('village'), world.villages.map(v => [v.village_id, v.name]), true);
+            const query = $('search').value.toLocaleLowerCase();
+            $('npcs').replaceChildren();
+            for (const npc of world.npcs) {
+                if ($('alive').checked && !npc.alive) continue;
+                if ($('village').value && npc.home_village_id !== $('village').value) continue;
+                if (!`${npc.name} ${npc.npc_id} ${npc.profession}`.toLocaleLowerCase().includes(query)) continue;
+                const row = el('tr', undefined, npc.alive ? '' : 'dead');
+                const identity = el('td', npc.name);
+                identity.append(el('div', npc.npc_id, 'muted'));
+                row.append(identity, el('td', npc.profession));
+                const hp = el('td', npc.health === null ? '해당 없음' : `${npc.health}/${npc.max_health} `);
+                if (npc.health !== null) {
+                    const bar = el('progress'); bar.max = npc.max_health; bar.value = Math.max(0, npc.health); hp.append(bar);
+                }
+                row.append(hp, el('td', npc.alive ? `${npc.active ? '' : '비활성 · '}${npc.activity}` : '사망 · 활동 중단'),
+                    el('td', label(npc.region_id)), el('td', `${npc.position.x.toFixed(1)}, ${npc.position.y.toFixed(1)}`));
+                for (const key of ['wealth', 'goods', 'insight', 'raid_index', 'affinity', 'trust', 'fear', 'resentment']) row.append(el('td', npc[key]));
+                $('npcs').append(row);
+            }
+            $('events').replaceChildren(...world.events.map(event => el('p', `${label(event.event_id)} · ${label(event.state)} (${event.event_id})`)));
+            $('raw').textContent = JSON.stringify(snapshot, null, 2);
+        }
+        async function receive() {
+            if (inFlight) return;
+            inFlight = true;
+            try {
+                const response = await fetch('/api/snapshot', { cache: 'no-store', signal: AbortSignal.timeout(3000) });
+                if (!response.ok) throw new Error('게임 스냅샷 없음 · 게임 실행과 서버의 --snapshot 경로를 확인하세요.');
+                const message = await response.json();
+                if (message.schema_version !== 1 || message.message_type !== 'world_snapshot' || !Array.isArray(message.worlds)) throw new Error('지원하지 않는 JSON 메시지');
+                snapshot = message;
+                options($('world'), snapshot.worlds.map(world => [world.world_id, `${world.name} (${world.world_id})`]));
+                render();
+                const age = Math.max(0, (Date.now() - snapshot.published_at_unix_ms) / 1000);
+                const fresh = snapshot.running && age < 5;
+                $('connection').className = fresh ? 'live' : '';
+                $('connection').textContent = !snapshot.running ? '게임 종료 · 마지막 상태' : age >= 5 ? `수신 지연 · ${Math.floor(age)}초 전 상태` : 'JSON 수신 중';
+            } catch (error) {
+                $('connection').className = '';
+                $('connection').textContent = `연결 대기 / 오류 · ${error.message} (기존 표는 마지막 수신값)`;
+            } finally { inFlight = false; }
+        }
+        ['world', 'village', 'alive'].forEach(id => $(id).addEventListener('change', render));
+        $('search').addEventListener('input', render);
+        $('refresh').addEventListener('click', receive);
+        receive();
+        setInterval(receive, 1000);
+    </script>
+</body>
+</html>
