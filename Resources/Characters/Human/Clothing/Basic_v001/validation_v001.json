@@ -1,0 +1,119 @@
+{
+  "family": "hum_adult_standard_v001",
+  "blender_version": "5.2.2 LTS",
+  "status": "사용자 검수 대기",
+  "garments": {
+    "top": {
+      "object": "hum_top_linen_teal_v001",
+      "vertices": 2242,
+      "triangles": 4476,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "max_influences": 3,
+      "max_weight_sum_error": 5.960464477539063e-08,
+      "materials": [
+        "cloth_teal_linen",
+        "cloth_flax_facing",
+        "cloth_warm_brown_twill"
+      ]
+    },
+    "bottom": {
+      "object": "hum_bottom_brown_twill_v001",
+      "vertices": 1800,
+      "triangles": 3596,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "max_influences": 2,
+      "max_weight_sum_error": 2.9802322387695312e-08,
+      "materials": [
+        "cloth_warm_brown_twill",
+        "cloth_dark_binding"
+      ]
+    }
+  },
+  "pose_checks": [
+    {
+      "frame": 1,
+      "visible_triangles": 11980,
+      "finite_coordinates": true
+    },
+    {
+      "frame": 20,
+      "visible_triangles": 11980,
+      "finite_coordinates": true
+    },
+    {
+      "frame": 40,
+      "visible_triangles": 11980,
+      "finite_coordinates": true
+    },
+    {
+      "frame": 60,
+      "visible_triangles": 11980,
+      "finite_coordinates": true
+    }
+  ],
+  "body_source": "../../AdultBase/hum_adult_base_v001.blend",
+  "new_gameplay_animations": false,
+  "not_tested": [
+    "게임 엔진 불러오기",
+    "게임 빌드·실행",
+    "미제작 의복·다른 체형 조합",
+    "걷기·달리기·극단적인 관절 동작"
+  ],
+  "reopen_checks": {
+    "source": {
+      "file": "hum_adult_basic_clothes_v001.blend",
+      "relative_library_links": false,
+      "pose_checks": [
+        {
+          "frame": 1,
+          "visible_triangles": 11980
+        },
+        {
+          "frame": 20,
+          "visible_triangles": 11980
+        },
+        {
+          "frame": 40,
+          "visible_triangles": 11980
+        },
+        {
+          "frame": 60,
+          "visible_triangles": 11980
+        }
+      ],
+      "uv_and_origin": true,
+      "independent_coverage_body_triangles": {
+        "both": 3908,
+        "top_only": 5220,
+        "bottom_only": 4948,
+        "none": 6324
+      },
+      "original_rig_rest_max_difference": 0.0
+    },
+    "example": {
+      "file": "hum_adult_basic_outfit_v001.blend",
+      "relative_library_links": true,
+      "pose_checks": [
+        {
+          "frame": 1,
+          "visible_triangles": 11980
+        },
+        {
+          "frame": 20,
+          "visible_triangles": 11980
+        },
+        {
+          "frame": 40,
+          "visible_triangles": 11980
+        },
+        {
+          "frame": 60,
+          "visible_triangles": 11980
+        }
+      ],
+      "uv_and_origin": true
+    }
+  }
+}
