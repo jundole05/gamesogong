@@ -90,7 +90,7 @@ namespace tutorial
             enemy.kind = static_cast<int>(enemies.size()) % 3;
             Respawn(enemy);
             enemies.push_back(enemy);
-            if (enemies.size() == 18)
+            if (enemies.size() == 100)
             {
                 break;
             }
@@ -100,7 +100,7 @@ namespace tutorial
         loot.push_back({{10.5f, 16.5f}, ItemKind::Weapon, 1, 600});
         loot.push_back({{10.5f, 17.5f}, ItemKind::Armor, 2, 600});
         loot.push_back({{11.5f, 16.5f}, ItemKind::Potion, 1, 600});
-        flow = map.Distances(player.GetPosition());
+        flow = map.Distances(player.GetPosition(), 24);
         Notify(L"새 사냥터가 열렸습니다. 야영지의 검과 물약을 E로 주워 보세요.");
     }
 
@@ -182,6 +182,24 @@ namespace tutorial
 
     Actor* FirstLevel::FindActor(ActorId id)
     {
+        if (player.GetId() == id)
+        {
+            return &player;
+        }
+        for (auto& npc : residents)
+        {
+            if (npc.GetId() == id)
+            {
+                return &npc;
+            }
+        }
+        for (auto& enemy : enemies)
+        {
+            if (enemy.GetId() == id)
+            {
+                return &enemy;
+            }
+        }
         Actor* result = nullptr;
         VisitActors(
             [&](Actor& actor)
@@ -196,6 +214,46 @@ namespace tutorial
 
     void FirstLevel::Respawn(Enemy& enemy)
     {
+        if (enemy.hasSpawned)
+        {
+            bool found = false;
+            const auto& candidates = map.SpawnCells();
+            for (int attempt = 0; attempt < 256 && !candidates.empty(); ++attempt)
+            {
+                Vec2 candidate = candidates[random() % candidates.size()];
+                if (Length(candidate - enemy.home) < 8 || Length(candidate - enemy.firstSpawn) < 8 ||
+                    Length(candidate - player.GetPosition()) < 12)
+                {
+                    continue;
+                }
+                bool occupied = false;
+                for (const auto& other : enemies)
+                {
+                    if (&other != &enemy && other.health > 0 && Length(candidate - other.GetPosition()) < 3)
+                    {
+                        occupied = true;
+                        break;
+                    }
+                }
+                if (occupied)
+                {
+                    continue;
+                }
+                enemy.home = candidate;
+                found = true;
+                break;
+            }
+            if (!found)
+            {
+                enemy.respawn = 2;
+                return;
+            }
+        }
+        else
+        {
+            enemy.firstSpawn = enemy.home;
+            enemy.hasSpawned = true;
+        }
         enemy.SetPosition(enemy.home);
         enemy.SetVisible(true);
         enemy.level = (std::max)(1, progress.level - 1 + enemy.kind);
@@ -543,7 +601,7 @@ namespace tutorial
             if (enemy.health <= 0)
             {
                 enemy.respawn -= dt;
-                if (enemy.respawn <= 0 && Length(enemy.home - player.GetPosition()) > 4)
+                if (enemy.respawn <= 0)
                 {
                     Respawn(enemy);
                 }
@@ -557,7 +615,7 @@ namespace tutorial
                 enemy.windup -= dt;
                 if (enemy.windup <= 0)
                 {
-                    if (player.IsActive() && player.GetPosition().x >= 13 &&
+                    if (player.IsActive() && VillageAt(player.GetPosition()) < 0 &&
                         Length(player.GetPosition() - enemy.aim) < 1.25f && invulnerable <= 0 &&
                         ClearLine(enemy.GetPosition(), player.GetPosition()))
                     {
@@ -575,7 +633,7 @@ namespace tutorial
 
             float distance = Length(player.GetPosition() - enemy.GetPosition());
             // Safe camp: enemies neither pursue nor begin attacks inside its boundary.
-            if (!player.IsActive() || player.GetPosition().x < 13 || distance > 9)
+            if (!player.IsActive() || VillageAt(player.GetPosition()) >= 0 || distance > 9)
             {
                 continue;
             }
@@ -643,6 +701,7 @@ namespace tutorial
             return;
         }
         UpdateWorld(dt);
+        SyncStoryVillage(true);
         if (!talkingTo.empty())
         {
             auto* npc = ResidentById(talkingTo);
@@ -652,11 +711,15 @@ namespace tutorial
             }
         }
         time += dt;
-        VisitActors(
-            [&](Actor& actor)
-            {
-                actor.AdvanceLifetime(dt);
-            });
+        // Permanent terrain and residents do not have expiring lifetimes.
+        for (auto& item : loot)
+        {
+            item.AdvanceLifetime(dt);
+        }
+        for (auto& effect : effects)
+        {
+            effect.AdvanceLifetime(dt);
+        }
         attackCooldown = (std::max)(0.f, attackCooldown - dt);
         dashCooldown = (std::max)(0.f, dashCooldown - dt);
         slash = (std::max)(0.f, slash - dt);
@@ -695,7 +758,7 @@ namespace tutorial
         flowTimer -= dt;
         if (flowTimer <= 0)
         {
-            flow = map.Distances(player.GetPosition());
+            flow = map.Distances(player.GetPosition(), 24);
             flowTimer = .25f;
         }
 
@@ -712,6 +775,7 @@ namespace tutorial
             Notify(L"야영지에서 회복했습니다. 경험치·장비·획득 아이템은 유지됩니다.");
         }
 
+        SyncStoryVillage(true);
         loot.erase(std::remove_if(loot.begin(),
                                   loot.end(),
                                   [](const Loot& item)
@@ -800,12 +864,16 @@ namespace tutorial
                                            }
                                        }
                                    });
-        for (int sum = 0; sum < LevelMap::Width + LevelMap::Height - 1; ++sum)
+        int minX = (std::max)(0, int(camera.x) - 42),
+            maxX = (std::min)(LevelMap::Width - 1, int(camera.x) + 42);
+        int minY = (std::max)(0, int(camera.y) - 42),
+            maxY = (std::min)(LevelMap::Height - 1, int(camera.y) + 42);
+        for (int sum = minX + minY; sum <= maxX + maxY; ++sum)
         {
-            for (int x = 0; x < LevelMap::Width; ++x)
+            for (int x = minX; x <= maxX; ++x)
             {
                 int y = sum - x;
-                if (y < 0 || y >= LevelMap::Height)
+                if (y < minY || y > maxY)
                 {
                     continue;
                 }
@@ -890,6 +958,11 @@ namespace tutorial
         drawItems.reserve(scenery.size() + enemies.size() + loot.size() + 4);
         for (const auto& prop : scenery)
         {
+            if (std::abs(prop.GetPosition().x - camera.x) > 42 ||
+                std::abs(prop.GetPosition().y - camera.y) > 42)
+            {
+                continue;
+            }
             drawItems.push_back({&prop, 0, prop.tile == Ground::Tree ? 0 : 1});
             prop.Render(renderer,
                         Project(prop.GetPosition()),
@@ -1270,19 +1343,36 @@ namespace tutorial
 
         Panel(renderer, 1048, 444, 208, 202);
         renderer.Text(1062, 455, L"사냥터 지도 · 노란 점은 전리품", 12);
-        for (int y = 0; y < LevelMap::Height; ++y)
+        for (int y = 0; y < 32; ++y)
         {
-            for (int x = 0; x < LevelMap::Width; ++x)
+            for (int x = 0; x < 49; ++x)
             {
-                Ground tile = map.At(x, y);
-                unsigned color = tile == Ground::Water ? 0x397b90 : map.Walkable(x, y) ? 0x78926c : 0x283f3d;
-                renderer.Rect(1060 + x * 3.25f, 483 + y * 4.f, 3.25f, 4, Color(color));
+                int tx = x * LevelMap::Width / 49, ty = y * LevelMap::Height / 32;
+                Ground tile = map.At(tx, ty);
+                unsigned color = tile == Ground::Water  ? 0x397b90
+                                 : map.Walkable(tx, ty) ? 0x78926c
+                                                        : 0x283f3d;
+                renderer.Rect(1060 + x * 4.f, 483 + y * 4.f, 4, 4, Color(color));
             }
         }
         auto mini = [](Vec2 position)
         {
-            return Vec2(1060 + position.x * 3.25f, 483 + position.y * 4);
+            return Vec2(1060 + position.x * (196.f / LevelMap::Width),
+                        483 + position.y * (128.f / LevelMap::Height));
         };
+        for (auto edge : {std::pair<int, int>{0, 1}, {1, 2}, {1, 3}, {2, 4}, {3, 4}})
+        {
+            renderer.Line(mini(VillageDefinitions()[edge.first].centre),
+                          mini(VillageDefinitions()[edge.second].centre),
+                          1,
+                          Color(0xd7b678));
+        }
+        for (const auto& village : VillageDefinitions())
+        {
+            Vec2 p = mini(village.centre);
+            renderer.Ellipse(p, 4, 4, Color(0xf0d287), 12);
+            renderer.Text(p.x, p.y - 15, village.name, 9, Color(0xf2e0aa), true);
+        }
         renderer.Ellipse(mini(LevelMap::Camp()), 4, 4, Color(0x9dd9c2), 8);
         for (const auto& npc : residents)
         {

@@ -71,6 +71,10 @@ namespace tutorial
         DrawSubcommands,
         TerrainRangesTested,
         TerrainRangesCulled,
+        NavigationRequests,
+        NavigationExpandedNodes,
+        NewsDeliveries,
+        ResidentDecisions,
         Count
     };
 

@@ -35,6 +35,8 @@ namespace tutorial
             }
 
             Vec2 home;
+            Vec2 firstSpawn;
+            bool hasSpawned = false;
             Vec2 aim;
             int kind = 0;
             int level = 1;
@@ -158,6 +160,11 @@ namespace tutorial
         void UpdateWorld(float dt);
         void UpdateResidentMotion(float dt);
         void PlanRoute(Resident& npc, Vec2 destination);
+        void InitializeExpandedVillages();
+        void UpdateVillageNetwork(float dt);
+        void SyncStoryVillage(bool fromStory);
+        Resident* VillageBuyer(int village);
+        int routeBudget = 4;
         bool WorldInteract();
         void WorldChoice(int choice);
         void AttackResident();
@@ -167,13 +174,20 @@ namespace tutorial
         void ResolvePlayerAttack();
         void WorldInterface(TutorialRenderer& renderer);
         void DrawWorldActor(TutorialRenderer& renderer, int kind, int index, Vec2 position);
-        void RecordWorld(const std::string& id, const std::wstring& message);
+        void RecordWorld(const std::string& id,
+                         const std::wstring& message,
+                         int origin = 0,
+                         Resident* witness = nullptr);
+        void PublishVillageNews(const std::string& kind,
+                                const std::wstring& title,
+                                int origin,
+                                Resident* witness = nullptr);
         Resident* ResidentById(const std::string& id);
         std::mt19937 random;
         std::vector<Enemy> enemies;
         std::vector<Loot> loot;
         std::vector<Effect> effects;
-        std::array<int, LevelMap::CellCount> flow{};
+        std::vector<int> flow;
         std::vector<Actor> terrain;
 
         struct Scenery : Actor

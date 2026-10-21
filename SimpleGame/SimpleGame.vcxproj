@@ -172,6 +172,7 @@
     <ClInclude Include="WorldMonitor.h" />
     <ClInclude Include="OpenWorldState.h" />
     <ClInclude Include="LevelMap.h" />
+    <ClInclude Include="WorldLayout.h" />
     <ClInclude Include="RpgProgress.h" />
     <ClInclude Include="ModelCache.h" />
     <ClInclude Include="FirstLevelAssets.h" />
@@ -197,6 +198,10 @@
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
     <ClCompile Include="FirstLevelWorld.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="FirstLevelVillages.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>

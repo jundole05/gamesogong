@@ -39,15 +39,24 @@ namespace tutorial
         return nullptr;
     }
 
-    void FirstLevel::RecordWorld(const std::string& id, const std::wstring& message)
+    void FirstLevel::RecordWorld(const std::string& id,
+                                 const std::wstring& message,
+                                 int origin,
+                                 Resident* witness)
     {
         world.memories.insert(id);
+        PublishVillageNews(id, message, origin, witness);
         world.journal.push_front(L"[" + std::to_wstring(world.day) + L"일] " + message);
         if (world.journal.size() > 32)
         {
             world.journal.pop_back();
         }
-        Notify(message);
+        if ((witness && Distance(player.GetPosition(), witness->GetPosition()) < 10) ||
+            (!witness && VillageAt(player.GetPosition()) == origin) || id == "HUNT_TRACKS" ||
+            id == "RELIC_OBSERVED")
+        {
+            Notify(message);
+        }
         std::ostringstream record;
         record << "{\"event\":\"world_state_change\",\"reason_id\":\"" << id
                << "\",\"world_day\":" << world.day << ",\"world_seconds\":" << int(world.elapsed)
@@ -96,6 +105,7 @@ namespace tutorial
         villageBuildings.emplace_back(ActorKind::Prop, Vec2(4.5f, 23.5f), L"예나의 진료소");
         villageBuildings.emplace_back(ActorKind::Prop, Vec2(10.5f, 9.5f), L"공동 조사 숙소");
         villageBuildings.emplace_back(ActorKind::Prop, Vec2(11.5f, 27.5f), L"여행자 숙소");
+        InitializeExpandedVillages();
         RecordWorld("INTRO_ARRIVAL", L"회복력 27년. 여울목은 아르켈과 바르카가 함께 머무는 중립 마을입니다.");
     }
 
@@ -108,43 +118,14 @@ namespace tutorial
             npc.destination = npc.home;
             return;
         }
-        // Rebuild only on decisions; follow cell centres to avoid corner clipping.
-        npc.destination = destination;
-        npc.route.clear();
-        npc.routeIndex = 0;
-        auto distances = map.Distances(destination);
-        int x = int(npc.GetPosition().x);
-        int y = int(npc.GetPosition().y);
-        if (!map.Walkable(x, y))
+        if (routeBudget <= 0)
         {
             return;
         }
-        npc.route.push_back({x + .5f, y + .5f});
-        for (int step = 0; step < LevelMap::CellCount; ++step)
-        {
-            int current = distances[y * LevelMap::Width + x];
-            if (current <= 0)
-            {
-                break;
-            }
-            bool found = false;
-            for (Vec2 offset : {Vec2(1, 0), Vec2(-1, 0), Vec2(0, 1), Vec2(0, -1)})
-            {
-                int nx = x + int(offset.x), ny = y + int(offset.y);
-                if (map.Walkable(nx, ny) && distances[ny * LevelMap::Width + nx] == current - 1)
-                {
-                    x = nx;
-                    y = ny;
-                    found = true;
-                    npc.route.push_back({x + .5f, y + .5f});
-                    break;
-                }
-            }
-            if (!found)
-            {
-                break;
-            }
-        }
+        --routeBudget;
+        npc.destination = destination;
+        npc.route = map.FindPath(npc.GetPosition(), destination);
+        npc.routeIndex = 0;
     }
 
     void FirstLevel::StartResidentAttack(Resident& npc, Actor& target)
@@ -228,7 +209,7 @@ namespace tutorial
                     enemy.respawn = 15;
                     npc.goods += 2;
                     ++npc.insight;
-                    if (auto* buyer = ResidentById("NPC_DORAN"))
+                    if (auto* buyer = VillageBuyer(npc.homeVillage))
                     {
                         PlanRoute(npc, buyer->home);
                     }
@@ -264,10 +245,15 @@ namespace tutorial
                 npc.wealth += stolen;
                 victim.health = (std::max)(0, victim.health - 12);
                 npc.health -= 8;
-                world.safety = Clamp(world.safety - 1);
+                auto& village = world.villages[NearestVillage(victim.GetPosition())];
+                village.safety = Clamp(village.safety - 1);
+                SyncStoryVillage(false);
                 victim.fear = Clamp(victim.fear + 5);
                 effects.push_back({victim.GetPosition(), L"-12", 0xf8958d, .7f});
-                RecordWorld("NPC_RAID", victim.GetName() + L"의 교역 물자가 약탈당했습니다.");
+                RecordWorld("NPC_RAID",
+                            victim.GetName() + L"의 교역 물자가 약탈당했습니다.",
+                            NearestVillage(victim.GetPosition()),
+                            &npc);
                 if (victim.health == 0)
                 {
                     victim.SetVisible(false);
@@ -355,9 +341,9 @@ namespace tutorial
         world.elapsed += dt;
         world.day = 1 + int(world.elapsed / 180);
         world.segment = int(world.elapsed / 36) % 5;
-        world.region = player.GetPosition().x < 14   ? "REGION_RIVERFORD"
-                       : player.GetPosition().x < 23 ? "REGION_CAMP"
-                                                     : "REGION_STARWOOD";
+        world.region = RegionAt(player.GetPosition());
+        routeBudget = 4;
+        SyncStoryVillage(true);
         herbRegrow = (std::max)(0.f, herbRegrow - dt);
         UpdateResidentAttacks(dt);
         UpdateResidentMotion(dt);
@@ -368,6 +354,8 @@ namespace tutorial
         }
         float step = world.simulationAccumulator;
         world.simulationAccumulator = 0;
+        UpdateVillageNetwork(step);
+        PerformanceProfiler::Get().Count(PerfCounter::ResidentDecisions, residents.size());
         for (auto& npc : residents)
         {
             if (npc.health <= 0 || !npc.IsActive())
@@ -386,7 +374,7 @@ namespace tutorial
                                : npc.job == Profession::Merchant ? L"빵집 앞 · 교역 대기"
                                                                  : L"거점에서 일상 업무";
             }
-            if (npc.health < 35 || world.segment == 4)
+            if (npc.health < 35 || (world.segment == 4 && !npc.courier))
             {
                 npc.activity = npc.staysAtHome ? L"거점에서 휴식·회복" : L"귀가·회복";
                 if (Distance(npc.destination, npc.home) > .1f)
@@ -407,7 +395,7 @@ namespace tutorial
                 {
                     if (npc.goods > 0)
                     {
-                        if (auto* buyer = ResidentById("NPC_DORAN"))
+                        if (auto* buyer = VillageBuyer(npc.homeVillage))
                         {
                             PlanRoute(npc, buyer->home);
                         }
@@ -435,7 +423,7 @@ namespace tutorial
                             {
                                 float distance = Distance(npc.GetPosition(), victim.GetPosition());
                                 if (&victim != &npc && victim.health > 0 && victim.wealth > 0 &&
-                                    victim.GetPosition().x >= 14 && distance < best)
+                                    VillageAt(victim.GetPosition()) < 0 && distance < best)
                                 {
                                     target = victim.GetPosition();
                                     best = distance;
@@ -446,10 +434,9 @@ namespace tutorial
                         npc.activity = npc.job == Profession::Hunter ? L"숲에서 사냥" : L"교역로 약탈 탐색";
                     }
                 }
-                else if (npc.storyId == "NPC_TRADER_A")
+                else if (npc.courier)
                 {
-                    PlanRoute(npc, npc.GetPosition().x < 14 ? Vec2(22.5f, 18.5f) : npc.home);
-                    npc.activity = L"마을과 야영지 사이 교역";
+                    continue; // Travel and arrival decisions are owned by the village network.
                 }
                 else if (npc.job == Profession::Investigator)
                 {
@@ -458,7 +445,10 @@ namespace tutorial
                 }
                 else
                 {
-                    PlanRoute(npc, Distance(npc.GetPosition(), npc.home) < 1 ? Vec2(8.5f, 17.5f) : npc.home);
+                    PlanRoute(npc,
+                              Distance(npc.GetPosition(), npc.home) < 1
+                                  ? VillageDefinitions()[npc.homeVillage].centre
+                                  : npc.home);
                     npc.activity = npc.job == Profession::Merchant ? L"광장 교역" : L"주민 지원·일상";
                 }
             }
@@ -479,7 +469,7 @@ namespace tutorial
                     }
                 }
             }
-            else if (npc.job == Profession::Raider && npc.raidIndex >= 60 && npc.GetPosition().x >= 14)
+            else if (npc.job == Profession::Raider && npc.raidIndex >= 60 && VillageAt(npc.GetPosition()) < 0)
             {
                 for (auto& victim : residents)
                 {
@@ -502,16 +492,17 @@ namespace tutorial
             {
                 continue;
             }
-            if (npc.GetPosition().x < 14 && npc.goods > 0)
+            if (!npc.courier && VillageAt(npc.GetPosition()) >= 0 && npc.goods > 0)
             {
-                Resident* buyer = ResidentById("NPC_DORAN");
+                int villageIndex = VillageAt(npc.GetPosition());
+                Resident* buyer = VillageBuyer(villageIndex);
                 if (buyer && buyer->health > 0 && buyer->wealth >= 6 &&
                     Distance(buyer->GetPosition(), npc.GetPosition()) < 2)
                 {
                     buyer->wealth -= 6;
                     npc.wealth += 6;
                     --npc.goods;
-                    world.food = Clamp(world.food + 2);
+                    world.villages[villageIndex].food = Clamp(world.villages[villageIndex].food + 2);
                     npc.actionTimer = 4;
                 }
             }
@@ -521,16 +512,17 @@ namespace tutorial
                 ++npc.insight;
                 if (npc.job == Profession::Artisan)
                 {
-                    world.safety = Clamp(world.safety + 1);
+                    auto& village = world.villages[npc.homeVillage];
+                    village.safety = Clamp(village.safety + 1);
                 }
-                if (npc.job == Profession::Healer && world.medicine > 0)
+                if (npc.job == Profession::Healer && world.villages[npc.homeVillage].medicine > 0)
                 {
                     for (auto& patient : residents)
                     {
                         if (patient.health > 0 && patient.health < 90 &&
                             Distance(patient.GetPosition(), npc.GetPosition()) < 3)
                         {
-                            --world.medicine;
+                            --world.villages[npc.homeVillage].medicine;
                             patient.health = (std::min)(100, patient.health + 15);
                             break;
                         }
@@ -539,6 +531,7 @@ namespace tutorial
             }
         }
 
+        SyncStoryVillage(false);
         ProfileScope eventsScope(PerfStage::WorldEvents);
         auto& herbStage = world.events["EVENT_HERB_PATH"];
         if (herbStage == "inactive" && world.elapsed >= 36 && world.corruption >= 25 && world.medicine <= 50)
@@ -671,10 +664,14 @@ namespace tutorial
                 }
                 if (witnessed)
                 {
-                    world.tension = Clamp(world.tension + 3);
-                    world.morale = Clamp(world.morale - 1);
+                    auto& village = world.villages[NearestVillage(npc.GetPosition())];
+                    village.tension = Clamp(village.tension + 3);
+                    village.morale = Clamp(village.morale - 1);
+                    SyncStoryVillage(false);
                     RecordWorld("WITNESSED_ASSAULT",
-                                L"주민 공격을 목격한 사람들이 경계합니다. 국경 긴장이 높아졌습니다.");
+                                L"주민 공격을 목격한 사람들이 경계합니다. 국경 긴장이 높아졌습니다.",
+                                NearestVillage(npc.GetPosition()),
+                                &npc);
                 }
             }
             if (npc.health == 0)
@@ -682,9 +679,13 @@ namespace tutorial
                 npc.SetVisible(false);
                 loot.push_back({npc.GetPosition(), ItemKind::Coin, npc.wealth, 600});
                 npc.wealth = 0;
-                world.safety = Clamp(world.safety - 5);
+                auto& village = world.villages[NearestVillage(npc.GetPosition())];
+                village.safety = Clamp(village.safety - 5);
+                SyncStoryVillage(false);
                 RecordWorld("DEATH_" + npc.storyId,
-                            npc.GetName() + L"이 쓰러졌습니다. 맡던 활동은 중단되고 재등장하지 않습니다.");
+                            npc.GetName() + L"이 쓰러졌습니다. 맡던 활동은 중단되고 재등장하지 않습니다.",
+                            NearestVillage(npc.GetPosition()),
+                            &npc);
                 if (talkingTo == npc.storyId)
                 {
                     talkingTo.clear();
@@ -746,6 +747,7 @@ namespace tutorial
             return false;
         }
         talkingTo = nearest->storyId;
+        world.playerKnownNews.insert(nearest->knownNews.begin(), nearest->knownNews.end());
         conversation = nearest->GetName() + L": 내 일을 하며 살아가고 있어요. 이야기는 들을 수 있어요.";
         if (talkingTo == "NPC_MIRA")
         {
@@ -783,6 +785,17 @@ namespace tutorial
         {
             conversation += L" 지금은 당신에게 중요한 물자를 맡기기 어렵습니다.";
         }
+        if (nearest->courier || nearest->homeVillage > 0)
+        {
+            for (auto it = world.news.rbegin(); it != world.news.rend(); ++it)
+            {
+                if (nearest->knownNews.count(it->id))
+                {
+                    conversation += L" 들은 소식: " + it->title;
+                    break;
+                }
+            }
+        }
         ClearInput();
         world.memories.insert("DIALOGUE_" + talkingTo.substr(4) + "_ASK_TROUBLE");
         return true;
@@ -796,6 +809,9 @@ namespace tutorial
             talkingTo.clear();
             return;
         }
+        auto& village = world.villages[npc->homeVillage];
+        int& supplyFood = npc->homeVillage == 0 ? world.food : village.food;
+        int& supplyMedicine = npc->homeVillage == 0 ? world.medicine : village.medicine;
         if (choice == 4)
         {
             talkingTo.clear();
@@ -820,12 +836,12 @@ namespace tutorial
         {
             if (npc->job == Profession::Merchant)
             {
-                int price = 8 + (100 - world.food) / 10 + (npc->trust < 0 ? 5 : 0);
+                int price = 8 + (100 - supplyFood) / 10 + (npc->trust < 0 ? 5 : 0);
                 if (npc->trust < -30)
                 {
                     Notify(L"상인이 거래를 거절했습니다. 관계와 손해를 회복해야 합니다.");
                 }
-                else if (progress.coins < price || world.medicine < 2)
+                else if (progress.coins < price || supplyMedicine < 2)
                 {
                     Notify(L"금화 또는 마을 치료 물자가 부족합니다.");
                 }
@@ -834,17 +850,17 @@ namespace tutorial
                     progress.coins -= price;
                     npc->wealth += price;
                     ++progress.potions;
-                    world.medicine -= 2;
+                    supplyMedicine -= 2;
                     Notify(L"물약을 구입했습니다.");
                 }
             }
             else if (npc->job == Profession::Healer)
             {
-                if (health < progress.MaxHealth() && world.medicine > 0)
+                if (health < progress.MaxHealth() && supplyMedicine > 0)
                 {
-                    --world.medicine;
+                    --supplyMedicine;
                     health = progress.MaxHealth();
-                    Notify(L"예나가 응급 치료를 했습니다.");
+                    Notify(npc->GetName() + L"의 응급 치료를 받았습니다.");
                 }
                 else
                 {
@@ -881,13 +897,20 @@ namespace tutorial
                 --world.herbs;
                 npc->wealth -= 5;
                 progress.coins += 5;
-                world.medicine = Clamp(world.medicine + 2);
+                supplyMedicine = Clamp(supplyMedicine + 2);
                 Notify(L"약초 한 묶음을 금화 5개에 팔았습니다.");
+            }
+            else if (npc->job == Profession::Healer && npc->storyId != "NPC_YENA" && world.herbs > 0)
+            {
+                --world.herbs;
+                supplyMedicine = Clamp(supplyMedicine + 12);
+                npc->trust += 4;
+                Notify(L"이 마을의 진료소에 약초를 전달했습니다.");
             }
             else if (npc->storyId == "NPC_YENA" && world.herbs > 0)
             {
                 --world.herbs;
-                world.medicine = Clamp(world.medicine + 12);
+                supplyMedicine = Clamp(supplyMedicine + 12);
                 if (!world.memories.count("herbs_delivered"))
                 {
                     npc->trust += 12;
@@ -903,7 +926,7 @@ namespace tutorial
             {
                 progress.coins -= 10;
                 npc->wealth += 10;
-                world.food = Clamp(world.food + 10);
+                supplyFood = Clamp(supplyFood + 10);
                 world.morale = Clamp(world.morale + 3);
                 if (world.festivalStatus == "cancelled")
                 {
@@ -944,9 +967,15 @@ namespace tutorial
         if (kind == 7)
         {
             const auto& npc = residents[index];
-            CharacterAppearance appearance = npc.job == Profession::Raider   ? CharacterAppearance::Raider
-                                             : npc.job == Profession::Hunter ? CharacterAppearance::Hunter
-                                                                             : CharacterAppearance::Trader;
+            static const CharacterAppearance roles[] = {CharacterAppearance::Mira,
+                                                        CharacterAppearance::Leon,
+                                                        CharacterAppearance::Hunter,
+                                                        CharacterAppearance::Yena,
+                                                        CharacterAppearance::Trader,
+                                                        CharacterAppearance::Nari,
+                                                        CharacterAppearance::Oren,
+                                                        CharacterAppearance::Raider};
+            CharacterAppearance appearance = roles[static_cast<int>(npc.job)];
             if (npc.storyId == "NPC_MIRA")
             {
                 appearance = CharacterAppearance::Mira;
@@ -1016,9 +1045,13 @@ namespace tutorial
         }
         else if (kind == 8)
         {
-            renderer.Model(ModelKind::Shelter, p, {1.5f, 1.3f});
+            int villageIndex = NearestVillage(villageBuildings[index].GetPosition());
+            renderer.Model(ModelKind::Shelter,
+                           p,
+                           {1.5f, 1.3f},
+                           Color(VillageDefinitions()[villageIndex].tint));
             renderer.Rect(p.x - 32, p.y - 61, 64, 7, Color(0xc7a568));
-            if (world.festivalStatus.find("held_") == 0)
+            if (villageIndex == 0 && world.festivalStatus.find("held_") == 0)
             {
                 renderer.Line(p + Vec2(-50, -86), p + Vec2(50, -86), 2, Color(0xd9be86));
                 for (int lantern = -1; lantern <= 1; ++lantern)
@@ -1052,13 +1085,14 @@ namespace tutorial
         }
         static const wchar_t* segments[] = {L"새벽", L"아침", L"낮", L"저녁", L"밤"};
         Panel(renderer, 376, 22, 548, 88);
-        renderer.Text(390,
-                      32,
-                      L"회복력 27년 · " + std::to_wstring(world.day) + L"일 " + segments[world.segment] +
-                          (world.region == "REGION_RIVERFORD" ? L" · 여울목"
-                           : world.region == "REGION_CAMP"    ? L" · 야영지"
-                                                              : L" · 별빛 숲"),
-                      18);
+        renderer.Text(
+            390,
+            32,
+            L"회복력 27년 · " + std::to_wstring(world.day) + L"일 " + segments[world.segment] +
+                (VillageAt(player.GetPosition()) >= 0
+                     ? L" · " + std::wstring(VillageDefinitions()[VillageAt(player.GetPosition())].name)
+                     : L" · 마을 사이 숲길"),
+            18);
         renderer.Text(390,
                       62,
                       L"P 주민 공격 " + std::wstring(world.pkEnabled ? L"켜짐" : L"꺼짐") + L"  약탈 " +
@@ -1068,7 +1102,7 @@ namespace tutorial
         if (world.journalOpen && screen == Screen::Play)
         {
             Panel(renderer, 100, 182, 935, 363);
-            renderer.Text(120, 194, L"세계 수첩 · 일지는 주민 소식 포함 / 관측 증거와 구분", 20);
+            renderer.Text(120, 194, L"세계 수첩 · 직접 듣거나 확인한 소식", 20);
             renderer.Text(120,
                           229,
                           L"안전 " + std::to_wstring(world.safety) + L"  오염 " +
@@ -1076,11 +1110,16 @@ namespace tutorial
                               L"  의약 " + std::to_wstring(world.medicine) + L"  긴장 " +
                               std::to_wstring(world.tension) + L"  사기 " + std::to_wstring(world.morale),
                           16);
-            int y = 266;
-            for (std::size_t i = 0; i < world.journal.size() && i < 5; ++i)
+            int y = 266, shown = 0;
+            for (auto it = world.news.rbegin(); it != world.news.rend() && shown < 5; ++it)
             {
-                renderer.TextBlock(120, float(y), 895, world.journal[i], 15);
+                if (!world.playerKnownNews.count(it->id))
+                {
+                    continue;
+                }
+                renderer.TextBlock(120, float(y), 895, it->title, 15);
                 y += 49;
+                ++shown;
             }
         }
         auto* npc = ResidentById(talkingTo);
@@ -1105,7 +1144,7 @@ namespace tutorial
             {
                 choices = L"1 약초 약속   2 치료 (의약 1)   3 약초 전달 (1묶음)   4 닫기";
             }
-            if (npc->job == Profession::Mayor)
+            if (npc->storyId == "NPC_MIRA")
             {
                 choices = L"1 마을 사정   2 이야기   3 보급 기부·축제 재예약 (10금화)   4 닫기";
             }

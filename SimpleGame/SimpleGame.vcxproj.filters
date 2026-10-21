@@ -66,6 +66,9 @@
     <ClInclude Include="LevelMap.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+    <ClInclude Include="WorldLayout.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
     <ClInclude Include="RpgProgress.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
@@ -105,6 +108,9 @@
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="FirstLevelWorld.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="FirstLevelVillages.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="FirstLevelUI.cpp">

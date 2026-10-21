@@ -1,6 +1,7 @@
 #pragma once
 
 #include "TutorialRenderer.h"
+#include "WorldLayout.h"
 #include <array>
 #include <cstdint>
 #include <vector>
@@ -20,8 +21,8 @@ namespace tutorial
     class LevelMap
     {
     public:
-        static constexpr int Width = 56;
-        static constexpr int Height = 36;
+        static constexpr int Width = 328;
+        static constexpr int Height = 194;
         static constexpr int CellCount = Width * Height;
 
         void Generate(std::uint32_t seed);
@@ -29,7 +30,8 @@ namespace tutorial
         bool Walkable(int x, int y) const;
         bool CanStand(Vec2 position) const;
         Vec2 Move(Vec2 position, Vec2 delta) const;
-        std::array<int, CellCount> Distances(Vec2 source) const;
+        std::vector<int> Distances(Vec2 source, int limit = -1) const;
+        std::vector<Vec2> FindPath(Vec2 from, Vec2 to) const;
         const std::vector<Vec2>& SpawnCells() const;
         std::uint32_t Seed() const;
         int ReachableCount() const;
@@ -37,7 +39,7 @@ namespace tutorial
         static Vec2 Camp();
 
     private:
-        std::array<Ground, CellCount> cells{};
+        std::vector<Ground> cells = std::vector<Ground>(CellCount);
         std::vector<Vec2> spawnCells;
         std::uint32_t seed = 0;
         int reachableCount = 0;

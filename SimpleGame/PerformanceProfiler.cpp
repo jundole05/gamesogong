@@ -64,7 +64,11 @@ namespace tutorial
                                       "atlas_allocation_failures",
                                       "draw_subcommands",
                                       "terrain_ranges_tested",
-                                      "terrain_ranges_culled"};
+                                      "terrain_ranges_culled",
+                                      "navigation_requests",
+                                      "navigation_expanded_nodes",
+                                      "news_deliveries",
+                                      "resident_decisions"};
 
         double Percentile(std::vector<double> samples, double percentile)
         {

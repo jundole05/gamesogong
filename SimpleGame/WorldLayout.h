@@ -1,0 +1,59 @@
+#pragma once
+
+#include "GameMath.h"
+#include <array>
+#include <cmath>
+#include <string>
+
+namespace tutorial
+{
+    struct VillageDefinition
+    {
+        const char* id;
+        const wchar_t* name;
+        Vec2 centre;
+        unsigned tint;
+    };
+
+    inline const std::array<VillageDefinition, 5>& VillageDefinitions()
+    {
+        // Adjacent road centres are 144 tiles apart: 30 seconds at base speed 4.8.
+        static const std::array<VillageDefinition, 5> villages{
+            {{"REGION_RIVERFORD", L"여울목", {8.5f, 18.5f}, 0x657d5c},
+             {"REGION_PINEWATCH", L"솔바람 초소", {152.5f, 18.5f}, 0x536e63},
+             {"REGION_AMBERFIELD", L"황금들녘", {296.5f, 18.5f}, 0x8b855a},
+             {"REGION_MISTHARBOR", L"안개나루", {152.5f, 162.5f}, 0x527784},
+             {"REGION_EMBERHOLLOW", L"잿불골", {296.5f, 162.5f}, 0x79655d}}};
+        return villages;
+    }
+
+    inline int NearestVillage(Vec2 position)
+    {
+        int result = 0;
+        float best = 1e12f;
+        for (int i = 0; i < 5; ++i)
+        {
+            Vec2 d = position - VillageDefinitions()[i].centre;
+            float distance = d.x * d.x + d.y * d.y;
+            if (distance < best)
+            {
+                result = i;
+                best = distance;
+            }
+        }
+        return result;
+    }
+
+    inline int VillageAt(Vec2 position, float radius = 14)
+    {
+        int index = NearestVillage(position);
+        Vec2 d = position - VillageDefinitions()[index].centre;
+        return d.x * d.x + d.y * d.y <= radius * radius ? index : -1;
+    }
+
+    inline std::string RegionAt(Vec2 position)
+    {
+        int index = VillageAt(position);
+        return index >= 0 ? VillageDefinitions()[index].id : "REGION_STARWOOD";
+    }
+} // namespace tutorial

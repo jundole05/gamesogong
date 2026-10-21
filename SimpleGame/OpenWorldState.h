@@ -2,6 +2,7 @@
 
 #include "Actor.h"
 #include "CharacterAppearance.h"
+#include "WorldLayout.h"
 #include <deque>
 #include <map>
 #include <set>
@@ -53,7 +54,56 @@ namespace tutorial
         ActorId attackTarget = 0;
         Vec2 attackAim;
         std::wstring activity = L"마을에서 준비";
+        int homeVillage = 0;
+        int destinationVillage = -1;
+        bool courier = false;
+        float visitUntil = 0;
+        std::set<std::uint64_t> knownNews;
     };
+
+    struct VillageState
+    {
+        int safety = 70, food = 55, medicine = 40, tension = 45, morale = 60, corruption = 25;
+        std::set<std::uint64_t> knownNews;
+        std::uint64_t lastNews = 0;
+        float lastArrival = -1;
+        std::string lastCarrier;
+        std::wstring mood = L"평온";
+    };
+
+    struct WorldNews
+    {
+        std::uint64_t id = 0;
+        int origin = 0;
+        float createdAt = 0;
+        std::string kind;
+        std::wstring title;
+    };
+
+    inline std::wstring VillageMood(const VillageState& village)
+    {
+        if (village.safety < 35 || village.tension > 75)
+        {
+            return L"불안과 경계";
+        }
+        if (village.food < 30 || village.medicine < 20)
+        {
+            return L"물자 부족";
+        }
+        if (village.corruption > 60)
+        {
+            return L"숲을 향한 두려움";
+        }
+        if (village.morale >= 70 && village.safety >= 60)
+        {
+            return L"활기와 기대";
+        }
+        if (village.morale < 40)
+        {
+            return L"침체와 피로";
+        }
+        return L"평온한 일상";
+    }
 
     // Narrative identity never uses ActorId, vector offsets, map seeds or stage numbers.
     struct OpenWorldState
@@ -88,5 +138,11 @@ namespace tutorial
                                                   {"EVENT_RELIC_OBSERVATION", "inactive"}};
         std::set<std::string> memories;
         std::deque<std::wstring> journal;
+        std::array<VillageState, 5> villages;
+        std::vector<WorldNews> news;
+        std::uint64_t nextNews = 1;
+        std::set<std::uint64_t> playerKnownNews;
+        float nextVillageUpdate = 12;
+        float nextVillageNews = 45;
     };
 } // namespace tutorial

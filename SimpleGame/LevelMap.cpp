@@ -72,11 +72,10 @@ namespace tutorial
         return position;
     }
 
-    std::array<int, LevelMap::CellCount> LevelMap::Distances(Vec2 source) const
+    std::vector<int> LevelMap::Distances(Vec2 source, int limit) const
     {
         ProfileScope scope(PerfStage::Navigation);
-        std::array<int, CellCount> distance;
-        distance.fill(-1);
+        std::vector<int> distance(CellCount, -1);
         int sx = int(std::floor(source.x));
         int sy = int(std::floor(source.y));
         if (!Walkable(sx, sy))
@@ -95,6 +94,10 @@ namespace tutorial
             pending.pop();
             int x = current % Width;
             int y = current / Width;
+            if (limit >= 0 && distance[current] >= limit)
+            {
+                continue;
+            }
 
             for (Vec2 offset : {Vec2(1, 0), Vec2(-1, 0), Vec2(0, 1), Vec2(0, -1)})
             {
@@ -130,26 +133,86 @@ namespace tutorial
         tile = tile == Ground::Water || tile == Ground::Bridge ? Ground::Bridge : Ground::Path;
     }
 
+    std::vector<Vec2> LevelMap::FindPath(Vec2 from, Vec2 to) const
+    {
+        ProfileScope scope(PerfStage::Navigation);
+        PerformanceProfiler::Get().Count(PerfCounter::NavigationRequests);
+        unsigned expanded = 0;
+        int sx = int(from.x), sy = int(from.y), tx = int(to.x), ty = int(to.y);
+        if (!Walkable(sx, sy) || !Walkable(tx, ty))
+        {
+            return {};
+        }
+        std::vector<int> cost(CellCount, -1), parent(CellCount, -1);
+        using Entry = std::pair<int, int>;
+        std::priority_queue<Entry, std::vector<Entry>, std::greater<Entry>> pending;
+        int start = sy * Width + sx, goal = ty * Width + tx;
+        auto heuristic = [&](int x, int y)
+        {
+            return std::abs(tx - x) + std::abs(ty - y);
+        };
+        cost[start] = 0;
+        pending.push({heuristic(sx, sy), start});
+        while (!pending.empty())
+        {
+            Entry entry = pending.top();
+            pending.pop();
+            int current = entry.second, x = current % Width, y = current / Width;
+            if (entry.first != cost[current] + heuristic(x, y))
+            {
+                continue;
+            }
+            ++expanded;
+            if (current == goal)
+            {
+                break;
+            }
+            for (Vec2 offset : {Vec2(1, 0), Vec2(-1, 0), Vec2(0, 1), Vec2(0, -1)})
+            {
+                int nx = x + int(offset.x), ny = y + int(offset.y);
+                if (!Walkable(nx, ny))
+                {
+                    continue;
+                }
+                int next = ny * Width + nx, value = cost[current] + 1;
+                if (cost[next] >= 0 && cost[next] <= value)
+                {
+                    continue;
+                }
+                cost[next] = value;
+                parent[next] = current;
+                pending.push({value + heuristic(nx, ny), next});
+            }
+        }
+        PerformanceProfiler::Get().Count(PerfCounter::NavigationExpandedNodes, expanded);
+        if (cost[goal] < 0)
+        {
+            return {};
+        }
+        std::vector<Vec2> path;
+        for (int at = goal; at >= 0; at = parent[at])
+        {
+            path.push_back({at % Width + .5f, at / Width + .5f});
+        }
+        std::reverse(path.begin(), path.end());
+        return path;
+    }
+
     void LevelMap::Generate(std::uint32_t newSeed)
     {
         seed = newSeed;
         std::mt19937 random(seed);
-        cells.fill(Ground::Grass);
+        cells.assign(CellCount, Ground::Grass);
         spawnCells.clear();
-
-        // Lakes are obstacles; any crossing carved later becomes a walkable bridge.
-        for (int lake = 0; lake < 6; ++lake)
+        for (int lake = 0; lake < 24; ++lake)
         {
-            int cx = 17 + int(random() % 33);
-            int cy = 5 + int(random() % 26);
-            int rx = 2 + int(random() % 5);
-            int ry = 2 + int(random() % 3);
-            for (int y = 1; y < Height - 1; ++y)
+            int cx = 20 + int(random() % (Width - 40)), cy = 8 + int(random() % (Height - 16));
+            int rx = 3 + int(random() % 8), ry = 2 + int(random() % 5);
+            for (int y = (std::max)(1, cy - ry); y <= (std::min)(Height - 2, cy + ry); ++y)
             {
-                for (int x = 1; x < Width - 1; ++x)
+                for (int x = (std::max)(1, cx - rx); x <= (std::min)(Width - 2, cx + rx); ++x)
                 {
-                    float dx = float(x - cx) / rx;
-                    float dy = float(y - cy) / ry;
+                    float dx = float(x - cx) / rx, dy = float(y - cy) / ry;
                     if (dx * dx + dy * dy < 1)
                     {
                         cells[y * Width + x] = Ground::Water;
@@ -157,7 +220,6 @@ namespace tutorial
                 }
             }
         }
-
         for (int y = 0; y < Height; ++y)
         {
             for (int x = 0; x < Width; ++x)
@@ -171,71 +233,110 @@ namespace tutorial
                 {
                     tile = random() % 4 == 0 ? Ground::Rock : Ground::Tree;
                 }
-
-                if (x >= 2 && x <= 13 && y >= 5 && y <= 30)
+                for (const auto& village : VillageDefinitions())
                 {
-                    tile = Ground::Path;
-                }
-            }
-        }
-
-        // Wide main trails keep travel readable and protect the camp exits.
-        for (int x = 1; x < Width - 1; ++x)
-        {
-            Carve(x, 17);
-            Carve(x, 18);
-        }
-        for (int y = 1; y < Height - 1; ++y)
-        {
-            Carve(27, y);
-            Carve(28, y);
-        }
-
-        auto distance = Distances(Camp());
-        for (int y = 1; y < Height - 1; ++y)
-        {
-            for (int x = 1; x < Width - 1; ++x)
-            {
-                if (!Walkable(x, y) || distance[y * Width + x] >= 0)
-                {
-                    continue;
-                }
-
-                // Join every disconnected land component to the main trail.
-                // Four-neighbour connectivity guarantees clearance for a .22 radius actor.
-                int cy = y;
-                while (cy != 18)
-                {
-                    Carve(x, cy);
-                    cy += cy < 18 ? 1 : -1;
-                }
-
-                distance = Distances(Camp());
-            }
-        }
-
-        reachableCount = 0;
-        walkableCount = 0;
-        for (int y = 1; y < Height - 1; ++y)
-        {
-            for (int x = 1; x < Width - 1; ++x)
-            {
-                int index = y * Width + x;
-                if (Walkable(x, y))
-                {
-                    ++walkableCount;
-                }
-                if (distance[index] >= 0)
-                {
-                    ++reachableCount;
-                    if (distance[index] > 9 && x > 13 && Walkable(x + 1, y) && Walkable(x, y + 1))
+                    if (x > 0 && y > 0 && x < Width - 1 && y < Height - 1 &&
+                        std::abs(x + .5f - village.centre.x) <= 14 &&
+                        std::abs(y + .5f - village.centre.y) <= 14)
                     {
-                        spawnCells.push_back({x + .5f, y + .5f});
+                        tile = Ground::Path;
                     }
                 }
             }
         }
+        // Five connected road links. Straight, three-tile lanes keep travel time predictable.
+        for (int x = 1; x < Width - 1; ++x)
+        {
+            for (int lane = -1; lane <= 1; ++lane)
+            {
+                Carve(x, 18 + lane);
+                if (x >= 140)
+                {
+                    Carve(x, 162 + lane);
+                }
+            }
+        }
+        for (int y = 1; y < Height - 1; ++y)
+        {
+            for (int lane = -1; lane <= 1; ++lane)
+            {
+                Carve(152 + lane, y);
+                Carve(296 + lane, y);
+            }
+        }
 
+        // Incremental flood fill: visit land once rather than recomputing a full BFS per island.
+        std::vector<unsigned char> reached(CellCount, 0);
+        std::queue<int> pending;
+        auto seedCell = [&](int x, int y)
+        {
+            int at = y * Width + x;
+            if (!reached[at] && Walkable(x, y))
+            {
+                reached[at] = 1;
+                pending.push(at);
+            }
+        };
+        auto flood = [&]()
+        {
+            while (!pending.empty())
+            {
+                int at = pending.front();
+                pending.pop();
+                int x = at % Width, y = at / Width;
+                for (Vec2 d : {Vec2(1, 0), Vec2(-1, 0), Vec2(0, 1), Vec2(0, -1)})
+                {
+                    int nx = x + int(d.x), ny = y + int(d.y);
+                    if (Walkable(nx, ny))
+                    {
+                        seedCell(nx, ny);
+                    }
+                }
+            }
+        };
+        seedCell(int(Camp().x), int(Camp().y));
+        flood();
+        for (int y = 1; y < Height - 1; ++y)
+        {
+            for (int x = 1; x < Width - 1; ++x)
+            {
+                if (!Walkable(x, y) || reached[y * Width + x])
+                {
+                    continue;
+                }
+                for (int cy = y; cy != 18; cy += cy < 18 ? 1 : -1)
+                {
+                    Carve(x, cy);
+                    seedCell(x, cy);
+                }
+                flood();
+            }
+        }
+        reachableCount = walkableCount = 0;
+        for (int y = 1; y < Height - 1; ++y)
+        {
+            for (int x = 1; x < Width - 1; ++x)
+            {
+                if (Walkable(x, y))
+                {
+                    ++walkableCount;
+                }
+                if (!reached[y * Width + x])
+                {
+                    continue;
+                }
+                ++reachableCount;
+                int roadDistance = (std::min)({std::abs(y - 18),
+                                               std::abs(x - 152),
+                                               std::abs(x - 296),
+                                               x >= 140 ? std::abs(y - 162) : Height});
+                if (VillageAt({x + .5f, y + .5f}, 22) < 0 && roadDistance < 24 && Walkable(x + 1, y) &&
+                    Walkable(x, y + 1))
+                {
+                    spawnCells.push_back({x + .5f, y + .5f});
+                }
+            }
+        }
         std::shuffle(spawnCells.begin(), spawnCells.end(), random);
     }
 
