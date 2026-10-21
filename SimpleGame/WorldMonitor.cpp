@@ -90,12 +90,71 @@ namespace tutorial
              << ",\"counts\":{\"npc_total\":" << residents.size() + 1 << ",\"npc_alive\":" << npcAlive
              << ",\"npc_dead\":" << residents.size() + 1 - npcAlive << ",\"mob_total\":" << enemies.size()
              << ",\"mob_alive\":" << mobAlive << ",\"mob_respawning\":" << enemies.size() - mobAlive << "}"
-             << ",\"villages\":[{\"village_id\":\"REGION_RIVERFORD\",\"name\":"
-             << Quote(std::wstring(L"여울목")) << ",\"safety\":" << world.safety << ",\"food\":" << world.food
-             << ",\"medicine\":" << world.medicine << ",\"border_tension\":" << world.tension
-             << ",\"morale\":" << world.morale << ",\"forest_corruption\":" << world.corruption
-             << ",\"festival_status\":" << Quote(world.festivalStatus)
-             << ",\"path_access\":" << Quote(world.pathAccess) << "}],\"events\":[";
+             << ",\"map\":{\"width_tiles\":" << LevelMap::Width << ",\"height_tiles\":" << LevelMap::Height
+             << ",\"adjacent_road_tiles\":144,\"base_travel_seconds\":30}"
+             << ",\"villages\":[";
+        for (int i = 0; i < 5; ++i)
+        {
+            if (i)
+            {
+                json << ',';
+            }
+            const auto& definition = VillageDefinitions()[i];
+            const auto& village = world.villages[i];
+            int population = i == 0 && !keeper.IsDestroyed() ? 1 : 0;
+            int present = i == VillageAt(keeper.GetPosition()) && !keeper.IsDestroyed() ? 1 : 0;
+            int traveling = 0;
+            for (const auto& npc : residents)
+            {
+                if (npc.health > 0 && npc.IsActive() && npc.homeVillage == i)
+                {
+                    ++population;
+                }
+                if (npc.health > 0 && npc.IsActive() && VillageAt(npc.GetPosition()) == i)
+                {
+                    ++present;
+                }
+                if (npc.health > 0 && npc.courier && npc.homeVillage == i && npc.destinationVillage >= 0)
+                {
+                    ++traveling;
+                }
+            }
+            json << "{\"village_id\":" << Quote(std::string(definition.id))
+                 << ",\"name\":" << Quote(std::wstring(definition.name)) << ",\"safety\":" << village.safety
+                 << ",\"food\":" << village.food << ",\"medicine\":" << village.medicine
+                 << ",\"border_tension\":" << village.tension << ",\"morale\":" << village.morale
+                 << ",\"forest_corruption\":" << village.corruption
+                 << ",\"mood\":" << Quote(VillageMood(village)) << ",\"residents_alive\":" << population
+                 << ",\"present_npcs\":" << present << ",\"traveling_couriers\":" << traveling
+                 << ",\"news_known_count\":" << village.knownNews.size()
+                 << ",\"last_news_arrival_seconds\":" << village.lastArrival
+                 << ",\"last_carrier_npc_id\":" << Quote(village.lastCarrier)
+                 << ",\"centre\":{\"x\":" << definition.centre.x << ",\"y\":" << definition.centre.y << '}'
+                 << ",\"festival_status\":" << Quote(i == 0 ? world.festivalStatus : std::string("none"))
+                 << ",\"path_access\":" << Quote(i == 0 ? world.pathAccess : std::string("open"))
+                 << ",\"known_news\":[";
+            bool firstNews = true;
+            int shown = 0;
+            for (auto it = world.news.rbegin(); it != world.news.rend() && shown < 6; ++it)
+            {
+                if (!village.knownNews.count(it->id))
+                {
+                    continue;
+                }
+                if (!firstNews)
+                {
+                    json << ',';
+                }
+                firstNews = false;
+                ++shown;
+                json << "{\"news_id\":" << it->id
+                     << ",\"origin_village_id\":" << Quote(std::string(VillageDefinitions()[it->origin].id))
+                     << ",\"created_at_seconds\":" << it->createdAt << ",\"kind\":" << Quote(it->kind)
+                     << ",\"title\":" << Quote(it->title) << '}';
+            }
+            json << "]}";
+        }
+        json << "],\"events\":[";
         bool comma = false;
         for (const auto& event : world.events)
         {
@@ -123,9 +182,14 @@ namespace tutorial
                 : npc.attack.active
                     ? npc.attack.weapon == AttackWeapon::Bow ? L"활 조준·발사·복귀" : L"단검 공격·복귀"
                     : npc.activity;
-            std::string region = p.x < 14 ? "REGION_RIVERFORD" : p.x < 23 ? "REGION_CAMP" : "REGION_STARWOOD";
+            std::string region = RegionAt(p);
             json << "{\"npc_id\":" << Quote(npc.storyId) << ",\"name\":" << Quote(npc.GetName())
-                 << ",\"home_village_id\":\"REGION_RIVERFORD\",\"region_id\":" << Quote(region)
+                 << ",\"home_village_id\":" << Quote(std::string(VillageDefinitions()[npc.homeVillage].id))
+                 << ",\"region_id\":" << Quote(region) << ",\"known_news_count\":" << npc.knownNews.size()
+                 << ",\"courier\":" << (npc.courier ? "true" : "false") << ",\"destination_village_id\":"
+                 << (npc.destinationVillage >= 0
+                         ? Quote(std::string(VillageDefinitions()[npc.destinationVillage].id))
+                         : "null")
                  << ",\"profession\":" << Quote(std::wstring(jobs[static_cast<int>(npc.job)]))
                  << ",\"alive\":" << (npc.health > 0 ? "true" : "false")
                  << ",\"active\":" << (npc.IsActive() ? "true" : "false") << ",\"health\":" << npc.health
@@ -145,9 +209,7 @@ namespace tutorial
             json << ',';
         }
         Vec2 position = keeper.GetPosition();
-        std::string keeperRegion = position.x < 14   ? "REGION_RIVERFORD"
-                                   : position.x < 23 ? "REGION_CAMP"
-                                                     : "REGION_STARWOOD";
+        std::string keeperRegion = RegionAt(position);
         json
             << "{\"npc_id\":\"NPC_CAMP_KEEPER\",\"name\":" << Quote(keeper.GetName())
             << ",\"home_village_id\":\"REGION_RIVERFORD\",\"region_id\":" << Quote(keeperRegion)

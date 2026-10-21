@@ -83,3 +83,9 @@ CPU 구간 시간은 **inclusive**다. `cpu_render` 안에 `cpu_world`, 그 안�
 현재 계측기는 메인 스레드용이다. 비동기 로딩/멀티스레드 도입 시 스레드별 수집 후 병합하도록 확장해야 한다. 드라이버 내부 병목, 개별 셰이더 명령, OS 스케줄링, 전체 메모리 할당은 자동으로 모두 측정되지 않는다. 이 문서의 주요 경로와 확장 지점을 제공하는 범위다.
 
 빌드·실행·실제 FPS 및 GPU 출력 검증은 사용자 확인 대상으로 남긴다.
+
+## 다섯 마을 확장 계측
+
+`navigation_requests`는 A* 요청 수, `navigation_expanded_nodes`는 실제 확장 노드 수, `resident_decisions`는 저빈도 갱신에서 확인한 주민 슬롯 수, `news_deliveries`는 다른 마을에 처음 전달된 소식 수다. `world_population_initialized` 이벤트에 지도 크기·마을 수·NPC 수·몬스터 슬롯·시드를 기록한다. `village_news_delivery` 이벤트에는 소식 ID·발생 마을·도착 마을·운반 NPC·월드 시각을 기록한다.
+
+인구 확대 후 `cpu_npc_simulation`, `cpu_navigation`, `cpu_terrain`, `cpu_ui`, 몬스터 AI와 위 카운터를 함께 비교한다. 경로 계획은 판단 갱신당 최대 4건이며, 정적 지형 VBO는 유지하고 매 프레임 효과 처리와 미니맵 표본을 제한한다. 이 변경의 실제 FPS·부팅 시간·메모리 비용은 아직 측정하지 않았다. 상세 설계와 사용자 실행 확인 항목은 WORLD_EXPANSION.md를 참고한다.

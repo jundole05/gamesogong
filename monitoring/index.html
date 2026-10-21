@@ -20,6 +20,9 @@
         #villages { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
         .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .metric { border-bottom: 1px solid #364753; padding: 8px 0; }
+        .mood { display: inline-block; padding: 8px 12px; margin: 10px 0; background: #294b4a; border-radius: 8px; color: #d4e9c8; }
+        .news-list { margin-top: 12px; border-top: 1px solid #364753; padding-top: 8px; }
+        .news-list p { font-size: 13px; line-height: 1.6; }
         .table-wrap { overflow: auto; max-height: 580px; }
         table { border-collapse: collapse; width: 100%; font-size: 13px; white-space: nowrap; }
         th, td { text-align: left; padding: 12px 9px; border-bottom: 1px solid #354550; }
@@ -51,7 +54,7 @@
             <span class="muted">마을은 소속 기준, 현재 지역은 별도 표시 · 수치는 디버그 관측값입니다.</span>
         </div>
         <div class="table-wrap"><table><thead><tr>
-            <th>이름 / ID</th><th>직업</th><th>체력</th><th>상태 / 활동</th><th>현재 지역</th><th>위치</th>
+            <th>이름 / ID</th><th>직업</th><th>체력</th><th>상태 / 활동</th><th>현재 지역</th><th>위치</th><th>소식 운반</th>
             <th>금화</th><th>물품</th><th>깨달음</th><th>약탈</th><th>친화</th><th>신뢰</th><th>공포</th><th>원한</th>
         </tr></thead><tbody id="npcs"></tbody></table></div>
     </section>
@@ -64,6 +67,8 @@
         let inFlight = false;
         const names = {
             REGION_RIVERFORD: '여울목', REGION_CAMP: '야영지', REGION_STARWOOD: '별빛 숲',
+            REGION_PINEWATCH: '솔바람 초소', REGION_AMBERFIELD: '황금들녘', REGION_MISTHARBOR: '안개나루', REGION_EMBERHOLLOW: '잿불골',
+            none: '별도 행사 없음',
             running: '진행 중', paused: '일시정지', intro: '시작 화면', unfocused: '게임 창 비활성',
             preparing: '준비 중', held_small: '작은 축제 개최', held_tense: '긴장 속 개최',
             postponed: '연기', cancelled: '취소', held_later: '재예약 후 개최',
@@ -89,6 +94,7 @@
             if (!snapshot) return;
             const world = snapshot.worlds.find(item => item.world_id === $('world').value);
             if (!world) return;
+            for (const village of world.villages) names[village.village_id] = village.name;
             $('clock').textContent = `${world.world_day}일 · ${['새벽', '아침', '낮', '저녁', '밤'][world.time_segment] ?? '—'} · ${label(world.simulation_status)} · 메시지 #${snapshot.sequence}`;
             $('counts').replaceChildren();
             for (const [key, title] of [['npc_total', '등록 NPC'], ['npc_alive', '생존 NPC'], ['npc_dead', '사망 NPC'], ['mob_alive', '살아 있는 몹'], ['mob_respawning', '재등장 대기 몹'], ['mob_total', '전체 몹 슬롯']]) {
@@ -100,6 +106,7 @@
             for (const village of world.villages) {
                 const card = el('section');
                 card.append(el('h2', village.name), el('div', village.village_id, 'muted'));
+                card.append(el('div', village.mood ?? '분위기 정보 없음', 'mood'));
                 const metrics = el('div', undefined, 'metrics');
                 for (const [key, title] of [['safety', '안전'], ['food', '식량'], ['medicine', '의약'], ['border_tension', '국경 긴장'], ['morale', '사기'], ['forest_corruption', '주변 숲 오염']]) {
                     metrics.append(el('div', `${title}  ${village[key]} / 100`, 'metric'));
@@ -107,6 +114,14 @@
                 const residents = world.npcs.filter(npc => npc.home_village_id === village.village_id);
                 card.append(metrics, el('p', `소속 NPC ${residents.length}명 · 생존 ${residents.filter(npc => npc.alive).length}명`),
                     el('p', `축제: ${label(village.festival_status)} / 약초 길: ${label(village.path_access)}`));
+                card.append(el('p', `현재 마을 안 ${village.present_npcs ?? '—'}명 · 이동 중인 소속 교역자 ${village.traveling_couriers ?? '—'}명`),
+                    el('p', `전달받은 소식 ${village.news_known_count ?? 0}건`, 'muted'));
+                if (village.last_news_arrival_seconds >= 0) card.append(el('p',
+                    `최근 전달: 월드 ${Math.floor(village.last_news_arrival_seconds)}초 · ${village.last_carrier_npc_id}`, 'muted'));
+                const newsList = el('div', undefined, 'news-list');
+                for (const news of village.known_news ?? []) newsList.append(el('p',
+                    `#${news.news_id} [${label(news.origin_village_id)}] ${news.title}`));
+                card.append(newsList);
                 $('villages').append(card);
             }
             options($('village'), world.villages.map(v => [v.village_id, v.name]), true);
@@ -125,7 +140,8 @@
                     const bar = el('progress'); bar.max = npc.max_health; bar.value = Math.max(0, npc.health); hp.append(bar);
                 }
                 row.append(hp, el('td', npc.alive ? `${npc.active ? '' : '비활성 · '}${npc.activity}` : '사망 · 활동 중단'),
-                    el('td', label(npc.region_id)), el('td', `${npc.position.x.toFixed(1)}, ${npc.position.y.toFixed(1)}`));
+                    el('td', label(npc.region_id)), el('td', `${npc.position.x.toFixed(1)}, ${npc.position.y.toFixed(1)}`),
+                    el('td', `${npc.known_news_count ?? 0}건${npc.destination_village_id ? ` → ${label(npc.destination_village_id)}` : ''}`));
                 for (const key of ['wealth', 'goods', 'insight', 'raid_index', 'affinity', 'trust', 'fear', 'resentment']) row.append(el('td', npc[key]));
                 $('npcs').append(row);
             }

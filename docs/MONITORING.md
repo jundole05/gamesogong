@@ -42,7 +42,9 @@ HTTP는 `127.0.0.1`에만 바인딩한다. GET `/`와 `/api/snapshot`만 제공�
 - `npcs`: `npc_id`, 이름, 직업, `home_village_id`, `region_id`, `alive`, `active`, 체력, 자산, 물품, 깨달음, 약탈 지수, 친화, 신뢰, 공포, 원한, 활동, 좌표
 - `events`: `event_id`, `state`
 
-NPC 수는 자율 시뮬레이션 `residents`와 기존 고정 회복용 야영지 관리인 Actor를 합친 값이다. 현재 총 11명이며 플레이어는 제외한다. 고정 관리인은 별도 ID `NPC_CAMP_KEEPER`로 표시하며 없는 체력·경제·관계 수치는 null(해당 없음)로 보낸다. 죽은 NPC도 등록 수에 포함하며 별도 생존/사망 수를 표시한다. 몹 전체 수는 현재 `enemies` 슬롯 수이며 죽어 재등장 대기 중인 슬롯을 포함한다. 자율 NPC와 몹의 생존은 health>0, 고정 관리인은 Actor 파괴 여부 기준이므로 화면 밖 개체도 센다. 마을 NPC 집계는 소속 마을 기준이고 현재 위치와는 다르다. 현재 실제 마을은 여울목 하나이고 야영지/숲을 가짜 마을로 집계하지 않는다.
+NPC 수는 자율 시뮬레이션 `residents`와 기존 고정 회복용 야영지 관리인 Actor를 합친 값이다. 현재 초기 총 100명(마을당 20명)이며 플레이어는 제외한다. 고정 관리인은 별도 ID `NPC_CAMP_KEEPER`로 표시하며 없는 체력·경제·관계 수치는 null(해당 없음)로 보낸다. 죽은 NPC도 등록 수에 포함하며 별도 생존/사망 수를 표시한다. 몹 전체 수는 현재 `enemies` 슬롯 수(초기 100개)이며 죽어 재등장 대기 중인 슬롯을 포함한다. 자율 NPC와 몹의 생존은 health>0, 고정 관리인은 Actor 파괴 여부 기준이므로 화면 밖 개체도 센다. 마을 집계는 소속 기준과 실제 체류 인원을 따로 표시한다. 실제 마을 5개를 발행하며 야영지/숲을 가짜 마을로 집계하지 않는다.
+
+확장 JSON은 기존 schema_version 1에 필드를 추가한다. `map`에 맵 크기·인접 교역로 거리·기본 이동 시간을 보낸다. 각 마을에 `mood`, `residents_alive`, `present_npcs`, `traveling_couriers`, `news_known_count`, `last_news_arrival_seconds`, `last_carrier_npc_id`, `centre`, `known_news`를 추가한다. 소식 목록은 해당 마을이 아는 최근 6건이며 발생 마을·시각·종류·본문을 포함한다. NPC는 `known_news_count`, `courier`, `destination_village_id`를 추가로 제공한다. 관제 화면은 플레이어 지식과 별개의 전체 개발용 상태이며 소식 전달 여부는 마을별 보유 목록으로 확인한다. 상세 규칙은 WORLD_EXPANSION.md를 참고한다.
 
 ## 향후 통합 경계
 
