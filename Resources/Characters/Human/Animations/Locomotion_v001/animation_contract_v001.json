@@ -1,0 +1,61 @@
+{
+  "family": "hum_adult_standard_v001",
+  "fps": 30,
+  "root_motion": "in_place",
+  "units": {
+    "seconds": "s",
+    "speed": "m/s",
+    "front": "m, nominal ankle offset along Blender +Y before foot-roll correction",
+    "lift": "m, swing clearance added to ankle trajectory",
+    "cycle_distance_m": "m, reference travel distance; root remains fixed",
+    "stance": "fraction of normalized cycle"
+  },
+  "clips": [
+    {
+      "name": "hum_walk_fwd",
+      "frames": 30,
+      "seconds": 1.0,
+      "speed": 1.15,
+      "stance": 0.6,
+      "front": 0.32,
+      "lift": 0.13,
+      "frame_start": 1,
+      "frame_end_inclusive": 31,
+      "cycle_distance_m": 1.15,
+      "phase_zero": "left_contact",
+      "right_contact_phase": 0.5,
+      "duplicate_end_frame": true,
+      "left_contact_phase_interval": [
+        0,
+        0.6
+      ],
+      "right_contact_phase_interval_unwrapped": [
+        0.5,
+        1.1
+      ]
+    },
+    {
+      "name": "hum_run_fwd",
+      "frames": 20,
+      "seconds": 0.6666666666666666,
+      "speed": 3.0,
+      "stance": 0.36,
+      "front": 0.34,
+      "lift": 0.27,
+      "frame_start": 1,
+      "frame_end_inclusive": 21,
+      "cycle_distance_m": 2.0,
+      "phase_zero": "left_contact",
+      "right_contact_phase": 0.5,
+      "duplicate_end_frame": true,
+      "left_contact_phase_interval": [
+        0,
+        0.36
+      ],
+      "right_contact_phase_interval_unwrapped": [
+        0.5,
+        0.86
+      ]
+    }
+  ]
+}
