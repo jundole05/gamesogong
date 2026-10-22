@@ -3,7 +3,8 @@
   "family": "hum_adult_standard_v001",
   "clip_names": [
     "hum_run_fwd",
-    "hum_walk_fwd"
+    "hum_walk_fwd",
+    "hum_idle_relaxed"
   ],
   "root_motion": "in_place",
   "source_up": "+Z",
@@ -14,7 +15,7 @@
   "glb_meshes": 3,
   "glb_skins": 1,
   "glb_materials": 5,
-  "glb_bytes": 691964,
+  "glb_bytes": 736724,
   "skinning": "linear_blend",
   "checks": {
     "hum_walk_fwd": {
@@ -1228,6 +1229,12 @@
   },
   "status": "3D 연결 시험용 — 사용자 QC 대기",
   "saved_source_checks": {
+    "hum_idle_relaxed": {
+      "root_matrix_max_delta": 0.0,
+      "loop_matrix_max_delta": 0.0,
+      "half_frame_minimum_sole_z_m": -4.084095195366899e-08,
+      "half_frame_samples": 181
+    },
     "hum_walk_fwd": {
       "root_matrix_max_delta": 0.0,
       "loop_matrix_max_delta": 0.0,
@@ -1246,11 +1253,13 @@
     "triangles": 11980,
     "durations_seconds": {
       "hum_run_fwd": 0.6666666530072689,
-      "hum_walk_fwd": 0.9999999664723873
+      "hum_walk_fwd": 0.9999999664723873,
+      "hum_idle_relaxed": 2.9999999664723873
     },
     "channel_counts": {
       "hum_run_fwd": 147,
-      "hum_walk_fwd": 147
+      "hum_walk_fwd": 147,
+      "hum_idle_relaxed": 147
     },
     "max_weight_sum_error": 7.450580596923828e-08,
     "max_joint_index": 48,
@@ -1259,11 +1268,17 @@
   },
   "roundtrip_import": {
     "actions": [
+      "hum_idle_relaxed",
       "hum_run_fwd",
       "hum_walk_fwd"
     ],
     "armatures": 1,
     "bounded_sample_dimensions_m": {
+      "hum_idle_relaxed": [
+        0.5577301979064941,
+        0.3339468091726303,
+        1.7448615571629489
+      ],
       "hum_run_fwd": [
         0.5754479765892029,
         0.6575256735086441,
@@ -1304,5 +1319,41 @@
     },
     "original_binary_prefix_preserved": true,
     "glb_bytes": 691964
+  },
+  "idle_qc": {
+    "revision_date": "2026-10-23",
+    "seconds": 3,
+    "fps": 30,
+    "unique_frames": 90,
+    "duplicate_end_frame": 91,
+    "old_source_fcurves_preserved": 980,
+    "old_glb_animations_and_binary_prefix_preserved": true,
+    "original_geometry_bind_nodes_materials_preserved": true,
+    "source": {
+      "foot_vertex_max_drift_m": 0.0,
+      "minimum_sole_z_m": -4.084095195366899e-08,
+      "maximum_sole_z_m": -2.7833850779757086e-08,
+      "minimum_thumb_edge_forward_dot": 0.9959744215011597,
+      "minimum_palm_inward_dot": 0.9982176423072815,
+      "forearm_hand_rotation_matrix_max_difference": 3.641471266746521e-07,
+      "chest_head_peak_to_peak_xyz_m": [
+        3.5221225015752606e-15,
+        0.0005049911560490727,
+        0.001796126365661621
+      ],
+      "half_frame_samples": 181,
+      "fixed_ankle_targets_blender_m": {
+        "L": [
+          0.10499999672174454,
+          2.566956425198441e-09,
+          0.10000000894069672
+        ],
+        "R": [
+          -0.10499998927116394,
+          5.330846875040152e-09,
+          0.10000000149011612
+        ]
+      }
+    }
   }
 }

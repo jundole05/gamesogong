@@ -56,6 +56,25 @@
         0.5,
         0.86
       ]
+    },
+    {
+      "name": "hum_idle_relaxed",
+      "frames": 90,
+      "seconds": 3.0,
+      "speed": 0.0,
+      "stance": 1.0,
+      "front": 0.0,
+      "lift": 0.0,
+      "frame_start": 1,
+      "frame_end_inclusive": 91,
+      "cycle_distance_m": 0.0,
+      "phase_zero": "both_feet_planted_end_exhale",
+      "duplicate_end_frame": true,
+      "left_contact_phase_interval": [0.0, 1.0],
+      "right_contact_phase_interval_unwrapped": [0.0, 1.0],
+      "breath_inhale_peak_phase": 0.5,
+      "reference_frames": {"relaxed_exhale": 1, "inhale_peak": 46, "duplicate_end": 91},
+      "transition_notes": "IDLE_TRANSITIONS.md"
     }
   ]
 }
