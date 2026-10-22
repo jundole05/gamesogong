@@ -165,6 +165,11 @@
     <ClInclude Include="PerformanceProfiler.h" />
     <ClInclude Include="GameMath.h" />
     <ClInclude Include="TutorialRenderer.h" />
+    <ClInclude Include="Test3DAsset.h" />
+    <ClInclude Include="Test3DMath.h" />
+    <ClInclude Include="Test3DScene.h" />
+    <ClInclude Include="Test3DShaders.h" />
+    <ClInclude Include="Dependencies\cgltf\cgltf.h" />
     <ClInclude Include="TutorialVisuals.h" />
     <ClInclude Include="CharacterAppearance.h" />
     <ClInclude Include="TutorialGame.h" />
@@ -233,6 +238,14 @@
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
+    <ClCompile Include="Test3DAsset.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="Test3DScene.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
     <ClCompile Include="TutorialGame.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
@@ -249,6 +262,12 @@
     <None Include="Shaders\SolidRect.vs" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="CopySkeletalTestAsset" AfterTargets="Build"
+          Condition="Exists('$(ProjectDir)..\Resources\Characters\Human\Animations\Locomotion_v001\hum_adult_walk_run_test_v001.glb')">
+    <Copy SourceFiles="$(ProjectDir)..\Resources\Characters\Human\Animations\Locomotion_v001\hum_adult_walk_run_test_v001.glb"
+          DestinationFiles="$(OutDir)Resources\Characters\Human\Animations\Locomotion_v001\hum_adult_walk_run_test_v001.glb"
+          SkipUnchangedFiles="true" />
+  </Target>
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
 </Project>

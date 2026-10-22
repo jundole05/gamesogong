@@ -31,8 +31,9 @@ namespace tutorial
         }
     } // namespace
 
-    bool TutorialRenderer::Initialize()
+    bool TutorialRenderer::Initialize(bool overlayOnly)
     {
+        overlayOnlyMode = overlayOnly;
         const char* vs =
             "#version 330 core\n"
             "layout(location=0) in vec2 p; layout(location=1) in vec2 uv;"
@@ -108,7 +109,7 @@ namespace tutorial
         actorTransforms.reserve(8);
         renderQueue.reserve(128);
         glGenBuffers(1, &terrainVbo);
-        if (PerformanceProfiler::Get().Enabled())
+        if (PerformanceProfiler::Get().Enabled() && !overlayOnlyMode)
         {
             GLint timestampBits = 0;
             glGetQueryiv(GL_TIMESTAMP, GL_QUERY_COUNTER_BITS, &timestampBits);
@@ -123,6 +124,10 @@ namespace tutorial
         wchar_t option[8] = {};
         GetEnvironmentVariableW(L"ERMARIN_BLOOM", option, 8);
         bloomEnabled = option[0] != L'0';
+        if (overlayOnlyMode)
+        {
+            bloomEnabled = false;
+        }
         option[0] = 0;
         if (GetEnvironmentVariableW(L"ERMARIN_BLOOM_ITERATIONS", option, 8))
         {
@@ -131,7 +136,7 @@ namespace tutorial
         Circle(8);
         Circle(24);
         Circle(40);
-        if (!CreatePost())
+        if (!overlayOnlyMode && !CreatePost())
         {
             Shutdown();
             return false;
@@ -314,6 +319,29 @@ namespace tutorial
         active = whiteRegion.texture;
     }
 
+    void TutorialRenderer::BeginOverlay()
+    {
+        gpuSlot = -1;
+        actorTransforms.clear();
+        vertices.clear();
+        renderQueue.clear();
+        composited = true;
+        glBindFramebuffer(GL_FRAMEBUFFER, 0);
+        glViewport(viewX, viewY, viewW, viewH);
+        glDisable(GL_DEPTH_TEST);
+        glDisable(GL_CULL_FACE);
+        glEnable(GL_BLEND);
+        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        glUseProgram(program);
+        glUniform1i(glGetUniformLocation(program, "tex"), 0);
+        glUniform2f(glGetUniformLocation(program, "drawOffset"), 0, 0);
+        glUniform1f(glGetUniformLocation(program, "time"), 0);
+        glActiveTexture(GL_TEXTURE0);
+        glBindVertexArray(vao);
+        activeRegion = whiteRegion;
+        active = whiteRegion.texture;
+    }
+
     void TutorialRenderer::Composite()
     {
         if (composited)
@@ -372,7 +400,7 @@ namespace tutorial
         }
     }
 
-    void TutorialRenderer::End()
+    void TutorialRenderer::End(std::uint64_t externalBufferBytes)
     {
         if (!composited)
         {
@@ -385,8 +413,9 @@ namespace tutorial
             gpuFrames[gpuSlot].pending = true;
         }
         PerformanceProfiler::Get().SetResources(
-            spriteAtlas.Bytes() + textAtlas.Bytes() + 1280ULL * 720 * 8 + 2ULL * 640 * 360 * 8 + 4,
-            streamCapacity + std::uint64_t(terrainVertexCount) * sizeof(Vertex),
+            spriteAtlas.Bytes() + textAtlas.Bytes() +
+                (overlayOnlyMode ? 0 : 1280ULL * 720 * 8 + 2ULL * 640 * 360 * 8) + 4,
+            streamCapacity + std::uint64_t(terrainVertexCount) * sizeof(Vertex) + externalBufferBytes,
             labels.size());
     }
 

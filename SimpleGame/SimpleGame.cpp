@@ -12,9 +12,11 @@ This program is distributed WITHOUT ANY WARRANTY.
 #include "FirstLevel.h"
 #include "WorldMonitor.h"
 #include "PerformanceProfiler.h"
+#include "Test3DScene.h"
 #include <windows.h>
 #include <chrono>
 #include <algorithm>
+#include <memory>
 
 #pragma comment(lib, "opengl32.lib")
 #pragma comment(lib, "gdi32.lib")
@@ -25,6 +27,8 @@ namespace
 
     tutorial::FirstLevel firstLevel;
     tutorial::WorldMonitor monitor;
+    std::unique_ptr<test3d::Scene> skeletalTest;
+    bool testMode = false;
     bool ready = false;
     using Clock = std::chrono::steady_clock;
     Clock::time_point previous;
@@ -37,7 +41,14 @@ namespace
             profiler.BeginFrame();
             {
                 tutorial::ProfileScope renderScope(tutorial::PerfStage::Render);
-                firstLevel.Draw(renderer);
+                if (testMode)
+                {
+                    skeletalTest->Draw(renderer);
+                }
+                else
+                {
+                    firstLevel.Draw(renderer);
+                }
             }
             {
                 tutorial::ProfileScope presentScope(tutorial::PerfStage::Present);
@@ -50,23 +61,52 @@ namespace
     void Resize(int w, int h)
     {
         renderer.Resize(w, h);
+        if (testMode)
+        {
+            skeletalTest->Resize(w, h);
+        }
         firstLevel.PointerLeave();
     }
 
     void KeyDown(unsigned char k, int, int)
     {
         tutorial::PerformanceProfiler::Get().Count(tutorial::PerfCounter::InputEvents);
-        firstLevel.KeyDown(k);
+        if (testMode)
+        {
+            if (k == 27)
+            {
+                glutLeaveMainLoop();
+            }
+            else
+            {
+                skeletalTest->KeyDown(k);
+            }
+        }
+        else
+        {
+            firstLevel.KeyDown(k);
+        }
     }
 
     void KeyUp(unsigned char k, int, int)
     {
         tutorial::PerformanceProfiler::Get().Count(tutorial::PerfCounter::InputEvents);
-        firstLevel.KeyUp(k);
+        if (testMode)
+        {
+            skeletalTest->KeyUp(k);
+        }
+        else
+        {
+            firstLevel.KeyUp(k);
+        }
     }
 
     void PointerMotion(int x, int y)
     {
+        if (testMode)
+        {
+            return;
+        }
         tutorial::Vec2 position;
         if (renderer.PointerToCanvas(x, y, position))
         {
@@ -88,6 +128,10 @@ namespace
 
     void Mouse(int button, int state, int x, int y)
     {
+        if (testMode)
+        {
+            return;
+        }
         tutorial::PerformanceProfiler::Get().Count(tutorial::PerfCounter::InputEvents);
         if (button == GLUT_LEFT_BUTTON)
         {
@@ -116,7 +160,14 @@ namespace
         if (ready)
         {
             renderer.DrainGPUQueries();
-            monitor.Publish(firstLevel, false, true, false);
+            if (testMode)
+            {
+                skeletalTest->Shutdown();
+            }
+            else
+            {
+                monitor.Publish(firstLevel, false, true, false);
+            }
             renderer.Shutdown();
             tutorial::PerformanceProfiler::Get().Shutdown();
             ready = false;
@@ -137,15 +188,37 @@ namespace
         if (process == GetCurrentProcessId())
         {
             tutorial::PerformanceProfiler::Get().Count(tutorial::PerfCounter::Updates);
-            firstLevel.Update((std::min)(dt, .05f));
+            if (testMode)
+            {
+                skeletalTest->Update(dt);
+            }
+            else
+            {
+                firstLevel.Update((std::min)(dt, .05f));
+            }
         }
         else
         {
-            firstLevel.ClearInput();
+            if (testMode)
+            {
+                skeletalTest->ClearInput();
+            }
+            else
+            {
+                firstLevel.ClearInput();
+            }
         }
         glutPostRedisplay();
-        monitor.Publish(firstLevel, process == GetCurrentProcessId());
-        glutTimerFunc(16, Tick, 0);
+        if (!testMode)
+        {
+            monitor.Publish(firstLevel, process == GetCurrentProcessId());
+            glutTimerFunc(16, Tick, 0);
+        }
+    }
+
+    void TestIdle()
+    {
+        Tick(0);
     }
 } // namespace
 
@@ -153,8 +226,12 @@ int main(int argc, char** argv)
 {
     for (int i = 1; i < argc; ++i)
     {
-        if (std::string(argv[i]) == "--tutorial")
+        if (std::string(argv[i]) == "--tutorial" || std::string(argv[i]) == "--test-3d")
         {
+            if (std::string(argv[i]) == "--test-3d")
+            {
+                testMode = true;
+            }
             // Legacy option now enters the same connected world.
             for (int j = i; j < argc - 1; ++j)
             {
@@ -165,18 +242,19 @@ int main(int argc, char** argv)
         }
     }
 
-    tutorial::PerformanceProfiler::Get().Initialize("open_world");
+    tutorial::PerformanceProfiler::Get().Initialize(testMode ? "skeletal_3d_test" : "open_world");
     SetProcessDPIAware();
     glutInit(&argc, argv);
     glutInitContextVersion(3, 3);
     glutInitContextProfile(GLUT_CORE_PROFILE);
-    glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA);
+    glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA | (testMode ? GLUT_DEPTH : 0));
     glutInitWindowSize(1280, 720);
     glutInitWindowPosition(70, 50);
     glutSetOption(GLUT_ACTION_ON_WINDOW_CLOSE, GLUT_ACTION_GLUTMAINLOOP_RETURNS);
     glutCreateWindow("Ermarin");
     // FreeGLUT's title API is ANSI; replace it via Win32 to preserve Korean text.
-    SetWindowTextW(GetActiveWindow(), L"에르마린의 잔광 — 여울목 열린 세계");
+    SetWindowTextW(GetActiveWindow(),
+                   testMode ? L"에르마린 — 3D 스켈레탈 시험" : L"에르마린의 잔광 — 여울목 열린 세계");
     glewExperimental = GL_TRUE;
     GLenum status = glewInit();
     if (status != GLEW_OK || !GLEW_VERSION_3_3)
@@ -190,7 +268,7 @@ int main(int argc, char** argv)
     while (glGetError() != GL_NO_ERROR)
     {
     }
-    if (!renderer.Initialize())
+    if (!renderer.Initialize(testMode))
     {
         MessageBoxW(nullptr,
                     L"셰이더를 초기화하지 못했습니다. Visual Studio 출력 창의 그래픽 오류를 확인해 주세요.",
@@ -198,10 +276,27 @@ int main(int argc, char** argv)
                     MB_OK | MB_ICONERROR);
         return 1;
     }
+    if (testMode)
+    {
+        std::wstring error;
+        skeletalTest = std::make_unique<test3d::Scene>();
+        if (!skeletalTest->Initialize(error))
+        {
+            skeletalTest->Shutdown();
+            renderer.Shutdown();
+            tutorial::PerformanceProfiler::Get().Shutdown();
+            MessageBoxW(nullptr, error.c_str(), L"3D 시험 초기화 실패", MB_OK | MB_ICONERROR);
+            return 1;
+        }
+        skeletalTest->Resize(1280, 720);
+    }
+    else
+    {
+        renderer.PrepareLevelAssets();
+        firstLevel.Reset();
+        monitor.Publish(firstLevel, true, true);
+    }
     ready = true;
-    renderer.PrepareLevelAssets();
-    firstLevel.Reset();
-    monitor.Publish(firstLevel, true, true);
     renderer.Resize(1280, 720);
     tutorial::PerformanceProfiler::Get().FinishStartup();
     previous = Clock::now();
@@ -215,7 +310,14 @@ int main(int argc, char** argv)
     glutMotionFunc(PointerMotion);
     glutEntryFunc(PointerEntry);
     glutCloseFunc(Close);
-    glutTimerFunc(16, Tick, 0);
+    if (testMode)
+    {
+        glutIdleFunc(TestIdle);
+    }
+    else
+    {
+        glutTimerFunc(16, Tick, 0);
+    }
     glutMainLoop();
     Close();
     return 0;

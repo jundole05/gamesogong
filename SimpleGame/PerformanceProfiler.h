@@ -33,6 +33,8 @@ namespace tutorial
         NPCSimulation,
         WorldEvents,
         Monitoring,
+        SkeletalAnimation,
+        SkeletalRender,
         Count
     };
 
@@ -94,6 +96,7 @@ namespace tutorial
                           int bloomIterations,
                           bool gpuTimestamps);
         bool Enabled() const;
+        bool FileLogging() const;
         void WorldEvent(const std::string& record);
         void BeginFrame();
         void EndFrame();

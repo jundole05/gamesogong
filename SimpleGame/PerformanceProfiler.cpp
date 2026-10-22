@@ -31,7 +31,9 @@ namespace tutorial
                                     "cpu_texture_upload",
                                     "cpu_npc_simulation",
                                     "cpu_world_events",
-                                    "cpu_monitoring_publish"};
+                                    "cpu_monitoring_publish",
+                                    "cpu_skeletal_animation",
+                                    "cpu_skeletal_render"};
         const char* CounterNames[] = {"draw_calls",
                                       "world_draw_calls",
                                       "post_draw_calls",
@@ -141,6 +143,11 @@ namespace tutorial
     bool PerformanceProfiler::Enabled() const
     {
         return enabled;
+    }
+
+    bool PerformanceProfiler::FileLogging() const
+    {
+        return enabled && output.is_open() && output.good();
     }
 
     void PerformanceProfiler::FinishStartup()

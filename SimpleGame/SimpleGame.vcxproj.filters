@@ -45,6 +45,21 @@
     <ClInclude Include="TutorialRenderer.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+    <ClInclude Include="Test3DAsset.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="Test3DMath.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="Test3DScene.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="Test3DShaders.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="Dependencies\cgltf\cgltf.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
     <ClInclude Include="TutorialVisuals.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
@@ -99,6 +114,12 @@
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="TutorialRenderer.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="Test3DAsset.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="Test3DScene.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="TutorialGame.cpp">

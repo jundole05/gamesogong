@@ -81,7 +81,7 @@ namespace test3d
         std::vector<Skin> skins;
         std::vector<Clip> clips;
         int walk = -1, run = -1;
-        std::size_t triangles = 0, meshCount = 0;
+        std::size_t triangles = 0, meshCount = 0, sourceBytes = 0;
 
     private:
         std::vector<int> order;

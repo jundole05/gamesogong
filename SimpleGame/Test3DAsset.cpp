@@ -90,6 +90,7 @@ namespace test3d
             return false;
         }
         cgltf_options options{};
+        sourceBytes = bytes.size();
         cgltf_data* raw = nullptr;
         if (cgltf_parse(&options, bytes.data(), bytes.size(), &raw) != cgltf_result_success)
         {

@@ -30,13 +30,14 @@ namespace tutorial
     class TutorialRenderer
     {
     public:
-        bool Initialize();
+        bool Initialize(bool overlayOnly = false);
         void Shutdown();
         void Resize(int width, int height);
         bool PointerToCanvas(int x, int y, Vec2& position) const;
         void Begin(float time = 0);
-        void Composite(); // Finish world post-processing before drawing sharp UI.
-        void End();
+        void BeginOverlay(); // Draw UI over an existing 3D default-framebuffer image without clearing it.
+        void Composite();    // Finish world post-processing before drawing sharp UI.
+        void End(std::uint64_t externalBufferBytes = 0);
         bool IsVisible(Vec2 pivot, Vec2 halfExtent, Vec2 scale, float rotation, Vec2 offset) const;
         void DrawStaticTerrain(const std::vector<Actor>& actors,
                                std::uint64_t contentVersion,
@@ -77,6 +78,8 @@ namespace tutorial
                        Color color = Color(0xece5d2));
 
     private:
+        bool overlayOnlyMode = false;
+
         struct ActorTransform
         {
             Vec2 pivot;
