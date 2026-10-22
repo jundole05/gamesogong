@@ -419,7 +419,8 @@ Resources/
 - [성인 기본 신체·공용 골격 v001](Characters/Human/AdultBase/README.md): 7등신, 10개 교체 파츠, 9개 접합부, 공용 골격과 점검용 포즈를 제작했다. **사용자 검수 대기** 상태다.
 - [기본 상의·하의 v001](Characters/Human/Clothing/Basic_v001/README.md): 사용자 요청에 따라 걷기·달리기보다 먼저 제작했다. 공용 의복 원본, 링크 조립 예시, 슬롯별 신체 숨김과 호환 규격을 제공하며 **사용자 QC 대기** 상태다.
 - [대기·걷기·달리기 3D 연결 시험용 v001](Characters/Human/Animations/Locomotion_v001/README.md): 공용 성인 골격에 세 제자리 루프를 제작했다. 3초 미세 호흡 대기를 추가했고 기존 걷기·달리기와 손 방향 QC를 보존했다. 의복을 입힌 Blender 원본과 GLB, 실제 렌더 미리보기, [코딩 워크 인계 문서](Characters/Human/Animations/Locomotion_v001/HANDOFF_3D_TEST.md) 및 [대기·이동 전환 참고](Characters/Human/Animations/Locomotion_v001/IDLE_TRANSITIONS.md)를 제공한다. **사용자 QC·게임 연결 시험 대기** 상태이며 게임 빌드·실행은 하지 않았다.
-- 헤어, 어린이, 동물과 건축·자연 에셋은 후속 요청으로 진행한다. 별도 출발·정지·회전·전투 클립과 최종 품질 개선은 이번 시험 자산에 포함하지 않았다.
+- [공용 짧은 머리·가죽 신발 v001](Characters/Human/Accessories/BasicHairShoes_v001/README.md): 독립 헤어 1개와 좌우 신발, 공용 파츠 원본·상대 경로 조립 예시·별도 GLB를 제작했다. 기존 세 클립과 원본을 보존하고 19,156삼각형 조합의 외형·발목·접지를 검수했다. **사용자 QC 대기** 상태다.
+- 추가 헤어·의복, 어린이, 동물과 건축·자연 에셋은 후속 요청으로 진행한다. 별도 출발·정지·회전·전투 클립과 최종 품질 개선은 이번 시험 자산에 포함하지 않았다.
 - 사용자가 현재 결과를 확인하고 QC·추가 요청을 전달하기 전에는 다음 순서의 에셋을 제작하지 않는다.
 
 ## 12. 사용자 요청에 대한 수정·보완 제안
