@@ -1,0 +1,489 @@
+{
+  "blender_version": "5.2.2 LTS",
+  "family": "hum_adult_standard_v001",
+  "status": "사용자 QC 대기",
+  "new_parts": {
+    "hum_hair_short_brown_v001": {
+      "vertices": 2018,
+      "triangles": 4032,
+      "boundary_edges": 0,
+      "nonmanifold_nonboundary_edges": 0,
+      "zero_area_faces": 0,
+      "max_weight_sum_error": 0,
+      "max_bone_influences": 1,
+      "materials": [
+        "mat_hair_dark_chestnut_v001"
+      ],
+      "mesh_library": "//..\\hum_adult_hair_shoes_parts_v001.blend",
+      "bounds_m": [
+        [
+          -0.08277982473373413,
+          0.08277864754199982
+        ],
+        [
+          -0.09265029430389404,
+          0.08102031797170639
+        ],
+        [
+          1.6109216213226318,
+          1.759582757949829
+        ]
+      ]
+    },
+    "hum_shoe_leather_low.L_v001": {
+      "vertices": 969,
+      "triangles": 1884,
+      "boundary_edges": 48,
+      "nonmanifold_nonboundary_edges": 0,
+      "zero_area_faces": 0,
+      "max_weight_sum_error": 5.960464477539063e-08,
+      "max_bone_influences": 2,
+      "materials": [
+        "mat_leather_muted_brown_v001",
+        "mat_leather_dark_sole_v001",
+        "mat_leather_welt_v001"
+      ],
+      "mesh_library": "//..\\hum_adult_hair_shoes_parts_v001.blend",
+      "bounds_m": [
+        [
+          0.04851473495364189,
+          0.15141549706459045
+        ],
+        [
+          -0.06446073204278946,
+          0.2049860656261444
+        ],
+        [
+          0.0,
+          0.14300000667572021
+        ]
+      ]
+    },
+    "hum_shoe_leather_low.R_v001": {
+      "vertices": 969,
+      "triangles": 1884,
+      "boundary_edges": 48,
+      "nonmanifold_nonboundary_edges": 0,
+      "zero_area_faces": 0,
+      "max_weight_sum_error": 5.960464477539063e-08,
+      "max_bone_influences": 2,
+      "materials": [
+        "mat_leather_muted_brown_v001",
+        "mat_leather_dark_sole_v001",
+        "mat_leather_welt_v001"
+      ],
+      "mesh_library": "//..\\hum_adult_hair_shoes_parts_v001.blend",
+      "bounds_m": [
+        [
+          -0.15141549706459045,
+          -0.04851473495364189
+        ],
+        [
+          -0.06446073204278946,
+          0.2049860656261444
+        ],
+        [
+          0.0,
+          0.14300000667572021
+        ]
+      ]
+    }
+  },
+  "game_engine_verified": false,
+  "original_actions_unchanged": true,
+  "animation_checks": {
+    "hum_idle_relaxed": {
+      "half_frame_samples": 181,
+      "root_matrix_max_delta": 0.0,
+      "loop_matrix_max_delta": 0.0,
+      "minimum_shoe_z_m": -4.084095550638267e-08,
+      "minimum_original_bare_foot_z_m": -4.084095550638267e-08,
+      "maximum_added_penetration_m": 0.0,
+      "maximum_added_hover_m": 0.0,
+      "idle_shoe_vertex_max_drift_m": 0.0,
+      "sampled_pants_collar_intersections": [
+        {
+          "frame": 1,
+          "side": "L",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 1,
+          "side": "R",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 23,
+          "side": "L",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 23,
+          "side": "R",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 46,
+          "side": "L",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 46,
+          "side": "R",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 69,
+          "side": "L",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 69,
+          "side": "R",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 91,
+          "side": "L",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 91,
+          "side": "R",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        }
+      ]
+    },
+    "hum_walk_fwd": {
+      "half_frame_samples": 61,
+      "root_matrix_max_delta": 0.0,
+      "loop_matrix_max_delta": 0.0,
+      "minimum_shoe_z_m": -0.00047285397886298597,
+      "minimum_original_bare_foot_z_m": -0.00047285397886298597,
+      "maximum_added_penetration_m": 0.0,
+      "maximum_added_hover_m": 0.0,
+      "idle_shoe_vertex_max_drift_m": null,
+      "sampled_pants_collar_intersections": [
+        {
+          "frame": 1,
+          "side": "L",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 1,
+          "side": "R",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 9,
+          "side": "L",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 9,
+          "side": "R",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 16,
+          "side": "L",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 16,
+          "side": "R",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 23,
+          "side": "L",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 23,
+          "side": "R",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 31,
+          "side": "L",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 31,
+          "side": "R",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        }
+      ]
+    },
+    "hum_run_fwd": {
+      "half_frame_samples": 41,
+      "root_matrix_max_delta": 0.0,
+      "loop_matrix_max_delta": 0.0,
+      "minimum_shoe_z_m": -0.005882707890123129,
+      "minimum_original_bare_foot_z_m": -0.005882707890123129,
+      "maximum_added_penetration_m": 0.0,
+      "maximum_added_hover_m": 0.0,
+      "idle_shoe_vertex_max_drift_m": null,
+      "sampled_pants_collar_intersections": [
+        {
+          "frame": 1,
+          "side": "L",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 1,
+          "side": "R",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 6,
+          "side": "L",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 6,
+          "side": "R",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 11,
+          "side": "L",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 11,
+          "side": "R",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 16,
+          "side": "L",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 16,
+          "side": "R",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 21,
+          "side": "L",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        },
+        {
+          "frame": 21,
+          "side": "R",
+          "triangle_pair_count": 0,
+          "shoe_rest_z_range_m": null
+        }
+      ]
+    }
+  },
+  "neck_join_max_gap_m": 0,
+  "bind_matrix_max_difference": 0.0,
+  "bone_count": 49,
+  "visible_triangles": {
+    "hum_adult_torso_v001": 64,
+    "hum_adult_head_v001": 1952,
+    "hum_adult_arm.L_v001": 64,
+    "hum_adult_arm.R_v001": 64,
+    "hum_adult_hand.L_v001": 570,
+    "hum_adult_hand.R_v001": 570,
+    "hum_adult_leg.L_v001": 0,
+    "hum_adult_leg.R_v001": 0,
+    "hum_top_linen_teal_v001": 4476,
+    "hum_bottom_brown_twill_v001": 3596,
+    "hum_hair_short_brown_v001": 4032,
+    "hum_shoe_leather_low.L_v001": 1884,
+    "hum_shoe_leather_low.R_v001": 1884
+  },
+  "assembled_triangles": 19156,
+  "footwear_mask_removed_restores_original_outfit_triangles": 11980,
+  "hair_outer_vertex_min_scalp_clearance_m": 0.0007791136513333165,
+  "common_file_checks": {
+    "standalone_common_file_reopened": true,
+    "editable_local_parts": 3,
+    "reference_rig_bones": 49,
+    "actions": 0,
+    "external_libraries": 0,
+    "reference_body_excluded_from_render": true
+  },
+  "glb_checks": {
+    "bytes": 957020,
+    "triangles": 19156,
+    "meshes": 6,
+    "skins": 1,
+    "joints": 49,
+    "materials": 9,
+    "primitives": 13,
+    "max_weight_sum_error": 7.450580596923828e-08,
+    "maximum_joint_index": 48,
+    "durations_seconds": {
+      "hum_idle_relaxed": 2.9999999664723873,
+      "hum_run_fwd": 0.6666666530072689,
+      "hum_walk_fwd": 0.9999999664723873
+    },
+    "extensions_used": [
+      "KHR_materials_specular"
+    ],
+    "extensions_required": [],
+    "self_contained": true,
+    "roundtrip_all_integer_frames_bone_matrix_max_difference": 2.86102294921875e-06,
+    "roundtrip_contact": {
+      "hum_idle_relaxed": {
+        "half_frame_samples": 181,
+        "minimum_shoe_z_m": -7.358903530985117e-08,
+        "maximum_contact_difference_from_original_bare_foot_m": 2.6478237202809396e-07,
+        "idle_shoe_vertex_max_drift_m": 0.0
+      },
+      "hum_walk_fwd": {
+        "half_frame_samples": 61,
+        "minimum_shoe_z_m": -0.00047300371807068586,
+        "maximum_contact_difference_from_original_bare_foot_m": 3.203749656677246e-07,
+        "idle_shoe_vertex_max_drift_m": null
+      },
+      "hum_run_fwd": {
+        "half_frame_samples": 41,
+        "minimum_shoe_z_m": -0.005882961675524712,
+        "maximum_contact_difference_from_original_bare_foot_m": 2.783518198157253e-07,
+        "idle_shoe_vertex_max_drift_m": null
+      }
+    },
+    "mesh_nodes": {
+      "export_hum_bottom_brown_twill_v001": 0,
+      "export_hum_hair_short_brown_v001": 1,
+      "export_hum_shoe_leather_low.L_v001": 2,
+      "export_hum_shoe_leather_low.R_v001": 3,
+      "export_hum_top_linen_teal_v001": 4,
+      "test_body_visible": 5
+    },
+    "game_engine_verified": false
+  },
+  "protected_original_resources": {
+    "file_count": 52,
+    "all_sha256_unchanged": true,
+    "sha256": {
+      "Characters\\Human\\AdultBase\\hum_adult_base_v001.blend": "6313f00330b8d6095b1d41b40bafd55a2f6a1bf117d1a67291a059abf638f040",
+      "Characters\\Human\\AdultBase\\joint_contract_v001.json": "a6ec44539c76ec293c40874b213395fb458acf367d4d38285d4615f7f06daf42",
+      "Characters\\Human\\AdultBase\\JOINT_SPEC.md": "27cb7c5ca9bd5698629472c8d45d2ae0ba71b5c44a2a250fcf9176185413a06b",
+      "Characters\\Human\\AdultBase\\README.md": "e49f1afb4d9725ee583daa788a70b0e10f287d4b545908524d3e74fa71f4acbe",
+      "Characters\\Human\\AdultBase\\validation_v001.json": "5b1ae8c836e79ae3d05b24222a0c168ce509915c1c5f2290757c4493e81c78e9",
+      "Characters\\Human\\AdultBase\\Previews\\back.png": "ed8cc2de36b13e20b21e62b9a7c42f7afdfa8f34043b49d707c84e65a322fefa",
+      "Characters\\Human\\AdultBase\\Previews\\face.png": "3722470ed10b30d1ff5ac5bad016643b257b2c458c63e9fddd6420c8d7f981f7",
+      "Characters\\Human\\AdultBase\\Previews\\front.png": "1dd2a43489c96dfcd8251565f87a52974279f8b10af1f2da58b272c921f76acd",
+      "Characters\\Human\\AdultBase\\Previews\\joint_check.png": "922bd92fbbd9044c3c3d871b4978e13d98fb89adf9f884658b802513c1c3ff86",
+      "Characters\\Human\\AdultBase\\Previews\\neutral.png": "7861ba8fff88d3fe8f8b1aca32bab527e1d6db232b571690692cd5952f934cb6",
+      "Characters\\Human\\AdultBase\\Previews\\parts.png": "6f19feb7e1916be9a887044b0d73445c6c6f9b4f899b725b5be55f10c530cd94",
+      "Characters\\Human\\AdultBase\\Previews\\review_overview.png": "fcdb3cc31d5296d2656ab4ec25aca9277569c6c2f2fe0fa27df97ec1a535f866",
+      "Characters\\Human\\AdultBase\\Previews\\review_structure.png": "31c1f656e18eeb3a6e3b5a3608ea3aa0a5e983116189dd4d850517e9bfeeee9b",
+      "Characters\\Human\\AdultBase\\Previews\\side.png": "025a0a71c1f65ef6142d00cded547cd67cd470555deafb573f217b6abe4c0bff",
+      "Characters\\Human\\AdultBase\\Previews\\skeleton.png": "b42ca48565a24d5e9c6ecca75a0004dd03f8ee5558c8bc273840a61407b57f7a",
+      "Characters\\Human\\AdultBase\\Previews\\three_quarter.png": "43f79b8d0a17e7e5d0e1d48ea3d1979f295643ed9f842217ed2e2b7a74c1a2c3",
+      "Characters\\Human\\AdultBase\\Previews\\topology.png": "c055f5adcfec16bbe541ce6802552bddd8cd8f769159e0d245a4136af6b79e2c",
+      "Characters\\Human\\AdultBase\\Previews\\torso_hand_check.png": "9297473890c6d5fd8e33080c98b5a3ea8e701429310131ee6a7f47d58e805ec5",
+      "Characters\\Human\\Clothing\\Basic_v001\\COMPATIBILITY.md": "06cffccac33230f69f0919937ea7337b2c4ebd0a2c20640a02de0f12f5583423",
+      "Characters\\Human\\Clothing\\Basic_v001\\compatibility_v001.json": "85e388f9fb6d669a9ec9152622fc0bf410bc1479ec9c56429685b91dbc2e919c",
+      "Characters\\Human\\Clothing\\Basic_v001\\hum_adult_basic_clothes_v001.blend": "bfc8ada387658994de2d95cec46edd537c6ee7db57e47408e782200645d270a8",
+      "Characters\\Human\\Clothing\\Basic_v001\\README.md": "66fbcc028cd1de202df6b2d5ff4050a06562aa081918154defb34f6ccb45e009",
+      "Characters\\Human\\Clothing\\Basic_v001\\validation_v001.json": "d922e823b51fd36536b0a69adcb29e8e71ab5f583515dbac8cd4ed89e9b9eb76",
+      "Characters\\Human\\Clothing\\Basic_v001\\Examples\\hum_adult_basic_outfit_v001.blend": "d639e08d5087b8a94a664de526d35f2eabd92d7259adc269b42d8e0c4a6c9234",
+      "Characters\\Human\\Clothing\\Basic_v001\\Previews\\assembled_back.png": "b02a89192f978d22931a299c7bf034c279266f17dbc6ed61059524f261ddddbb",
+      "Characters\\Human\\Clothing\\Basic_v001\\Previews\\assembled_front.png": "6b6c9f0a5f0f680ea68e10605af3c5300edcb5ddd0de1bb2748c6b23b81feae9",
+      "Characters\\Human\\Clothing\\Basic_v001\\Previews\\assembled_side.png": "71bba964177a2f5859d74cc54b4a5a776b99e6eae104f5d76e290e3b6938cc20",
+      "Characters\\Human\\Clothing\\Basic_v001\\Previews\\assembled_three_quarter.png": "80d644c8ed593f21809a2247cbabd22aba58bc4304ec599cfbde54e52d7fa42d",
+      "Characters\\Human\\Clothing\\Basic_v001\\Previews\\clothes_only.png": "cd74f370d1760753d9c34d1b2b8b681e6dee1559d6637f1dc067ae6de40ca475",
+      "Characters\\Human\\Clothing\\Basic_v001\\Previews\\joint_check.png": "05b9435e9ad5dadeddfe66baafa964c62187acdab2516f068d86e0fc23b0a3e8",
+      "Characters\\Human\\Clothing\\Basic_v001\\Previews\\linked_assembly.png": "2febb40dd02b2c50054fefc9f76db6f01fd043b0fa313d835105e02ff7644992",
+      "Characters\\Human\\Clothing\\Basic_v001\\Previews\\review_construction.png": "35663e47cdba6f506f3f54fbf40c442b67b4a4d3fae4235f198bf25bd1974d9d",
+      "Characters\\Human\\Clothing\\Basic_v001\\Previews\\review_outfit.png": "0608d91bad394184aa2bb19f088d090448a369345b0c9ed536ff66cee6177d04",
+      "Characters\\Human\\Clothing\\Basic_v001\\Previews\\torso_check.png": "f0a03054aa4a8f15a82da14385fcae19577fafa9b15ba2e6b1808494d775d0bf",
+      "Characters\\Human\\Animations\\Locomotion_v001\\animation_contract_v001.json": "71d7e9fe3365acf901ba1676e2348d9bc9133c5405cf538a97c52f0cea932ca3",
+      "Characters\\Human\\Animations\\Locomotion_v001\\HANDOFF_3D_TEST.md": "eea35c25bfb469c0cbbfbb8dbbb74c4cf8367b44daee9a84af2c0ef562cd3893",
+      "Characters\\Human\\Animations\\Locomotion_v001\\hum_adult_walk_run_test_v001.glb": "2cf56f4ec99d071df30aabddb263ad729cbf4039dbfdda9e3c27d1e04eaeef85",
+      "Characters\\Human\\Animations\\Locomotion_v001\\hum_adult_walk_run_v001.blend": "9ac890ef97c1d1fad49e69329ca411fe58b41807bad822544bfdc14d43e3ce10",
+      "Characters\\Human\\Animations\\Locomotion_v001\\IDLE_TRANSITIONS.md": "cbb707255ea35951bc631f19bbdd7bb8ef003f7098b0d766c9c3a0bd4709bac5",
+      "Characters\\Human\\Animations\\Locomotion_v001\\README.md": "22e8e1e77a6185dd978d4723b93dbcb0af16583e440a3a7bb38d04d0f711d7c6",
+      "Characters\\Human\\Animations\\Locomotion_v001\\validation_v001.json": "2533122d493c90485016915df4611da52f927a0893fd09d21cf948803c7235cb",
+      "Characters\\Human\\Animations\\Locomotion_v001\\Previews\\hum_idle_relaxed.gif": "5e1513b13c76610918a9007723d32c37188ce077a6829b132ee72b1b38bbc9af",
+      "Characters\\Human\\Animations\\Locomotion_v001\\Previews\\hum_idle_relaxed_side.png": "6b7a67bebcd83b233e0d1f3ff730eb29fd61c7252af3b5c2d693cb6c9ca4ae33",
+      "Characters\\Human\\Animations\\Locomotion_v001\\Previews\\hum_idle_relaxed_three_quarter.png": "5c2976633bdaece1a730354654f3efa38fb03268790d743ad6dfffc8c4e0481f",
+      "Characters\\Human\\Animations\\Locomotion_v001\\Previews\\hum_run_fwd.gif": "498fb0be26f9cf745a728257813141511eaaa34c4843cb56d7c08351afcfa582",
+      "Characters\\Human\\Animations\\Locomotion_v001\\Previews\\hum_run_fwd_side.png": "3b7b7a1d792453a4a384c226fd504d37100d0120ea6d7dca9d5dcb20c4d7b67a",
+      "Characters\\Human\\Animations\\Locomotion_v001\\Previews\\hum_walk_fwd.gif": "848b3b71214e3e9d99baee769e35adab6189e35f375c6b4b449438ca9a59e5e8",
+      "Characters\\Human\\Animations\\Locomotion_v001\\Previews\\hum_walk_fwd_side.png": "057fbf788c05421acd0fc63d8c92d74b9db4af880672f7854d8f583846b9881e",
+      "Characters\\Human\\Animations\\Locomotion_v001\\Previews\\review_hand_orientation.png": "cfa1a65ec4caafe665087c7404c12b81622ae89fee3c85c7029d730aacf65a34",
+      "Characters\\Human\\Animations\\Locomotion_v001\\Previews\\review_idle_relaxed.png": "4c60ca33b0fb3e1cb6492c8aab592f3916882142ed3f8b9f327e2764bc62e0d6",
+      "Characters\\Human\\Animations\\Locomotion_v001\\Previews\\review_locomotion.png": "0b75144348df0f260136b78053cf44e8c027af71bcabb73368172a9ec0133961",
+      "Characters\\Human\\Animations\\Locomotion_v001\\Previews\\walk_run_comparison.gif": "2238faf483b5548737442603051f5e054d03181da6e548256a43ccdfbb7e7f6f"
+    }
+  },
+  "visual_checks": {
+    "source_rendered_clips": [
+      "hum_idle_relaxed",
+      "hum_walk_fwd",
+      "hum_run_fwd"
+    ],
+    "angles": [
+      "front",
+      "side",
+      "back",
+      "three_quarter"
+    ],
+    "footwear_phases": [
+      0,
+      0.25,
+      0.5,
+      0.75
+    ],
+    "game_build_or_run": false,
+    "glb_roundtrip_render_inspected": true,
+    "published_previews": [
+      "review_overview.png",
+      "review_views.png",
+      "review_footwear_motion.png",
+      "hair_front.png",
+      "hair_quarter.png",
+      "hair_back.png",
+      "shoes_idle.png",
+      "glb_roundtrip.png",
+      "hum_idle_relaxed.gif",
+      "hum_walk_fwd.gif",
+      "hum_run_fwd.gif"
+    ]
+  },
+  "delivered_file_sha256": {
+    "hum_adult_hair_shoes_parts_v001.blend": "f1d78320f95fadf740b5c77f9c75d656ed0effc52771d9c2f30a9235a663df4d",
+    "Examples\\hum_adult_hair_shoes_assembled_v001.blend": "129b547fa97237e2e5ca9a0b67bbf01790501746215c6d8f9b48a8e4874a83e9",
+    "Exports\\hum_adult_hair_shoes_test_v001.glb": "48886d2843b402bdfe45fe9afaa0c6a0712a3c118c0a1e0c8dd57e5075b86ea9"
+  }
+}
