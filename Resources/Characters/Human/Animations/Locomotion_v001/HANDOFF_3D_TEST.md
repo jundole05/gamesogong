@@ -6,6 +6,8 @@
 
 **먼저 불러올 파일:** `C:\GitGit\gamesogong\Resources\Characters\Human\Animations\Locomotion_v001\hum_adult_walk_run_test_v001.glb`
 
+**2026-10-23 손 방향 QC 반영:** 위 GLB를 같은 경로에서 갱신했다. 걷기의 엄지 전방 방향, 달리기의 엄지 상방 방향과 손목 비틀림을 수정했다. 파일을 캐시하거나 실행 폴더로 복사했다면 최신 GLB를 다시 읽거나 복사한다. 파일명·클립명·재생 길이·이동 규격과 메시·골격·바인드 규격은 같다. 코딩 측에서 보정용 손 회전을 추가하지 않는다.
+
 편집 원본은 같은 폴더의 `hum_adult_walk_run_v001.blend`다. GLB 하나에 모델·스킨·두 클립이 포함되어 있어 `.blend` 로더나 Blender 설치가 필요하지 않은 교환 자산이다. 프로젝트가 이 GLB를 읽는 로더와 스키닝 경로는 코딩 작업에서 준비해야 한다.
 
 ## 자산 계약

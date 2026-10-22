@@ -14,7 +14,7 @@
   "glb_meshes": 3,
   "glb_skins": 1,
   "glb_materials": 5,
-  "glb_bytes": 684036,
+  "glb_bytes": 691964,
   "skinning": "linear_blend",
   "checks": {
     "hum_walk_fwd": {
@@ -1265,7 +1265,7 @@
     "armatures": 1,
     "bounded_sample_dimensions_m": {
       "hum_run_fwd": [
-        0.5754101872444153,
+        0.5754479765892029,
         0.6575256735086441,
         1.6092469431459904
       ],
@@ -1277,5 +1277,32 @@
     },
     "max_bone_matrix_difference": 2.86102294921875e-06,
     "game_engine_verified": false
+  },
+  "hand_orientation_qc": {
+    "revision_date": "2026-10-23",
+    "revision": "thumb edge forward in walk, upward in bent-arm run; forearm roll matched at wrist; inward finger curl",
+    "source_checks": {
+      "hum_walk_fwd": {
+        "minimum_thumb_edge_forward_dot": 0.8555495142936707,
+        "minimum_palm_inward_dot": 0.9971724152565002,
+        "forearm_hand_rotation_matrix_max_difference": 2.980232238769531e-07,
+        "samples_including_half_frames": 122
+      },
+      "hum_run_fwd": {
+        "minimum_thumb_edge_up_dot": 0.5881035923957825,
+        "minimum_palm_inward_dot": 0.9927116632461548,
+        "forearm_hand_rotation_matrix_max_difference": 3.5762786865234375e-07,
+        "samples_including_half_frames": 82
+      }
+    },
+    "unchanged_glb_animation_channels": 254,
+    "original_geometry_bind_nodes_materials_preserved": true,
+    "unchanged_source_channels": 820,
+    "replaced_rotation_channels": {
+      "hum_run_fwd": 20,
+      "hum_walk_fwd": 20
+    },
+    "original_binary_prefix_preserved": true,
+    "glb_bytes": 691964
   }
 }
