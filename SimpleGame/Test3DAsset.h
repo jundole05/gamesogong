@@ -60,7 +60,7 @@ namespace test3d
     struct Clip
     {
         std::string name;
-        float duration = 0;
+        float startTime = 0, duration = 0;
         std::vector<AnimationTrack> tracks;
     };
 

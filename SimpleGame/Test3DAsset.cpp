@@ -6,6 +6,7 @@
 #include <functional>
 #include <memory>
 #include <stdexcept>
+#include <limits>
 
 namespace test3d
 {
@@ -253,6 +254,9 @@ namespace test3d
                             weight /= sum;
                         }
                     }
+                    Require(!source.indices ||
+                                (!source.indices->is_sparse && source.indices->type == cgltf_type_scalar),
+                            "sparse 또는 scalar가 아닌 인덱스는 지원하지 않습니다.");
                     cgltf_size count = source.indices ? source.indices->count : position->count;
                     Require(count % 3 == 0 && count <= 600000, "삼각형 인덱스 수가 잘못됐습니다.");
                     for (cgltf_size v = 0; v < count; ++v)
@@ -280,6 +284,7 @@ namespace test3d
             {
                 const auto& source = raw->animations[i];
                 Clip clip;
+                float firstTime = (std::numeric_limits<float>::max)();
                 clip.name = source.name ? source.name : "";
                 for (cgltf_size c = 0; c < source.channels_count; ++c)
                 {
@@ -320,8 +325,11 @@ namespace test3d
                         track.values.push_back(value);
                         clip.duration = (std::max)(clip.duration, time);
                     }
+                    firstTime = (std::min)(firstTime, track.times.front());
                     clip.tracks.push_back(std::move(track));
                 }
+                clip.startTime = firstTime;
+                clip.duration -= firstTime;
                 Require(clip.duration > 0, "애니메이션 길이가 0입니다.");
                 if (clip.name == "hum_walk_fwd")
                 {
@@ -356,7 +364,7 @@ namespace test3d
             output[i] = nodes[i].bind;
         }
         const auto& clip = clips[clipIndex];
-        float time = (phase - std::floor(phase)) * clip.duration;
+        float time = clip.startTime + (phase - std::floor(phase)) * clip.duration;
         for (const auto& track : clip.tracks)
         {
             auto after = std::upper_bound(track.times.begin(), track.times.end(), time);
