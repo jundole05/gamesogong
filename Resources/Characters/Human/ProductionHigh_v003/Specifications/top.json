@@ -1,0 +1,42 @@
+{
+  "asset_id": "hum_adult_top_production_v003",
+  "slot": "top",
+  "file": "Parts\\hum_adult_top_production_v003.blend",
+  "family": "hum_adult_standard_v001",
+  "topology_version": "production_high_v003",
+  "counts": {
+    "vertices": 350000,
+    "triangles": 699992,
+    "polygons": 529890,
+    "boundary_edges": 0,
+    "nonmanifold_nonboundary_edges": 0,
+    "degenerate_faces": 0
+  },
+  "max_deform_influences": 4,
+  "pre_normalization_max_weight_error": 1.587904989719391e-07,
+  "seam_indices": {},
+  "mask_templates": [],
+  "bounds_m": [
+    [
+      -0.46612322330474854,
+      0.4670339524745941
+    ],
+    [
+      -0.12807106971740723,
+      0.13727086782455444
+    ],
+    [
+      0.9430627822875977,
+      1.504882574081421
+    ]
+  ],
+  "materials": [
+    "cloth_teal_linen",
+    "cloth_flax_facing",
+    "cloth_warm_brown_twill"
+  ],
+  "sha256": "340fb260f3593334ef29e146100053c9feb330f830d09e29a03de7e2926d115d",
+  "canonical_seam_weights_and_normals": true,
+  "external_libraries": [],
+  "source_actions": 0
+}

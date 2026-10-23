@@ -1,0 +1,42 @@
+{
+  "asset_id": "hum_adult_bottom_production_v003",
+  "slot": "bottom",
+  "file": "Parts\\hum_adult_bottom_production_v003.blend",
+  "family": "hum_adult_standard_v001",
+  "topology_version": "production_high_v003",
+  "counts": {
+    "vertices": 350000,
+    "triangles": 699996,
+    "polygons": 531071,
+    "boundary_edges": 0,
+    "nonmanifold_nonboundary_edges": 0,
+    "degenerate_faces": 0
+  },
+  "max_deform_influences": 3,
+  "pre_normalization_max_weight_error": 1.7881393432617188e-07,
+  "seam_indices": {},
+  "mask_templates": [],
+  "bounds_m": [
+    [
+      -0.19504696130752563,
+      0.19451487064361572
+    ],
+    [
+      -0.11794156581163406,
+      0.11935894191265106
+    ],
+    [
+      0.12029051035642624,
+      1.0492151975631714
+    ]
+  ],
+  "materials": [
+    "cloth_warm_brown_twill",
+    "cloth_dark_binding"
+  ],
+  "sha256": "87ee6de7f7a784559465c71d66bb4eca69dd7ef457abaae01876bd546d688e65",
+  "canonical_seam_weights_and_normals": true,
+  "external_libraries": [],
+  "source_actions": 0,
+  "shoe_cuff_clearance_adjustment_m": 0.0025
+}

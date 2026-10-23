@@ -1,0 +1,104 @@
+{
+  "asset_id": "hum_adult_leg_L_production_v003",
+  "slot": "leg.L",
+  "file": "Parts\\hum_adult_leg_L_production_v003.blend",
+  "family": "hum_adult_standard_v001",
+  "topology_version": "production_high_v003",
+  "counts": {
+    "vertices": 314160,
+    "triangles": 628272,
+    "polygons": 314880,
+    "boundary_edges": 48,
+    "nonmanifold_nonboundary_edges": 0,
+    "degenerate_faces": 0
+  },
+  "max_deform_influences": 2,
+  "pre_normalization_max_weight_error": 1.1920928955078125e-07,
+  "seam_indices": {
+    "join_foot.L_leg.L": [
+      314159,
+      314158,
+      314157,
+      314128,
+      314127,
+      314126,
+      314097,
+      314096,
+      314095,
+      314066,
+      314065,
+      314064,
+      314035,
+      314034,
+      314033,
+      314004,
+      314003,
+      314002,
+      313973,
+      313972,
+      313971,
+      313942,
+      313941,
+      313940
+    ],
+    "join_leg.L_torso": [
+      313911,
+      313910,
+      313909,
+      313880,
+      313879,
+      313878,
+      313849,
+      313848,
+      313847,
+      313818,
+      313817,
+      313816,
+      313787,
+      313786,
+      313785,
+      313756,
+      313755,
+      313754,
+      313725,
+      313724,
+      313723,
+      313694,
+      313693,
+      313692
+    ]
+  },
+  "mask_templates": [
+    {
+      "name": "COVERAGE_bottom (disable when removed)",
+      "vertex_group": "visible_bottom_v001",
+      "threshold": 0.5
+    },
+    {
+      "name": "COVERAGE_footwear_leather_v001",
+      "vertex_group": "visible_shoes_v001",
+      "threshold": 0.5
+    }
+  ],
+  "bounds_m": [
+    [
+      0.0184138473123312,
+      0.17934787273406982
+    ],
+    [
+      -0.08913274109363556,
+      0.08912903070449829
+    ],
+    [
+      0.09943210333585739,
+      0.8271347880363464
+    ]
+  ],
+  "materials": [
+    "prod_skin_warm_v003"
+  ],
+  "sha256": "3675e45cfe2299ae3d73241e5af0649982349cdbf6fb14231a9d6797af06dc91",
+  "canonical_seam_weights_and_normals": true,
+  "external_libraries": [],
+  "source_actions": 0
+}

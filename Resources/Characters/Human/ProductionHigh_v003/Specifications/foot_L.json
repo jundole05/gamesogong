@@ -1,0 +1,67 @@
+{
+  "asset_id": "hum_adult_foot_L_production_v003",
+  "slot": "foot.L",
+  "file": "Parts\\hum_adult_foot_L_production_v003.blend",
+  "family": "hum_adult_standard_v001",
+  "topology_version": "production_high_v003",
+  "counts": {
+    "vertices": 350000,
+    "triangles": 699974,
+    "polygons": 508807,
+    "boundary_edges": 24,
+    "nonmanifold_nonboundary_edges": 0,
+    "degenerate_faces": 0
+  },
+  "max_deform_influences": 2,
+  "pre_normalization_max_weight_error": 1.2665987014770508e-07,
+  "seam_indices": {
+    "join_foot.L_leg.L": [
+      29060,
+      29059,
+      29058,
+      29029,
+      29028,
+      29027,
+      28998,
+      28997,
+      28996,
+      28967,
+      28966,
+      28965,
+      28936,
+      28935,
+      28934,
+      28905,
+      28904,
+      28903,
+      28874,
+      28873,
+      28872,
+      28843,
+      28842,
+      28841
+    ]
+  },
+  "mask_templates": [],
+  "bounds_m": [
+    [
+      0.05123696103692055,
+      0.14846059679985046
+    ],
+    [
+      -0.06217314302921295,
+      0.20025376975536346
+    ],
+    [
+      0.0,
+      0.09943210333585739
+    ]
+  ],
+  "materials": [
+    "prod_skin_warm_v003"
+  ],
+  "sha256": "4ebc9c790d6b3d789d5589c94161606640f1f1c0bdf527cd172bda8c74db65f9",
+  "canonical_seam_weights_and_normals": true,
+  "external_libraries": [],
+  "source_actions": 0
+}

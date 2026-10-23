@@ -1,0 +1,81 @@
+{
+  "asset_id": "hum_adult_head_production_v003",
+  "slot": "head",
+  "file": "Parts\\hum_adult_head_production_v003.blend",
+  "family": "hum_adult_standard_v001",
+  "topology_version": "production_high_v003",
+  "counts": {
+    "vertices": 377848,
+    "triangles": 754954,
+    "polygons": 529290,
+    "boundary_edges": 672,
+    "nonmanifold_nonboundary_edges": 0,
+    "degenerate_faces": 0
+  },
+  "max_deform_influences": 2,
+  "pre_normalization_max_weight_error": 8.940696716308594e-08,
+  "seam_indices": {
+    "join_head_torso": [
+      29296,
+      29295,
+      29294,
+      29293,
+      29292,
+      29291,
+      29290,
+      29289,
+      29288,
+      29287,
+      29286,
+      29285,
+      29284,
+      29283,
+      29282,
+      29281,
+      29280,
+      29279,
+      29278,
+      29277,
+      29276,
+      29275,
+      29274,
+      29273,
+      29272,
+      29271,
+      29270,
+      29269,
+      29268,
+      29267,
+      29266,
+      29265
+    ]
+  },
+  "mask_templates": [],
+  "bounds_m": [
+    [
+      -0.09824845939874649,
+      0.09824845939874649
+    ],
+    [
+      -0.08801515400409698,
+      0.11304052919149399
+    ],
+    [
+      1.4853532314300537,
+      1.7497646808624268
+    ]
+  ],
+  "materials": [
+    "prod_skin_warm_v003",
+    "prod_lip_muted_v003",
+    "prod_eye_sclera_v003",
+    "prod_iris_hazel_v003",
+    "prod_pupil_v003",
+    "prod_brow_brown_v003",
+    "prod_skin_crease_v003"
+  ],
+  "sha256": "61b2514432ad2ff9fd0f489cd3ef8ccff61561c0f0ef483feadd29a8317c622b",
+  "canonical_seam_weights_and_normals": true,
+  "external_libraries": [],
+  "source_actions": 0
+}

@@ -1,0 +1,60 @@
+{
+  "asset_id": "hum_adult_hand_R_production_v003",
+  "slot": "hand.R",
+  "file": "Parts\\hum_adult_hand_R_production_v003.blend",
+  "family": "hum_adult_standard_v001",
+  "topology_version": "production_high_v003",
+  "counts": {
+    "vertices": 314801,
+    "triangles": 629034,
+    "polygons": 314829,
+    "boundary_edges": 556,
+    "nonmanifold_nonboundary_edges": 0,
+    "degenerate_faces": 0
+  },
+  "max_deform_influences": 2,
+  "pre_normalization_max_weight_error": 1.1920928955078125e-07,
+  "seam_indices": {
+    "join_arm.R_hand.R": [
+      40518,
+      40517,
+      40516,
+      40515,
+      40514,
+      40513,
+      40512,
+      40511,
+      40510,
+      40509,
+      40508,
+      40507,
+      40506,
+      40505,
+      40504,
+      40503
+    ]
+  },
+  "mask_templates": [],
+  "bounds_m": [
+    [
+      -0.5846290588378906,
+      -0.44321832060813904
+    ],
+    [
+      -0.019552279263734818,
+      0.019552279263734818
+    ],
+    [
+      0.8480780124664307,
+      1.0104942321777344
+    ]
+  ],
+  "materials": [
+    "prod_skin_warm_v003",
+    "prod_natural_nail_v003"
+  ],
+  "sha256": "fc7bada784b9a9ee7eedca835ceff62090f6c1b4cb639a6ba001304709a36031",
+  "canonical_seam_weights_and_normals": true,
+  "external_libraries": [],
+  "source_actions": 0
+}

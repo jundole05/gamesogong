@@ -1,0 +1,83 @@
+{
+  "asset_id": "hum_adult_arm_L_production_v003",
+  "slot": "arm.L",
+  "file": "Parts\\hum_adult_arm_L_production_v003.blend",
+  "family": "hum_adult_standard_v001",
+  "topology_version": "production_high_v003",
+  "counts": {
+    "vertices": 350000,
+    "triangles": 699968,
+    "polygons": 487291,
+    "boundary_edges": 32,
+    "nonmanifold_nonboundary_edges": 0,
+    "degenerate_faces": 0
+  },
+  "max_deform_influences": 2,
+  "pre_normalization_max_weight_error": 1.1920928955078125e-07,
+  "seam_indices": {
+    "join_arm.L_hand.L": [
+      143903,
+      143902,
+      143901,
+      143872,
+      143871,
+      143870,
+      143841,
+      143840,
+      143839,
+      143810,
+      143809,
+      143808,
+      143779,
+      143778,
+      143777,
+      143748
+    ],
+    "join_arm.L_torso": [
+      143747,
+      143746,
+      143717,
+      143716,
+      143715,
+      143686,
+      143685,
+      143684,
+      143655,
+      143654,
+      143653,
+      143624,
+      143623,
+      143622,
+      143593,
+      143592
+    ]
+  },
+  "mask_templates": [
+    {
+      "name": "COVERAGE_top (disable when removed)",
+      "vertex_group": "visible_top_v001",
+      "threshold": 0.5
+    }
+  ],
+  "bounds_m": [
+    [
+      0.18736614286899567,
+      0.49628573656082153
+    ],
+    [
+      -0.06320510059595108,
+      0.06326445192098618
+    ],
+    [
+      0.9827495217323303,
+      1.3746898174285889
+    ]
+  ],
+  "materials": [
+    "prod_skin_warm_v003"
+  ],
+  "sha256": "b82a582854ff9c03fe560e734d61553d2cbec5d926b6f88de5edc843f94cab56",
+  "canonical_seam_weights_and_normals": true,
+  "external_libraries": [],
+  "source_actions": 0
+}

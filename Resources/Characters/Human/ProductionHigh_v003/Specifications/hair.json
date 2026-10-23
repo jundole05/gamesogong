@@ -1,0 +1,43 @@
+{
+  "asset_id": "hum_adult_hair_production_v003",
+  "slot": "hair",
+  "file": "Parts\\hum_adult_hair_production_v003.blend",
+  "family": "hum_adult_standard_v001",
+  "topology_version": "production_high_v003",
+  "counts": {
+    "vertices": 416858,
+    "triangles": 832672,
+    "polygons": 416192,
+    "boundary_edges": 0,
+    "nonmanifold_nonboundary_edges": 0,
+    "degenerate_faces": 0
+  },
+  "max_deform_influences": 1,
+  "pre_normalization_max_weight_error": 0,
+  "seam_indices": {},
+  "mask_templates": [],
+  "bounds_m": [
+    [
+      -0.08854679018259048,
+      0.08979856967926025
+    ],
+    [
+      -0.10852409899234772,
+      0.08589821308851242
+    ],
+    [
+      1.5908595323562622,
+      1.7663344144821167
+    ]
+  ],
+  "materials": [
+    "HD_hair_chestnut_00",
+    "HD_hair_chestnut_01",
+    "HD_hair_chestnut_02",
+    "HD_hair_chestnut_03"
+  ],
+  "sha256": "5924f0f3cc819eed3a44f457e6471c621a5b43bbe9448e4434d7932bb95c4024",
+  "canonical_seam_weights_and_normals": true,
+  "external_libraries": [],
+  "source_actions": 0
+}
