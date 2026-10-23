@@ -1,0 +1,977 @@
+[
+  {
+    "path": "MODELING_GUIDE.md",
+    "bytes": 50918,
+    "sha256": "3b9359db410b54162c2b611a9c023003186850ff9c7f17f97dd91fe2cf6dd40b"
+  },
+  {
+    "path": "POLYGON_BUDGET_ANALYSIS.md",
+    "bytes": 16107,
+    "sha256": "054edb0218886e8f15681e7a88cd996a5f58aed6d5de5d66e4dfc89767ac990a"
+  },
+  {
+    "path": "Characters/Human/Accessories/BasicHairShoes_v001/compatibility_v001.json",
+    "bytes": 16464,
+    "sha256": "22401786c0259fa248c3e7baa253b3a26a0fd2ab83609be75a12dc261ec1d541"
+  },
+  {
+    "path": "Characters/Human/Accessories/BasicHairShoes_v001/COMPATIBILITY.md",
+    "bytes": 5049,
+    "sha256": "e32e3520f51c674c017f34e78a2c32e24da854b2d0d0f15846459348e709ba9c"
+  },
+  {
+    "path": "Characters/Human/Accessories/BasicHairShoes_v001/HANDOFF_3D_TEST.md",
+    "bytes": 2489,
+    "sha256": "fa86f2e7d9fde5ab5cdeedad8a7a75be268b27fb37e4fc87a5934bde7d8fec2a"
+  },
+  {
+    "path": "Characters/Human/Accessories/BasicHairShoes_v001/hum_adult_hair_shoes_parts_v001.blend",
+    "bytes": 387629,
+    "sha256": "f1d78320f95fadf740b5c77f9c75d656ed0effc52771d9c2f30a9235a663df4d"
+  },
+  {
+    "path": "Characters/Human/Accessories/BasicHairShoes_v001/README.md",
+    "bytes": 6778,
+    "sha256": "3422eadd1dcf47b137fe2fd1963af7c586aed878097184e5078e391ef542696e"
+  },
+  {
+    "path": "Characters/Human/Accessories/BasicHairShoes_v001/validation_v001.json",
+    "bytes": 19705,
+    "sha256": "aea8d37e96dd508d2cd2de2b4a7002825a37a530107ae9ec54665d3518d01e0d"
+  },
+  {
+    "path": "Characters/Human/Accessories/BasicHairShoes_v001/Examples/hum_adult_hair_shoes_assembled_v001.blend",
+    "bytes": 894970,
+    "sha256": "129b547fa97237e2e5ca9a0b67bbf01790501746215c6d8f9b48a8e4874a83e9"
+  },
+  {
+    "path": "Characters/Human/Accessories/BasicHairShoes_v001/Exports/hum_adult_hair_shoes_test_v001.glb",
+    "bytes": 957020,
+    "sha256": "48886d2843b402bdfe45fe9afaa0c6a0712a3c118c0a1e0c8dd57e5075b86ea9"
+  },
+  {
+    "path": "Characters/Human/Accessories/BasicHairShoes_v001/Previews/glb_roundtrip.png",
+    "bytes": 425871,
+    "sha256": "bd3cc0fd33a710a0a756dc594d36e423a96b0f25e38dc1dfab24f88dd655477d"
+  },
+  {
+    "path": "Characters/Human/Accessories/BasicHairShoes_v001/Previews/hair_back.png",
+    "bytes": 632047,
+    "sha256": "1817c2c23acc95bfc7a45e56bd2a3a70d613121b5184e21f242428b2293a96f9"
+  },
+  {
+    "path": "Characters/Human/Accessories/BasicHairShoes_v001/Previews/hair_front.png",
+    "bytes": 644811,
+    "sha256": "c1df13b63ac0681b5a0a5f88d1e9cdcdfddfc1784ff51334fc0d356a772cdacd"
+  },
+  {
+    "path": "Characters/Human/Accessories/BasicHairShoes_v001/Previews/hair_quarter.png",
+    "bytes": 654089,
+    "sha256": "392da4bde13bb7f83184c802da4ab3602d99c2e7a36fa48eb2a6206921cad142"
+  },
+  {
+    "path": "Characters/Human/Accessories/BasicHairShoes_v001/Previews/hum_idle_relaxed.gif",
+    "bytes": 2973255,
+    "sha256": "0a77056c53cb8d50d477041e2a4aac96855ac8e366abb3261b0402b6171e95e8"
+  },
+  {
+    "path": "Characters/Human/Accessories/BasicHairShoes_v001/Previews/hum_run_fwd.gif",
+    "bytes": 1640214,
+    "sha256": "140082c3def48fd58028e05df307c615447115cd13f534fac8e82519a6ffa0a5"
+  },
+  {
+    "path": "Characters/Human/Accessories/BasicHairShoes_v001/Previews/hum_walk_fwd.gif",
+    "bytes": 2290884,
+    "sha256": "7b43710e4cf2480c8b9e0671fc74c2f890a720f99e9ba875840e2f8d2198939c"
+  },
+  {
+    "path": "Characters/Human/Accessories/BasicHairShoes_v001/Previews/review_footwear_motion.png",
+    "bytes": 1043457,
+    "sha256": "7a3789414f6cf57065540e621fa438c888d9f2cd96ef0d407bf56e10e973276d"
+  },
+  {
+    "path": "Characters/Human/Accessories/BasicHairShoes_v001/Previews/review_overview.png",
+    "bytes": 849600,
+    "sha256": "d57576b2232a71287f7152004a0cc23207aced842bc4ab59ca213297b3a6360d"
+  },
+  {
+    "path": "Characters/Human/Accessories/BasicHairShoes_v001/Previews/review_views.png",
+    "bytes": 789629,
+    "sha256": "a277df9d432a7fa040a13e42727972c3a68d39de0e3d8399d5753d349eb1f5d4"
+  },
+  {
+    "path": "Characters/Human/Accessories/BasicHairShoes_v001/Previews/shoes_idle.png",
+    "bytes": 727235,
+    "sha256": "59bca60ab092c498d63ebf0c82559edf6d9c8ee3981f4f2394556905181754b4"
+  },
+  {
+    "path": "Characters/Human/Accessories/HighDetailHairShoes_v002/compatibility_v002.json",
+    "bytes": 17326,
+    "sha256": "3e1439be12c23f5bc47af8b9f8b35231db34b5e430421bea1e0488ff7499ceff"
+  },
+  {
+    "path": "Characters/Human/Accessories/HighDetailHairShoes_v002/COMPATIBILITY.md",
+    "bytes": 4168,
+    "sha256": "19c70bf5d31306ca6162a1329432101afdf02dc9d98e0be1988bf3ce5b6ad712"
+  },
+  {
+    "path": "Characters/Human/Accessories/HighDetailHairShoes_v002/HANDOFF_3D_TEST.md",
+    "bytes": 2375,
+    "sha256": "b2320945159cbdbb374f9f6aca8966e37280f92c0db8ed9041b736abb3d5756d"
+  },
+  {
+    "path": "Characters/Human/Accessories/HighDetailHairShoes_v002/hum_adult_hd_hair_shoes_parts_v002.blend",
+    "bytes": 10960776,
+    "sha256": "845f580ca7f70eef899890217a3f348d322083bd4538533f4a28629f1a32158b"
+  },
+  {
+    "path": "Characters/Human/Accessories/HighDetailHairShoes_v002/README.md",
+    "bytes": 6829,
+    "sha256": "ee201f3f1a261dc94cfcf9cd0099828302ad8df1ed8f4c4bdfd7d8e96ab3fcbf"
+  },
+  {
+    "path": "Characters/Human/Accessories/HighDetailHairShoes_v002/validation_v002.json",
+    "bytes": 22095,
+    "sha256": "553bad5a4a3ff37894d397be0e55254a62a284338a55311191f7b76eb212d553"
+  },
+  {
+    "path": "Characters/Human/Accessories/HighDetailHairShoes_v002/Examples/hum_adult_hd_accessories_assembled_v002.blend",
+    "bytes": 895473,
+    "sha256": "c0212074bb39cb28d4aed5848ccfa9e049da54fbcbeb5949dedb38cabb27fd9b"
+  },
+  {
+    "path": "Characters/Human/Accessories/HighDetailHairShoes_v002/Exports/hum_adult_hd_accessories_test_v002.glb",
+    "bytes": 17382700,
+    "sha256": "b66c163d42f6a35b0d64f303527dae8444f577b896590307f38ad3267f2b34a4"
+  },
+  {
+    "path": "Characters/Human/Accessories/HighDetailHairShoes_v002/Previews/glb_full.png",
+    "bytes": 804923,
+    "sha256": "63d01946b11b0d0c4bffeb540eb78e493041f96e966031709687051f7aa29065"
+  },
+  {
+    "path": "Characters/Human/Accessories/HighDetailHairShoes_v002/Previews/glb_shoes.png",
+    "bytes": 645135,
+    "sha256": "8c0edb50e8402451f13a2e2f38e06ef127b39fb3fdf55700ef802eb353ad6914"
+  },
+  {
+    "path": "Characters/Human/Accessories/HighDetailHairShoes_v002/Previews/hd_full.png",
+    "bytes": 1138434,
+    "sha256": "c5e6547edc767354a994631501b627ea6fb06136159db08c9397c6862bfd4599"
+  },
+  {
+    "path": "Characters/Human/Accessories/HighDetailHairShoes_v002/Previews/hd_hair_back.png",
+    "bytes": 1117295,
+    "sha256": "53a998164d6f0509da6662d919a806163a9fb967eefc2b30ed2630f0db871923"
+  },
+  {
+    "path": "Characters/Human/Accessories/HighDetailHairShoes_v002/Previews/hd_hair_front.png",
+    "bytes": 1060495,
+    "sha256": "0d257dda1859adc5ac8cb393e54a7a5a721e7835f11224169d1c47f95252858a"
+  },
+  {
+    "path": "Characters/Human/Accessories/HighDetailHairShoes_v002/Previews/hd_hair_quarter.png",
+    "bytes": 1069701,
+    "sha256": "36f92f95b977b5c7c4c6f10c10f37608d1dfb1b1c7edc3b83158227c46525e3f"
+  },
+  {
+    "path": "Characters/Human/Accessories/HighDetailHairShoes_v002/Previews/hd_hair_top.png",
+    "bytes": 1165220,
+    "sha256": "0ab012b14edf5947ba2d5f2c988ca53105f55f6700254cc728abd6d96d5d45da"
+  },
+  {
+    "path": "Characters/Human/Accessories/HighDetailHairShoes_v002/Previews/hd_shoes_quarter.png",
+    "bytes": 1132298,
+    "sha256": "cac274a0da646b16e7d51404c19306f62fc9797270a15fe5302a2931c96b60d8"
+  },
+  {
+    "path": "Characters/Human/Accessories/HighDetailHairShoes_v002/Previews/hd_shoes_side.png",
+    "bytes": 1137652,
+    "sha256": "d32a31f38d0c9e9256560235f4448b5b7aab3adb7b3a7a1f4e2b3382a2ae5f68"
+  },
+  {
+    "path": "Characters/Human/Accessories/HighDetailHairShoes_v002/Previews/hum_run_fwd_frame_06.png",
+    "bytes": 531551,
+    "sha256": "78c43b91e5ec6d3ea939fd02bbfedde27306c1a7e4f91788750cd54b4a252c2b"
+  },
+  {
+    "path": "Characters/Human/Accessories/HighDetailHairShoes_v002/Previews/hum_run_fwd_frame_16.png",
+    "bytes": 527353,
+    "sha256": "8ed3de3219c20c8a92a169d994d7e89b400ad0865c1d2e6634fcc46cbfa6de69"
+  },
+  {
+    "path": "Characters/Human/Accessories/HighDetailHairShoes_v002/Previews/hum_walk_fwd_frame_08.png",
+    "bytes": 524231,
+    "sha256": "e3c9b85d98371bfb056453ab1d7dd938a15438bedd85e781ad5ea33a193158ba"
+  },
+  {
+    "path": "Characters/Human/Accessories/HighDetailHairShoes_v002/Previews/hum_walk_fwd_frame_23.png",
+    "bytes": 526531,
+    "sha256": "661ce4f72561259cd010cde45144da82f71d318219afe08d1f6f8d4522d2812c"
+  },
+  {
+    "path": "Characters/Human/Accessories/HighDetailHairShoes_v002/Previews/old_hair_quarter.png",
+    "bytes": 976782,
+    "sha256": "72afd309532ae8a87245e1bc263ea011b5b53d7c7f036e6eba139060ce6f39e7"
+  },
+  {
+    "path": "Characters/Human/Accessories/HighDetailHairShoes_v002/Previews/old_shoes_quarter.png",
+    "bytes": 1042570,
+    "sha256": "499f9657def3ccb15bf94644b3635dab9e6b4d58597d826f159ae099222ecb21"
+  },
+  {
+    "path": "Characters/Human/Accessories/HighDetailHairShoes_v002/Previews/review_comparison.png",
+    "bytes": 1097392,
+    "sha256": "60653553de122466aa3d5a6801e748602aab2086cd31817192d3218b4c7d8792"
+  },
+  {
+    "path": "Characters/Human/Accessories/HighDetailHairShoes_v002/Previews/review_motion.png",
+    "bytes": 1314456,
+    "sha256": "5452c400b926237ec2e03155d7a33b5812bedcbec8a5ecdf8d9d5db7236cecba"
+  },
+  {
+    "path": "Characters/Human/Accessories/HighDetailHairShoes_v002/Previews/review_overview.png",
+    "bytes": 1315626,
+    "sha256": "200139f6ddd78ec51e9d3b56e6fe42b2e54b1057fbc6538026703080221e4856"
+  },
+  {
+    "path": "Characters/Human/AdultBase/hum_adult_base_v001.blend",
+    "bytes": 329123,
+    "sha256": "6313f00330b8d6095b1d41b40bafd55a2f6a1bf117d1a67291a059abf638f040"
+  },
+  {
+    "path": "Characters/Human/AdultBase/joint_contract_v001.json",
+    "bytes": 74446,
+    "sha256": "a6ec44539c76ec293c40874b213395fb458acf367d4d38285d4615f7f06daf42"
+  },
+  {
+    "path": "Characters/Human/AdultBase/JOINT_SPEC.md",
+    "bytes": 5878,
+    "sha256": "27cb7c5ca9bd5698629472c8d45d2ae0ba71b5c44a2a250fcf9176185413a06b"
+  },
+  {
+    "path": "Characters/Human/AdultBase/README.md",
+    "bytes": 5821,
+    "sha256": "e49f1afb4d9725ee583daa788a70b0e10f287d4b545908524d3e74fa71f4acbe"
+  },
+  {
+    "path": "Characters/Human/AdultBase/validation_v001.json",
+    "bytes": 5594,
+    "sha256": "5b1ae8c836e79ae3d05b24222a0c168ce509915c1c5f2290757c4493e81c78e9"
+  },
+  {
+    "path": "Characters/Human/AdultBase/Previews/back.png",
+    "bytes": 954597,
+    "sha256": "ed8cc2de36b13e20b21e62b9a7c42f7afdfa8f34043b49d707c84e65a322fefa"
+  },
+  {
+    "path": "Characters/Human/AdultBase/Previews/face.png",
+    "bytes": 974756,
+    "sha256": "3722470ed10b30d1ff5ac5bad016643b257b2c458c63e9fddd6420c8d7f981f7"
+  },
+  {
+    "path": "Characters/Human/AdultBase/Previews/front.png",
+    "bytes": 961691,
+    "sha256": "1dd2a43489c96dfcd8251565f87a52974279f8b10af1f2da58b272c921f76acd"
+  },
+  {
+    "path": "Characters/Human/AdultBase/Previews/joint_check.png",
+    "bytes": 1013913,
+    "sha256": "922bd92fbbd9044c3c3d871b4978e13d98fb89adf9f884658b802513c1c3ff86"
+  },
+  {
+    "path": "Characters/Human/AdultBase/Previews/neutral.png",
+    "bytes": 998186,
+    "sha256": "7861ba8fff88d3fe8f8b1aca32bab527e1d6db232b571690692cd5952f934cb6"
+  },
+  {
+    "path": "Characters/Human/AdultBase/Previews/parts.png",
+    "bytes": 960819,
+    "sha256": "6f19feb7e1916be9a887044b0d73445c6c6f9b4f899b725b5be55f10c530cd94"
+  },
+  {
+    "path": "Characters/Human/AdultBase/Previews/review_overview.png",
+    "bytes": 845243,
+    "sha256": "fcdb3cc31d5296d2656ab4ec25aca9277569c6c2f2fe0fa27df97ec1a535f866"
+  },
+  {
+    "path": "Characters/Human/AdultBase/Previews/review_structure.png",
+    "bytes": 898241,
+    "sha256": "31c1f656e18eeb3a6e3b5a3608ea3aa0a5e983116189dd4d850517e9bfeeee9b"
+  },
+  {
+    "path": "Characters/Human/AdultBase/Previews/side.png",
+    "bytes": 920444,
+    "sha256": "025a0a71c1f65ef6142d00cded547cd67cd470555deafb573f217b6abe4c0bff"
+  },
+  {
+    "path": "Characters/Human/AdultBase/Previews/skeleton.png",
+    "bytes": 933970,
+    "sha256": "b42ca48565a24d5e9c6ecca75a0004dd03f8ee5558c8bc273840a61407b57f7a"
+  },
+  {
+    "path": "Characters/Human/AdultBase/Previews/three_quarter.png",
+    "bytes": 1011768,
+    "sha256": "43f79b8d0a17e7e5d0e1d48ea3d1979f295643ed9f842217ed2e2b7a74c1a2c3"
+  },
+  {
+    "path": "Characters/Human/AdultBase/Previews/topology.png",
+    "bytes": 1108119,
+    "sha256": "c055f5adcfec16bbe541ce6802552bddd8cd8f769159e0d245a4136af6b79e2c"
+  },
+  {
+    "path": "Characters/Human/AdultBase/Previews/torso_hand_check.png",
+    "bytes": 1008407,
+    "sha256": "9297473890c6d5fd8e33080c98b5a3ea8e701429310131ee6a7f47d58e805ec5"
+  },
+  {
+    "path": "Characters/Human/Animations/Locomotion_v001/animation_contract_v001.json",
+    "bytes": 2181,
+    "sha256": "71d7e9fe3365acf901ba1676e2348d9bc9133c5405cf538a97c52f0cea932ca3"
+  },
+  {
+    "path": "Characters/Human/Animations/Locomotion_v001/HANDOFF_3D_TEST.md",
+    "bytes": 7516,
+    "sha256": "eea35c25bfb469c0cbbfbb8dbbb74c4cf8367b44daee9a84af2c0ef562cd3893"
+  },
+  {
+    "path": "Characters/Human/Animations/Locomotion_v001/hum_adult_walk_run_test_v001.glb",
+    "bytes": 736724,
+    "sha256": "2cf56f4ec99d071df30aabddb263ad729cbf4039dbfdda9e3c27d1e04eaeef85"
+  },
+  {
+    "path": "Characters/Human/Animations/Locomotion_v001/hum_adult_walk_run_v001.blend",
+    "bytes": 893996,
+    "sha256": "9ac890ef97c1d1fad49e69329ca411fe58b41807bad822544bfdc14d43e3ce10"
+  },
+  {
+    "path": "Characters/Human/Animations/Locomotion_v001/IDLE_TRANSITIONS.md",
+    "bytes": 4465,
+    "sha256": "cbb707255ea35951bc631f19bbdd7bb8ef003f7098b0d766c9c3a0bd4709bac5"
+  },
+  {
+    "path": "Characters/Human/Animations/Locomotion_v001/README.md",
+    "bytes": 9212,
+    "sha256": "22e8e1e77a6185dd978d4723b93dbcb0af16583e440a3a7bb38d04d0f711d7c6"
+  },
+  {
+    "path": "Characters/Human/Animations/Locomotion_v001/validation_v001.json",
+    "bytes": 37755,
+    "sha256": "2533122d493c90485016915df4611da52f927a0893fd09d21cf948803c7235cb"
+  },
+  {
+    "path": "Characters/Human/Animations/Locomotion_v001/Previews/hum_idle_relaxed_side.png",
+    "bytes": 278571,
+    "sha256": "6b7a67bebcd83b233e0d1f3ff730eb29fd61c7252af3b5c2d693cb6c9ca4ae33"
+  },
+  {
+    "path": "Characters/Human/Animations/Locomotion_v001/Previews/hum_idle_relaxed_three_quarter.png",
+    "bytes": 288075,
+    "sha256": "5c2976633bdaece1a730354654f3efa38fb03268790d743ad6dfffc8c4e0481f"
+  },
+  {
+    "path": "Characters/Human/Animations/Locomotion_v001/Previews/hum_idle_relaxed.gif",
+    "bytes": 7461210,
+    "sha256": "5e1513b13c76610918a9007723d32c37188ce077a6829b132ee72b1b38bbc9af"
+  },
+  {
+    "path": "Characters/Human/Animations/Locomotion_v001/Previews/hum_run_fwd_side.png",
+    "bytes": 405072,
+    "sha256": "3b7b7a1d792453a4a384c226fd504d37100d0120ea6d7dca9d5dcb20c4d7b67a"
+  },
+  {
+    "path": "Characters/Human/Animations/Locomotion_v001/Previews/hum_run_fwd.gif",
+    "bytes": 1596499,
+    "sha256": "498fb0be26f9cf745a728257813141511eaaa34c4843cb56d7c08351afcfa582"
+  },
+  {
+    "path": "Characters/Human/Animations/Locomotion_v001/Previews/hum_walk_fwd_side.png",
+    "bytes": 402931,
+    "sha256": "057fbf788c05421acd0fc63d8c92d74b9db4af880672f7854d8f583846b9881e"
+  },
+  {
+    "path": "Characters/Human/Animations/Locomotion_v001/Previews/hum_walk_fwd.gif",
+    "bytes": 2266795,
+    "sha256": "848b3b71214e3e9d99baee769e35adab6189e35f375c6b4b449438ca9a59e5e8"
+  },
+  {
+    "path": "Characters/Human/Animations/Locomotion_v001/Previews/review_hand_orientation.png",
+    "bytes": 1007620,
+    "sha256": "cfa1a65ec4caafe665087c7404c12b81622ae89fee3c85c7029d730aacf65a34"
+  },
+  {
+    "path": "Characters/Human/Animations/Locomotion_v001/Previews/review_idle_relaxed.png",
+    "bytes": 324574,
+    "sha256": "4c60ca33b0fb3e1cb6492c8aab592f3916882142ed3f8b9f327e2764bc62e0d6"
+  },
+  {
+    "path": "Characters/Human/Animations/Locomotion_v001/Previews/review_locomotion.png",
+    "bytes": 1424799,
+    "sha256": "0b75144348df0f260136b78053cf44e8c027af71bcabb73368172a9ec0133961"
+  },
+  {
+    "path": "Characters/Human/Animations/Locomotion_v001/Previews/walk_run_comparison.gif",
+    "bytes": 9239955,
+    "sha256": "2238faf483b5548737442603051f5e054d03181da6e548256a43ccdfbb7e7f6f"
+  },
+  {
+    "path": "Characters/Human/Clothing/Basic_v001/compatibility_v001.json",
+    "bytes": 32487,
+    "sha256": "85e388f9fb6d669a9ec9152622fc0bf410bc1479ec9c56429685b91dbc2e919c"
+  },
+  {
+    "path": "Characters/Human/Clothing/Basic_v001/COMPATIBILITY.md",
+    "bytes": 5513,
+    "sha256": "06cffccac33230f69f0919937ea7337b2c4ebd0a2c20640a02de0f12f5583423"
+  },
+  {
+    "path": "Characters/Human/Clothing/Basic_v001/hum_adult_basic_clothes_v001.blend",
+    "bytes": 664636,
+    "sha256": "bfc8ada387658994de2d95cec46edd537c6ee7db57e47408e782200645d270a8"
+  },
+  {
+    "path": "Characters/Human/Clothing/Basic_v001/README.md",
+    "bytes": 5855,
+    "sha256": "66fbcc028cd1de202df6b2d5ff4050a06562aa081918154defb34f6ccb45e009"
+  },
+  {
+    "path": "Characters/Human/Clothing/Basic_v001/validation_v001.json",
+    "bytes": 2890,
+    "sha256": "d922e823b51fd36536b0a69adcb29e8e71ab5f583515dbac8cd4ed89e9b9eb76"
+  },
+  {
+    "path": "Characters/Human/Clothing/Basic_v001/Examples/hum_adult_basic_outfit_v001.blend",
+    "bytes": 86873,
+    "sha256": "d639e08d5087b8a94a664de526d35f2eabd92d7259adc269b42d8e0c4a6c9234"
+  },
+  {
+    "path": "Characters/Human/Clothing/Basic_v001/Previews/assembled_back.png",
+    "bytes": 1359518,
+    "sha256": "b02a89192f978d22931a299c7bf034c279266f17dbc6ed61059524f261ddddbb"
+  },
+  {
+    "path": "Characters/Human/Clothing/Basic_v001/Previews/assembled_front.png",
+    "bytes": 1372933,
+    "sha256": "6b6c9f0a5f0f680ea68e10605af3c5300edcb5ddd0de1bb2748c6b23b81feae9"
+  },
+  {
+    "path": "Characters/Human/Clothing/Basic_v001/Previews/assembled_side.png",
+    "bytes": 1329260,
+    "sha256": "71bba964177a2f5859d74cc54b4a5a776b99e6eae104f5d76e290e3b6938cc20"
+  },
+  {
+    "path": "Characters/Human/Clothing/Basic_v001/Previews/assembled_three_quarter.png",
+    "bytes": 1448920,
+    "sha256": "80d644c8ed593f21809a2247cbabd22aba58bc4304ec599cfbde54e52d7fa42d"
+  },
+  {
+    "path": "Characters/Human/Clothing/Basic_v001/Previews/clothes_only.png",
+    "bytes": 1423427,
+    "sha256": "cd74f370d1760753d9c34d1b2b8b681e6dee1559d6637f1dc067ae6de40ca475"
+  },
+  {
+    "path": "Characters/Human/Clothing/Basic_v001/Previews/joint_check.png",
+    "bytes": 1470585,
+    "sha256": "05b9435e9ad5dadeddfe66baafa964c62187acdab2516f068d86e0fc23b0a3e8"
+  },
+  {
+    "path": "Characters/Human/Clothing/Basic_v001/Previews/linked_assembly.png",
+    "bytes": 1448947,
+    "sha256": "2febb40dd02b2c50054fefc9f76db6f01fd043b0fa313d835105e02ff7644992"
+  },
+  {
+    "path": "Characters/Human/Clothing/Basic_v001/Previews/review_construction.png",
+    "bytes": 743213,
+    "sha256": "35663e47cdba6f506f3f54fbf40c442b67b4a4d3fae4235f198bf25bd1974d9d"
+  },
+  {
+    "path": "Characters/Human/Clothing/Basic_v001/Previews/review_outfit.png",
+    "bytes": 757199,
+    "sha256": "0608d91bad394184aa2bb19f088d090448a369345b0c9ed536ff66cee6177d04"
+  },
+  {
+    "path": "Characters/Human/Clothing/Basic_v001/Previews/torso_check.png",
+    "bytes": 1456597,
+    "sha256": "f0a03054aa4a8f15a82da14385fcae19577fafa9b15ba2e6b1808494d775d0bf"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/COMPATIBILITY.md",
+    "bytes": 5751,
+    "sha256": "26f581fed0de6d4ce94f9485d5d261784d81a4a189d5b3602d9b1564de9fd164"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/HANDOFF_3D_TEST.md",
+    "bytes": 4013,
+    "sha256": "e2e6754871549c353af18198d9b38c80b06ffbb31eb781b9e976e462451664ba"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/README.md",
+    "bytes": 7007,
+    "sha256": "b3e2d8e40f9b67f15b399419d2337787def45556aee0a26eb3df209f86487c09"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/validation_v004.json",
+    "bytes": 19067,
+    "sha256": "fc9d43eaf64cab2367ba95023deed9701388996df8cff0a5f453cc7660a0b637"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Examples/hum_adult_game_top_shoes_assembled_v004.blend",
+    "bytes": 350194,
+    "sha256": "2e36ae0fb1666d83ce5ae5897aab55a2111603a748d8789c56144691b0acdac7"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Exports/hum_adult_game_top_shoes_test_v004.glb",
+    "bytes": 158891164,
+    "sha256": "9115944dc4f3a9cae0d370b5a356066b47d1a2c8741b860b295b156458c82dbf"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Parts/hum_adult_shoe_L_game_v004.blend",
+    "bytes": 6975887,
+    "sha256": "bca199438e359ae5bb88168baeb75e9652fed6d96f208defaea5e445b3adc768"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Parts/hum_adult_shoe_R_game_v004.blend",
+    "bytes": 7111464,
+    "sha256": "31503edce12de6c078cea805dca901f2197a3053e5cea5e9f7b80e4f57813048"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Parts/hum_adult_top_game_v004.blend",
+    "bytes": 5941619,
+    "sha256": "2d8cc8a08d89a3db5949197f4a05f15825be08b74cef4fe8e22c086feb639ff8"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Previews/after_shoe_side.png",
+    "bytes": 1126452,
+    "sha256": "040dde97855a5c1a9ff2c7f7a228fb6b7e440b9ba121b840a0cd1c4ab1526be8"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Previews/after_shoes_quarter.png",
+    "bytes": 1097418,
+    "sha256": "7404c63f36c2691eb6fc72425ce770a93026570300229acdb589af2f56fd0a76"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Previews/after_top_back.png",
+    "bytes": 996335,
+    "sha256": "d089aab83d22c6edf5a8a0099554dc4a69dd2956211cc29f7b4670f504df6499"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Previews/after_top_front.png",
+    "bytes": 1015563,
+    "sha256": "2fcab72703002368f631e56f4fc1246ada0e30d837dc9829030a359841efe3d6"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Previews/assembled_back.png",
+    "bytes": 1140317,
+    "sha256": "154d493c4bafd8943605c98872622a1e93a00f66d7ac799a993274bcb6f06e9d"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Previews/assembled_neck_hands.png",
+    "bytes": 1011702,
+    "sha256": "3ed01073ec70181324af4c00b85ca677e7352fb16090b4b86aaffd8926ef318b"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Previews/assembled_quarter.png",
+    "bytes": 1147828,
+    "sha256": "7f3138114618a324ca9692738e72dd61b0ed7ce705830072fc1e7b596edd81e8"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Previews/assembled_run.png",
+    "bytes": 967688,
+    "sha256": "e344035adc525765286c093ccfeec5c86d2cc94127be90b6a8bd81bb151760a2"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Previews/assembled_walk.png",
+    "bytes": 953816,
+    "sha256": "4b2de14dfa26ef340ee890a005f450171549b0f399ac351db4242600c13a07ab"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Previews/before_shoe_side.png",
+    "bytes": 1149997,
+    "sha256": "d31933bb39f78d508839d169163d6fb6f8c1561d3b915ec826bb922fd944f8f4"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Previews/before_shoes_quarter.png",
+    "bytes": 1101564,
+    "sha256": "caf48fc24e524a00046f42b151df0e1a754a3bbe5f5c27bac597ca7ea5c5384e"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Previews/before_top_back.png",
+    "bytes": 997572,
+    "sha256": "d351c9c05343a2a2a10e55c5b9e21c4eb69455c2c2e6acc99fc17fe744d9d2a3"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Previews/before_top_front.png",
+    "bytes": 1016546,
+    "sha256": "3d22937e1356654a2cc61385cd7cf1243fcde2ba8288fde0173fc3134b524c46"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Previews/glb_assembled_rest.png",
+    "bytes": 1150534,
+    "sha256": "1f1d305e7d29528e2f87948b51d8e02a7661572197be6fb702395995eefb944c"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Previews/glb_shoes.png",
+    "bytes": 1094456,
+    "sha256": "66ad3f5ec3ea0da4c9a0a320664ea7918b4bd554175d9f5aaa02f76680b395ca"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Previews/glb_top.png",
+    "bytes": 1112512,
+    "sha256": "0a805e0d219b4f8697a63bb7fbb192be9854f024ced30130ea185f235dff3873"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Previews/review_comparison.png",
+    "bytes": 1247284,
+    "sha256": "b5943e1d1287a55b22ad13fecace094b8e1a8b4b204a67db7ccbb8c8816c1b26"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Previews/review_motion.png",
+    "bytes": 1447456,
+    "sha256": "74a7cd39ea94532bdc92ca7fc39d2673b6fc7c146345ff684b537c4a6e3700c3"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Previews/review_overview.png",
+    "bytes": 1122835,
+    "sha256": "f426c0cff357662402ebaae571dd630ab04bf5e109310614c9e38d6c295a6e74"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Previews/shoes_run.png",
+    "bytes": 841583,
+    "sha256": "b299fd1618b939b05ed741ccb69b598972ccdb78347a1d315edb4cac161ad538"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Previews/shoes_walk.png",
+    "bytes": 814487,
+    "sha256": "8775f9ab925c2d01a5694565f83dcc2390a9ec615c463ea9da9ffe278af9a591"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Specifications/assembly_export_v004.json",
+    "bytes": 132422,
+    "sha256": "618c9cb27b54cb78a15de5e018444169ff4ac2497c49c847b1a48db5d6098cf4"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Specifications/collar_fit_note.json",
+    "bytes": 278,
+    "sha256": "986bcf09bcac3e097992652d473fbc40b43206849a4183a2d47891337506e0c3"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Specifications/glb_validation_v004.json",
+    "bytes": 4547,
+    "sha256": "fc1352b3a668812d5b3ef2728f94d99fe6af0fd93df2781721ab24ce7d4ae34a"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Specifications/protected_resources.json",
+    "bytes": 29879,
+    "sha256": "38eb4975661aedebef14ebdd2dd1b61088ae3916e81c14754cde4d9c196a6987"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Specifications/shoe_L.json",
+    "bytes": 2520,
+    "sha256": "6901cb112ad9f2b172becd20ba3200583358b354cfbd497e59dc9b87cf567cac"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Specifications/shoe_R.json",
+    "bytes": 2525,
+    "sha256": "2116dfeb49c84c109e69a4eb4b23fb674d98270b3d5fe40d57a2c74b4b2e4564"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Specifications/top.json",
+    "bytes": 2368,
+    "sha256": "5d21b6f5c0fa60b2370ba39861e63c18bb7b6db8a90d81d80f66f989a84a7b53"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Textures/hum_shoe_L_basecolor_v004.png",
+    "bytes": 1713737,
+    "sha256": "3849965ead2a7b0b7a76fca0bfdaac909d0f54c416dfc6df949c5d6ac83323eb"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Textures/hum_shoe_L_metallic_roughness_v004.png",
+    "bytes": 268378,
+    "sha256": "78165b55e12851b14b5eedbce9484ecda7e6e59068674d80ba3dcd975cd8b025"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Textures/hum_shoe_L_normal_v004.png",
+    "bytes": 1900988,
+    "sha256": "625a9ab3dcdcef6fdb55a472ba0ef03525d9b3d064701bf81cafed2cb0f6b899"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Textures/hum_shoe_R_basecolor_v004.png",
+    "bytes": 1787220,
+    "sha256": "4606046e1ff6b5358ab20586dea89ce3d275c3b59db263fc1ff412fff9189700"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Textures/hum_shoe_R_metallic_roughness_v004.png",
+    "bytes": 275818,
+    "sha256": "d1a90a97da90b5711353ca15c8769e94c84ed2c652c11134e5c062b08fbd9168"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Textures/hum_shoe_R_normal_v004.png",
+    "bytes": 1945543,
+    "sha256": "875bb6ac5cc891956f65cfa98b182fd1b28daa0aec07559dd4d59cd1da9fe447"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Textures/hum_top_basecolor_v004.png",
+    "bytes": 372156,
+    "sha256": "7ce6ba814badb4c69586081d7bd975a153772b7d45db61c1849097e523b2dd0b"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Textures/hum_top_metallic_roughness_v004.png",
+    "bytes": 279080,
+    "sha256": "3770fedda3c9e34d5c8a7f475b562893f4e96aa43af874a3f8a027675d4fa8a0"
+  },
+  {
+    "path": "Characters/Human/GameParts_v004/Textures/hum_top_normal_v004.png",
+    "bytes": 1028390,
+    "sha256": "106a4a16a8845a883f742926d2012999839bf7608705668782a865929b4327cd"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/COMPATIBILITY.md",
+    "bytes": 5184,
+    "sha256": "7558e9c2f2def4d09669ca80e4bbf2e3d6df708c4eff1cadc82a768f50b80798"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/PART_CATALOG.md",
+    "bytes": 2243,
+    "sha256": "0fbf89fde702f3ba86858238a4073968fa977348e1ad8e5bc3c43d070fed6a1a"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/README.md",
+    "bytes": 7441,
+    "sha256": "746ed6d8ba97d55fdba5f4f79fb1d23eb8467fe3146b2d94b4e695a1850fe471"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/validation_v003.json",
+    "bytes": 62378,
+    "sha256": "6289844c40dd0e9b999c778c2df79e32408bb226b5dd038be2206127d8ef56e1"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Examples/hum_adult_production_assembled_v003.blend",
+    "bytes": 358045,
+    "sha256": "5d0325d94afb2a963f3195a53bddbd7d46957e16b12f63fa86fcd83422a5932e"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Examples/hum_adult_production_body_fit_v003.blend",
+    "bytes": 356628,
+    "sha256": "812715628dca383ed457947630a2dd36426d2b65d8977abe15659d45d8c40844"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Parts/hum_adult_arm_L_production_v003.blend",
+    "bytes": 26920010,
+    "sha256": "b82a582854ff9c03fe560e734d61553d2cbec5d926b6f88de5edc843f94cab56"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Parts/hum_adult_arm_R_production_v003.blend",
+    "bytes": 27109281,
+    "sha256": "a12a3ae6cd4a08c42e079fa9aa6ff976dcdacc38a265a9eb150f231e1320b3b3"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Parts/hum_adult_bottom_production_v003.blend",
+    "bytes": 30374221,
+    "sha256": "87ee6de7f7a784559465c71d66bb4eca69dd7ef457abaae01876bd546d688e65"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Parts/hum_adult_foot_L_production_v003.blend",
+    "bytes": 27747667,
+    "sha256": "4ebc9c790d6b3d789d5589c94161606640f1f1c0bdf527cd172bda8c74db65f9"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Parts/hum_adult_foot_R_production_v003.blend",
+    "bytes": 27696896,
+    "sha256": "fef6699616f167d343748a5a3b18604c1f80aecfb158fe17fd319641b8fa8db9"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Parts/hum_adult_hair_production_v003.blend",
+    "bytes": 15788292,
+    "sha256": "5924f0f3cc819eed3a44f457e6471c621a5b43bbe9448e4434d7932bb95c4024"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Parts/hum_adult_hand_L_production_v003.blend",
+    "bytes": 13237959,
+    "sha256": "431be047a7e2b68580d215fbda3e0b29526b72a8348d58d57d56c17617ebc07b"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Parts/hum_adult_hand_R_production_v003.blend",
+    "bytes": 13314917,
+    "sha256": "fc7bada784b9a9ee7eedca835ceff62090f6c1b4cb639a6ba001304709a36031"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Parts/hum_adult_head_production_v003.blend",
+    "bytes": 24663943,
+    "sha256": "61b2514432ad2ff9fd0f489cd3ef8ccff61561c0f0ef483feadd29a8317c622b"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Parts/hum_adult_leg_L_production_v003.blend",
+    "bytes": 13322628,
+    "sha256": "3675e45cfe2299ae3d73241e5af0649982349cdbf6fb14231a9d6797af06dc91"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Parts/hum_adult_leg_R_production_v003.blend",
+    "bytes": 13364611,
+    "sha256": "21eab5b5095ddc61f3a77c93db3f48ad5d5f07316e1849cc81287666a1691499"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Parts/hum_adult_top_production_v003.blend",
+    "bytes": 30137251,
+    "sha256": "340fb260f3593334ef29e146100053c9feb330f830d09e29a03de7e2926d115d"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Parts/hum_adult_torso_production_v003.blend",
+    "bytes": 18767667,
+    "sha256": "79614a8576d6beca9b04c2a9aa5728e5a45ccda51e9fc113a67a574b44592b31"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Previews/assembled_back.png",
+    "bytes": 1134684,
+    "sha256": "0da4057df381f1d0bbb14ce84bd6f30c4efbb1f0e1dfbeaec8b070c8f32dd20d"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Previews/assembled_quarter.png",
+    "bytes": 1156755,
+    "sha256": "4dab44190068d8b14656f147077b82d5ec2dd7105c2d6c0d82624378515fc34f"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Previews/body_back.png",
+    "bytes": 1104194,
+    "sha256": "4d49c69b993e94cc315776f87c2ef074fd1415d1390347b04ddd0915c9520c7c"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Previews/body_front.png",
+    "bytes": 1086094,
+    "sha256": "834b3743bbda595144a996586d14c80a3568589735c1673154c712fa83cbbb30"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Previews/clothing_front.png",
+    "bytes": 1176251,
+    "sha256": "221bd46db78758f22e4302b3ec6c0229c7fdb987884c01dfee06ae2df9a8e7b4"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Previews/hair_top.png",
+    "bytes": 965724,
+    "sha256": "327012b044e2e8df6eb293c1ef0d546d6de490e71df2b212005f9f45fbd3f71d"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Previews/hand_detail.png",
+    "bytes": 923113,
+    "sha256": "554030db68bbeb9638a8167907ac45015d30de9a11bafa33e3ee846326c81e72"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Previews/head_quarter.png",
+    "bytes": 1083406,
+    "sha256": "612f5134b3e1ca4a6b6b67b383a6382b0a33e55f2f344f1959eba41acf06702f"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Previews/hum_run_fwd.png",
+    "bytes": 769924,
+    "sha256": "499ee40c7c8eeab8e40873c07a2438eb108b8fbb0bf05f15d68105d1477ea891"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Previews/hum_walk_fwd.png",
+    "bytes": 760650,
+    "sha256": "320c7b9bbb2b17428ff375b65eb4242beae5257b31b6358465b640bad56fe4a5"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Previews/review_comparison.png",
+    "bytes": 765336,
+    "sha256": "1e3874933ae3be4bed7d734c406920384607e1c69e8aaa74109fe588cba4fd1c"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Previews/review_fit_motion.png",
+    "bytes": 975152,
+    "sha256": "2c351c3f694c66bd416973d79b09e9e1030efe64c095802a94900de79aad033c"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Previews/review_overview.png",
+    "bytes": 1256555,
+    "sha256": "400bfbcb45db23b291c63a5fcf8b86fdcfa25497cf3e7b6e990ceded3c94a5e1"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Specifications/arm_L.json",
+    "bytes": 1709,
+    "sha256": "45140d5a4f813b811c1efd8b913af672b5ffe957dcf6e566ce8b13d99273de9c"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Specifications/arm_R.json",
+    "bytes": 1710,
+    "sha256": "a12a5ee6367c63f6106fd0eb0678f50ba02f6645993e2b637b43c89f913b9b67"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Specifications/bottom.json",
+    "bytes": 1099,
+    "sha256": "d4662c0fa40fe5f302c9fe8e84c94ba6d948593a60970646d9f04b15b2a35fab"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Specifications/coverage_ranges_v003.json",
+    "bytes": 345478,
+    "sha256": "a1c1020dcf59b8402839796febc7cbe8fe0328207bfa44380b2260c2487dc397"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Specifications/foot_L.json",
+    "bytes": 1381,
+    "sha256": "0879340feaecb68a4628396ea1a8515ef893ab4465cac7394ac5bfaa508dc93c"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Specifications/foot_R.json",
+    "bytes": 1384,
+    "sha256": "0b36db91e85b97fe1cfa997100e537defa0d9d53d9dea099cde1fc58d4ba62c5"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Specifications/hair.json",
+    "bytes": 1078,
+    "sha256": "74ad35c8540ac272b87372f4165f878863f75d37b9ee002503c5ec8088ac4c8e"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Specifications/hand_L.json",
+    "bytes": 1316,
+    "sha256": "69e7eca37a0f38a78918220ac1b2b6e50f3f739d8b5cba7d403b58ec45a4225b"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Specifications/hand_R.json",
+    "bytes": 1318,
+    "sha256": "641ff04d9954084835a706624f7825cd0b9e94974f49c482c4f2be1374c701ff"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Specifications/head.json",
+    "bytes": 1669,
+    "sha256": "55ed5c3db1639be819c5e7e6cc05f155c27931aee88dfb87fcac4aac76f50a20"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Specifications/leg_L.json",
+    "bytes": 2088,
+    "sha256": "140771bd0f3d401287ee15a0b8cb4307ae1105f9757cc7b5c039b728386adb76"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Specifications/leg_R.json",
+    "bytes": 2090,
+    "sha256": "4a5d635942500590a1d9951f27d44154917b022588d45b1f47aef2c242a1fd5d"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Specifications/protected_resources.json",
+    "bytes": 14542,
+    "sha256": "72f82e439f9838e0179900a3409cc656c465b321a068dc938f8ea5b81f2523e7"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Specifications/top.json",
+    "bytes": 1063,
+    "sha256": "a57d2022e44561fd8c037b987352caa63aae600941af28ba13af01023bb0cdb3"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/Specifications/torso.json",
+    "bytes": 3151,
+    "sha256": "9e4b50b8e973709d0ebaae882bbe5079bfe66909098fe0ee4403570bf542a691"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/TestExports/export_report_v003.json",
+    "bytes": 19265,
+    "sha256": "dc34afaebff4300d54f99688516586f0eb2e8e9c157a13de0252d5222b3e013a"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/TestExports/hum_adult_production_preview_test_v003.glb",
+    "bytes": 171582404,
+    "sha256": "119437c70f81b3ab7e748dd19bcfa58de64bef59f1152ca5010e557972dc9285"
+  },
+  {
+    "path": "Characters/Human/ProductionHigh_v003/TestExports/validation_test_export_v003.json",
+    "bytes": 24184,
+    "sha256": "70b95a0cdbdcafcd3dddc70cbec296cbd14f677d998f16053b533c96d7c727c2"
+  }
+]

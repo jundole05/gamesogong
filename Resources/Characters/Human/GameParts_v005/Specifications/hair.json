@@ -1,0 +1,69 @@
+{
+  "asset_id": "hum_adult_hair_game_v005",
+  "slot": "hair",
+  "source": "Characters\\Human\\ProductionHigh_v003\\Parts\\hum_adult_hair_production_v003.blend",
+  "source_counts": {
+    "vertices": 416858,
+    "triangles": 832672,
+    "polygons": 416192,
+    "boundary_edges": 0,
+    "nonmanifold_nonboundary_edges": 0,
+    "degenerate_faces": 0
+  },
+  "counts": {
+    "vertices": 42155,
+    "triangles": 83266,
+    "polygons": 83266
+  },
+  "source_materials": [
+    "HD_hair_chestnut_00",
+    "HD_hair_chestnut_01",
+    "HD_hair_chestnut_02",
+    "HD_hair_chestnut_03"
+  ],
+  "surface_error": {
+    "max_m": 0.00011637870920822024,
+    "p99_m": 6.579305234481579e-05,
+    "mean_m": 2.1812519433346996e-05
+  },
+  "seam": [],
+  "source_connected_components": 261,
+  "normal_bake": "Matched connected islands translated apart for high-to-low tangent normal projection, then restored. Back-facing rays rejected to neutral.",
+  "color_bake": "Original materials baked on reduced surface to avoid neighboring-layer color contamination.",
+  "bake_stats": {
+    "basecolor": {
+      "mean_rgb": [
+        0.0633867010474205,
+        0.0353255458176136,
+        0.017597027122974396
+      ],
+      "nonzero_fraction": 0.44892358779907227
+    },
+    "normal": {
+      "mean_rgb": [
+        0.5013062357902527,
+        0.49683165550231934,
+        0.9627649784088135
+      ],
+      "nonzero_fraction": 1.0,
+      "backfacing_projection_neutralized_fraction": 0.013494491577148438
+    },
+    "metallic_roughness": {
+      "mean_rgb": [
+        0.4172457754611969,
+        0.29028791189193726,
+        0.0
+      ],
+      "nonzero_fraction": 0.43823909759521484
+    }
+  },
+  "bake_resolution": [
+    2048,
+    2048
+  ],
+  "bake_cage_extrusion_m": 0.0001500000071246177,
+  "bake_max_ray_distance_m": 0.0007999999797903001,
+  "sha256": "ca9986654a4d6d5ae76378c1d2cece445f299e3805f32e5043a8b242bf4f24bd",
+  "source_shading_normals": "Nearest matching high-resolution island surface, barycentric interpolation of original corner shading normals; canonical neck seam overridden exactly.",
+  "shading_projection_max_distance_m": 0.00011629182699834928
+}
