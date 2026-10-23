@@ -268,6 +268,14 @@
           DestinationFiles="$(OutDir)Resources\Characters\Human\Animations\Locomotion_v001\hum_adult_walk_run_test_v001.glb"
           SkipUnchangedFiles="true" />
   </Target>
+  <Target Name="CopySkeletalComparisonAssets" AfterTargets="Build">
+    <Copy SourceFiles="$(ProjectDir)..\Resources\Characters\Human\Accessories\HighDetailHairShoes_v002\Exports\hum_adult_hd_accessories_test_v002.glb"
+          DestinationFiles="$(OutDir)Resources\Characters\Human\Accessories\HighDetailHairShoes_v002\Exports\hum_adult_hd_accessories_test_v002.glb"
+          SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(ProjectDir)..\Resources\Characters\Human\ProductionHigh_v003\TestExports\hum_adult_production_preview_test_v003.glb"
+          DestinationFiles="$(OutDir)Resources\Characters\Human\ProductionHigh_v003\TestExports\hum_adult_production_preview_test_v003.glb"
+          SkipUnchangedFiles="true" />
+  </Target>
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
 </Project>

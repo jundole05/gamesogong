@@ -22,6 +22,7 @@ namespace test3d
         std::vector<SkinVertex> vertices;
         std::vector<std::uint32_t> indices;
         int node = -1, skin = -1;
+        std::size_t referencedVertices = 0;
         std::array<float, 4> color{{.7f, .7f, .7f, 1}};
         float roughness = .8f, metallic = 0;
         bool doubleSided = false;
@@ -74,14 +75,14 @@ namespace test3d
     {
     public:
         bool Load(const std::wstring& path, std::wstring& error);
-        void Evaluate(float phase, int from, int to, float blend, Pose& pose) const;
+        void Evaluate(float sourcePhase, float targetPhase, int from, int to, float blend, Pose& pose) const;
         void BindPose(Pose& pose) const;
         std::vector<Primitive> primitives;
         std::vector<Node> nodes;
         std::vector<Skin> skins;
         std::vector<Clip> clips;
-        int walk = -1, run = -1;
-        std::size_t triangles = 0, meshCount = 0, sourceBytes = 0;
+        int idle = -1, walk = -1, run = -1;
+        std::size_t vertices = 0, triangles = 0, meshCount = 0, sourceBytes = 0;
 
     private:
         std::vector<int> order;

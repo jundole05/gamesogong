@@ -133,7 +133,10 @@ namespace tutorial
 #else
                << "release"
 #endif
-               << "\",\"cpu_scope_semantics\":\"inclusive\",\"gpu_timing\":\"async_timestamp_queries\","
+               << "\",\"cpu_scope_semantics\":\"inclusive\",\"gpu_timing\":\""
+               << (std::string(mode) == "skeletal_3d_test" ? "async_elapsed_scene_queries"
+                                                           : "async_timestamp_queries")
+               << "\","
                << "\"file_logging\":" << (output.is_open() ? "true" : "false") << "}";
         sessionMetadata = header.str();
         WriteLine(sessionMetadata);

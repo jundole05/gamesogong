@@ -78,7 +78,7 @@ namespace test3d
         }
         LARGE_INTEGER size{};
         bool validSize =
-            GetFileSizeEx(file, &size) && size.QuadPart > 20 && size.QuadPart <= 64 * 1024 * 1024;
+            GetFileSizeEx(file, &size) && size.QuadPart > 20 && size.QuadPart <= 512LL * 1024 * 1024;
         std::vector<unsigned char> bytes(validSize ? std::size_t(size.QuadPart) : 0);
         DWORD read = 0;
         bool readOk = validSize && ReadFile(file, bytes.data(), DWORD(bytes.size()), &read, nullptr) &&
@@ -86,7 +86,7 @@ namespace test3d
         CloseHandle(file);
         if (!readOk)
         {
-            error = L"GLB 읽기 실패 또는 시험용 파일 크기 제한(64MB) 초과입니다.";
+            error = L"GLB 읽기 실패 또는 시험용 파일 크기 제한(512MB) 초과입니다.";
             return false;
         }
         cgltf_options options{};
@@ -219,7 +219,7 @@ namespace test3d
                     auto* normal = Attribute(source, cgltf_attribute_type_normal);
                     auto* joints = Attribute(source, cgltf_attribute_type_joints);
                     auto* weights = Attribute(source, cgltf_attribute_type_weights);
-                    Require(position && normal && joints && weights && position->count <= 200000 &&
+                    Require(position && normal && joints && weights && position->count <= 4000000 &&
                                 position->count == normal->count && position->count == joints->count &&
                                 position->count == weights->count && position->type == cgltf_type_vec3 &&
                                 normal->type == cgltf_type_vec3 && joints->type == cgltf_type_vec4 &&
@@ -228,6 +228,8 @@ namespace test3d
                     Primitive primitive;
                     primitive.node = int(i);
                     primitive.skin = int(sourceNode.skin - raw->skins);
+                    vertices += position->count;
+                    Require(vertices <= 16000000, "시험 자산의 총 정점 한도를 넘었습니다.");
                     primitive.vertices.resize(position->count);
                     for (cgltf_size v = 0; v < position->count; ++v)
                     {
@@ -259,11 +261,19 @@ namespace test3d
                                 (!source.indices->is_sparse && source.indices->type == cgltf_type_scalar),
                             "sparse 또는 scalar가 아닌 인덱스는 지원하지 않습니다.");
                     cgltf_size count = source.indices ? source.indices->count : position->count;
-                    Require(count % 3 == 0 && count <= 600000, "삼각형 인덱스 수가 잘못됐습니다.");
+                    Require(count % 3 == 0 && count <= 24000000, "삼각형 인덱스 수가 잘못됐습니다.");
+                    Require(triangles + count / 3 <= 32000000, "시험 자산의 총 삼각형 한도를 넘었습니다.");
+                    primitive.indices.reserve(count);
+                    std::vector<bool> referenced(primitive.vertices.size(), false);
                     for (cgltf_size v = 0; v < count; ++v)
                     {
                         cgltf_size index = source.indices ? cgltf_accessor_read_index(source.indices, v) : v;
                         Require(index < primitive.vertices.size(), "메시 인덱스 범위를 벗어났습니다.");
+                        if (!referenced[index])
+                        {
+                            referenced[index] = true;
+                            ++primitive.referencedVertices;
+                        }
                         primitive.indices.push_back(static_cast<std::uint32_t>(index));
                     }
                     if (source.material)
@@ -336,6 +346,10 @@ namespace test3d
                 {
                     walk = int(clips.size());
                 }
+                if (clip.name == "hum_idle_relaxed")
+                {
+                    idle = int(clips.size());
+                }
                 if (clip.name == "hum_run_fwd")
                 {
                     run = int(clips.size());
@@ -347,6 +361,8 @@ namespace test3d
             Require(std::abs(clips[walk].duration - 1.f) < .001f &&
                         std::abs(clips[run].duration - 2.f / 3) < .001f,
                     "클립 길이가 인계 문서의 규격과 다릅니다.");
+            Require(idle < 0 || std::abs(clips[idle].duration - 3.f) < .001f,
+                    "대기 클립 길이가 인계 문서의 규격과 다릅니다.");
             return true;
         }
         catch (const std::exception& exception)
@@ -395,12 +411,13 @@ namespace test3d
         }
     }
 
-    void Asset::Evaluate(float phase, int from, int to, float blend, Pose& pose) const
+    void Asset::Evaluate(float sourcePhase, float targetPhase, int from, int to, float blend, Pose& pose)
+        const
     {
-        Sample(from, phase, pose.local);
+        Sample(from, sourcePhase, pose.local);
         if (to != from && blend > 0)
         {
-            Sample(to, phase, pose.target);
+            Sample(to, targetPhase, pose.target);
             for (std::size_t i = 0; i < nodes.size(); ++i)
             {
                 pose.local[i].translation =

@@ -31,6 +31,7 @@ namespace test3d
         {
             GLuint vao = 0, vbo = 0, ebo = 0;
             GLsizei count = 0;
+            std::uint64_t vertices = 0;
         };
 
         struct Query
@@ -46,22 +47,33 @@ namespace test3d
             GLint color = -1, roughness = -1, metallic = -1, eye = -1, floor = -1;
         } uniforms;
 
+        struct Playback
+        {
+            int from = 0, to = 0; // Semantic clip IDs: idle, walk, run; not GLB array indices.
+            float gaitPhase = 0, idlePhase = 0, blend = 1;
+        };
+
         Asset asset;
         std::vector<GpuPrimitive> geometry;
         GpuPrimitive ground;
         GLuint program = 0;
         std::uint64_t gpuBufferBytes = 0;
-        std::array<Pose, 40> poses;
-        std::array<tutorial::Actor, 40> characters;
+        std::array<Pose, 20> poses;
+        std::array<Playback, 20> playback;
+        std::array<tutorial::Actor, 20> characters;
         tutorial::Actor floorActor{tutorial::ActorKind::Terrain, {}, L"3D 시험 바닥"};
         std::array<Query, 8> queries{};
         int viewX = 0, viewY = 0, viewW = 1280, viewH = 720;
-        int count = 1, visibleCount = 0, from = -1, to = -1, qcPart = 0, qcActor = 0;
+        int count = 1, visibleCount = 0, selectedClip = 0, modelVersion = 3, qcPart = 0, qcActor = 0;
+        int cameraPreset = 0;
+        bool loaded = false, skipNextUpdate = false;
         bool keys[256] = {}, paused = false, inPlace = true, bind = false, focused = true;
-        float phase = 0, blend = 1, multiplier = 1, yaw = Pi, cameraAngle = Pi / 4, zoom = 4.5f;
+        float multiplier = 1, strideMultiplier = 1, yaw = Pi, cameraAngle = Pi / 4, zoom = 2.4f;
         float noticeTime = 0;
         Vec3 position;
         float movementSpeed = 0;
+        Vec3 cameraLocalTarget{0, .85f, 0};
+        std::uint64_t submittedVertices = 0, submittedTriangles = 0, sceneDrawCalls = 0;
         std::wstring modelPath, gpuName, stats = L"지표 측정 대기", notice;
         std::string gpuRaw;
         double lastGpuMs = -1, animationMs = 0, submissionMs = 0;
@@ -71,13 +83,19 @@ namespace test3d
         double animationSum = 0, submissionSum = 0, gpuSum = 0;
         unsigned gpuSamples = 0;
         void SelectClip(int clip);
+        int ClipIndex(int kind) const;
+        float ClipPhase(const Playback& state, int kind) const;
+        bool LoadModel(int version, std::wstring& error);
+        void CameraPreset(int preset);
+        void ResetPlayback();
         void SetCount(int number);
         void ResetMeasurement();
         void RecordFrame(Clock::time_point now);
         void RecordQC();
         void RecordSettings(const char* event);
         GpuPrimitive Upload(const std::vector<SkinVertex>& vertices,
-                            const std::vector<std::uint32_t>& indices);
+                            const std::vector<std::uint32_t>& indices,
+                            std::size_t referencedVertices);
         void Delete(GpuPrimitive& primitive);
     };
 } // namespace test3d

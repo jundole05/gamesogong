@@ -10,32 +10,92 @@
       {
         "node": "export_hum_bottom_brown_twill_v001",
         "vertices": 2793,
-        "triangles": 3596
+        "triangles": 3596,
+        "bind_low": [
+          -0.19653785850999644,
+          0.11930413097141497,
+          -0.11989968270063443
+        ],
+        "bind_high": [
+          0.1965340331926373,
+          1.050672324021825,
+          0.11841605603694957
+        ]
       },
       {
         "node": "export_hum_hair_short_brown_hd_v002",
         "vertices": 100442,
-        "triangles": 199680
+        "triangles": 199680,
+        "bind_low": [
+          -0.088620908558369,
+          1.590840220451355,
+          -0.08587878942489655
+        ],
+        "bind_high": [
+          0.08984843641519578,
+          1.7658510208129883,
+          0.10866671055555382
+        ]
       },
       {
         "node": "export_hum_shoe_leather_hd.L_v002",
         "vertices": 100873,
-        "triangles": 198426
+        "triangles": 198426,
+        "bind_low": [
+          0.04831455900418814,
+          3.909560443685434e-08,
+          -0.20572416852512992
+        ],
+        "bind_high": [
+          0.15161735950719338,
+          0.1429999935687671,
+          0.06640948230933484
+        ]
       },
       {
         "node": "export_hum_shoe_leather_hd.R_v002",
         "vertices": 100873,
-        "triangles": 198426
+        "triangles": 198426,
+        "bind_low": [
+          -0.15161065419619416,
+          1.3786740400401696e-07,
+          -0.2056880851770847
+        ],
+        "bind_high": [
+          -0.04830877108481104,
+          0.1430001514233207,
+          0.06530015164058188
+        ]
       },
       {
         "node": "export_hum_top_linen_teal_v001",
         "vertices": 4017,
-        "triangles": 4476
+        "triangles": 4476,
+        "bind_low": [
+          -0.4679337217410648,
+          0.9424694776535034,
+          -0.1375328194359789
+        ],
+        "bind_high": [
+          0.4686463251602963,
+          1.507212206936245,
+          0.12896477070345827
+        ]
       },
       {
         "node": "test_body_visible",
         "vertices": 2537,
-        "triangles": 3284
+        "triangles": 3284,
+        "bind_low": [
+          -0.5857166422394531,
+          0.847150814978814,
+          -0.11100302636623421
+        ],
+        "bind_high": [
+          0.5857166422394546,
+          1.75,
+          0.08877475559711488
+        ]
       }
     ],
     "skins": 1,
@@ -264,67 +324,197 @@
       {
         "node": "hum_adult_arm_L_production_v003",
         "vertices": 93375,
-        "triangles": 185710
+        "triangles": 185710,
+        "bind_low": [
+          0.38026913791504385,
+          0.9827494772659591,
+          -0.03694421797990065
+        ],
+        "bind_high": [
+          0.4962857289910163,
+          1.1129862638937538,
+          0.03649501129985602
+        ]
       },
       {
         "node": "hum_adult_arm_R_production_v003",
         "vertices": 93335,
-        "triangles": 185630
+        "triangles": 185630,
+        "bind_low": [
+          -0.4962334855138749,
+          0.9827873858144967,
+          -0.03649396076798672
+        ],
+        "bind_high": [
+          -0.38026958494996,
+          1.1129859062659413,
+          0.036943461745975195
+        ]
       },
       {
         "node": "hum_adult_bottom_production_v003",
         "vertices": 350000,
-        "triangles": 699996
+        "triangles": 699996,
+        "bind_low": [
+          -0.1950469541144426,
+          0.12029065479286408,
+          -0.11935894191265149
+        ],
+        "bind_high": [
+          0.1945148679761985,
+          1.0492151975631714,
+          0.11794156581163448
+        ]
       },
       {
         "node": "hum_adult_hair_production_v003",
         "vertices": 417114,
-        "triangles": 832672
+        "triangles": 832672,
+        "bind_low": [
+          -0.0885467901825908,
+          1.5908595323562622,
+          -0.08589821308851273
+        ],
+        "bind_high": [
+          0.08979856967926057,
+          1.7663344144821167,
+          0.1085240989923481
+        ]
       },
       {
         "node": "hum_adult_hand_L_production_v003",
         "vertices": 314801,
-        "triangles": 629034
+        "triangles": 629034,
+        "bind_low": [
+          0.44306883528985563,
+          0.84804321530537,
+          -0.019594790413971493
+        ],
+        "bind_high": [
+          0.5841403376827056,
+          1.0105193352476474,
+          0.01959479041398003
+        ]
       },
       {
         "node": "hum_adult_hand_R_production_v003",
         "vertices": 314801,
-        "triangles": 629034
+        "triangles": 629034,
+        "bind_low": [
+          -0.5846289169975541,
+          0.8480779648094237,
+          -0.019552279263736577
+        ],
+        "bind_high": [
+          -0.44321831999711175,
+          1.010494182094927,
+          0.019552279263733197
+        ]
       },
       {
         "node": "hum_adult_head_production_v003",
         "vertices": 377848,
-        "triangles": 754954
+        "triangles": 754954,
+        "bind_low": [
+          -0.09824845939874684,
+          1.4853532535635416,
+          -0.11304052919149439
+        ],
+        "bind_high": [
+          0.09824845939874684,
+          1.7497646808624268,
+          0.0880151540040973
+        ]
       },
       {
         "node": "hum_adult_leg_L_production_v003",
         "vertices": 23808,
-        "triangles": 46080
+        "triangles": 46080,
+        "bind_low": [
+          0.06718635546717314,
+          0.1121567404579567,
+          -0.03528908377240264
+        ],
+        "bind_high": [
+          0.13260786417207374,
+          0.1509612683702587,
+          0.03879815961469559
+        ]
       },
       {
         "node": "hum_adult_leg_R_production_v003",
         "vertices": 23808,
-        "triangles": 46080
+        "triangles": 46080,
+        "bind_low": [
+          -0.1326078759256792,
+          0.11215685961499428,
+          -0.03528907324662768
+        ],
+        "bind_high": [
+          -0.06718637112026021,
+          0.15096140516282597,
+          0.03879815762295846
+        ]
       },
       {
         "node": "hum_adult_top_production_v003",
         "vertices": 350000,
-        "triangles": 699992
+        "triangles": 699992,
+        "bind_low": [
+          -0.46612323055521154,
+          0.9430627822875977,
+          -0.1372708719155456
+        ],
+        "bind_high": [
+          0.4670339598404251,
+          1.504882574081421,
+          0.12807107353422298
+        ]
       },
       {
         "node": "hum_adult_torso_production_v003",
         "vertices": 45088,
-        "triangles": 89120
+        "triangles": 89120,
+        "bind_low": [
+          -0.0983046531424623,
+          1.4564546563693082,
+          -0.05673694695140361
+        ],
+        "bind_high": [
+          0.09830749181371203,
+          1.4853676778877922,
+          0.05630824053746839
+        ]
       },
       {
         "node": "hum_shoe_leather_hd.L_v002",
         "vertices": 100873,
-        "triangles": 198426
+        "triangles": 198426,
+        "bind_low": [
+          0.04831456645476607,
+          3.5370308540442156e-08,
+          -0.2057241536239769
+        ],
+        "bind_high": [
+          0.15161735950719074,
+          0.1430000233710893,
+          0.06640948230933118
+        ]
       },
       {
         "node": "hum_shoe_leather_hd.R_v002",
         "vertices": 100873,
-        "triangles": 198426
+        "triangles": 198426,
+        "bind_low": [
+          -0.15161066909735654,
+          1.4624930292376385e-07,
+          -0.20568808517708492
+        ],
+        "bind_high": [
+          -0.048308778535393275,
+          0.14300015142332057,
+          0.06530015164057837
+        ]
       }
     ],
     "skins": 1,
@@ -726,5 +916,21 @@
     "hum_run_fwd": 1.620055186224434e-06
   },
   "masked_blender_vertices": 2603932,
+  "rest_geometry_bounds_delta_vs_blend": {
+    "hum_adult_arm_L_production_v003": 6.232389759830426e-08,
+    "hum_adult_arm_R_production_v003": 6.232384142101921e-08,
+    "hum_adult_bottom_production_v003": 1.444364378377916e-07,
+    "hum_adult_hair_production_v003": 3.885780586188048e-16,
+    "hum_adult_hand_L_production_v003": 1.4188196117981278e-07,
+    "hum_adult_hand_R_production_v003": 1.4184033647612893e-07,
+    "hum_adult_head_production_v003": 2.2133487931341733e-08,
+    "hum_adult_leg_L_production_v003": 4.4827130757374434e-08,
+    "hum_adult_leg_R_production_v003": 1.4064564918259137e-07,
+    "hum_adult_top_production_v003": 7.365831000694101e-09,
+    "hum_adult_torso_production_v003": 2.21337028705193e-08,
+    "hum_shoe_leather_hd.L_v002": 4.962933274760273e-08,
+    "hum_shoe_leather_hd.R_v002": 1.4624930292376385e-07
+  },
+  "protected_sources_unchanged": true,
   "note": "No C++/GLSL build, game execution, visual inspection or FPS benchmark performed."
 }

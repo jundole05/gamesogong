@@ -65,10 +65,12 @@ namespace test3d
             return result;
         }
 
-        std::wstring FindModel()
+        std::wstring FindModel(int version)
         {
             const wchar_t* relative =
-                L"Resources\\Characters\\Human\\Animations\\Locomotion_v001\\hum_adult_walk_run_test_v001.glb";
+                version == 3
+                    ? L"Resources\\Characters\\Human\\ProductionHigh_v003\\TestExports\\hum_adult_production_preview_test_v003.glb"
+                    : L"Resources\\Characters\\Human\\Accessories\\HighDetailHairShoes_v002\\Exports\\hum_adult_hd_accessories_test_v002.glb";
             wchar_t executable[32768]{}, current[32768]{};
             DWORD length = GetModuleFileNameW(nullptr, executable, 32768);
             if (length == 0 || length >= 32768)
@@ -115,8 +117,16 @@ namespace test3d
             return shader;
         }
 
-        const char* PartIds[] = {"whole_body", "shoulder", "arm", "pelvis", "knee", "sole", "clothing"};
-        const wchar_t* PartNames[] = {L"전체", L"어깨", L"팔", L"골반", L"무릎", L"발바닥", L"의복"};
+        const char* PartIds[] =
+            {"whole_body", "head", "hand", "shoulder", "arm", "pelvis", "knee", "sole", "clothing"};
+        const wchar_t* PartNames[] =
+            {L"전체", L"머리", L"손", L"어깨", L"팔", L"골반", L"무릎", L"발바닥", L"의복"};
+        const wchar_t* ClipNames[] = {L"대기", L"걷기", L"달리기"};
+
+        int Columns(int number)
+        {
+            return number == 1 ? 1 : number == 5 ? 3 : 5;
+        }
 #ifdef _DEBUG
         const char* BuildConfiguration = "Debug";
 #else
@@ -130,9 +140,11 @@ namespace test3d
     } // namespace
 
     Scene::GpuPrimitive Scene::Upload(const std::vector<SkinVertex>& vertices,
-                                      const std::vector<std::uint32_t>& indices)
+                                      const std::vector<std::uint32_t>& indices,
+                                      std::size_t referencedVertices)
     {
         GpuPrimitive gpu;
+        gpu.vertices = referencedVertices;
         gpuBufferBytes += vertices.size() * sizeof(SkinVertex) + indices.size() * sizeof(std::uint32_t);
         gpu.count = GLsizei(indices.size());
         glGenVertexArrays(1, &gpu.vao);
@@ -178,9 +190,14 @@ namespace test3d
 
     bool Scene::Initialize(std::wstring& error)
     {
-        modelPath = FindModel();
+        modelPath = FindModel(modelVersion);
         if (!asset.Load(modelPath, error))
         {
+            return false;
+        }
+        if (asset.idle < 0)
+        {
+            error = L"비교용 GLB에 대기 애니메이션이 없습니다.";
             return false;
         }
         GLint uniformBudget = 0, depthBits = 0;
@@ -240,7 +257,7 @@ namespace test3d
         uniforms.floor = glGetUniformLocation(program, "ground");
         for (const auto& primitive : asset.primitives)
         {
-            geometry.push_back(Upload(primitive.vertices, primitive.indices));
+            geometry.push_back(Upload(primitive.vertices, primitive.indices, primitive.referencedVertices));
         }
         std::vector<SkinVertex> floorVertices(4);
         floorVertices[0].position = {-100, 0, -100};
@@ -251,7 +268,7 @@ namespace test3d
         {
             vertexData.normal = {0, 1, 0};
         }
-        ground = Upload(floorVertices, {0, 1, 2, 0, 2, 3});
+        ground = Upload(floorVertices, {0, 1, 2, 0, 2, 3}, 4);
         if (glGetError() != GL_NO_ERROR)
         {
             error = L"3D 시험 지오메트리의 GPU 업로드에 실패했습니다.";
@@ -266,7 +283,8 @@ namespace test3d
                 glGenQueries(1, &query.id);
             }
         }
-        from = to = asset.walk;
+        loaded = true;
+        ResetPlayback();
         for (auto& actor : characters)
         {
             actor.SetName(L"3D 시험 캐릭터");
@@ -274,6 +292,115 @@ namespace test3d
         SetCount(1);
         RecordSettings("test3d_initialized");
         return true;
+    }
+
+    int Scene::ClipIndex(int kind) const
+    {
+        return kind == 0 ? asset.idle : kind == 1 ? asset.walk : asset.run;
+    }
+
+    float Scene::ClipPhase(const Playback& state, int kind) const
+    {
+        return kind == 0 ? state.idlePhase : state.gaitPhase;
+    }
+
+    void Scene::ResetPlayback()
+    {
+        for (std::size_t i = 0; i < playback.size(); ++i)
+        {
+            playback[i] = {selectedClip,
+                           selectedClip,
+                           std::fmod(float(i) * .618033989f, 1.f),
+                           std::fmod(float(i) * .381966011f, 1.f),
+                           1};
+        }
+    }
+
+    bool Scene::LoadModel(int version, std::wstring& error)
+    {
+        // Load once per switch, never once per character. Keep the current model on failure.
+        Asset replacement;
+        std::wstring path = FindModel(version);
+        if (!replacement.Load(path, error) || replacement.idle < 0)
+        {
+            if (error.empty())
+            {
+                error = L"대기 클립이 없는 비교 자산입니다.";
+            }
+            return false;
+        }
+        auto previousBytes = gpuBufferBytes;
+        std::vector<GpuPrimitive> uploaded;
+        while (glGetError() != GL_NO_ERROR)
+        {
+        }
+        for (const auto& primitive : replacement.primitives)
+        {
+            uploaded.push_back(Upload(primitive.vertices, primitive.indices, primitive.referencedVertices));
+            if (glGetError() != GL_NO_ERROR)
+            {
+                for (auto& gpu : uploaded)
+                {
+                    Delete(gpu);
+                }
+                gpuBufferBytes = previousBytes;
+                error = L"고밀도 모델 GPU 업로드에 실패했습니다. 현재 모델을 유지합니다.";
+                return false;
+            }
+        }
+        std::uint64_t oldBytes = 0;
+        for (const auto& primitive : asset.primitives)
+        {
+            oldBytes += primitive.vertices.size() * sizeof(SkinVertex) +
+                        primitive.indices.size() * sizeof(std::uint32_t);
+        }
+        for (auto& gpu : geometry)
+        {
+            Delete(gpu);
+        }
+        geometry = std::move(uploaded);
+        asset = std::move(replacement);
+        gpuBufferBytes -= oldBytes;
+        modelVersion = version;
+        modelPath = std::move(path);
+        skipNextUpdate = true;
+        // Preserve exact camera, resolution, independent clocks, count, blend and movement state.
+        ResetMeasurement();
+        RecordSettings("test3d_model_changed");
+        return true;
+    }
+
+    void Scene::CameraPreset(int preset)
+    {
+        cameraPreset = preset;
+        cameraLocalTarget = {0, .85f, 0};
+        zoom = count == 1 ? 2.4f : count == 5 ? 3.8f : count == 10 ? 5.f : 6.5f;
+        cameraAngle = yaw + Pi; // Front relative to the character's -Z facing.
+        if (preset == 1)
+        {
+            cameraAngle += Pi / 2;
+        }
+        if (preset == 2)
+        {
+            cameraAngle += Pi;
+        }
+        if (preset == 3)
+        {
+            cameraLocalTarget = {0, 1.62f, 0};
+            zoom = .38f;
+        }
+        if (preset == 4)
+        {
+            cameraLocalTarget = {.4f, .99f, 0};
+            zoom = .32f;
+        }
+        if (preset == 5)
+        {
+            cameraLocalTarget = {.10f, .10f, -.08f};
+            zoom = .30f;
+            cameraAngle += Pi / 2;
+        }
+        ResetMeasurement();
     }
 
     void Scene::Delete(GpuPrimitive& gpu)
@@ -315,7 +442,7 @@ namespace test3d
         viewH = (std::max)(1, int(720 * scale));
         viewX = (width - viewW) / 2;
         viewY = (height - viewH) / 2;
-        if (from >= 0)
+        if (loaded)
         {
             ResetMeasurement();
         }
@@ -339,8 +466,10 @@ namespace test3d
     {
         count = number;
         qcActor = (std::min)(qcActor, count - 1);
-        zoom = count == 1 ? 4.5f : count == 20 ? 5.5f : 7.f;
-        for (int i = 0; i < 40; ++i)
+        zoom = count == 1 ? 2.4f : count == 5 ? 3.8f : count == 10 ? 5.f : 6.5f;
+        cameraLocalTarget = {0, .85f, 0};
+        cameraPreset = 0;
+        for (int i = 0; i < int(characters.size()); ++i)
         {
             characters[i].SetVisible(i < count);
             characters[i].SetActive(i < count);
@@ -350,19 +479,21 @@ namespace test3d
 
     void Scene::SelectClip(int clip)
     {
-        if (clip == to)
+        if (clip == selectedClip)
         {
             return;
         }
-        // Ignore a repeated transition until its 0.2s blend finishes; never reset cycle phase.
-        bool frozen = paused || bind || (!inPlace && !keys['w'] && !keys['a'] && !keys['s'] && !keys['d']);
-        if (blend < 1 && !frozen)
+        if (playback[0].blend < 1 && !paused && !bind)
         {
             return;
         }
-        from = frozen ? clip : to;
-        to = clip;
-        blend = frozen ? 1.f : 0.f;
+        for (auto& state : playback)
+        {
+            state.from = paused || bind ? clip : state.to;
+            state.to = clip;
+            state.blend = paused || bind ? 1.f : 0.f;
+        }
+        selectedClip = clip;
         ResetMeasurement();
     }
 
@@ -373,19 +504,55 @@ namespace test3d
         switch (key)
         {
         case '1':
-            SelectClip(asset.walk);
+            SelectClip(1);
             return;
         case '2':
-            SelectClip(asset.run);
+            SelectClip(2);
+            return;
+        case 'i':
+            SelectClip(0);
             return;
         case '3':
             SetCount(1);
             return;
         case '4':
-            SetCount(20);
+            SetCount(5);
             return;
         case '5':
-            SetCount(40);
+            SetCount(10);
+            return;
+        case '6':
+            SetCount(20);
+            return;
+        case 'v':
+        {
+            std::wstring error;
+            skipNextUpdate = true;
+            if (!LoadModel(modelVersion == 3 ? 2 : 3, error))
+            {
+                ResetMeasurement();
+                notice = error;
+                noticeTime = 8;
+            }
+            return;
+        }
+        case '7':
+            CameraPreset(0);
+            return;
+        case '8':
+            CameraPreset(1);
+            return;
+        case '9':
+            CameraPreset(2);
+            return;
+        case 'h':
+            CameraPreset(3);
+            return;
+        case 'j':
+            CameraPreset(4);
+            return;
+        case 'u':
+            CameraPreset(5);
             return;
         case 't':
             inPlace = !inPlace;
@@ -405,12 +572,19 @@ namespace test3d
             break;
         case '0':
             multiplier = 1;
+            strideMultiplier = 1;
+            break;
+        case '[':
+            strideMultiplier = (std::max)(.5f, strideMultiplier - .05f);
+            break;
+        case ']':
+            strideMultiplier = (std::min)(1.5f, strideMultiplier + .05f);
             break;
         case 'z':
-            zoom = (std::max)(1.5f, zoom - .5f);
+            zoom = (std::max)(.15f, zoom * .85f);
             break;
         case 'x':
-            zoom = (std::min)(18.f, zoom + .5f);
+            zoom = (std::min)(18.f, zoom / .85f);
             break;
         case 'q':
             cameraAngle -= Pi / 12;
@@ -419,10 +593,13 @@ namespace test3d
             cameraAngle += Pi / 12;
             break;
         case 'r':
-            phase = 0;
+            ResetPlayback();
             position = {};
             yaw = Pi;
             cameraAngle = Pi / 4;
+            cameraLocalTarget = {0, .85f, 0};
+            cameraPreset = 0;
+            zoom = count == 1 ? 2.4f : count == 5 ? 3.8f : count == 10 ? 5.f : 6.5f;
             break;
         case ',':
         case '.':
@@ -431,13 +608,19 @@ namespace test3d
             if (paused)
             {
                 float fps = key == '<' || key == '>' ? 60.f : 30.f;
-                phase = std::fmod(
-                    phase + (key == '.' || key == '>' ? 1.f : -1.f) / (fps * asset.clips[to].duration) + 1,
-                    1.f);
+                float seconds = (key == '.' || key == '>' ? 1.f : -1.f) / fps;
+                for (auto& state : playback)
+                {
+                    state.idlePhase =
+                        std::fmod(state.idlePhase + seconds / asset.clips[asset.idle].duration + 1, 1.f);
+                    int gait = state.to == 0 ? (state.from == 0 ? 1 : state.from) : state.to;
+                    state.gaitPhase =
+                        std::fmod(state.gaitPhase + seconds / asset.clips[ClipIndex(gait)].duration + 1, 1.f);
+                }
             }
             return;
         case 'k':
-            qcPart = (qcPart + 1) % 7;
+            qcPart = (qcPart + 1) % 9;
             return;
         case 'c':
             qcActor = (qcActor + 1) % count;
@@ -458,6 +641,11 @@ namespace test3d
 
     void Scene::Update(float dt)
     {
+        if (skipNextUpdate)
+        {
+            dt = 0;
+            skipNextUpdate = false;
+        }
         if (!focused)
         {
             focused = true;
@@ -476,20 +664,47 @@ namespace test3d
             yaw += difference * (1 - std::exp(-12 * dt));
         }
         movementSpeed = 0;
-        if (paused || bind || (!inPlace && !input))
+        if (paused || bind || (!inPlace && !input && selectedClip != 0 && playback[0].blend >= 1))
         {
             return;
         }
-        if (blend < 1)
+        float speed = 0;
+        for (int i = 0; i < count; ++i)
         {
-            blend = (std::min)(1.f, blend + dt / .2f);
+            auto& state = playback[i];
+            state.blend = (std::min)(1.f, state.blend + dt / .2f);
+            auto baseSpeed = [](int clip)
+            {
+                return clip == 0 ? 0.f : clip == 1 ? 1.15f : 3.f;
+            };
+            float a = baseSpeed(state.from), b = baseSpeed(state.to);
+            float animatedSpeed = (a * (1 - state.blend) + b * state.blend) * multiplier;
+            if (state.from != 0 && state.to != 0)
+            {
+                // Locomotion clips share the foot-contact phase, including during the blend.
+                float stride = (1 - state.blend) * a * asset.clips[ClipIndex(state.from)].duration +
+                               state.blend * b * asset.clips[ClipIndex(state.to)].duration;
+                state.gaitPhase = std::fmod(state.gaitPhase + dt * animatedSpeed / stride, 1.f);
+            }
+            else if (state.from != 0 || state.to != 0)
+            {
+                int gait = state.to != 0 ? state.to : state.from;
+                // Idle breathing has its own clock; never force its 3s cycle onto a foot phase.
+                state.gaitPhase =
+                    std::fmod(state.gaitPhase + dt * multiplier / asset.clips[ClipIndex(gait)].duration, 1.f);
+            }
+            state.idlePhase =
+                std::fmod(state.idlePhase + dt * multiplier / asset.clips[asset.idle].duration, 1.f);
+            if (state.blend == 1)
+            {
+                state.from = state.to;
+            }
+            if (i == 0)
+            {
+                speed = animatedSpeed * strideMultiplier;
+            }
         }
-        float a = from == asset.walk ? 1.15f : 3.f, b = to == asset.walk ? 1.15f : 3.f;
-        float speed = (a * (1 - blend) + b * blend) * multiplier;
-        float stride = (1 - blend) * a * asset.clips[from].duration + blend * b * asset.clips[to].duration;
-        float cycleRate = speed / stride;
-        phase = std::fmod(phase + dt * cycleRate, 1.f);
-        if (!inPlace)
+        if (!inPlace && input)
         {
             position = position + direction * (speed * dt);
             movementSpeed = speed;
@@ -507,7 +722,7 @@ namespace test3d
         gpuSamples = 0;
         lastGpuMs = -1;
         stats = L"설정 변경 · 30프레임 준비 후 측정";
-        if (from >= 0)
+        if (loaded)
         {
             RecordSettings("test3d_case_changed");
         }
@@ -515,24 +730,33 @@ namespace test3d
 
     void Scene::RecordSettings(const char* event)
     {
+        const auto& currentClip = asset.clips[ClipIndex(selectedClip)];
         std::ostringstream record;
         record.imbue(std::locale::classic());
-        record << "{\"event\":" << Quote(event) << ",\"case_id\":" << generation
-               << ",\"gpu_renderer\":" << Quote(gpuRaw) << ",\"asset_path\":" << Quote(Utf8(modelPath))
-               << ",\"asset_bytes\":" << asset.sourceBytes
-               << ",\"clip_start_seconds\":" << asset.clips[to].startTime
-               << ",\"build_configuration\":" << Quote(BuildConfiguration)
-               << ",\"architecture\":" << Quote(Architecture)
-               << ",\"gpu_timer_available\":" << (queries[0].id ? "true" : "false")
-               << ",\"character_count\":" << count << ",\"triangles_per_character\":" << asset.triangles
-               << ",\"primitive_count\":" << asset.primitives.size() << ",\"render_width\":" << viewW
-               << ",\"render_height\":" << viewH << ",\"clip\":" << Quote(asset.clips[to].name)
-               << ",\"in_place\":" << (inPlace ? "true" : "false")
-               << ",\"focused\":" << (focused ? "true" : "false")
-               << ",\"paused\":" << (paused ? "true" : "false")
-               << ",\"bind_pose\":" << (bind ? "true" : "false") << ",\"speed_multiplier\":" << multiplier
-               << ",\"meters_per_world_unit\":1,\"blend_seconds\":0.2,\"camera_half_height\":" << zoom
-               << ",\"camera_yaw_radians\":" << cameraAngle << ",\"phase_offsets\":true,\"frame_cap\":null}";
+        record
+            << "{\"event\":" << Quote(event) << ",\"case_id\":" << generation
+            << ",\"gpu_renderer\":" << Quote(gpuRaw) << ",\"asset_path\":" << Quote(Utf8(modelPath))
+            << ",\"asset_bytes\":" << asset.sourceBytes << ",\"model_version\":" << modelVersion
+            << ",\"vertices_per_character\":" << asset.vertices
+            << ",\"stored_source_vertices_including_shoes\":" << (modelVersion == 3 ? "4790963" : "null")
+            << ",\"stored_source_triangles_including_shoes\":" << (modelVersion == 3 ? "9575106" : "null")
+            << ",\"clip_start_seconds\":" << currentClip.startTime
+            << ",\"build_configuration\":" << Quote(BuildConfiguration)
+            << ",\"architecture\":" << Quote(Architecture)
+            << ",\"gpu_timer_available\":" << (queries[0].id ? "true" : "false")
+            << ",\"character_count\":" << count << ",\"triangles_per_character\":" << asset.triangles
+            << ",\"primitive_count\":" << asset.primitives.size() << ",\"render_width\":" << viewW
+            << ",\"render_height\":" << viewH << ",\"clip\":" << Quote(currentClip.name)
+            << ",\"in_place\":" << (inPlace ? "true" : "false")
+            << ",\"focused\":" << (focused ? "true" : "false")
+            << ",\"paused\":" << (paused ? "true" : "false") << ",\"bind_pose\":" << (bind ? "true" : "false")
+            << ",\"speed_multiplier\":" << multiplier
+            << ",\"translation_stride_multiplier\":" << strideMultiplier << ",\"camera_target_local\":["
+            << cameraLocalTarget.x << ',' << cameraLocalTarget.y << ',' << cameraLocalTarget.z << ']'
+            << ",\"camera_preset\":" << cameraPreset
+            << ",\"vertex_count_semantics\":\"submitted_primitive_vertices_after_coverage_not_shader_invocations\""
+            << ",\"meters_per_world_unit\":1,\"blend_seconds\":0.2,\"camera_half_height\":" << zoom
+            << ",\"camera_yaw_radians\":" << cameraAngle << ",\"phase_offsets\":true,\"frame_cap\":null}";
         tutorial::PerformanceProfiler::Get().WorldEvent(record.str());
     }
 
@@ -545,23 +769,25 @@ namespace test3d
             noticeTime = 5;
             return;
         }
-        float actorPhase = std::fmod(phase + qcActor * .618033989f, 1.f);
+        const auto& state = playback[qcActor];
+        const auto& source = asset.clips[ClipIndex(state.from)];
+        const auto& target = asset.clips[ClipIndex(state.to)];
+        float sourcePhase = ClipPhase(state, state.from), targetPhase = ClipPhase(state, state.to);
         std::ostringstream record;
         record.imbue(std::locale::classic());
         record << "{\"event\":\"test3d_qc_marker\",\"case_id\":" << generation
-               << ",\"part\":" << Quote(PartIds[qcPart])
-               << ",\"source_clip\":" << Quote(asset.clips[from].name)
-               << ",\"target_clip\":" << Quote(asset.clips[to].name) << ",\"character_index\":" << qcActor
-               << ",\"phase\":" << actorPhase
-               << ",\"source_time_seconds\":" << actorPhase * asset.clips[from].duration
-               << ",\"target_time_seconds\":" << actorPhase * asset.clips[to].duration
-               << ",\"blend\":" << blend << ",\"source_glb_time_seconds\":"
-               << asset.clips[from].startTime + actorPhase * asset.clips[from].duration
-               << ",\"target_glb_time_seconds\":"
-               << asset.clips[to].startTime + actorPhase * asset.clips[to].duration
-               << ",\"source_blender_frame_30fps\":" << 1 + actorPhase * asset.clips[from].duration * 30
-               << ",\"target_blender_frame_30fps\":" << 1 + actorPhase * asset.clips[to].duration * 30
-               << ",\"bind_pose\":" << (bind ? "true" : "false") << '}';
+               << ",\"part\":" << Quote(PartIds[qcPart]) << ",\"model_version\":" << modelVersion
+               << ",\"source_clip\":" << Quote(source.name) << ",\"target_clip\":" << Quote(target.name)
+               << ",\"character_index\":" << qcActor << ",\"source_phase\":" << sourcePhase
+               << ",\"target_phase\":" << targetPhase
+               << ",\"source_time_seconds\":" << sourcePhase * source.duration
+               << ",\"target_time_seconds\":" << targetPhase * target.duration << ",\"blend\":" << state.blend
+               << ",\"source_glb_time_seconds\":" << source.startTime + sourcePhase * source.duration
+               << ",\"target_glb_time_seconds\":" << target.startTime + targetPhase * target.duration
+               << ",\"source_blender_frame_30fps\":" << 1 + sourcePhase * source.duration * 30
+               << ",\"target_blender_frame_30fps\":" << 1 + targetPhase * target.duration * 30
+               << ",\"character_yaw_radians\":" << yaw << ",\"bind_pose\":" << (bind ? "true" : "false")
+               << '}';
         tutorial::PerformanceProfiler::Get().WorldEvent(record.str());
         notice = std::to_wstring(qcActor + 1) + L"번 " + PartNames[qcPart] +
                  L" · 관측 시점을 성능 로그에 기록했습니다.";
@@ -607,11 +833,13 @@ namespace test3d
                << ",\"cpu_animation_ms\":" << animationSum / intervals.size()
                << ",\"cpu_submit_ms\":" << submissionSum / intervals.size()
                << ",\"gpu_scene_ms\":" << (gpuMs >= 0 ? std::to_string(gpuMs) : "null")
-               << ",\"character_count\":" << count << ",\"visible_characters\":" << visibleCount
-               << ",\"character_triangles\":" << visibleCount * asset.triangles
-               << ",\"scene_draw_calls\":" << visibleCount * geometry.size() + 1
-               << ",\"render_width\":" << viewW << ",\"render_height\":" << viewH
-               << ",\"focused\":" << (focused ? "true" : "false") << '}';
+               << ",\"model_version\":" << modelVersion << ",\"character_count\":" << count
+               << ",\"visible_characters\":" << visibleCount
+               << ",\"character_vertices\":" << submittedVertices
+               << ",\"character_triangles\":" << submittedTriangles
+               << ",\"scene_draw_calls\":" << sceneDrawCalls
+               << ",\"movement_meters_per_second\":" << movementSpeed << ",\"render_width\":" << viewW
+               << ",\"render_height\":" << viewH << ",\"focused\":" << (focused ? "true" : "false") << '}';
         tutorial::PerformanceProfiler::Get().WorldEvent(record.str());
         intervals.clear();
         windowStart = now;
@@ -632,17 +860,27 @@ namespace test3d
         glDepthFunc(GL_LEQUAL);
         glDisable(GL_BLEND);
         glDisable(GL_FRAMEBUFFER_SRGB);
-        Vec3 focus = position + Vec3(0, .8f, 0);
+        int columns = Columns(count), rows = (count + columns - 1) / columns;
+        Vec3 cameraAnchor = position;
+        if (cameraPreset >= 3)
+        {
+            cameraAnchor = cameraAnchor + Vec3((qcActor % columns - (columns - 1) * .5f) * 1.5f,
+                                               0,
+                                               (qcActor / columns - (rows - 1) * .5f) * 1.5f);
+        }
+        Vec3 target{std::cos(yaw) * cameraLocalTarget.x + std::sin(yaw) * cameraLocalTarget.z,
+                    cameraLocalTarget.y,
+                    -std::sin(yaw) * cameraLocalTarget.x + std::cos(yaw) * cameraLocalTarget.z};
+        Vec3 focus = cameraAnchor + target;
         Vec3 eye = focus + Vec3(std::sin(cameraAngle) * 18, 10, std::cos(cameraAngle) * 18);
         float aspect = float(viewW) / viewH;
         Mat4 vp = Orthographic(zoom, aspect, .1f, 160) * LookAt(eye, focus);
         visibleCount = 0;
-        std::array<bool, 40> visible{};
+        submittedVertices = submittedTriangles = sceneDrawCalls = 0;
+        std::array<bool, 20> visible{};
         auto animationStart = Clock::now();
         {
             tutorial::ProfileScope scope(tutorial::PerfStage::SkeletalAnimation);
-            int columns = count == 1 ? 1 : count == 20 ? 5 : 8;
-            int rows = (count + columns - 1) / columns;
             for (int i = 0; i < count; ++i)
             {
                 auto& actor = characters[i];
@@ -668,7 +906,13 @@ namespace test3d
                 }
                 else
                 {
-                    asset.Evaluate(std::fmod(phase + i * .618033989f, 1.f), from, to, blend, poses[i]);
+                    const auto& state = playback[i];
+                    asset.Evaluate(ClipPhase(state, state.from),
+                                   ClipPhase(state, state.to),
+                                   ClipIndex(state.from),
+                                   ClipIndex(state.to),
+                                   state.blend,
+                                   poses[i]);
                 }
             }
         }
@@ -723,10 +967,16 @@ namespace test3d
             glUniform1f(uniforms.roughness, .95f);
             glUniform1f(uniforms.metallic, 0);
             glDisable(GL_CULL_FACE);
-            auto draw = [&](const GpuPrimitive& gpu)
+            auto draw = [&](const GpuPrimitive& gpu, bool character)
             {
                 glBindVertexArray(gpu.vao);
                 glDrawElements(GL_TRIANGLES, gpu.count, GL_UNSIGNED_INT, nullptr);
+                ++sceneDrawCalls;
+                if (character)
+                {
+                    submittedVertices += gpu.vertices;
+                    submittedTriangles += gpu.count / 3;
+                }
                 auto& profiler = tutorial::PerformanceProfiler::Get();
                 profiler.Count(tutorial::PerfCounter::DrawCalls);
                 profiler.Count(tutorial::PerfCounter::WorldDrawCalls);
@@ -736,7 +986,7 @@ namespace test3d
             floorActor.SetPosition({position.x, position.z});
             if (floorActor.IsVisible() && floorActor.IsActive())
             {
-                draw(ground);
+                draw(ground, false);
             }
             glUniform1i(uniforms.skinned, GL_TRUE);
             glUniform1i(uniforms.floor, GL_FALSE);
@@ -781,7 +1031,7 @@ namespace test3d
                         glCullFace(GL_BACK);
                         glFrontFace(GL_CCW);
                     }
-                    draw(geometry[p]);
+                    draw(geometry[p], true);
                 }
             }
         }
@@ -809,10 +1059,15 @@ namespace test3d
                          tutorial::Color(0xffdf8b),
                          true);
         }
-        overlay.Rect(16, 16, 1248, 137, tutorial::Color(0x0a1824, .92f));
-        overlay.Text(30, 22, L"실시간 3D 스켈레탈 시험 · 기존 게임과 분리", 23, tutorial::Color(0xf0d89e));
-        overlay.Text(30, 55, L"실제 GPU: " + gpuName, 17);
-        overlay.Text(30, 81, stats, 17);
+        overlay.Rect(16, 16, 1248, 157, tutorial::Color(0x0a1824, .92f));
+        overlay.Text(30,
+                     22,
+                     L"3D 외형·성능 비교 · " +
+                         std::wstring(modelVersion == 3 ? L"고밀도 v003" : L"기존 v002"),
+                     22,
+                     tutorial::Color(0xf0d89e));
+        overlay.Text(30, 50, L"실제 GPU: " + gpuName, 16);
+        overlay.Text(30, 73, stats, 16);
         std::wstring build =
 #ifdef _DEBUG
             L"Debug";
@@ -820,17 +1075,31 @@ namespace test3d
             L"Release";
 #endif
         overlay.Text(30,
-                     111,
+                     97,
                      build + L" · 렌더 " + std::to_wstring(viewW) + L"×" + std::to_wstring(viewH) +
                          L" · 가시 " + std::to_wstring(visibleCount) + L" / " + std::to_wstring(count) +
-                         L"명 · 캐릭터 삼각형 " + std::to_wstring(visibleCount * asset.triangles) +
-                         L" · 장면 드로우콜 " + std::to_wstring(visibleCount * geometry.size() + 1),
+                         L"명 · CPU 포즈 " + std::to_wstring(animationMs) + L"ms / 제출 " +
+                         std::to_wstring(submissionMs) + L"ms",
                      15);
+        overlay.Text(30,
+                     121,
+                     L"실제 제출 · 캐릭터 정점 " + std::to_wstring(submittedVertices) + L" · 삼각형 " +
+                         std::to_wstring(submittedTriangles) + L" · 장면 드로우콜 " +
+                         std::to_wstring(sceneDrawCalls) + L" (GPU 정점 실행 수 아님)",
+                     15);
+        overlay.Text(30,
+                     146,
+                     (modelVersion == 3 ? std::wstring(L"보관 원본+신발 4,790,963정점 / 9,575,106삼각형 · ")
+                                        : std::wstring(L"v002 보관 원본 총계 미집계 · ")) +
+                         L"가림 후 GLB " + std::to_wstring(asset.vertices) + L"정점 / " +
+                         std::to_wstring(asset.triangles) + L"삼각형",
+                     14);
         overlay.Rect(16, 512, 1248, 192, tutorial::Color(0x0a1824, .92f));
+        const auto& observed = playback[qcActor];
         overlay.Text(30,
                      521,
-                     L"클립 " + Wide(asset.clips[to].name) + L" · 주기 " + std::to_wstring(int(phase * 100)) +
-                         L"% · " +
+                     L"클립 " + std::wstring(ClipNames[selectedClip]) + L" · 주기 " +
+                         std::to_wstring(int(ClipPhase(observed, observed.to) * 100)) + L"% · " +
                          (bind      ? L"바인드 자세"
                           : paused  ? L"일시정지"
                           : inPlace ? L"제자리 재생"
@@ -838,24 +1107,26 @@ namespace test3d
                      19);
         overlay.Text(30,
                      553,
-                     L"재생 배율 " + std::to_wstring(multiplier) + L" · 실제 이동 " +
-                         std::to_wstring(movementSpeed) +
-                         L"m/s · 바닥 격자 1m · 걷기 1.15m/s / 달리기 3.0m/s",
+                     L"재생·속도 배율 " + std::to_wstring(multiplier) + L" · 보폭 이동 보정 " +
+                         std::to_wstring(strideMultiplier) + L" · 실제 이동 " +
+                         std::to_wstring(movementSpeed) + L"m/s · 바닥 격자 1m",
                      15);
-        overlay.Text(30,
-                     581,
-                     L"1 걷기   2 달리기   3 한 명   4 스무 명   5 마흔 명   T 제자리/이동   WASD 이동·방향",
-                     17);
+        overlay.Text(
+            30,
+            581,
+            L"I 대기   1 걷기   2 달리기   3/4/5/6 인원 1/5/10/20   V v002↔v003   T 제자리/이동   WASD 이동",
+            16);
         overlay.Text(
             30,
             610,
-            L"Space 정지   ,/. 한 칸   </> 반 칸   +/- 배율   0 기본 배율   B 바인드   Z/X 확대·축소   Q/E 카메라",
-            16);
+            L"7/8/9 정면/측면/후면   H 머리   J 손   U 신발   Z/X 확대·축소   Q/E 회전   +/- 배율   [/] 보폭   0 복원",
+            15);
         overlay.Text(30,
                      640,
-                     L"R 위치·주기 초기화   K 관측 부위: " + std::wstring(PartNames[qcPart]) +
-                         L"   C 관측 대상 " + std::to_wstring(qcActor + 1) + L"번   F 시점 기록   Esc 종료",
-                     16,
+                     L"Space 정지   ,/. 한 칸   </> 반 칸   B 바인드   R 초기화   K 부위: " +
+                         std::wstring(PartNames[qcPart]) + L"   C 대상 " + std::to_wstring(qcActor + 1) +
+                         L"번   F 기록   Esc 종료",
+                     15,
                      tutorial::Color(0xf0d89e));
         if (noticeTime > 0)
         {

@@ -8,6 +8,7 @@ import struct
 from pathlib import Path
 
 import numpy as np
+import bpy
 
 ROOT = Path(__file__).resolve().parents[1]
 V002 = ROOT / "Resources/Characters/Human/Accessories/HighDetailHairShoes_v002/Exports/hum_adult_hd_accessories_test_v002.glb"
@@ -130,6 +131,7 @@ class GLB:
             inverse = self.read(skin["inverseBindMatrices"]).reshape(-1, 4, 4).transpose(0, 2, 1)
             palette = np.array([bind[j] @ inverse[k] for k, j in enumerate(skin["joints"])])
             mesh_vertices, mesh_triangles = 0, 0
+            mesh_low, mesh_high = np.full(3, np.inf), np.full(3, -np.inf)
             for p in self.j["meshes"][node["mesh"]]["primitives"]:
                 assert p.get("mode", 4) == 4
                 attrs = p["attributes"]
@@ -139,6 +141,7 @@ class GLB:
                 assert len(pos) == len(normal) == len(joints) == len(weights)
                 assert np.isfinite(pos).all() and np.isfinite(normal).all() and np.isfinite(weights).all()
                 assert len(indices) % 3 == 0 and indices.max() < len(pos)
+                assert len(np.unique(indices)) == len(pos), "Unused primitive vertices need separate accounting"
                 assert joints.max() < len(skin["joints"]) and weights.min() >= 0
                 error = np.max(np.abs(weights.sum(axis=1)-1))
                 assert error < 2e-6
@@ -156,10 +159,13 @@ class GLB:
                     bind_error = max(bind_error, float(np.max(np.abs(expected-skinned))))
                     low = np.minimum(low, skinned.min(axis=0))
                     high = np.maximum(high, skinned.max(axis=0))
+                    mesh_low = np.minimum(mesh_low, skinned.min(axis=0))
+                    mesh_high = np.maximum(mesh_high, skinned.max(axis=0))
                 mesh_vertices += len(pos)
                 mesh_triangles += len(indices)//3
                 primitives += 1
-            meshes.append({"node": node.get("name"), "vertices": mesh_vertices, "triangles": mesh_triangles})
+            meshes.append({"node": node.get("name"), "vertices": mesh_vertices, "triangles": mesh_triangles,
+                           "bind_low": mesh_low.tolist(), "bind_high": mesh_high.tolist()})
             total_vertices += mesh_vertices
             total_triangles += mesh_triangles
         # Hair extends above the 1.75m anatomical head height; never rescale to hide that.
@@ -208,6 +214,42 @@ def main():
     export_report = json.loads((V003.parent / "export_report_v003.json").read_text(encoding="utf-8"))
     result["masked_blender_vertices"] = sum(m["masked_vertices"] for m in export_report["meshes"])
     assert sum(m["masked_triangles"] for m in export_report["meshes"]) == result["v003"]["triangles"]
+    # Independently reopen the untouched assembly and evaluate coverage at REST, not its idle pose.
+    bpy.ops.wm.open_mainfile(filepath=str(ROOT / export_report["source"]), load_ui=False, use_scripts=False)
+    rig = bpy.data.objects["rig_hum_adult_common_v001"]
+    rig.data.pose_position = "REST"
+    result["rest_geometry_bounds_delta_vs_blend"] = {}
+    for mesh_report in result["v003"]["meshes"]:
+        obj = bpy.data.objects[mesh_report["node"]]
+        assert obj.visible_get() and not obj.hide_render
+        for modifier in obj.modifiers:
+            if modifier.type == "ARMATURE":
+                modifier.show_viewport = False
+        bpy.context.view_layer.update()
+        depsgraph = bpy.context.evaluated_depsgraph_get()
+        evaluated = obj.evaluated_get(depsgraph)
+        mesh = evaluated.to_mesh()
+        coords = np.empty(len(mesh.vertices)*3, dtype=np.float32)
+        mesh.vertices.foreach_get("co", coords)
+        coords = coords.reshape(-1, 3).astype(float)
+        world = np.array(obj.matrix_world)
+        coords = coords @ world[:3, :3].T + world[:3, 3]
+        # Blender -> glTF exactly once: (x,y,z) -> (x,z,-y).
+        coords = coords[:, [0, 2, 1]] * [1, 1, -1]
+        delta = max(float(np.max(np.abs(coords.min(axis=0)-mesh_report["bind_low"]))),
+                    float(np.max(np.abs(coords.max(axis=0)-mesh_report["bind_high"]))))
+        assert delta < 1e-5, (obj.name, delta)
+        result["rest_geometry_bounds_delta_vs_blend"][obj.name] = delta
+        evaluated.to_mesh_clear()
+    # The source actions/rig were only evaluated in memory, never saved or altered on disk.
+    for relative, expected_hash in export_report["protected_source_hashes"].items():
+        source = ROOT / relative
+        digest = hashlib.sha256()
+        with source.open("rb") as stream:
+            for chunk in iter(lambda: stream.read(1024*1024), b""):
+                digest.update(chunk)
+        assert digest.hexdigest() == expected_hash, relative
+    result["protected_sources_unchanged"] = True
     result["note"] = "No C++/GLSL build, game execution, visual inspection or FPS benchmark performed."
     destination = V003.parent / "validation_test_export_v003.json"
     destination.write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
