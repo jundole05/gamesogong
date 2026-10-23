@@ -1,0 +1,91 @@
+{
+  "asset_id": "hum_adult_shoe_L_game_v004",
+  "slot": "footwear.L",
+  "source": "Characters/Human/Accessories/HighDetailHairShoes_v002/hum_adult_hd_hair_shoes_parts_v002.blend",
+  "source_counts": {
+    "vertices": 100105,
+    "triangles": 198426
+  },
+  "counts": {
+    "vertices": 38935,
+    "triangles": 76313,
+    "polygons": 76313
+  },
+  "source_materials": [
+    "HD_leather_worn_chestnut",
+    "HD_leather_panel_edge",
+    "HD_leather_welt",
+    "HD_leather_outsole",
+    "HD_waxed_flax_thread",
+    "HD_leather_lace",
+    "HD_eyelet_dark_bronze"
+  ],
+  "new_material": "game_shoe_L_baked_pbr_v004",
+  "surface_error": {
+    "max_m": 3.371787170181051e-05,
+    "p99_m": 9.756143954291453e-06,
+    "mean_m": 1.832213419560865e-06
+  },
+  "skin_influence_limit": 4,
+  "discarded_extra_influences": 0,
+  "bake": {
+    "resolution": [
+      2048,
+      2048
+    ],
+    "device": "CPU",
+    "normal_method": "Procedural micro-bump baked on reduced surface; main folds, laces, stitches retained as geometry. High-to-low geometric normal projection deliberately avoided on nested shells.",
+    "cage_extrusion_m": 0.0006000000284984708,
+    "max_ray_distance_m": 0.0020000000949949026,
+    "maps": [
+      "hum_shoe_L_basecolor_v004.png",
+      "hum_shoe_L_normal_v004.png",
+      "hum_shoe_L_metallic_roughness_v004.png"
+    ],
+    "pixel_statistics": {
+      "basecolor": {
+        "mean_rgb": [
+          0.15391992032527924,
+          0.11581797152757645,
+          0.07953985780477524
+        ],
+        "max_rgb": [
+          0.5607843399047852,
+          0.46274513006210327,
+          0.3294117748737335
+        ],
+        "nonzero_pixel_fraction": 0.47797536849975586
+      },
+      "normal": {
+        "mean_rgb": [
+          0.5002153515815735,
+          0.500170886516571,
+          0.9999467134475708
+        ],
+        "max_rgb": [
+          0.7176470756530762,
+          0.9098039865493774,
+          1.0
+        ],
+        "nonzero_pixel_fraction": 1.0
+      },
+      "metallic_roughness": {
+        "mean_rgb": [
+          0.4727630019187927,
+          0.2642167806625366,
+          0.0
+        ],
+        "max_rgb": [
+          1.0,
+          0.5607843399047852,
+          0.0
+        ],
+        "nonzero_pixel_fraction": 0.4779777526855469
+      }
+    }
+  },
+  "bones": 49,
+  "libraries": [],
+  "sha256": "bca199438e359ae5bb88168baeb75e9652fed6d96f208defaea5e445b3adc768",
+  "standalone_reopen_verified": true
+}

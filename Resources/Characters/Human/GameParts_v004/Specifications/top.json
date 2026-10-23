@@ -1,0 +1,87 @@
+{
+  "asset_id": "hum_adult_top_game_v004",
+  "slot": "top",
+  "source": "Characters/Human/ProductionHigh_v003/Parts/hum_adult_top_production_v003.blend",
+  "source_counts": {
+    "vertices": 350000,
+    "triangles": 699992
+  },
+  "counts": {
+    "vertices": 44008,
+    "triangles": 88008,
+    "polygons": 87984
+  },
+  "source_materials": [
+    "cloth_teal_linen",
+    "cloth_flax_facing",
+    "cloth_warm_brown_twill"
+  ],
+  "new_material": "game_top_baked_pbr_v004",
+  "surface_error": {
+    "max_m": 0.00010237720562145114,
+    "p99_m": 6.233574211364612e-05,
+    "mean_m": 2.1771167559337836e-05
+  },
+  "skin_influence_limit": 4,
+  "discarded_extra_influences": 10,
+  "bake": {
+    "resolution": [
+      2048,
+      2048
+    ],
+    "device": "CPU",
+    "normal_method": "Procedural micro-bump baked on reduced surface; main folds, laces, stitches retained as geometry. High-to-low geometric normal projection deliberately avoided on nested shells.",
+    "cage_extrusion_m": 0.0006000000284984708,
+    "max_ray_distance_m": 0.0020000000949949026,
+    "maps": [
+      "hum_top_basecolor_v004.png",
+      "hum_top_normal_v004.png",
+      "hum_top_metallic_roughness_v004.png"
+    ],
+    "pixel_statistics": {
+      "basecolor": {
+        "mean_rgb": [
+          0.17480258643627167,
+          0.25817397236824036,
+          0.23422689735889435
+        ],
+        "max_rgb": [
+          0.6431372761726379,
+          0.572549045085907,
+          0.46666669845581055
+        ],
+        "nonzero_pixel_fraction": 0.5948667526245117
+      },
+      "normal": {
+        "mean_rgb": [
+          0.5001087188720703,
+          0.5001696348190308,
+          0.9997683763504028
+        ],
+        "max_rgb": [
+          0.803921639919281,
+          0.9490196704864502,
+          1.0
+        ],
+        "nonzero_pixel_fraction": 1.0
+      },
+      "metallic_roughness": {
+        "mean_rgb": [
+          0.5900090932846069,
+          0.4972119927406311,
+          0.0
+        ],
+        "max_rgb": [
+          1.0,
+          0.8196079134941101,
+          0.0
+        ],
+        "nonzero_pixel_fraction": 0.5948669910430908
+      }
+    }
+  },
+  "bones": 49,
+  "libraries": [],
+  "sha256": "2d8cc8a08d89a3db5949197f4a05f15825be08b74cef4fe8e22c086feb639ff8",
+  "standalone_reopen_verified": true
+}
