@@ -41,12 +41,13 @@
     },
     "normal": {
       "mean_rgb": [
-        0.5013062357902527,
-        0.49683165550231934,
-        0.9627649784088135
+        0.5018771891875898,
+        0.49759612834308764,
+        0.9773572659799673
       ],
       "nonzero_fraction": 1.0,
-      "backfacing_projection_neutralized_fraction": 0.013494491577148438
+      "backfacing_projection_neutralized_fraction": 0.013494491577148438,
+      "mean_source": "Final saved linear normal PNG"
     },
     "metallic_roughness": {
       "mean_rgb": [
@@ -65,5 +66,11 @@
   "bake_max_ray_distance_m": 0.0007999999797903001,
   "sha256": "ca9986654a4d6d5ae76378c1d2cece445f299e3805f32e5043a8b242bf4f24bd",
   "source_shading_normals": "Nearest matching high-resolution island surface, barycentric interpolation of original corner shading normals; canonical neck seam overridden exactly.",
-  "shading_projection_max_distance_m": 0.00011629182699834928
+  "shading_projection_max_distance_m": 0.00011629182699834928,
+  "glb_counts": {
+    "name": "hum_adult_hair_game_v005",
+    "vertices": 55705,
+    "triangles": 83266,
+    "primitives": 1
+  }
 }

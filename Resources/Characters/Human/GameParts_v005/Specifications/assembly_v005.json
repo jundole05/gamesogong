@@ -1,0 +1,208 @@
+{
+  "baseline_assembly": "Characters\\Human\\GameParts_v004\\Examples\\hum_adult_game_top_shoes_assembled_v004.blend",
+  "unchanged_parts": {
+    "hum_adult_top_game_v004": {
+      "vertices": 44008,
+      "triangles": 88008,
+      "hash": "e0e5771211e2b7c6ce5ca17804c456188aef19c6ac066771a384d935a4b33d43",
+      "materials": [
+        "game_top_baked_pbr_v004"
+      ]
+    },
+    "hum_adult_shoe_L_game_v004": {
+      "vertices": 38935,
+      "triangles": 76313,
+      "hash": "bed2974fa358ab251e1a92e03b4044b387c603ff4392b76733a3412970cc7f81",
+      "materials": [
+        "game_shoe_L_baked_pbr_v004"
+      ]
+    },
+    "hum_adult_shoe_R_game_v004": {
+      "vertices": 38932,
+      "triangles": 76312,
+      "hash": "b0c60ca93c4254a7f0b4761c7a810f59e9e745faa0a8da1eb7ff9b0e75023b20",
+      "materials": [
+        "game_shoe_R_baked_pbr_v004"
+      ]
+    },
+    "hum_adult_arm_L_production_v003": {
+      "vertices": 350000,
+      "triangles": 699968,
+      "hash": "b0dfa5de8ebbeaf2d9a23057c6874e69ed51e3efbc46d471411201af037d85da",
+      "materials": [
+        "prod_skin_warm_v003"
+      ]
+    },
+    "hum_adult_arm_R_production_v003": {
+      "vertices": 350000,
+      "triangles": 699968,
+      "hash": "f751087d4ad67e6181863c165ac70aeef54584c2cff33fa7bd826da716322c37",
+      "materials": [
+        "prod_skin_warm_v003"
+      ]
+    },
+    "hum_adult_foot_L_production_v003": {
+      "vertices": 350000,
+      "triangles": 699974,
+      "hash": "f2e2ba96ed4fcf1249e0a3743ce28bae43a60d7103f584525536bd178bb31083",
+      "materials": [
+        "prod_skin_warm_v003"
+      ]
+    },
+    "hum_adult_foot_R_production_v003": {
+      "vertices": 350000,
+      "triangles": 699974,
+      "hash": "05a31332d6aa74bd86cf6068196d521a202fb64b85511556e2060a6a93abfffb",
+      "materials": [
+        "prod_skin_warm_v003"
+      ]
+    },
+    "hum_adult_hand_L_production_v003": {
+      "vertices": 314801,
+      "triangles": 629034,
+      "hash": "f3d2208fe0938245bdf4ac5be12ce2a14e816226d1ac760a75aa76a3b61577b3",
+      "materials": [
+        "prod_skin_warm_v003",
+        "prod_natural_nail_v003"
+      ]
+    },
+    "hum_adult_hand_R_production_v003": {
+      "vertices": 314801,
+      "triangles": 629034,
+      "hash": "7b091e76ae8c354861137a520029b5704d27650a8e475ef3d297e90a8501dbac",
+      "materials": [
+        "prod_skin_warm_v003",
+        "prod_natural_nail_v003"
+      ]
+    },
+    "hum_adult_leg_L_production_v003": {
+      "vertices": 314160,
+      "triangles": 628272,
+      "hash": "be2d33b9daa5601f613c92d03eb2f1eb69c1755eb66524af4ca20aec6af87a33",
+      "materials": [
+        "prod_skin_warm_v003"
+      ]
+    },
+    "hum_adult_leg_R_production_v003": {
+      "vertices": 314160,
+      "triangles": 628272,
+      "hash": "0e1ef5e558adaee6b9d84e8fb966287fb0dc9888a796e52815000662ab4127d9",
+      "materials": [
+        "prod_skin_warm_v003"
+      ]
+    },
+    "hum_adult_torso_production_v003": {
+      "vertices": 438125,
+      "triangles": 876144,
+      "hash": "d58f9ed04171fcc4a0d3f0117db514749fed26e9cf5422832b223ba118317693",
+      "materials": [
+        "prod_skin_warm_v003"
+      ]
+    },
+    "hum_adult_bottom_production_v003": {
+      "vertices": 350000,
+      "triangles": 699996,
+      "hash": "498ac3e3e8f508c74392c350fc7fc36e3be46e1407644b341c9d0fc7ad16d9f5",
+      "materials": [
+        "cloth_warm_brown_twill",
+        "cloth_dark_binding"
+      ]
+    }
+  },
+  "action_hashes": {
+    "hum_idle_relaxed": "7c8a75b0ba704d73a4712ca8983a032c355ab6315df6e6a9e1b39f146e2829f6",
+    "hum_run_fwd": "95898cddcbd2fade7a5a46a5f13529a4ba1df517f4972c480c8a8456735df6d3",
+    "hum_walk_fwd": "625931b57c160ef2b9174675975e65c873a62af491aaabb6f8b46a5061fca21d"
+  },
+  "new_part_bind_max_delta": {
+    "head": 0.0,
+    "hair": 0.0
+  },
+  "new_parts": {
+    "hum_adult_head_game_v005": {
+      "vertices": 42014,
+      "triangles": 83320,
+      "hash": "7ea48c9db401b07926506953aa738a7fff2f0c5bd4c4fb0c11aee7f994904091",
+      "materials": [
+        "game_head_baked_pbr_v005"
+      ]
+    },
+    "hum_adult_hair_game_v005": {
+      "vertices": 42155,
+      "triangles": 83266,
+      "hash": "07a7954cdfb62020a2c0401735887ca728b71ce0baf9c2e5ddc15ea293ca8f17",
+      "materials": [
+        "game_hair_baked_pbr_v005"
+      ]
+    }
+  },
+  "visible_meshes": [
+    {
+      "name": "hum_adult_top_game_v004",
+      "vertices": 44008,
+      "triangles": 88008
+    },
+    {
+      "name": "hum_adult_shoe_L_game_v004",
+      "vertices": 38935,
+      "triangles": 76313
+    },
+    {
+      "name": "hum_adult_shoe_R_game_v004",
+      "vertices": 38932,
+      "triangles": 76312
+    },
+    {
+      "name": "hum_adult_head_game_v005",
+      "vertices": 42014,
+      "triangles": 83320
+    },
+    {
+      "name": "hum_adult_hair_game_v005",
+      "vertices": 42155,
+      "triangles": 83266
+    },
+    {
+      "name": "hum_adult_arm_L_production_v003",
+      "vertices": 93375,
+      "triangles": 185710
+    },
+    {
+      "name": "hum_adult_arm_R_production_v003",
+      "vertices": 93335,
+      "triangles": 185630
+    },
+    {
+      "name": "hum_adult_hand_L_production_v003",
+      "vertices": 314801,
+      "triangles": 629034
+    },
+    {
+      "name": "hum_adult_hand_R_production_v003",
+      "vertices": 314801,
+      "triangles": 629034
+    },
+    {
+      "name": "hum_adult_leg_L_production_v003",
+      "vertices": 23808,
+      "triangles": 46080
+    },
+    {
+      "name": "hum_adult_leg_R_production_v003",
+      "vertices": 23808,
+      "triangles": 46080
+    },
+    {
+      "name": "hum_adult_torso_production_v003",
+      "vertices": 45088,
+      "triangles": 89120
+    },
+    {
+      "name": "hum_adult_bottom_production_v003",
+      "vertices": 350000,
+      "triangles": 699996
+    }
+  ],
+  "assembly_visible_edit_vertices": 1465060,
+  "assembly_visible_triangles": 2917903
+}

@@ -621,12 +621,13 @@
     },
     "normal": {
       "mean_rgb": [
-        0.5002556443214417,
-        0.4992981553077698,
-        0.9989952445030212
+        0.5018584831643794,
+        0.5019603916796695,
+        0.9995924332560597
       ],
       "nonzero_fraction": 1.0,
-      "backfacing_projection_neutralized_fraction": 9.131431579589844e-05
+      "backfacing_projection_neutralized_fraction": 9.131431579589844e-05,
+      "mean_source": "Final saved linear normal PNG"
     },
     "metallic_roughness": {
       "mean_rgb": [
@@ -645,5 +646,11 @@
   "bake_max_ray_distance_m": 0.0007999999797903001,
   "sha256": "17f52b5c0e945e0c1a6e3e9b956b144547688d5ff885fd51bb97a9071bc0a1ed",
   "source_shading_normals": "Nearest matching high-resolution island surface, barycentric interpolation of original corner shading normals; canonical neck seam overridden exactly.",
-  "shading_projection_max_distance_m": 3.6608122172765434e-05
+  "shading_projection_max_distance_m": 3.6608122172765434e-05,
+  "glb_counts": {
+    "name": "hum_adult_head_game_v005",
+    "vertices": 46356,
+    "triangles": 83320,
+    "primitives": 1
+  }
 }

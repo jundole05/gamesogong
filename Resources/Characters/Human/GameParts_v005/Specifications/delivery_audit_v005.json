@@ -1,0 +1,20 @@
+{
+  "protected_resources_files": 195,
+  "protected_resources_changed": [],
+  "packed_vs_external_texture_pixels_equal": 6,
+  "glb_vs_external_texture_pixels_equal": [
+    "hum_hair_normal_v005",
+    "hum_hair_basecolor_v005",
+    "hum_hair_metallic_roughness_v005",
+    "hum_head_normal_v005",
+    "hum_head_basecolor_v005",
+    "hum_head_metallic_roughness_v005"
+  ],
+  "preview_images": 27,
+  "source_texture_images": 6,
+  "glb_sha256": "b0184972d8ccd7c4e5c08d757be2346c01d98deb4ac3d5fb8ae27f765a669386",
+  "glb_vertices": 1517129,
+  "glb_triangles": 2917903,
+  "markdown_links_valid": true,
+  "game_build_run_performed": false
+}
