@@ -1,0 +1,715 @@
+{
+  "parts": {
+    "top": {
+      "vertices": 44008,
+      "triangles": 88008,
+      "boundary_edges": 0,
+      "unexpected_nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "max_influences": 4,
+      "weight_sum_max_error": 4.842877388000488e-08,
+      "bones": 49,
+      "actions": 0,
+      "external_libraries": [],
+      "packed_images": [
+        {
+          "name": "hum_top_basecolor_v004",
+          "size": [
+            2048,
+            2048
+          ],
+          "packed": true
+        },
+        {
+          "name": "hum_top_metallic_roughness_v004",
+          "size": [
+            2048,
+            2048
+          ],
+          "packed": true
+        },
+        {
+          "name": "hum_top_normal_v004",
+          "size": [
+            2048,
+            2048
+          ],
+          "packed": true
+        }
+      ],
+      "materials": [
+        "game_top_baked_pbr_v004"
+      ],
+      "bounds_m": [
+        [
+          -0.4661295413970947,
+          -0.12809598445892334,
+          0.9430646896362305
+        ],
+        [
+          0.4670356512069702,
+          0.13727958500385284,
+          1.504888892173767
+        ]
+      ]
+    },
+    "shoe_L": {
+      "vertices": 38935,
+      "triangles": 76313,
+      "boundary_edges": 439,
+      "unexpected_nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "max_influences": 2,
+      "weight_sum_max_error": 2.9802322387695312e-08,
+      "bones": 49,
+      "actions": 0,
+      "external_libraries": [],
+      "packed_images": [
+        {
+          "name": "hum_shoe_L_basecolor_v004",
+          "size": [
+            2048,
+            2048
+          ],
+          "packed": true
+        },
+        {
+          "name": "hum_shoe_L_metallic_roughness_v004",
+          "size": [
+            2048,
+            2048
+          ],
+          "packed": true
+        },
+        {
+          "name": "hum_shoe_L_normal_v004",
+          "size": [
+            2048,
+            2048
+          ],
+          "packed": true
+        }
+      ],
+      "materials": [
+        "game_shoe_L_baked_pbr_v004"
+      ],
+      "bounds_m": [
+        [
+          0.04830831289291382,
+          -0.06640949845314026,
+          0.0
+        ],
+        [
+          0.15161922574043274,
+          0.20572416484355927,
+          0.14300428330898285
+        ]
+      ]
+    },
+    "shoe_R": {
+      "vertices": 38932,
+      "triangles": 76312,
+      "boundary_edges": 434,
+      "unexpected_nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "max_influences": 2,
+      "weight_sum_max_error": 2.9802322387695312e-08,
+      "bones": 49,
+      "actions": 0,
+      "external_libraries": [],
+      "packed_images": [
+        {
+          "name": "hum_shoe_R_basecolor_v004",
+          "size": [
+            2048,
+            2048
+          ],
+          "packed": true
+        },
+        {
+          "name": "hum_shoe_R_metallic_roughness_v004",
+          "size": [
+            2048,
+            2048
+          ],
+          "packed": true
+        },
+        {
+          "name": "hum_shoe_R_normal_v004",
+          "size": [
+            2048,
+            2048
+          ],
+          "packed": true
+        }
+      ],
+      "materials": [
+        "game_shoe_R_baked_pbr_v004"
+      ],
+      "bounds_m": [
+        [
+          -0.15161363780498505,
+          -0.06530018150806427,
+          0.0
+        ],
+        [
+          -0.04830760881304741,
+          0.20568813383579254,
+          0.1430051475763321
+        ]
+      ]
+    }
+  },
+  "motion": {
+    "hum_idle_relaxed": {
+      "half_frame_samples": 181,
+      "old_lowest_z_m": -4.084095500783771e-08,
+      "new_lowest_z_m": -4.084095500783771e-08,
+      "maximum_new_minus_old_lowest_z_m": 0.0,
+      "maximum_old_minus_new_lowest_z_m": 0.0,
+      "idle_shoe_max_displacement_m": 0,
+      "loop_max_position_delta_m": 0,
+      "root_max_matrix_delta": 0
+    },
+    "hum_walk_fwd": {
+      "half_frame_samples": 61,
+      "old_lowest_z_m": -0.0004728536067718711,
+      "new_lowest_z_m": -0.0004728536067718711,
+      "maximum_new_minus_old_lowest_z_m": 0.0,
+      "maximum_old_minus_new_lowest_z_m": 0.0,
+      "idle_shoe_max_displacement_m": 0,
+      "loop_max_position_delta_m": 0,
+      "root_max_matrix_delta": 0
+    },
+    "hum_run_fwd": {
+      "half_frame_samples": 41,
+      "old_lowest_z_m": -0.00588270879936274,
+      "new_lowest_z_m": -0.00588270879936274,
+      "maximum_new_minus_old_lowest_z_m": 0.0,
+      "maximum_old_minus_new_lowest_z_m": 1.816898330284089e-05,
+      "idle_shoe_max_displacement_m": 0,
+      "loop_max_position_delta_m": 0,
+      "root_max_matrix_delta": 0
+    }
+  },
+  "fit_checks": [
+    {
+      "clip": "hum_idle_relaxed",
+      "frame": 1.0,
+      "intersections": {
+        "top_vs_torso": {
+          "new_triangle_pairs": 151,
+          "old_triangle_pairs": 160
+        },
+        "top_vs_arm_L": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_arm_R": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_hand_L": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_hand_R": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "shoe_L_vs_bottom": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "shoe_R_vs_bottom": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        }
+      },
+      "top_surface_error_m": {
+        "sample_vertices": 2048,
+        "max": 0.0005936050438322127,
+        "mean": 3.52554397364856e-05
+      }
+    },
+    {
+      "clip": "hum_idle_relaxed",
+      "frame": 46.0,
+      "intersections": {
+        "top_vs_torso": {
+          "new_triangle_pairs": 151,
+          "old_triangle_pairs": 158
+        },
+        "top_vs_arm_L": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_arm_R": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_hand_L": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_hand_R": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "shoe_L_vs_bottom": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "shoe_R_vs_bottom": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        }
+      },
+      "top_surface_error_m": {
+        "sample_vertices": 2048,
+        "max": 0.0005936739617027342,
+        "mean": 3.530742781281647e-05
+      }
+    },
+    {
+      "clip": "hum_idle_relaxed",
+      "frame": 91.0,
+      "intersections": {
+        "top_vs_torso": {
+          "new_triangle_pairs": 151,
+          "old_triangle_pairs": 160
+        },
+        "top_vs_arm_L": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_arm_R": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_hand_L": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_hand_R": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "shoe_L_vs_bottom": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "shoe_R_vs_bottom": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        }
+      },
+      "top_surface_error_m": {
+        "sample_vertices": 2048,
+        "max": 0.0005936050438322127,
+        "mean": 3.52554397364856e-05
+      }
+    },
+    {
+      "clip": "hum_walk_fwd",
+      "frame": 1.0,
+      "intersections": {
+        "top_vs_torso": {
+          "new_triangle_pairs": 151,
+          "old_triangle_pairs": 160
+        },
+        "top_vs_arm_L": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_arm_R": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_hand_L": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_hand_R": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "shoe_L_vs_bottom": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "shoe_R_vs_bottom": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        }
+      },
+      "top_surface_error_m": {
+        "sample_vertices": 2048,
+        "max": 0.0006811931962147355,
+        "mean": 3.6133702672271756e-05
+      }
+    },
+    {
+      "clip": "hum_walk_fwd",
+      "frame": 8.0,
+      "intersections": {
+        "top_vs_torso": {
+          "new_triangle_pairs": 151,
+          "old_triangle_pairs": 160
+        },
+        "top_vs_arm_L": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_arm_R": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_hand_L": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_hand_R": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "shoe_L_vs_bottom": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "shoe_R_vs_bottom": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        }
+      },
+      "top_surface_error_m": {
+        "sample_vertices": 2048,
+        "max": 0.0005282707861624658,
+        "mean": 3.553933368393228e-05
+      }
+    },
+    {
+      "clip": "hum_walk_fwd",
+      "frame": 16.0,
+      "intersections": {
+        "top_vs_torso": {
+          "new_triangle_pairs": 151,
+          "old_triangle_pairs": 160
+        },
+        "top_vs_arm_L": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_arm_R": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_hand_L": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_hand_R": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "shoe_L_vs_bottom": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "shoe_R_vs_bottom": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        }
+      },
+      "top_surface_error_m": {
+        "sample_vertices": 2048,
+        "max": 0.0006816835957579315,
+        "mean": 3.591746262947282e-05
+      }
+    },
+    {
+      "clip": "hum_walk_fwd",
+      "frame": 23.0,
+      "intersections": {
+        "top_vs_torso": {
+          "new_triangle_pairs": 151,
+          "old_triangle_pairs": 160
+        },
+        "top_vs_arm_L": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_arm_R": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_hand_L": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_hand_R": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "shoe_L_vs_bottom": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "shoe_R_vs_bottom": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        }
+      },
+      "top_surface_error_m": {
+        "sample_vertices": 2048,
+        "max": 0.0005345997051335871,
+        "mean": 3.53644057113911e-05
+      }
+    },
+    {
+      "clip": "hum_walk_fwd",
+      "frame": 31.0,
+      "intersections": {
+        "top_vs_torso": {
+          "new_triangle_pairs": 151,
+          "old_triangle_pairs": 160
+        },
+        "top_vs_arm_L": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_arm_R": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_hand_L": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_hand_R": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "shoe_L_vs_bottom": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "shoe_R_vs_bottom": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        }
+      },
+      "top_surface_error_m": {
+        "sample_vertices": 2048,
+        "max": 0.0006811931962147355,
+        "mean": 3.6133702672271756e-05
+      }
+    },
+    {
+      "clip": "hum_run_fwd",
+      "frame": 1.0,
+      "intersections": {
+        "top_vs_torso": {
+          "new_triangle_pairs": 153,
+          "old_triangle_pairs": 158
+        },
+        "top_vs_arm_L": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_arm_R": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_hand_L": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_hand_R": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "shoe_L_vs_bottom": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "shoe_R_vs_bottom": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        }
+      },
+      "top_surface_error_m": {
+        "sample_vertices": 2048,
+        "max": 0.0006795239169150591,
+        "mean": 3.7268137358763276e-05
+      }
+    },
+    {
+      "clip": "hum_run_fwd",
+      "frame": 6.0,
+      "intersections": {
+        "top_vs_torso": {
+          "new_triangle_pairs": 153,
+          "old_triangle_pairs": 158
+        },
+        "top_vs_arm_L": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_arm_R": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_hand_L": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_hand_R": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "shoe_L_vs_bottom": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "shoe_R_vs_bottom": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        }
+      },
+      "top_surface_error_m": {
+        "sample_vertices": 2048,
+        "max": 0.000702924095094204,
+        "mean": 3.660639466633066e-05
+      }
+    },
+    {
+      "clip": "hum_run_fwd",
+      "frame": 11.0,
+      "intersections": {
+        "top_vs_torso": {
+          "new_triangle_pairs": 153,
+          "old_triangle_pairs": 158
+        },
+        "top_vs_arm_L": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_arm_R": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_hand_L": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_hand_R": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "shoe_L_vs_bottom": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "shoe_R_vs_bottom": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        }
+      },
+      "top_surface_error_m": {
+        "sample_vertices": 2048,
+        "max": 0.0009640741045586765,
+        "mean": 3.7735164086989334e-05
+      }
+    },
+    {
+      "clip": "hum_run_fwd",
+      "frame": 16.0,
+      "intersections": {
+        "top_vs_torso": {
+          "new_triangle_pairs": 153,
+          "old_triangle_pairs": 158
+        },
+        "top_vs_arm_L": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_arm_R": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_hand_L": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_hand_R": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "shoe_L_vs_bottom": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "shoe_R_vs_bottom": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        }
+      },
+      "top_surface_error_m": {
+        "sample_vertices": 2048,
+        "max": 0.0007029318949207664,
+        "mean": 3.640993029907849e-05
+      }
+    },
+    {
+      "clip": "hum_run_fwd",
+      "frame": 21.0,
+      "intersections": {
+        "top_vs_torso": {
+          "new_triangle_pairs": 153,
+          "old_triangle_pairs": 158
+        },
+        "top_vs_arm_L": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_arm_R": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_hand_L": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "top_vs_hand_R": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "shoe_L_vs_bottom": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        },
+        "shoe_R_vs_bottom": {
+          "new_triangle_pairs": 0,
+          "old_triangle_pairs": 0
+        }
+      },
+      "top_surface_error_m": {
+        "sample_vertices": 2048,
+        "max": 0.0006795239169150591,
+        "mean": 3.7268137358763276e-05
+      }
+    }
+  ],
+  "limitations": [
+    "Only top and shoes were reduced; other assembled v003 parts remain high density.",
+    "Original walk/run contact interpolation can still pass below the ground; compare new vs old minima, not just a still render.",
+    "Fit checks cover the current standard adult outfit, three clips, and listed sample poses; no guarantee for other clothing, body proportions, terrain, or clips.",
+    "Triangle intersection counts depend on tessellation and are recorded against the unchanged baseline; inspect any persistent source intersections separately.",
+    "Game build, execution, and performance measurement were not performed."
+  ],
+  "protected_resources": {
+    "files": 149,
+    "changed": []
+  }
+}
