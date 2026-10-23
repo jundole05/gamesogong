@@ -1,0 +1,730 @@
+{
+  "v002": {
+    "file": "Resources\\Characters\\Human\\Accessories\\HighDetailHairShoes_v002\\Exports\\hum_adult_hd_accessories_test_v002.glb",
+    "sha256": "b66c163d42f6a35b0d64f303527dae8444f577b896590307f38ad3267f2b34a4",
+    "bytes": 17382700,
+    "vertices": 311535,
+    "triangles": 607888,
+    "primitives": 24,
+    "meshes": [
+      {
+        "node": "export_hum_bottom_brown_twill_v001",
+        "vertices": 2793,
+        "triangles": 3596
+      },
+      {
+        "node": "export_hum_hair_short_brown_hd_v002",
+        "vertices": 100442,
+        "triangles": 199680
+      },
+      {
+        "node": "export_hum_shoe_leather_hd.L_v002",
+        "vertices": 100873,
+        "triangles": 198426
+      },
+      {
+        "node": "export_hum_shoe_leather_hd.R_v002",
+        "vertices": 100873,
+        "triangles": 198426
+      },
+      {
+        "node": "export_hum_top_linen_teal_v001",
+        "vertices": 4017,
+        "triangles": 4476
+      },
+      {
+        "node": "test_body_visible",
+        "vertices": 2537,
+        "triangles": 3284
+      }
+    ],
+    "skins": 1,
+    "index_component_types": [
+      5123
+    ],
+    "bind_position_error_m": 1.926373398575265e-07,
+    "bind_low": [
+      -0.5857166422394531,
+      3.909560443685434e-08,
+      -0.20572416852512992
+    ],
+    "bind_high": [
+      0.5857166422394546,
+      1.7658510208129883,
+      0.12896477070345827
+    ],
+    "max_weight_error": 1.1920928955078125e-07,
+    "materials": [
+      {
+        "name": "cloth_warm_brown_twill",
+        "color": [
+          0.10999999940395355,
+          0.0729999989271164,
+          0.04600000008940697,
+          1
+        ],
+        "roughness": 0.8199999928474426,
+        "metallic": 0
+      },
+      {
+        "name": "cloth_dark_binding",
+        "color": [
+          0.026000000536441803,
+          0.054999999701976776,
+          0.052000001072883606,
+          1
+        ],
+        "roughness": 0.8199999928474426,
+        "metallic": 0
+      },
+      {
+        "name": "HD_hair_chestnut_00",
+        "color": [
+          0.017999999225139618,
+          0.007000000216066837,
+          0.003000000026077032,
+          1
+        ],
+        "roughness": 0.6899999976158142,
+        "metallic": 0
+      },
+      {
+        "name": "HD_hair_chestnut_01",
+        "color": [
+          0.02500000037252903,
+          0.009999999776482582,
+          0.004000000189989805,
+          1
+        ],
+        "roughness": 0.7099999785423279,
+        "metallic": 0
+      },
+      {
+        "name": "HD_hair_chestnut_02",
+        "color": [
+          0.014000000432133675,
+          0.004999999888241291,
+          0.0020000000949949026,
+          1
+        ],
+        "roughness": 0.7300000190734863,
+        "metallic": 0
+      },
+      {
+        "name": "HD_hair_chestnut_03",
+        "color": [
+          0.029999999329447746,
+          0.013000000268220901,
+          0.004999999888241291,
+          1
+        ],
+        "roughness": 0.699999988079071,
+        "metallic": 0
+      },
+      {
+        "name": "HD_leather_worn_chestnut",
+        "color": [
+          0.095,
+          0.047,
+          0.022,
+          1
+        ],
+        "roughness": 0.56,
+        "metallic": 0
+      },
+      {
+        "name": "HD_leather_panel_edge",
+        "color": [
+          0.0560000017285347,
+          0.024000000208616257,
+          0.010999999940395355,
+          1
+        ],
+        "roughness": 0.6600000262260437,
+        "metallic": 0
+      },
+      {
+        "name": "HD_leather_welt",
+        "color": [
+          0.11999999731779099,
+          0.06700000166893005,
+          0.03200000151991844,
+          1
+        ],
+        "roughness": 0.6899999976158142,
+        "metallic": 0
+      },
+      {
+        "name": "HD_leather_outsole",
+        "color": [
+          0.02500000037252903,
+          0.017000000923871994,
+          0.010999999940395355,
+          1
+        ],
+        "roughness": 0.8399999737739563,
+        "metallic": 0
+      },
+      {
+        "name": "HD_waxed_flax_thread",
+        "color": [
+          0.2800000011920929,
+          0.1850000023841858,
+          0.09000000357627869,
+          1
+        ],
+        "roughness": 0.7900000214576721,
+        "metallic": 0
+      },
+      {
+        "name": "HD_leather_lace",
+        "color": [
+          0.04399999976158142,
+          0.02199999988079071,
+          0.009999999776482582,
+          1
+        ],
+        "roughness": 0.6000000238418579,
+        "metallic": 0
+      },
+      {
+        "name": "HD_eyelet_dark_bronze",
+        "color": [
+          0.09000000357627869,
+          0.06499999761581421,
+          0.032999999821186066,
+          1
+        ],
+        "roughness": 0.47999998927116394,
+        "metallic": 0.6200000047683716
+      },
+      {
+        "name": "cloth_teal_linen",
+        "color": [
+          0.054999999701976776,
+          0.14499999582767487,
+          0.13500000536441803,
+          1
+        ],
+        "roughness": 0.8199999928474426,
+        "metallic": 0
+      },
+      {
+        "name": "cloth_flax_facing",
+        "color": [
+          0.3799999952316284,
+          0.29499998688697815,
+          0.1899999976158142,
+          1
+        ],
+        "roughness": 0.8199999928474426,
+        "metallic": 0
+      },
+      {
+        "name": "mat_body_warm_clay",
+        "color": [
+          0.4300000071525574,
+          0.28999999165534973,
+          0.20000000298023224,
+          1
+        ],
+        "roughness": 0.75,
+        "metallic": 0
+      }
+    ],
+    "clips": [
+      {
+        "name": "hum_idle_relaxed",
+        "start_seconds": 0.0,
+        "duration_seconds": 3.0,
+        "loop_matrix_error": 0.0
+      },
+      {
+        "name": "hum_run_fwd",
+        "start_seconds": 0.0,
+        "duration_seconds": 0.6666666269302368,
+        "loop_matrix_error": 6.190065654498866e-08
+      },
+      {
+        "name": "hum_walk_fwd",
+        "start_seconds": 0.0,
+        "duration_seconds": 0.9999999403953552,
+        "loop_matrix_error": 0.0
+      }
+    ]
+  },
+  "v003": {
+    "file": "Resources\\Characters\\Human\\ProductionHigh_v003\\TestExports\\hum_adult_production_preview_test_v003.glb",
+    "sha256": "119437c70f81b3ab7e748dd19bcfa58de64bef59f1152ca5010e557972dc9285",
+    "bytes": 171582404,
+    "vertices": 2605724,
+    "triangles": 5195154,
+    "primitives": 39,
+    "meshes": [
+      {
+        "node": "hum_adult_arm_L_production_v003",
+        "vertices": 93375,
+        "triangles": 185710
+      },
+      {
+        "node": "hum_adult_arm_R_production_v003",
+        "vertices": 93335,
+        "triangles": 185630
+      },
+      {
+        "node": "hum_adult_bottom_production_v003",
+        "vertices": 350000,
+        "triangles": 699996
+      },
+      {
+        "node": "hum_adult_hair_production_v003",
+        "vertices": 417114,
+        "triangles": 832672
+      },
+      {
+        "node": "hum_adult_hand_L_production_v003",
+        "vertices": 314801,
+        "triangles": 629034
+      },
+      {
+        "node": "hum_adult_hand_R_production_v003",
+        "vertices": 314801,
+        "triangles": 629034
+      },
+      {
+        "node": "hum_adult_head_production_v003",
+        "vertices": 377848,
+        "triangles": 754954
+      },
+      {
+        "node": "hum_adult_leg_L_production_v003",
+        "vertices": 23808,
+        "triangles": 46080
+      },
+      {
+        "node": "hum_adult_leg_R_production_v003",
+        "vertices": 23808,
+        "triangles": 46080
+      },
+      {
+        "node": "hum_adult_top_production_v003",
+        "vertices": 350000,
+        "triangles": 699992
+      },
+      {
+        "node": "hum_adult_torso_production_v003",
+        "vertices": 45088,
+        "triangles": 89120
+      },
+      {
+        "node": "hum_shoe_leather_hd.L_v002",
+        "vertices": 100873,
+        "triangles": 198426
+      },
+      {
+        "node": "hum_shoe_leather_hd.R_v002",
+        "vertices": 100873,
+        "triangles": 198426
+      }
+    ],
+    "skins": 1,
+    "index_component_types": [
+      5123,
+      5125
+    ],
+    "bind_position_error_m": 2.0945426260077227e-07,
+    "bind_low": [
+      -0.5846289169975541,
+      3.5370308540442156e-08,
+      -0.2057241536239769
+    ],
+    "bind_high": [
+      0.5841403376827056,
+      1.7663344144821167,
+      0.12807107353422298
+    ],
+    "max_weight_error": 1.1920928955078125e-07,
+    "materials": [
+      {
+        "name": "prod_skin_warm_v003_testPBR",
+        "color": [
+          0.4000000059604645,
+          0.26499998569488525,
+          0.17499999701976776,
+          1
+        ],
+        "roughness": 0.5699999928474426,
+        "metallic": 0
+      },
+      {
+        "name": "prod_skin_warm_v003_testPBR.001",
+        "color": [
+          0.4000000059604645,
+          0.26499998569488525,
+          0.17499999701976776,
+          1
+        ],
+        "roughness": 0.5699999928474426,
+        "metallic": 0
+      },
+      {
+        "name": "cloth_warm_brown_twill_testPBR",
+        "color": [
+          0.10999999940395355,
+          0.0729999989271164,
+          0.04600000008940697,
+          1
+        ],
+        "roughness": 0.8199999928474426,
+        "metallic": 0
+      },
+      {
+        "name": "cloth_dark_binding_testPBR",
+        "color": [
+          0.026000000536441803,
+          0.054999999701976776,
+          0.052000001072883606,
+          1
+        ],
+        "roughness": 0.8199999928474426,
+        "metallic": 0
+      },
+      {
+        "name": "HD_hair_chestnut_00_testPBR",
+        "color": [
+          0.017999999225139618,
+          0.007000000216066837,
+          0.003000000026077032,
+          1
+        ],
+        "roughness": 0.6899999976158142,
+        "metallic": 0
+      },
+      {
+        "name": "HD_hair_chestnut_01_testPBR",
+        "color": [
+          0.02500000037252903,
+          0.009999999776482582,
+          0.004000000189989805,
+          1
+        ],
+        "roughness": 0.7099999785423279,
+        "metallic": 0
+      },
+      {
+        "name": "HD_hair_chestnut_02_testPBR",
+        "color": [
+          0.014000000432133675,
+          0.004999999888241291,
+          0.0020000000949949026,
+          1
+        ],
+        "roughness": 0.7300000190734863,
+        "metallic": 0
+      },
+      {
+        "name": "HD_hair_chestnut_03_testPBR",
+        "color": [
+          0.029999999329447746,
+          0.013000000268220901,
+          0.004999999888241291,
+          1
+        ],
+        "roughness": 0.699999988079071,
+        "metallic": 0
+      },
+      {
+        "name": "prod_skin_warm_v003_testPBR.002",
+        "color": [
+          0.4000000059604645,
+          0.26499998569488525,
+          0.17499999701976776,
+          1
+        ],
+        "roughness": 0.5699999928474426,
+        "metallic": 0
+      },
+      {
+        "name": "prod_natural_nail_v003_testPBR",
+        "color": [
+          0.47999998927116394,
+          0.3400000035762787,
+          0.25,
+          1
+        ],
+        "roughness": 0.38999998569488525,
+        "metallic": 0
+      },
+      {
+        "name": "prod_skin_warm_v003_testPBR.003",
+        "color": [
+          0.4000000059604645,
+          0.26499998569488525,
+          0.17499999701976776,
+          1
+        ],
+        "roughness": 0.5699999928474426,
+        "metallic": 0
+      },
+      {
+        "name": "prod_natural_nail_v003_testPBR.001",
+        "color": [
+          0.47999998927116394,
+          0.3400000035762787,
+          0.25,
+          1
+        ],
+        "roughness": 0.38999998569488525,
+        "metallic": 0
+      },
+      {
+        "name": "prod_skin_warm_v003_testPBR.004",
+        "color": [
+          0.4000000059604645,
+          0.26499998569488525,
+          0.17499999701976776,
+          1
+        ],
+        "roughness": 0.5699999928474426,
+        "metallic": 0
+      },
+      {
+        "name": "prod_lip_muted_v003_testPBR",
+        "color": [
+          0.3400000035762787,
+          0.14499999582767487,
+          0.1120000034570694,
+          1
+        ],
+        "roughness": 0.5600000023841858,
+        "metallic": 0
+      },
+      {
+        "name": "prod_eye_sclera_v003_testPBR",
+        "color": [
+          0.6700000166893005,
+          0.6399999856948853,
+          0.5600000023841858,
+          1
+        ],
+        "roughness": 0.2800000011920929,
+        "metallic": 0
+      },
+      {
+        "name": "prod_iris_hazel_v003_testPBR",
+        "color": [
+          0.07800000160932541,
+          0.041999999433755875,
+          0.014999999664723873,
+          1
+        ],
+        "roughness": 0.30000001192092896,
+        "metallic": 0
+      },
+      {
+        "name": "prod_pupil_v003_testPBR",
+        "color": [
+          0.003000000026077032,
+          0.0020000000949949026,
+          0.0010000000474974513,
+          1
+        ],
+        "roughness": 0.20000000298023224,
+        "metallic": 0
+      },
+      {
+        "name": "prod_brow_brown_v003_testPBR",
+        "color": [
+          0.023000000044703484,
+          0.008999999612569809,
+          0.004000000189989805,
+          1
+        ],
+        "roughness": 0.75,
+        "metallic": 0
+      },
+      {
+        "name": "prod_skin_crease_v003_testPBR",
+        "color": [
+          0.18000000715255737,
+          0.07999999821186066,
+          0.04500000178813934,
+          1
+        ],
+        "roughness": 0.699999988079071,
+        "metallic": 0
+      },
+      {
+        "name": "prod_skin_warm_v003_testPBR.005",
+        "color": [
+          0.4000000059604645,
+          0.26499998569488525,
+          0.17499999701976776,
+          1
+        ],
+        "roughness": 0.5699999928474426,
+        "metallic": 0
+      },
+      {
+        "name": "prod_skin_warm_v003_testPBR.006",
+        "color": [
+          0.4000000059604645,
+          0.26499998569488525,
+          0.17499999701976776,
+          1
+        ],
+        "roughness": 0.5699999928474426,
+        "metallic": 0
+      },
+      {
+        "name": "cloth_teal_linen_testPBR",
+        "color": [
+          0.054999999701976776,
+          0.14499999582767487,
+          0.13500000536441803,
+          1
+        ],
+        "roughness": 0.8199999928474426,
+        "metallic": 0
+      },
+      {
+        "name": "cloth_flax_facing_testPBR",
+        "color": [
+          0.3799999952316284,
+          0.29499998688697815,
+          0.1899999976158142,
+          1
+        ],
+        "roughness": 0.8199999928474426,
+        "metallic": 0
+      },
+      {
+        "name": "cloth_warm_brown_twill_testPBR.001",
+        "color": [
+          0.10999999940395355,
+          0.0729999989271164,
+          0.04600000008940697,
+          1
+        ],
+        "roughness": 0.8199999928474426,
+        "metallic": 0
+      },
+      {
+        "name": "prod_skin_warm_v003_testPBR.007",
+        "color": [
+          0.4000000059604645,
+          0.26499998569488525,
+          0.17499999701976776,
+          1
+        ],
+        "roughness": 0.5699999928474426,
+        "metallic": 0
+      },
+      {
+        "name": "HD_leather_worn_chestnut_testPBR",
+        "color": [
+          0.0949999988079071,
+          0.04699999839067459,
+          0.02199999988079071,
+          1
+        ],
+        "roughness": 0.5600000023841858,
+        "metallic": 0
+      },
+      {
+        "name": "HD_leather_panel_edge_testPBR",
+        "color": [
+          0.0560000017285347,
+          0.024000000208616257,
+          0.010999999940395355,
+          1
+        ],
+        "roughness": 0.6600000262260437,
+        "metallic": 0
+      },
+      {
+        "name": "HD_leather_welt_testPBR",
+        "color": [
+          0.11999999731779099,
+          0.06700000166893005,
+          0.03200000151991844,
+          1
+        ],
+        "roughness": 0.6899999976158142,
+        "metallic": 0
+      },
+      {
+        "name": "HD_leather_outsole_testPBR",
+        "color": [
+          0.02500000037252903,
+          0.017000000923871994,
+          0.010999999940395355,
+          1
+        ],
+        "roughness": 0.8399999737739563,
+        "metallic": 0
+      },
+      {
+        "name": "HD_waxed_flax_thread_testPBR",
+        "color": [
+          0.2800000011920929,
+          0.1850000023841858,
+          0.09000000357627869,
+          1
+        ],
+        "roughness": 0.7900000214576721,
+        "metallic": 0
+      },
+      {
+        "name": "HD_leather_lace_testPBR",
+        "color": [
+          0.04399999976158142,
+          0.02199999988079071,
+          0.009999999776482582,
+          1
+        ],
+        "roughness": 0.6000000238418579,
+        "metallic": 0
+      },
+      {
+        "name": "HD_eyelet_dark_bronze_testPBR",
+        "color": [
+          0.09000000357627869,
+          0.06499999761581421,
+          0.032999999821186066,
+          1
+        ],
+        "roughness": 0.47999998927116394,
+        "metallic": 0.6200000047683716
+      }
+    ],
+    "clips": [
+      {
+        "name": "hum_idle_relaxed",
+        "start_seconds": 0.0,
+        "duration_seconds": 3.0,
+        "loop_matrix_error": 0.0
+      },
+      {
+        "name": "hum_run_fwd",
+        "start_seconds": 0.0,
+        "duration_seconds": 0.6666666865348816,
+        "loop_matrix_error": 6.190065654498866e-08
+      },
+      {
+        "name": "hum_walk_fwd",
+        "start_seconds": 0.0,
+        "duration_seconds": 1.0,
+        "loop_matrix_error": 0.0
+      }
+    ]
+  },
+  "bind_joint_matrix_delta_vs_v002": 0.0,
+  "animation_joint_matrix_delta_vs_v002": {
+    "hum_idle_relaxed": 7.018177249351609e-07,
+    "hum_walk_fwd": 1.0392215503696178e-06,
+    "hum_run_fwd": 1.620055186224434e-06
+  },
+  "masked_blender_vertices": 2603932,
+  "note": "No C++/GLSL build, game execution, visual inspection or FPS benchmark performed."
+}

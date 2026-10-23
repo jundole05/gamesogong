@@ -1,0 +1,569 @@
+{
+  "source": "Resources\\Characters\\Human\\ProductionHigh_v003\\Examples\\hum_adult_production_assembled_v003.blend",
+  "blender": "5.2.2 LTS",
+  "stored_new_parts_vertices": 4590753,
+  "stored_new_parts_triangles": 9178254,
+  "reused_shoes_vertices": 200210,
+  "reused_shoes_triangles": 396852,
+  "meshes": [
+    {
+      "name": "hum_shoe_leather_hd.L_v002",
+      "source_vertices": 100105,
+      "masked_vertices": 100105,
+      "masked_triangles": 198426,
+      "applied_masks": []
+    },
+    {
+      "name": "hum_shoe_leather_hd.R_v002",
+      "source_vertices": 100105,
+      "masked_vertices": 100105,
+      "masked_triangles": 198426,
+      "applied_masks": []
+    },
+    {
+      "name": "hum_adult_arm_L_production_v003",
+      "source_vertices": 350000,
+      "masked_vertices": 93375,
+      "masked_triangles": 185710,
+      "applied_masks": [
+        "COVERAGE_top (disable when removed)"
+      ]
+    },
+    {
+      "name": "hum_adult_arm_R_production_v003",
+      "source_vertices": 350000,
+      "masked_vertices": 93335,
+      "masked_triangles": 185630,
+      "applied_masks": [
+        "COVERAGE_top (disable when removed)"
+      ]
+    },
+    {
+      "name": "hum_adult_hand_L_production_v003",
+      "source_vertices": 314801,
+      "masked_vertices": 314801,
+      "masked_triangles": 629034,
+      "applied_masks": []
+    },
+    {
+      "name": "hum_adult_hand_R_production_v003",
+      "source_vertices": 314801,
+      "masked_vertices": 314801,
+      "masked_triangles": 629034,
+      "applied_masks": []
+    },
+    {
+      "name": "hum_adult_head_production_v003",
+      "source_vertices": 377848,
+      "masked_vertices": 377848,
+      "masked_triangles": 754954,
+      "applied_masks": []
+    },
+    {
+      "name": "hum_adult_leg_L_production_v003",
+      "source_vertices": 314160,
+      "masked_vertices": 23808,
+      "masked_triangles": 46080,
+      "applied_masks": [
+        "COVERAGE_bottom (disable when removed)",
+        "COVERAGE_footwear_leather_v001"
+      ]
+    },
+    {
+      "name": "hum_adult_leg_R_production_v003",
+      "source_vertices": 314160,
+      "masked_vertices": 23808,
+      "masked_triangles": 46080,
+      "applied_masks": [
+        "COVERAGE_bottom (disable when removed)",
+        "COVERAGE_footwear_leather_v001"
+      ]
+    },
+    {
+      "name": "hum_adult_torso_production_v003",
+      "source_vertices": 438125,
+      "masked_vertices": 45088,
+      "masked_triangles": 89120,
+      "applied_masks": [
+        "COVERAGE_top (disable when removed)",
+        "COVERAGE_bottom (disable when removed)"
+      ]
+    },
+    {
+      "name": "hum_adult_bottom_production_v003",
+      "source_vertices": 350000,
+      "masked_vertices": 350000,
+      "masked_triangles": 699996,
+      "applied_masks": []
+    },
+    {
+      "name": "hum_adult_top_production_v003",
+      "source_vertices": 350000,
+      "masked_vertices": 350000,
+      "masked_triangles": 699992,
+      "applied_masks": []
+    },
+    {
+      "name": "hum_adult_hair_production_v003",
+      "source_vertices": 416858,
+      "masked_vertices": 416858,
+      "masked_triangles": 832672,
+      "applied_masks": []
+    }
+  ],
+  "materials": [
+    {
+      "source": "HD_leather_worn_chestnut",
+      "export": "HD_leather_worn_chestnut_testPBR",
+      "base_color": [
+        0.0949999988079071,
+        0.04699999839067459,
+        0.02199999988079071,
+        1.0
+      ],
+      "roughness": 0.5600000023841858,
+      "metallic": 0.0,
+      "procedural_detail_omitted": true
+    },
+    {
+      "source": "HD_leather_panel_edge",
+      "export": "HD_leather_panel_edge_testPBR",
+      "base_color": [
+        0.0560000017285347,
+        0.024000000208616257,
+        0.010999999940395355,
+        1.0
+      ],
+      "roughness": 0.6600000262260437,
+      "metallic": 0.0,
+      "procedural_detail_omitted": false
+    },
+    {
+      "source": "HD_leather_welt",
+      "export": "HD_leather_welt_testPBR",
+      "base_color": [
+        0.11999999731779099,
+        0.06700000166893005,
+        0.03200000151991844,
+        1.0
+      ],
+      "roughness": 0.6899999976158142,
+      "metallic": 0.0,
+      "procedural_detail_omitted": false
+    },
+    {
+      "source": "HD_leather_outsole",
+      "export": "HD_leather_outsole_testPBR",
+      "base_color": [
+        0.02500000037252903,
+        0.017000000923871994,
+        0.010999999940395355,
+        1.0
+      ],
+      "roughness": 0.8399999737739563,
+      "metallic": 0.0,
+      "procedural_detail_omitted": false
+    },
+    {
+      "source": "HD_waxed_flax_thread",
+      "export": "HD_waxed_flax_thread_testPBR",
+      "base_color": [
+        0.2800000011920929,
+        0.1850000023841858,
+        0.09000000357627869,
+        1.0
+      ],
+      "roughness": 0.7900000214576721,
+      "metallic": 0.0,
+      "procedural_detail_omitted": false
+    },
+    {
+      "source": "HD_leather_lace",
+      "export": "HD_leather_lace_testPBR",
+      "base_color": [
+        0.04399999976158142,
+        0.02199999988079071,
+        0.009999999776482582,
+        1.0
+      ],
+      "roughness": 0.6000000238418579,
+      "metallic": 0.0,
+      "procedural_detail_omitted": false
+    },
+    {
+      "source": "HD_eyelet_dark_bronze",
+      "export": "HD_eyelet_dark_bronze_testPBR",
+      "base_color": [
+        0.09000000357627869,
+        0.06499999761581421,
+        0.032999999821186066,
+        1.0
+      ],
+      "roughness": 0.47999998927116394,
+      "metallic": 0.6200000047683716,
+      "procedural_detail_omitted": false
+    },
+    {
+      "source": "prod_skin_warm_v003",
+      "export": "prod_skin_warm_v003_testPBR",
+      "base_color": [
+        0.4000000059604645,
+        0.26499998569488525,
+        0.17499999701976776,
+        1.0
+      ],
+      "roughness": 0.5699999928474426,
+      "metallic": 0.0,
+      "procedural_detail_omitted": false
+    },
+    {
+      "source": "prod_skin_warm_v003",
+      "export": "prod_skin_warm_v003_testPBR.001",
+      "base_color": [
+        0.4000000059604645,
+        0.26499998569488525,
+        0.17499999701976776,
+        1.0
+      ],
+      "roughness": 0.5699999928474426,
+      "metallic": 0.0,
+      "procedural_detail_omitted": false
+    },
+    {
+      "source": "prod_skin_warm_v003",
+      "export": "prod_skin_warm_v003_testPBR.002",
+      "base_color": [
+        0.4000000059604645,
+        0.26499998569488525,
+        0.17499999701976776,
+        1.0
+      ],
+      "roughness": 0.5699999928474426,
+      "metallic": 0.0,
+      "procedural_detail_omitted": false
+    },
+    {
+      "source": "prod_natural_nail_v003",
+      "export": "prod_natural_nail_v003_testPBR",
+      "base_color": [
+        0.47999998927116394,
+        0.3400000035762787,
+        0.25,
+        1.0
+      ],
+      "roughness": 0.38999998569488525,
+      "metallic": 0.0,
+      "procedural_detail_omitted": false
+    },
+    {
+      "source": "prod_skin_warm_v003",
+      "export": "prod_skin_warm_v003_testPBR.003",
+      "base_color": [
+        0.4000000059604645,
+        0.26499998569488525,
+        0.17499999701976776,
+        1.0
+      ],
+      "roughness": 0.5699999928474426,
+      "metallic": 0.0,
+      "procedural_detail_omitted": false
+    },
+    {
+      "source": "prod_natural_nail_v003",
+      "export": "prod_natural_nail_v003_testPBR.001",
+      "base_color": [
+        0.47999998927116394,
+        0.3400000035762787,
+        0.25,
+        1.0
+      ],
+      "roughness": 0.38999998569488525,
+      "metallic": 0.0,
+      "procedural_detail_omitted": false
+    },
+    {
+      "source": "prod_skin_warm_v003",
+      "export": "prod_skin_warm_v003_testPBR.004",
+      "base_color": [
+        0.4000000059604645,
+        0.26499998569488525,
+        0.17499999701976776,
+        1.0
+      ],
+      "roughness": 0.5699999928474426,
+      "metallic": 0.0,
+      "procedural_detail_omitted": false
+    },
+    {
+      "source": "prod_lip_muted_v003",
+      "export": "prod_lip_muted_v003_testPBR",
+      "base_color": [
+        0.3400000035762787,
+        0.14499999582767487,
+        0.1120000034570694,
+        1.0
+      ],
+      "roughness": 0.5600000023841858,
+      "metallic": 0.0,
+      "procedural_detail_omitted": false
+    },
+    {
+      "source": "prod_eye_sclera_v003",
+      "export": "prod_eye_sclera_v003_testPBR",
+      "base_color": [
+        0.6700000166893005,
+        0.6399999856948853,
+        0.5600000023841858,
+        1.0
+      ],
+      "roughness": 0.2800000011920929,
+      "metallic": 0.0,
+      "procedural_detail_omitted": false
+    },
+    {
+      "source": "prod_iris_hazel_v003",
+      "export": "prod_iris_hazel_v003_testPBR",
+      "base_color": [
+        0.07800000160932541,
+        0.041999999433755875,
+        0.014999999664723873,
+        1.0
+      ],
+      "roughness": 0.30000001192092896,
+      "metallic": 0.0,
+      "procedural_detail_omitted": false
+    },
+    {
+      "source": "prod_pupil_v003",
+      "export": "prod_pupil_v003_testPBR",
+      "base_color": [
+        0.003000000026077032,
+        0.0020000000949949026,
+        0.0010000000474974513,
+        1.0
+      ],
+      "roughness": 0.20000000298023224,
+      "metallic": 0.0,
+      "procedural_detail_omitted": false
+    },
+    {
+      "source": "prod_brow_brown_v003",
+      "export": "prod_brow_brown_v003_testPBR",
+      "base_color": [
+        0.023000000044703484,
+        0.008999999612569809,
+        0.004000000189989805,
+        1.0
+      ],
+      "roughness": 0.75,
+      "metallic": 0.0,
+      "procedural_detail_omitted": false
+    },
+    {
+      "source": "prod_skin_crease_v003",
+      "export": "prod_skin_crease_v003_testPBR",
+      "base_color": [
+        0.18000000715255737,
+        0.07999999821186066,
+        0.04500000178813934,
+        1.0
+      ],
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "procedural_detail_omitted": false
+    },
+    {
+      "source": "prod_skin_warm_v003",
+      "export": "prod_skin_warm_v003_testPBR.005",
+      "base_color": [
+        0.4000000059604645,
+        0.26499998569488525,
+        0.17499999701976776,
+        1.0
+      ],
+      "roughness": 0.5699999928474426,
+      "metallic": 0.0,
+      "procedural_detail_omitted": false
+    },
+    {
+      "source": "prod_skin_warm_v003",
+      "export": "prod_skin_warm_v003_testPBR.006",
+      "base_color": [
+        0.4000000059604645,
+        0.26499998569488525,
+        0.17499999701976776,
+        1.0
+      ],
+      "roughness": 0.5699999928474426,
+      "metallic": 0.0,
+      "procedural_detail_omitted": false
+    },
+    {
+      "source": "prod_skin_warm_v003",
+      "export": "prod_skin_warm_v003_testPBR.007",
+      "base_color": [
+        0.4000000059604645,
+        0.26499998569488525,
+        0.17499999701976776,
+        1.0
+      ],
+      "roughness": 0.5699999928474426,
+      "metallic": 0.0,
+      "procedural_detail_omitted": false
+    },
+    {
+      "source": "cloth_warm_brown_twill",
+      "export": "cloth_warm_brown_twill_testPBR",
+      "base_color": [
+        0.10999999940395355,
+        0.0729999989271164,
+        0.04600000008940697,
+        1.0
+      ],
+      "roughness": 0.8199999928474426,
+      "metallic": 0.0,
+      "procedural_detail_omitted": true
+    },
+    {
+      "source": "cloth_dark_binding",
+      "export": "cloth_dark_binding_testPBR",
+      "base_color": [
+        0.026000000536441803,
+        0.054999999701976776,
+        0.052000001072883606,
+        1.0
+      ],
+      "roughness": 0.8199999928474426,
+      "metallic": 0.0,
+      "procedural_detail_omitted": true
+    },
+    {
+      "source": "cloth_teal_linen",
+      "export": "cloth_teal_linen_testPBR",
+      "base_color": [
+        0.054999999701976776,
+        0.14499999582767487,
+        0.13500000536441803,
+        1.0
+      ],
+      "roughness": 0.8199999928474426,
+      "metallic": 0.0,
+      "procedural_detail_omitted": true
+    },
+    {
+      "source": "cloth_flax_facing",
+      "export": "cloth_flax_facing_testPBR",
+      "base_color": [
+        0.3799999952316284,
+        0.29499998688697815,
+        0.1899999976158142,
+        1.0
+      ],
+      "roughness": 0.8199999928474426,
+      "metallic": 0.0,
+      "procedural_detail_omitted": true
+    },
+    {
+      "source": "cloth_warm_brown_twill",
+      "export": "cloth_warm_brown_twill_testPBR.001",
+      "base_color": [
+        0.10999999940395355,
+        0.0729999989271164,
+        0.04600000008940697,
+        1.0
+      ],
+      "roughness": 0.8199999928474426,
+      "metallic": 0.0,
+      "procedural_detail_omitted": true
+    },
+    {
+      "source": "HD_hair_chestnut_00",
+      "export": "HD_hair_chestnut_00_testPBR",
+      "base_color": [
+        0.017999999225139618,
+        0.007000000216066837,
+        0.003000000026077032,
+        1.0
+      ],
+      "roughness": 0.6899999976158142,
+      "metallic": 0.0,
+      "procedural_detail_omitted": false
+    },
+    {
+      "source": "HD_hair_chestnut_01",
+      "export": "HD_hair_chestnut_01_testPBR",
+      "base_color": [
+        0.02500000037252903,
+        0.009999999776482582,
+        0.004000000189989805,
+        1.0
+      ],
+      "roughness": 0.7099999785423279,
+      "metallic": 0.0,
+      "procedural_detail_omitted": false
+    },
+    {
+      "source": "HD_hair_chestnut_02",
+      "export": "HD_hair_chestnut_02_testPBR",
+      "base_color": [
+        0.014000000432133675,
+        0.004999999888241291,
+        0.0020000000949949026,
+        1.0
+      ],
+      "roughness": 0.7300000190734863,
+      "metallic": 0.0,
+      "procedural_detail_omitted": false
+    },
+    {
+      "source": "HD_hair_chestnut_03",
+      "export": "HD_hair_chestnut_03_testPBR",
+      "base_color": [
+        0.029999999329447746,
+        0.013000000268220901,
+        0.004999999888241291,
+        1.0
+      ],
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "procedural_detail_omitted": false
+    }
+  ],
+  "clips": {
+    "hum_idle_relaxed": 91,
+    "hum_walk_fwd": 31,
+    "hum_run_fwd": 21
+  },
+  "processing": "rest-space coverage masks only; no decimation, baking or LOD",
+  "protected_source_hashes": {
+    "Resources\\Characters\\Human\\AdultBase\\hum_adult_base_v001.blend": "6313f00330b8d6095b1d41b40bafd55a2f6a1bf117d1a67291a059abf638f040",
+    "Resources\\Characters\\Human\\ProductionHigh_v003\\Examples\\hum_adult_production_assembled_v003.blend": "5d0325d94afb2a963f3195a53bddbd7d46957e16b12f63fa86fcd83422a5932e",
+    "Resources\\Characters\\Human\\ProductionHigh_v003\\Examples\\hum_adult_production_body_fit_v003.blend": "812715628dca383ed457947630a2dd36426d2b65d8977abe15659d45d8c40844",
+    "Resources\\Characters\\Human\\ProductionHigh_v003\\Parts\\hum_adult_arm_L_production_v003.blend": "b82a582854ff9c03fe560e734d61553d2cbec5d926b6f88de5edc843f94cab56",
+    "Resources\\Characters\\Human\\ProductionHigh_v003\\Parts\\hum_adult_arm_R_production_v003.blend": "a12a3ae6cd4a08c42e079fa9aa6ff976dcdacc38a265a9eb150f231e1320b3b3",
+    "Resources\\Characters\\Human\\ProductionHigh_v003\\Parts\\hum_adult_bottom_production_v003.blend": "87ee6de7f7a784559465c71d66bb4eca69dd7ef457abaae01876bd546d688e65",
+    "Resources\\Characters\\Human\\ProductionHigh_v003\\Parts\\hum_adult_foot_L_production_v003.blend": "4ebc9c790d6b3d789d5589c94161606640f1f1c0bdf527cd172bda8c74db65f9",
+    "Resources\\Characters\\Human\\ProductionHigh_v003\\Parts\\hum_adult_foot_R_production_v003.blend": "fef6699616f167d343748a5a3b18604c1f80aecfb158fe17fd319641b8fa8db9",
+    "Resources\\Characters\\Human\\ProductionHigh_v003\\Parts\\hum_adult_hair_production_v003.blend": "5924f0f3cc819eed3a44f457e6471c621a5b43bbe9448e4434d7932bb95c4024",
+    "Resources\\Characters\\Human\\ProductionHigh_v003\\Parts\\hum_adult_hand_L_production_v003.blend": "431be047a7e2b68580d215fbda3e0b29526b72a8348d58d57d56c17617ebc07b",
+    "Resources\\Characters\\Human\\ProductionHigh_v003\\Parts\\hum_adult_hand_R_production_v003.blend": "fc7bada784b9a9ee7eedca835ceff62090f6c1b4cb639a6ba001304709a36031",
+    "Resources\\Characters\\Human\\ProductionHigh_v003\\Parts\\hum_adult_head_production_v003.blend": "61b2514432ad2ff9fd0f489cd3ef8ccff61561c0f0ef483feadd29a8317c622b",
+    "Resources\\Characters\\Human\\ProductionHigh_v003\\Parts\\hum_adult_leg_L_production_v003.blend": "3675e45cfe2299ae3d73241e5af0649982349cdbf6fb14231a9d6797af06dc91",
+    "Resources\\Characters\\Human\\ProductionHigh_v003\\Parts\\hum_adult_leg_R_production_v003.blend": "21eab5b5095ddc61f3a77c93db3f48ad5d5f07316e1849cc81287666a1691499",
+    "Resources\\Characters\\Human\\ProductionHigh_v003\\Parts\\hum_adult_top_production_v003.blend": "340fb260f3593334ef29e146100053c9feb330f830d09e29a03de7e2926d115d",
+    "Resources\\Characters\\Human\\ProductionHigh_v003\\Parts\\hum_adult_torso_production_v003.blend": "79614a8576d6beca9b04c2a9aa5728e5a45ccda51e9fc113a67a574b44592b31",
+    "Resources\\Characters\\Human\\Clothing\\Basic_v001\\hum_adult_basic_clothes_v001.blend": "bfc8ada387658994de2d95cec46edd537c6ee7db57e47408e782200645d270a8",
+    "Resources\\Characters\\Human\\Clothing\\Basic_v001\\Examples\\hum_adult_basic_outfit_v001.blend": "d639e08d5087b8a94a664de526d35f2eabd92d7259adc269b42d8e0c4a6c9234",
+    "Resources\\Characters\\Human\\Animations\\Locomotion_v001\\hum_adult_walk_run_test_v001.glb": "2cf56f4ec99d071df30aabddb263ad729cbf4039dbfdda9e3c27d1e04eaeef85",
+    "Resources\\Characters\\Human\\Animations\\Locomotion_v001\\hum_adult_walk_run_v001.blend": "9ac890ef97c1d1fad49e69329ca411fe58b41807bad822544bfdc14d43e3ce10",
+    "Resources\\Characters\\Human\\Accessories\\BasicHairShoes_v001\\hum_adult_hair_shoes_parts_v001.blend": "f1d78320f95fadf740b5c77f9c75d656ed0effc52771d9c2f30a9235a663df4d",
+    "Resources\\Characters\\Human\\Accessories\\HighDetailHairShoes_v002\\hum_adult_hd_hair_shoes_parts_v002.blend": "845f580ca7f70eef899890217a3f348d322083bd4538533f4a28629f1a32158b",
+    "Resources\\Characters\\Human\\Accessories\\HighDetailHairShoes_v002\\Examples\\hum_adult_hd_accessories_assembled_v002.blend": "c0212074bb39cb28d4aed5848ccfa9e049da54fbcbeb5949dedb38cabb27fd9b",
+    "Resources\\Characters\\Human\\Accessories\\HighDetailHairShoes_v002\\Exports\\hum_adult_hd_accessories_test_v002.glb": "b66c163d42f6a35b0d64f303527dae8444f577b896590307f38ad3267f2b34a4",
+    "Resources\\Characters\\Human\\Accessories\\BasicHairShoes_v001\\Examples\\hum_adult_hair_shoes_assembled_v001.blend": "129b547fa97237e2e5ca9a0b67bbf01790501746215c6d8f9b48a8e4874a83e9",
+    "Resources\\Characters\\Human\\Accessories\\BasicHairShoes_v001\\Exports\\hum_adult_hair_shoes_test_v001.glb": "48886d2843b402bdfe45fe9afaa0c6a0712a3c118c0a1e0c8dd57e5075b86ea9"
+  },
+  "protected_sources_unchanged": true,
+  "export_sha256": "119437c70f81b3ab7e748dd19bcfa58de64bef59f1152ca5010e557972dc9285",
+  "export_bytes": 171582404
+}
