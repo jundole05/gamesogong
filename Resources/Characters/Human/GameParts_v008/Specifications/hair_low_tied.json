@@ -1,0 +1,127 @@
+{
+  "asset_id": "hum_adult_hair_low_tied_game_v008",
+  "slot": "hair",
+  "variant": "low_tied",
+  "counts": {
+    "vertices": 43556,
+    "triangles": 86848,
+    "polygons": 44496
+  },
+  "surface_group_ids": {
+    "cap_outer": 0,
+    "cap_inner": 1,
+    "front_lock_00": 2,
+    "front_lock_01": 3,
+    "front_lock_02": 4,
+    "front_lock_03": 5,
+    "front_lock_04": 6,
+    "front_lock_05": 7,
+    "front_lock_06": 8,
+    "front_lock_07": 9,
+    "front_lock_08": 10,
+    "front_lock_09": 11,
+    "front_lock_10": 12,
+    "front_lock_11": 13,
+    "front_lock_12": 14,
+    "front_lock_13": 15,
+    "front_lock_14": 16,
+    "front_lock_15": 17,
+    "front_lock_16": 18,
+    "front_lock_17": 19,
+    "front_lock_18": 20,
+    "front_lock_19": 21,
+    "front_lock_20": 22,
+    "front_lock_21": 23,
+    "front_lock_22": 24,
+    "front_lock_23": 25,
+    "front_lock_24": 26,
+    "front_lock_25": 27,
+    "front_lock_26": 28,
+    "front_lock_27": 29,
+    "front_lock_28": 30,
+    "front_lock_29": 31,
+    "front_lock_30": 32,
+    "front_lock_31": 33,
+    "front_lock_32": 34,
+    "rear_lock_-1_00": 35,
+    "rear_lock_-1_01": 36,
+    "rear_lock_-1_02": 37,
+    "rear_lock_-1_03": 38,
+    "rear_lock_-1_04": 39,
+    "rear_lock_-1_05": 40,
+    "rear_lock_-1_06": 41,
+    "rear_lock_-1_07": 42,
+    "rear_lock_-1_08": 43,
+    "rear_lock_-1_09": 44,
+    "rear_lock_-1_10": 45,
+    "rear_lock_-1_11": 46,
+    "rear_lock_1_00": 47,
+    "rear_lock_1_01": 48,
+    "rear_lock_1_02": 49,
+    "rear_lock_1_03": 50,
+    "rear_lock_1_04": 51,
+    "rear_lock_1_05": 52,
+    "rear_lock_1_06": 53,
+    "rear_lock_1_07": 54,
+    "rear_lock_1_08": 55,
+    "rear_lock_1_09": 56,
+    "rear_lock_1_10": 57,
+    "rear_lock_1_11": 58,
+    "tied_bundle_0": 59,
+    "tied_bundle_1": 60,
+    "tied_bundle_2": 61,
+    "tied_bundle_3": 62,
+    "tied_bundle_4": 63,
+    "tied_bundle_5": 64,
+    "tied_bundle_6": 65,
+    "tied_bundle_7": 66,
+    "plain_tie": 67
+  },
+  "bounds": [
+    [
+      -0.08620928972959518,
+      -0.16630718111991882,
+      1.5660243034362793
+    ],
+    [
+      0.08621183782815933,
+      0.08253863453865051,
+      1.7559094429016113
+    ]
+  ],
+  "scalp_clearance_offsets_m": [
+    0.0007,
+    0.0022
+  ],
+  "skin_weights": {
+    "head": 1
+  },
+  "new_bones": 0,
+  "new_textures": [
+    "hum_hair_low_tied_basecolor_v008.png",
+    "hum_hair_low_tied_normal_v008.png",
+    "hum_hair_low_tied_metallic_roughness_v008.png"
+  ],
+  "resolution": [
+    2048,
+    2048
+  ],
+  "material": "game_hair_flow_dark_brown_v008",
+  "texture_creation": "Direct game UV flow textures; large locks modeled, fine grooves encoded in normal map. No high-density intermediate.",
+  "sha256": "5abd8ac931f6a777e5f74a697773517f64268b51ae562481a36abdfe4c300bc5",
+  "glb_counts": {
+    "meshes": [
+      {
+        "name": "hum_adult_hair_low_tied_game_v008",
+        "vertices": 48511,
+        "triangles": 86848,
+        "primitives": 1
+      }
+    ],
+    "vertices": 48511,
+    "triangles": 86848,
+    "materials": 1,
+    "images": 3,
+    "animations": []
+  }
+}
