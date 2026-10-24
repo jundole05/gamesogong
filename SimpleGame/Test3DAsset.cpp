@@ -110,7 +110,43 @@ namespace test3d
             Require(cgltf_load_buffers(&options, raw, nullptr) == cgltf_result_success &&
                         cgltf_validate(raw) == cgltf_result_success,
                     "GLB 버퍼 또는 glTF 검증에 실패했습니다.");
-            Require(raw->images_count == 0 && raw->skins_count > 0, "단색 재질의 스킨 자산만 지원합니다.");
+            Require(raw->skins_count > 0 && raw->images_count <= 128 && raw->textures_count <= 256,
+                    "스킨 또는 시험용 이미지/텍스처 수 제한이 맞지 않습니다.");
+            for (cgltf_size i = 0; i < raw->images_count; ++i)
+            {
+                const auto& source = raw->images[i];
+                Require(!source.uri && source.buffer_view && source.mime_type &&
+                            std::string(source.mime_type) == "image/png" &&
+                            source.buffer_view->size <= 64 * 1024 * 1024,
+                        "GLB 내장 PNG 이미지만 지원합니다.");
+                auto* begin = cgltf_buffer_view_data(source.buffer_view);
+                Require(begin != nullptr, "내장 이미지 버퍼를 읽을 수 없습니다.");
+                EmbeddedImage image;
+                image.png.assign(begin, begin + source.buffer_view->size);
+                images.push_back(std::move(image));
+            }
+            for (cgltf_size i = 0; i < raw->textures_count; ++i)
+            {
+                const auto& source = raw->textures[i];
+                Require(source.image != nullptr, "텍스처의 기본 이미지가 없습니다.");
+                Texture texture;
+                texture.image = int(source.image - raw->images);
+                if (source.sampler)
+                {
+                    const auto& sampler = *source.sampler;
+                    if (sampler.min_filter)
+                    {
+                        texture.minFilter = int(sampler.min_filter);
+                    }
+                    if (sampler.mag_filter)
+                    {
+                        texture.magFilter = int(sampler.mag_filter);
+                    }
+                    texture.wrapS = int(sampler.wrap_s);
+                    texture.wrapT = int(sampler.wrap_t);
+                }
+                textures.push_back(texture);
+            }
             nodes.resize(raw->nodes_count);
             for (cgltf_size i = 0; i < raw->nodes_count; ++i)
             {
@@ -219,6 +255,13 @@ namespace test3d
                     auto* normal = Attribute(source, cgltf_attribute_type_normal);
                     auto* joints = Attribute(source, cgltf_attribute_type_joints);
                     auto* weights = Attribute(source, cgltf_attribute_type_weights);
+                    auto* uv = Attribute(source, cgltf_attribute_type_texcoord);
+                    auto* tangent = Attribute(source, cgltf_attribute_type_tangent);
+                    Require(!uv || (position && uv->count == position->count && uv->type == cgltf_type_vec2),
+                            "UV0 속성 규격이 맞지 않습니다.");
+                    Require(!tangent || (position && tangent->count == position->count &&
+                                         tangent->type == cgltf_type_vec4),
+                            "탄젠트 속성 규격이 맞지 않습니다.");
                     Require(position && normal && joints && weights && position->count <= 4000000 &&
                                 position->count == normal->count && position->count == joints->count &&
                                 position->count == weights->count && position->type == cgltf_type_vec3 &&
@@ -239,6 +282,14 @@ namespace test3d
                         vertex.position = {xyz[0], xyz[1], xyz[2]};
                         ReadFloat(normal, v, xyz, 3);
                         vertex.normal = {xyz[0], xyz[1], xyz[2]};
+                        if (uv)
+                        {
+                            ReadFloat(uv, v, vertex.uv, 2);
+                        }
+                        if (tangent)
+                        {
+                            ReadFloat(tangent, v, vertex.tangent, 4);
+                        }
                         cgltf_uint joint[4];
                         Require(!joints->is_sparse && cgltf_accessor_read_uint(joints, v, joint, 4),
                                 "joint 속성을 읽을 수 없습니다.");
@@ -286,6 +337,21 @@ namespace test3d
                         primitive.roughness = pbr.roughness_factor;
                         primitive.metallic = pbr.metallic_factor;
                         primitive.doubleSided = material.double_sided != 0;
+                        auto textureIndex = [&](const cgltf_texture_view& view)
+                        {
+                            if (!view.texture)
+                            {
+                                return -1;
+                            }
+                            Require(view.texcoord == 0 && !view.has_transform && uv,
+                                    "텍스처는 변환 없는 TEXCOORD_0만 지원합니다.");
+                            return int(view.texture - raw->textures);
+                        };
+                        primitive.baseTexture = textureIndex(pbr.base_color_texture);
+                        primitive.mrTexture = textureIndex(pbr.metallic_roughness_texture);
+                        primitive.normalTexture = textureIndex(material.normal_texture);
+                        primitive.normalScale = material.normal_texture.scale;
+                        Require(primitive.normalTexture < 0 || tangent, "노멀 텍스처에 탄젠트가 필요합니다.");
                     }
                     triangles += count / 3;
                     primitives.push_back(std::move(primitive));

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Test3DAsset.h"
+#include "Test3DTextures.h"
 #include "Dependencies/glew.h"
 #include "Actor.h"
 #include <chrono>
@@ -45,6 +46,7 @@ namespace test3d
         {
             GLint vp = -1, instance = -1, mesh = -1, joints = -1, skinned = -1;
             GLint color = -1, roughness = -1, metallic = -1, eye = -1, floor = -1;
+            GLint hasBase = -1, hasNormal = -1, hasMR = -1, normalScale = -1;
         } uniforms;
 
         struct Playback
@@ -54,18 +56,21 @@ namespace test3d
         };
 
         Asset asset;
+        TextureSet textures;
         std::vector<GpuPrimitive> geometry;
         GpuPrimitive ground;
         GLuint program = 0;
         std::uint64_t gpuBufferBytes = 0;
-        std::array<Pose, 20> poses;
-        std::array<Playback, 20> playback;
-        std::array<tutorial::Actor, 20> characters;
+        std::array<Pose, 100> poses;
+        std::array<Playback, 100> playback;
+        std::array<tutorial::Actor, 100> characters;
         tutorial::Actor floorActor{tutorial::ActorKind::Terrain, {}, L"3D 시험 바닥"};
         std::array<Query, 8> queries{};
         int viewX = 0, viewY = 0, viewW = 1280, viewH = 720;
-        int count = 1, visibleCount = 0, selectedClip = 0, modelVersion = 3, qcPart = 0, qcActor = 0;
+        int count = 1, visibleCount = 0, selectedClip = 0, modelVersion = 7, qcPart = 0, qcActor = 0;
+        bool bodyVariant = false;
         int cameraPreset = 0;
+        int qcClass = 0;
         bool loaded = false, skipNextUpdate = false;
         bool keys[256] = {}, paused = false, inPlace = true, bind = false, focused = true;
         float multiplier = 1, strideMultiplier = 1, yaw = Pi, cameraAngle = Pi / 4, zoom = 2.4f;
@@ -82,10 +87,14 @@ namespace test3d
         std::vector<double> intervals;
         double animationSum = 0, submissionSum = 0, gpuSum = 0;
         unsigned gpuSamples = 0;
+        bool memoryMeasured = false;
+        std::uint64_t workingSetBytes = 0, privateBytes = 0;
         void SelectClip(int clip);
         int ClipIndex(int kind) const;
         float ClipPhase(const Playback& state, int kind) const;
-        bool LoadModel(int version, std::wstring& error);
+        bool LoadModel(int version, bool body, std::wstring& error);
+        void ChangeModel(int version, bool body);
+        void BindMaterial(const Primitive& primitive);
         void CameraPreset(int preset);
         void ResetPlayback();
         void SetCount(int number);

@@ -168,6 +168,7 @@
     <ClInclude Include="Test3DAsset.h" />
     <ClInclude Include="Test3DMath.h" />
     <ClInclude Include="Test3DScene.h" />
+    <ClInclude Include="Test3DTextures.h" />
     <ClInclude Include="Test3DShaders.h" />
     <ClInclude Include="Dependencies\cgltf\cgltf.h" />
     <ClInclude Include="TutorialVisuals.h" />
@@ -246,6 +247,10 @@
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
+    <ClCompile Include="Test3DTextures.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
     <ClCompile Include="TutorialGame.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
@@ -269,6 +274,15 @@
           SkipUnchangedFiles="true" />
   </Target>
   <Target Name="CopySkeletalComparisonAssets" AfterTargets="Build">
+    <Copy SourceFiles="$(ProjectDir)..\Resources\Characters\Human\GameParts_v007\Exports\hum_adult_game_worn_test_v007.glb"
+          DestinationFiles="$(OutDir)Resources\Characters\Human\GameParts_v007\Exports\hum_adult_game_worn_test_v007.glb"
+          SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(ProjectDir)..\Resources\Characters\Human\GameParts_v007\Exports\hum_adult_game_body_test_v007.glb"
+          DestinationFiles="$(OutDir)Resources\Characters\Human\GameParts_v007\Exports\hum_adult_game_body_test_v007.glb"
+          SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(ProjectDir)..\Resources\Characters\Human\GameParts_v006\Exports\hum_adult_game_hands_test_v006.glb"
+          DestinationFiles="$(OutDir)Resources\Characters\Human\GameParts_v006\Exports\hum_adult_game_hands_test_v006.glb"
+          SkipUnchangedFiles="true" />
     <Copy SourceFiles="$(ProjectDir)..\Resources\Characters\Human\Accessories\HighDetailHairShoes_v002\Exports\hum_adult_hd_accessories_test_v002.glb"
           DestinationFiles="$(OutDir)Resources\Characters\Human\Accessories\HighDetailHairShoes_v002\Exports\hum_adult_hd_accessories_test_v002.glb"
           SkipUnchangedFiles="true" />

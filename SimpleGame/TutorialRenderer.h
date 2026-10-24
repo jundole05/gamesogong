@@ -37,7 +37,7 @@ namespace tutorial
         void Begin(float time = 0);
         void BeginOverlay(); // Draw UI over an existing 3D default-framebuffer image without clearing it.
         void Composite();    // Finish world post-processing before drawing sharp UI.
-        void End(std::uint64_t externalBufferBytes = 0);
+        void End(std::uint64_t externalBufferBytes = 0, std::uint64_t externalTextureBytes = 0);
         bool IsVisible(Vec2 pivot, Vec2 halfExtent, Vec2 scale, float rotation, Vec2 offset) const;
         void DrawStaticTerrain(const std::vector<Actor>& actors,
                                std::uint64_t contentVersion,

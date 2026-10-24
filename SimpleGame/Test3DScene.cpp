@@ -3,10 +3,13 @@
 #include "TutorialRenderer.h"
 #include "PerformanceProfiler.h"
 #include <windows.h>
+#include <psapi.h>
 #include <cctype>
 #include <cstddef>
 #include <iomanip>
 #include <sstream>
+
+#pragma comment(lib, "psapi.lib")
 
 namespace test3d
 {
@@ -65,10 +68,16 @@ namespace test3d
             return result;
         }
 
-        std::wstring FindModel(int version)
+        std::wstring FindModel(int version, bool body)
         {
             const wchar_t* relative =
-                version == 3
+                version == 7
+                    ? (body
+                           ? L"Resources\\Characters\\Human\\GameParts_v007\\Exports\\hum_adult_game_body_test_v007.glb"
+                           : L"Resources\\Characters\\Human\\GameParts_v007\\Exports\\hum_adult_game_worn_test_v007.glb")
+                : version == 6
+                    ? L"Resources\\Characters\\Human\\GameParts_v006\\Exports\\hum_adult_game_hands_test_v006.glb"
+                : version == 3
                     ? L"Resources\\Characters\\Human\\ProductionHigh_v003\\TestExports\\hum_adult_production_preview_test_v003.glb"
                     : L"Resources\\Characters\\Human\\Accessories\\HighDetailHairShoes_v002\\Exports\\hum_adult_hd_accessories_test_v002.glb";
             wchar_t executable[32768]{}, current[32768]{};
@@ -117,15 +126,47 @@ namespace test3d
             return shader;
         }
 
-        const char* PartIds[] =
-            {"whole_body", "head", "hand", "shoulder", "arm", "pelvis", "knee", "sole", "clothing"};
-        const wchar_t* PartNames[] =
-            {L"전체", L"머리", L"손", L"어깨", L"팔", L"골반", L"무릎", L"발바닥", L"의복"};
+        const char* PartIds[] = {"whole_body",
+                                 "head",
+                                 "hand",
+                                 "shoulder",
+                                 "arm",
+                                 "pelvis",
+                                 "knee",
+                                 "sole",
+                                 "clothing",
+                                 "neck",
+                                 "wrist",
+                                 "ankle"};
+        const wchar_t* PartNames[] = {L"전체",
+                                      L"머리",
+                                      L"손",
+                                      L"어깨",
+                                      L"팔",
+                                      L"골반",
+                                      L"무릎",
+                                      L"발바닥",
+                                      L"의복",
+                                      L"목",
+                                      L"손목",
+                                      L"발목"};
         const wchar_t* ClipNames[] = {L"대기", L"걷기", L"달리기"};
+        const char* QCClasses[] = {"unclassified", "known_reference", "suspected_new"};
+        const wchar_t* QCClassNames[] = {L"미분류", L"기존 QC 확인", L"신규 의심"};
 
         int Columns(int number)
         {
-            return number == 1 ? 1 : number == 5 ? 3 : 5;
+            return number == 1 ? 1 : number == 100 ? 10 : number == 40 ? 8 : 5;
+        }
+
+        float OverviewZoom(int number)
+        {
+            return number == 1 ? 2.4f : number == 10 ? 5.f : number == 20 ? 6.5f : number == 40 ? 8.5f : 12.f;
+        }
+
+        std::wstring ModelLabel(int version, bool body)
+        {
+            return L"v00" + std::to_wstring(version) + (body ? L" 신체·맨발" : L" 착용");
         }
 #ifdef _DEBUG
         const char* BuildConfiguration = "Debug";
@@ -185,12 +226,26 @@ namespace test3d
                               GL_FALSE,
                               sizeof(SkinVertex),
                               reinterpret_cast<void*>(offsetof(SkinVertex, weights)));
+        glEnableVertexAttribArray(4);
+        glEnableVertexAttribArray(5);
+        glVertexAttribPointer(4,
+                              2,
+                              GL_FLOAT,
+                              GL_FALSE,
+                              sizeof(SkinVertex),
+                              reinterpret_cast<void*>(offsetof(SkinVertex, uv)));
+        glVertexAttribPointer(5,
+                              4,
+                              GL_FLOAT,
+                              GL_FALSE,
+                              sizeof(SkinVertex),
+                              reinterpret_cast<void*>(offsetof(SkinVertex, tangent)));
         return gpu;
     }
 
     bool Scene::Initialize(std::wstring& error)
     {
-        modelPath = FindModel(modelVersion);
+        modelPath = FindModel(modelVersion, bodyVariant);
         if (!asset.Load(modelPath, error))
         {
             return false;
@@ -255,6 +310,14 @@ namespace test3d
         uniforms.metallic = glGetUniformLocation(program, "metallic");
         uniforms.eye = glGetUniformLocation(program, "eye");
         uniforms.floor = glGetUniformLocation(program, "ground");
+        uniforms.hasBase = glGetUniformLocation(program, "hasBase");
+        uniforms.hasNormal = glGetUniformLocation(program, "hasNormal");
+        uniforms.hasMR = glGetUniformLocation(program, "hasMR");
+        uniforms.normalScale = glGetUniformLocation(program, "normalScale");
+        glUseProgram(program);
+        glUniform1i(glGetUniformLocation(program, "baseMap"), 0);
+        glUniform1i(glGetUniformLocation(program, "normalMap"), 1);
+        glUniform1i(glGetUniformLocation(program, "mrMap"), 2);
         for (const auto& primitive : asset.primitives)
         {
             geometry.push_back(Upload(primitive.vertices, primitive.indices, primitive.referencedVertices));
@@ -272,6 +335,10 @@ namespace test3d
         if (glGetError() != GL_NO_ERROR)
         {
             error = L"3D 시험 지오메트리의 GPU 업로드에 실패했습니다.";
+            return false;
+        }
+        if (!textures.Initialize(asset, error))
+        {
             return false;
         }
         GLint bits = 0;
@@ -316,11 +383,11 @@ namespace test3d
         }
     }
 
-    bool Scene::LoadModel(int version, std::wstring& error)
+    bool Scene::LoadModel(int version, bool body, std::wstring& error)
     {
         // Load once per switch, never once per character. Keep the current model on failure.
         Asset replacement;
-        std::wstring path = FindModel(version);
+        std::wstring path = FindModel(version, body);
         if (!replacement.Load(path, error) || replacement.idle < 0)
         {
             if (error.empty())
@@ -348,6 +415,16 @@ namespace test3d
                 return false;
             }
         }
+        TextureSet uploadedTextures;
+        if (!uploadedTextures.Initialize(replacement, error))
+        {
+            for (auto& gpu : uploaded)
+            {
+                Delete(gpu);
+            }
+            gpuBufferBytes = previousBytes;
+            return false;
+        }
         std::uint64_t oldBytes = 0;
         for (const auto& primitive : asset.primitives)
         {
@@ -359,9 +436,12 @@ namespace test3d
             Delete(gpu);
         }
         geometry = std::move(uploaded);
+        textures.Shutdown();
+        textures = std::move(uploadedTextures);
         asset = std::move(replacement);
         gpuBufferBytes -= oldBytes;
         modelVersion = version;
+        bodyVariant = body;
         modelPath = std::move(path);
         skipNextUpdate = true;
         // Preserve exact camera, resolution, independent clocks, count, blend and movement state.
@@ -370,11 +450,33 @@ namespace test3d
         return true;
     }
 
+    void Scene::ChangeModel(int version, bool body)
+    {
+        std::wstring error;
+        skipNextUpdate = true;
+        if (!LoadModel(version, body, error))
+        {
+            ResetMeasurement();
+            notice = error;
+            noticeTime = 8;
+        }
+    }
+
+    void Scene::BindMaterial(const Primitive& primitive)
+    {
+        textures.Bind(primitive);
+        glUniform1i(uniforms.hasBase, primitive.baseTexture >= 0);
+        glUniform1i(uniforms.hasNormal, primitive.normalTexture >= 0);
+        glUniform1i(uniforms.hasMR, primitive.mrTexture >= 0);
+        glUniform1f(uniforms.normalScale, primitive.normalScale);
+        tutorial::PerformanceProfiler::Get().Count(tutorial::PerfCounter::TextureBinds, 3);
+    }
+
     void Scene::CameraPreset(int preset)
     {
         cameraPreset = preset;
         cameraLocalTarget = {0, .85f, 0};
-        zoom = count == 1 ? 2.4f : count == 5 ? 3.8f : count == 10 ? 5.f : 6.5f;
+        zoom = OverviewZoom(count);
         cameraAngle = yaw + Pi; // Front relative to the character's -Z facing.
         if (preset == 1)
         {
@@ -400,6 +502,24 @@ namespace test3d
             zoom = .30f;
             cameraAngle += Pi / 2;
         }
+        if (preset == 6)
+        {
+            const Vec3 targets[] = {{0, .85f, 0},
+                                    {0, 1.62f, 0},
+                                    {.4f, .99f, 0},
+                                    {.2f, 1.34f, 0},
+                                    {.35f, 1.15f, 0},
+                                    {0, .88f, 0},
+                                    {.1f, .48f, 0},
+                                    {.1f, .05f, -.08f},
+                                    {0, 1.1f, 0},
+                                    {0, 1.48f, 0},
+                                    {.45f, 1.f, 0},
+                                    {.1f, .22f, 0}};
+            const float zooms[] = {2.4f, .38f, .32f, .35f, .4f, .4f, .32f, .30f, .8f, .28f, .25f, .24f};
+            cameraLocalTarget = targets[qcPart];
+            zoom = zooms[qcPart];
+        }
         ResetMeasurement();
     }
 
@@ -420,6 +540,7 @@ namespace test3d
         geometry.clear();
         Delete(ground);
         gpuBufferBytes = 0;
+        textures.Shutdown();
         for (auto& query : queries)
         {
             if (query.id)
@@ -466,7 +587,7 @@ namespace test3d
     {
         count = number;
         qcActor = (std::min)(qcActor, count - 1);
-        zoom = count == 1 ? 2.4f : count == 5 ? 3.8f : count == 10 ? 5.f : 6.5f;
+        zoom = OverviewZoom(count);
         cameraLocalTarget = {0, .85f, 0};
         cameraPreset = 0;
         for (int i = 0; i < int(characters.size()); ++i)
@@ -516,26 +637,26 @@ namespace test3d
             SetCount(1);
             return;
         case '4':
-            SetCount(5);
-            return;
-        case '5':
             SetCount(10);
             return;
-        case '6':
+        case '5':
             SetCount(20);
             return;
-        case 'v':
-        {
-            std::wstring error;
-            skipNextUpdate = true;
-            if (!LoadModel(modelVersion == 3 ? 2 : 3, error))
-            {
-                ResetMeasurement();
-                notice = error;
-                noticeTime = 8;
-            }
+        case '6':
+            SetCount(40);
             return;
-        }
+        case 'n':
+            SetCount(100);
+            return;
+        case 'v':
+            ChangeModel(modelVersion == 6 ? 7 : 6, false);
+            return;
+        case 'o':
+            ChangeModel(7, modelVersion != 7 || !bodyVariant);
+            return;
+        case 'l':
+            ChangeModel(modelVersion == 3 ? 2 : 3, false);
+            return;
         case '7':
             CameraPreset(0);
             return;
@@ -553,6 +674,9 @@ namespace test3d
             return;
         case 'u':
             CameraPreset(5);
+            return;
+        case 'y':
+            CameraPreset(6);
             return;
         case 't':
             inPlace = !inPlace;
@@ -599,7 +723,7 @@ namespace test3d
             cameraAngle = Pi / 4;
             cameraLocalTarget = {0, .85f, 0};
             cameraPreset = 0;
-            zoom = count == 1 ? 2.4f : count == 5 ? 3.8f : count == 10 ? 5.f : 6.5f;
+            zoom = OverviewZoom(count);
             break;
         case ',':
         case '.':
@@ -620,10 +744,21 @@ namespace test3d
             }
             return;
         case 'k':
-            qcPart = (qcPart + 1) % 9;
+            qcPart = (qcPart + 1) % 12;
+            if (cameraPreset == 6)
+            {
+                CameraPreset(6);
+            }
             return;
         case 'c':
             qcActor = (qcActor + 1) % count;
+            if (cameraPreset >= 3)
+            {
+                ResetMeasurement();
+            }
+            return;
+        case 'g':
+            qcClass = (qcClass + 1) % 3;
             return;
         case 'f':
             RecordQC();
@@ -721,6 +856,7 @@ namespace test3d
         animationSum = submissionSum = gpuSum = 0;
         gpuSamples = 0;
         lastGpuMs = -1;
+        memoryMeasured = false;
         stats = L"설정 변경 · 30프레임 준비 후 측정";
         if (loaded)
         {
@@ -737,6 +873,11 @@ namespace test3d
             << "{\"event\":" << Quote(event) << ",\"case_id\":" << generation
             << ",\"gpu_renderer\":" << Quote(gpuRaw) << ",\"asset_path\":" << Quote(Utf8(modelPath))
             << ",\"asset_bytes\":" << asset.sourceBytes << ",\"model_version\":" << modelVersion
+            << ",\"model_variant\":" << Quote(bodyVariant ? "body" : "worn")
+            << ",\"image_count\":" << asset.images.size()
+            << ",\"gpu_shared_images\":" << textures.ImageCount()
+            << ",\"texture_pipeline\":\"base_srgb_normal_linear_mr_gb_linear_no_ao\""
+            << ",\"lighting_preset\":\"directional_v1\",\"shadow_mode\":\"none\""
             << ",\"vertices_per_character\":" << asset.vertices
             << ",\"stored_source_vertices_including_shoes\":" << (modelVersion == 3 ? "4790963" : "null")
             << ",\"stored_source_triangles_including_shoes\":" << (modelVersion == 3 ? "9575106" : "null")
@@ -777,9 +918,10 @@ namespace test3d
         record.imbue(std::locale::classic());
         record << "{\"event\":\"test3d_qc_marker\",\"case_id\":" << generation
                << ",\"part\":" << Quote(PartIds[qcPart]) << ",\"model_version\":" << modelVersion
-               << ",\"source_clip\":" << Quote(source.name) << ",\"target_clip\":" << Quote(target.name)
-               << ",\"character_index\":" << qcActor << ",\"source_phase\":" << sourcePhase
-               << ",\"target_phase\":" << targetPhase
+               << ",\"model_variant\":" << Quote(bodyVariant ? "body" : "worn")
+               << ",\"qc_class\":" << Quote(QCClasses[qcClass]) << ",\"source_clip\":" << Quote(source.name)
+               << ",\"target_clip\":" << Quote(target.name) << ",\"character_index\":" << qcActor
+               << ",\"source_phase\":" << sourcePhase << ",\"target_phase\":" << targetPhase
                << ",\"source_time_seconds\":" << sourcePhase * source.duration
                << ",\"target_time_seconds\":" << targetPhase * target.duration << ",\"blend\":" << state.blend
                << ",\"source_glb_time_seconds\":" << source.startTime + sourcePhase * source.duration
@@ -789,7 +931,7 @@ namespace test3d
                << ",\"character_yaw_radians\":" << yaw << ",\"bind_pose\":" << (bind ? "true" : "false")
                << '}';
         tutorial::PerformanceProfiler::Get().WorldEvent(record.str());
-        notice = std::to_wstring(qcActor + 1) + L"번 " + PartNames[qcPart] +
+        notice = std::to_wstring(qcActor + 1) + L"번 " + PartNames[qcPart] + L" · " + QCClassNames[qcClass] +
                  L" · 관측 시점을 성능 로그에 기록했습니다.";
         noticeTime = 3;
     }
@@ -826,6 +968,16 @@ namespace test3d
         label << L" · GPU "
               << (gpuMs >= 0 ? std::to_wstring(int(gpuMs * 100) / 100.f) + L"ms" : L"측정 대기");
         stats = label.str();
+        PROCESS_MEMORY_COUNTERS_EX memory{};
+        memory.cb = sizeof(memory);
+        memoryMeasured = GetProcessMemoryInfo(GetCurrentProcess(),
+                                              reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&memory),
+                                              sizeof(memory)) != FALSE;
+        if (memoryMeasured)
+        {
+            workingSetBytes = memory.WorkingSetSize;
+            privateBytes = memory.PrivateUsage;
+        }
         std::ostringstream record;
         record.imbue(std::locale::classic());
         record << "{\"event\":\"test3d_performance_window\",\"case_id\":" << generation << ",\"fps\":" << fps
@@ -834,6 +986,15 @@ namespace test3d
                << ",\"cpu_submit_ms\":" << submissionSum / intervals.size()
                << ",\"gpu_scene_ms\":" << (gpuMs >= 0 ? std::to_string(gpuMs) : "null")
                << ",\"model_version\":" << modelVersion << ",\"character_count\":" << count
+               << ",\"model_variant\":" << Quote(bodyVariant ? "body" : "worn")
+               << ",\"clip\":" << Quote(asset.clips[ClipIndex(selectedClip)].name)
+               << ",\"paused\":" << (paused ? "true" : "false")
+               << ",\"bind_pose\":" << (bind ? "true" : "false") << ",\"process_working_set_bytes\":"
+               << (memoryMeasured ? std::to_string(workingSetBytes) : "null")
+               << ",\"process_private_bytes\":" << (memoryMeasured ? std::to_string(privateBytes) : "null")
+               << ",\"gpu_resident_memory_bytes\":null"
+               << ",\"gpu_owned_buffer_payload_bytes\":" << gpuBufferBytes
+               << ",\"gpu_owned_texture_payload_bytes\":" << textures.PayloadBytes()
                << ",\"visible_characters\":" << visibleCount
                << ",\"character_vertices\":" << submittedVertices
                << ",\"character_triangles\":" << submittedTriangles
@@ -877,7 +1038,7 @@ namespace test3d
         Mat4 vp = Orthographic(zoom, aspect, .1f, 160) * LookAt(eye, focus);
         visibleCount = 0;
         submittedVertices = submittedTriangles = sceneDrawCalls = 0;
-        std::array<bool, 20> visible{};
+        std::array<bool, 100> visible{};
         auto animationStart = Clock::now();
         {
             tutorial::ProfileScope scope(tutorial::PerfStage::SkeletalAnimation);
@@ -967,6 +1128,7 @@ namespace test3d
             glUniform1f(uniforms.roughness, .95f);
             glUniform1f(uniforms.metallic, 0);
             glDisable(GL_CULL_FACE);
+            BindMaterial(Primitive{});
             auto draw = [&](const GpuPrimitive& gpu, bool character)
             {
                 glBindVertexArray(gpu.vao);
@@ -1021,6 +1183,7 @@ namespace test3d
                     glUniform4fv(uniforms.color, 1, primitive.color.data());
                     glUniform1f(uniforms.roughness, primitive.roughness);
                     glUniform1f(uniforms.metallic, primitive.metallic);
+                    BindMaterial(primitive);
                     if (primitive.doubleSided)
                     {
                         glDisable(GL_CULL_FACE);
@@ -1045,6 +1208,11 @@ namespace test3d
         }
         glDisable(GL_CULL_FACE);
         glDisable(GL_DEPTH_TEST);
+        for (int unit = 0; unit < 3; ++unit)
+        {
+            glBindSampler(unit, 0);
+        }
+        glActiveTexture(GL_TEXTURE0);
         RecordFrame(frameStart);
         overlay.BeginOverlay();
         Vec3 marker{characters[qcActor].GetPosition().x, 2.05f, characters[qcActor].GetPosition().y};
@@ -1059,11 +1227,10 @@ namespace test3d
                          tutorial::Color(0xffdf8b),
                          true);
         }
-        overlay.Rect(16, 16, 1248, 157, tutorial::Color(0x0a1824, .92f));
+        overlay.Rect(16, 16, 1248, 184, tutorial::Color(0x0a1824, .92f));
         overlay.Text(30,
                      22,
-                     L"3D 외형·성능 비교 · " +
-                         std::wstring(modelVersion == 3 ? L"고밀도 v003" : L"기존 v002"),
+                     L"3D 외형·성능 비교 · " + ModelLabel(modelVersion, bodyVariant),
                      22,
                      tutorial::Color(0xf0d89e));
         overlay.Text(30, 50, L"실제 GPU: " + gpuName, 16);
@@ -1089,10 +1256,19 @@ namespace test3d
                      15);
         overlay.Text(30,
                      146,
-                     (modelVersion == 3 ? std::wstring(L"보관 원본+신발 4,790,963정점 / 9,575,106삼각형 · ")
-                                        : std::wstring(L"v002 보관 원본 총계 미집계 · ")) +
-                         L"가림 후 GLB " + std::to_wstring(asset.vertices) + L"정점 / " +
-                         std::to_wstring(asset.triangles) + L"삼각형",
+                     L"선택 GLB " + std::to_wstring(asset.vertices) + L"정점 / " +
+                         std::to_wstring(asset.triangles) + L"삼각형 · 공유 이미지 " +
+                         std::to_wstring(textures.ImageCount()) +
+                         L"개 · 그림자 없음(동일 조건) · MR R채널 AO 미사용",
+                     14);
+        overlay.Text(30,
+                     172,
+                     (memoryMeasured
+                          ? L"프로세스 RAM 작업 집합 " + std::to_wstring(workingSetBytes / (1024 * 1024)) +
+                                L"MiB · Private Bytes " + std::to_wstring(privateBytes / (1024 * 1024)) +
+                                L"MiB"
+                          : std::wstring(L"프로세스 메모리 미측정")) +
+                         L" · GPU 상주 메모리 미측정",
                      14);
         overlay.Rect(16, 512, 1248, 192, tutorial::Color(0x0a1824, .92f));
         const auto& observed = playback[qcActor];
@@ -1114,24 +1290,34 @@ namespace test3d
         overlay.Text(
             30,
             581,
-            L"I 대기   1 걷기   2 달리기   3/4/5/6 인원 1/5/10/20   V v002↔v003   T 제자리/이동   WASD 이동",
-            16);
+            L"I/1/2 대기/걷기/달리기   3/4/5/6/N 인원 1/10/20/40/100   V v006↔v007착용   O v007착용↔신체   L 이전 모델",
+            14);
         overlay.Text(
             30,
             610,
-            L"7/8/9 정면/측면/후면   H 머리   J 손   U 신발   Z/X 확대·축소   Q/E 회전   +/- 배율   [/] 보폭   0 복원",
-            15);
+            L"T 제자리/이동   WASD 이동   7/8/9 정면/측면/후면   H/J/U 머리/손/발   Y 부위 근접   Z/X 줌   Q/E 회전   +/- 배율   [/] 보폭",
+            14);
         overlay.Text(30,
                      640,
                      L"Space 정지   ,/. 한 칸   </> 반 칸   B 바인드   R 초기화   K 부위: " +
                          std::wstring(PartNames[qcPart]) + L"   C 대상 " + std::to_wstring(qcActor + 1) +
-                         L"번   F 기록   Esc 종료",
-                     15,
+                         L"   G " + QCClassNames[qcClass] + L"   F 기록   Esc 종료",
+                     14,
                      tutorial::Color(0xf0d89e));
         if (noticeTime > 0)
         {
             overlay.Text(30, 671, notice, 15, tutorial::Color(0xa8d9bc));
         }
-        overlay.End(gpuBufferBytes);
+        else
+        {
+            overlay.Text(
+                30,
+                671,
+                bodyVariant
+                    ? L"기존 QC: 목깃 내부 겹침(착용) · 맨발 걷기 -3.244mm / 달리기 -8.099mm · 발목 미세 음영 차이"
+                    : L"기존 QC: 목깃/몸통 내부 겹침 · 신발 걷기 -0.473mm / 달리기 -5.883mm · 신규 문제와 구분해 기록",
+                14);
+        }
+        overlay.End(gpuBufferBytes, textures.PayloadBytes());
     }
 } // namespace test3d

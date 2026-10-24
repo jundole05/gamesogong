@@ -15,6 +15,19 @@ namespace test3d
         Vec3 position, normal;
         std::uint32_t joints[4] = {};
         float weights[4] = {};
+        float uv[2] = {};
+        float tangent[4] = {1, 0, 0, 1};
+    };
+
+    struct EmbeddedImage
+    {
+        std::vector<unsigned char> png;
+    };
+
+    struct Texture
+    {
+        int image = -1;
+        int minFilter = 9987, magFilter = 9729, wrapS = 10497, wrapT = 10497;
     };
 
     struct Primitive
@@ -25,6 +38,8 @@ namespace test3d
         std::size_t referencedVertices = 0;
         std::array<float, 4> color{{.7f, .7f, .7f, 1}};
         float roughness = .8f, metallic = 0;
+        int baseTexture = -1, normalTexture = -1, mrTexture = -1;
+        float normalScale = 1;
         bool doubleSided = false;
     };
 
@@ -81,6 +96,8 @@ namespace test3d
         std::vector<Node> nodes;
         std::vector<Skin> skins;
         std::vector<Clip> clips;
+        std::vector<EmbeddedImage> images;
+        std::vector<Texture> textures;
         int idle = -1, walk = -1, run = -1;
         std::size_t vertices = 0, triangles = 0, meshCount = 0, sourceBytes = 0;
 

@@ -400,7 +400,7 @@ namespace tutorial
         }
     }
 
-    void TutorialRenderer::End(std::uint64_t externalBufferBytes)
+    void TutorialRenderer::End(std::uint64_t externalBufferBytes, std::uint64_t externalTextureBytes)
     {
         if (!composited)
         {
@@ -414,7 +414,7 @@ namespace tutorial
         }
         PerformanceProfiler::Get().SetResources(
             spriteAtlas.Bytes() + textAtlas.Bytes() +
-                (overlayOnlyMode ? 0 : 1280ULL * 720 * 8 + 2ULL * 640 * 360 * 8) + 4,
+                (overlayOnlyMode ? 0 : 1280ULL * 720 * 8 + 2ULL * 640 * 360 * 8) + 4 + externalTextureBytes,
             streamCapacity + std::uint64_t(terrainVertexCount) * sizeof(Vertex) + externalBufferBytes,
             labels.size());
     }
