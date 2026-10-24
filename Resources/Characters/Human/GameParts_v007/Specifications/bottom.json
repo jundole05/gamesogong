@@ -1,0 +1,42 @@
+{
+  "asset_id": "hum_adult_bottom_game_v007",
+  "slot": "bottom",
+  "source": "Characters\\Human\\ProductionHigh_v003\\Parts\\hum_adult_bottom_production_v003.blend",
+  "source_counts": {
+    "vertices": 350000,
+    "triangles": 699996,
+    "polygons": 531071,
+    "boundary_edges": 0,
+    "nonmanifold_nonboundary_edges": 0,
+    "degenerate_faces": 0
+  },
+  "counts": {
+    "vertices": 44014,
+    "triangles": 88024,
+    "polygons": 87964
+  },
+  "seams": {},
+  "coverage": {},
+  "mask_templates": [],
+  "protected_vertices": 0,
+  "surface_error": {
+    "max_m": 9.232230513589457e-05,
+    "p99_m": 5.899489537114285e-05,
+    "mean_m": 2.2044657552507843e-05
+  },
+  "source_materials": [
+    "cloth_warm_brown_twill",
+    "cloth_dark_binding"
+  ],
+  "materials": [
+    "game_bottom_baked_pbr_v007"
+  ],
+  "textures": [
+    "hum_bottom_basecolor_v007.png",
+    "hum_bottom_normal_v007.png",
+    "hum_bottom_metallic_roughness_v007.png"
+  ],
+  "texture_policy": "2048px baked PBR basecolor/normal/metallicRoughness",
+  "shading_normals": "Barycentric projection of original corner shading normals, with exact canonical modular boundary overrides.",
+  "sha256": "d3df97cd83f2684b831925871d7da4a90e9d3096de7c8c2a2e43141d65c7f7a6"
+}

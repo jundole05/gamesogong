@@ -1,0 +1,40 @@
+{
+  "vertices": 44014,
+  "triangles": 88024,
+  "boundary_edges": 0,
+  "expected_seam_boundary_edges": 0,
+  "unexpected_nonmanifold_edges": 0,
+  "degenerate_faces": 0,
+  "max_influences": 3,
+  "weight_sum_max_error": 4.1763996705412865e-08,
+  "bones": 49,
+  "actions": 0,
+  "external_libraries": 0,
+  "images": [
+    {
+      "name": "hum_bottom_basecolor_v007",
+      "size": [
+        2048,
+        2048
+      ],
+      "packed": true
+    },
+    {
+      "name": "hum_bottom_metallic_roughness_v007",
+      "size": [
+        2048,
+        2048
+      ],
+      "packed": true
+    },
+    {
+      "name": "hum_bottom_normal_v007",
+      "size": [
+        2048,
+        2048
+      ],
+      "packed": true
+    }
+  ],
+  "min_z_m": 0.12028699368238449
+}

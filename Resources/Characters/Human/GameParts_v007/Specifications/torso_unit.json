@@ -1,0 +1,15 @@
+{
+  "vertices": 48047,
+  "triangles": 95988,
+  "boundary_edges": 112,
+  "expected_seam_boundary_edges": 112,
+  "unexpected_nonmanifold_edges": 0,
+  "degenerate_faces": 0,
+  "max_influences": 4,
+  "weight_sum_max_error": 4.470348358154297e-08,
+  "bones": 49,
+  "actions": 0,
+  "external_libraries": 0,
+  "images": [],
+  "min_z_m": 0.8235068321228027
+}
