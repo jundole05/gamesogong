@@ -1,0 +1,868 @@
+{
+  "rest_fit": {
+    "hum_adult_head_game_v005+hum_adult_hair_game_v005": {
+      "skin": {
+        "triangle_pairs": 699,
+        "centroid_bounds": [
+          [
+            -0.08274266372124355,
+            -0.08630576729774475,
+            1.6116053660710652
+          ],
+          [
+            0.08320680260658264,
+            0.07793746640284856,
+            1.6807665824890137
+          ]
+        ]
+      },
+      "ears": {
+        "triangle_pairs": 0,
+        "centroid_bounds": []
+      },
+      "face_features": {
+        "triangle_pairs": 0,
+        "centroid_bounds": []
+      }
+    },
+    "hum_adult_head_game_v005+hum_adult_hair_low_tied_game_v008": {
+      "skin": {
+        "triangle_pairs": 0,
+        "centroid_bounds": []
+      },
+      "ears": {
+        "triangle_pairs": 0,
+        "centroid_bounds": []
+      },
+      "face_features": {
+        "triangle_pairs": 0,
+        "centroid_bounds": []
+      }
+    },
+    "hum_adult_head_resident_calm_game_v008+hum_adult_hair_game_v005": {
+      "skin": {
+        "triangle_pairs": 713,
+        "centroid_bounds": [
+          [
+            -0.08274270594120026,
+            -0.08630576729774475,
+            1.6116053660710652
+          ],
+          [
+            0.08320700128873189,
+            0.0779374788204829,
+            1.6807665824890137
+          ]
+        ]
+      },
+      "ears": {
+        "triangle_pairs": 0,
+        "centroid_bounds": []
+      },
+      "face_features": {
+        "triangle_pairs": 0,
+        "centroid_bounds": []
+      }
+    },
+    "hum_adult_head_resident_calm_game_v008+hum_adult_hair_low_tied_game_v008": {
+      "skin": {
+        "triangle_pairs": 0,
+        "centroid_bounds": []
+      },
+      "ears": {
+        "triangle_pairs": 0,
+        "centroid_bounds": []
+      },
+      "face_features": {
+        "triangle_pairs": 0,
+        "centroid_bounds": []
+      }
+    }
+  },
+  "pose_counts": {
+    "hum_idle_relaxed": 181,
+    "hum_walk_fwd": 61,
+    "hum_run_fwd": 41
+  },
+  "seams": {
+    "id": "join_head_torso",
+    "vertices": 32,
+    "rest_gap_m": 0,
+    "weight_delta": 0,
+    "actual_normal_vs_contract_max_deg": 0.014427387084575208,
+    "mapping": [
+      {
+        "head_vertex": 6310,
+        "torso_vertex": 48003,
+        "position": [
+          0.04758911207318306,
+          2.150137152057141e-05,
+          1.4853676557540894
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          0.9343363642692566,
+          -0.0002650044043548405,
+          0.3563922345638275
+        ]
+      },
+      {
+        "head_vertex": 6309,
+        "torso_vertex": 48002,
+        "position": [
+          0.0466747023165226,
+          0.008642448112368584,
+          1.4853676557540894
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          0.9154524207115173,
+          0.2053041309118271,
+          0.34611690044403076
+        ]
+      },
+      {
+        "head_vertex": 6308,
+        "torso_vertex": 48001,
+        "position": [
+          0.04396660625934601,
+          0.016927096992731094,
+          1.4853675365447998
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          0.8593963980674744,
+          0.40172329545021057,
+          0.31631654500961304
+        ]
+      },
+      {
+        "head_vertex": 6307,
+        "torso_vertex": 48000,
+        "position": [
+          0.03956890106201172,
+          0.024556830525398254,
+          1.4853671789169312
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          0.7683404088020325,
+          0.5802392363548279,
+          0.27013933658599854
+        ]
+      },
+      {
+        "head_vertex": 6306,
+        "torso_vertex": 47999,
+        "position": [
+          0.033650580793619156,
+          0.031231943517923355,
+          1.485365867614746
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          0.6461267471313477,
+          0.7325869202613831,
+          0.21409496665000916
+        ]
+      },
+      {
+        "head_vertex": 6305,
+        "torso_vertex": 47998,
+        "position": [
+          0.026439093053340912,
+          0.03668273612856865,
+          1.4853628873825073
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          0.49873870611190796,
+          0.8524895906448364,
+          0.15659238398075104
+        ]
+      },
+      {
+        "head_vertex": 6304,
+        "torso_vertex": 47997,
+        "position": [
+          0.018211564049124718,
+          0.04068649187684059,
+          1.485358715057373
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          0.3347313404083252,
+          0.9362876415252686,
+          0.1063980683684349
+        ]
+      },
+      {
+        "head_vertex": 6303,
+        "torso_vertex": 47996,
+        "position": [
+          0.009284175001084805,
+          0.043104518204927444,
+          1.4853549003601074
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          0.1655648648738861,
+          0.9835841059684753,
+          0.0717678889632225
+        ]
+      },
+      {
+        "head_vertex": 6302,
+        "torso_vertex": 47995,
+        "position": [
+          1.84186880110626e-18,
+          0.04390527680516243,
+          1.4853532314300537
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          1.7435772861063015e-06,
+          0.9982355833053589,
+          0.059378426522016525
+        ]
+      },
+      {
+        "head_vertex": 6301,
+        "torso_vertex": 47994,
+        "position": [
+          -0.009284175001084805,
+          0.043104518204927444,
+          1.4853549003601074
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          -0.16556191444396973,
+          0.9835821390151978,
+          0.0718008503317833
+        ]
+      },
+      {
+        "head_vertex": 6300,
+        "torso_vertex": 47993,
+        "position": [
+          -0.018211564049124718,
+          0.04068649187684059,
+          1.485358715057373
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          -0.334728866815567,
+          0.9362866282463074,
+          0.10641369223594666
+        ]
+      },
+      {
+        "head_vertex": 6299,
+        "torso_vertex": 47992,
+        "position": [
+          -0.026439093053340912,
+          0.03668273612856865,
+          1.4853628873825073
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          -0.4987480640411377,
+          0.8524878025054932,
+          0.1565718650817871
+        ]
+      },
+      {
+        "head_vertex": 6298,
+        "torso_vertex": 47991,
+        "position": [
+          -0.033650584518909454,
+          0.031231943517923355,
+          1.485365867614746
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          -0.6461259722709656,
+          0.7325897812843323,
+          0.21408754587173462
+        ]
+      },
+      {
+        "head_vertex": 6297,
+        "torso_vertex": 47990,
+        "position": [
+          -0.03956890106201172,
+          0.024556830525398254,
+          1.4853671789169312
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          -0.7683435678482056,
+          0.5802416801452637,
+          0.2701253592967987
+        ]
+      },
+      {
+        "head_vertex": 6296,
+        "torso_vertex": 47989,
+        "position": [
+          -0.04396660625934601,
+          0.016927095130085945,
+          1.4853675365447998
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          -0.8593917489051819,
+          0.40172308683395386,
+          0.3163297474384308
+        ]
+      },
+      {
+        "head_vertex": 6295,
+        "torso_vertex": 47988,
+        "position": [
+          -0.0466747023165226,
+          0.008642500266432762,
+          1.4853676557540894
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          -0.9154130220413208,
+          0.20540237426757812,
+          0.34616321325302124
+        ]
+      },
+      {
+        "head_vertex": 6294,
+        "torso_vertex": 47987,
+        "position": [
+          -0.04758911207318306,
+          2.4025546736083925e-05,
+          1.4853676557540894
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          -0.9343358874320984,
+          -0.0001660078123677522,
+          0.35639387369155884
+        ]
+      },
+      {
+        "head_vertex": 6293,
+        "torso_vertex": 47986,
+        "position": [
+          -0.0466747023165226,
+          -0.008592396974563599,
+          1.4853676557540894
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          -0.9148494005203247,
+          -0.20665788650512695,
+          0.34690502285957336
+        ]
+      },
+      {
+        "head_vertex": 6292,
+        "torso_vertex": 47985,
+        "position": [
+          -0.04396660625934601,
+          -0.01686670631170273,
+          1.4853676557540894
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          -0.8570586442947388,
+          -0.40419110655784607,
+          0.319499671459198
+        ]
+      },
+      {
+        "head_vertex": 6291,
+        "torso_vertex": 47984,
+        "position": [
+          -0.03956890106201172,
+          -0.024474309757351875,
+          1.4853676557540894
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          -0.7633382081985474,
+          -0.5833451747894287,
+          0.277530312538147
+        ]
+      },
+      {
+        "head_vertex": 6290,
+        "torso_vertex": 47983,
+        "position": [
+          -0.033650580793619156,
+          -0.031103769317269325,
+          1.4853676557540894
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          -0.6375723481178284,
+          -0.7361695766448975,
+          0.22705930471420288
+        ]
+      },
+      {
+        "head_vertex": 6289,
+        "torso_vertex": 47982,
+        "position": [
+          -0.026439093053340912,
+          -0.036471396684646606,
+          1.4853676557540894
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          -0.4859394431114197,
+          -0.856146514415741,
+          0.17571519315242767
+        ]
+      },
+      {
+        "head_vertex": 6288,
+        "torso_vertex": 47981,
+        "position": [
+          -0.018211564049124718,
+          -0.04035550728440285,
+          1.4853676557540894
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          -0.3196423053741455,
+          -0.938359260559082,
+          0.13157032430171967
+        ]
+      },
+      {
+        "head_vertex": 6287,
+        "torso_vertex": 47980,
+        "position": [
+          -0.009284175001084805,
+          -0.042656704783439636,
+          1.4853676557540894
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          -0.15474453568458557,
+          -0.982692301273346,
+          0.10183332115411758
+        ]
+      },
+      {
+        "head_vertex": 6286,
+        "torso_vertex": 47979,
+        "position": [
+          -5.5256061965236274e-18,
+          -0.0434085987508297,
+          1.4853676557540894
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          -3.6309675124357454e-06,
+          -0.9958186745643616,
+          0.09135225415229797
+        ]
+      },
+      {
+        "head_vertex": 6285,
+        "torso_vertex": 47978,
+        "position": [
+          0.009284175001084805,
+          -0.042656704783439636,
+          1.4853676557540894
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          0.15474672615528107,
+          -0.9826924800872803,
+          0.1018289104104042
+        ]
+      },
+      {
+        "head_vertex": 6284,
+        "torso_vertex": 47977,
+        "position": [
+          0.018211564049124718,
+          -0.04035550355911255,
+          1.4853676557540894
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          0.3196421265602112,
+          -0.9383582472801208,
+          0.1315774917602539
+        ]
+      },
+      {
+        "head_vertex": 6283,
+        "torso_vertex": 47976,
+        "position": [
+          0.026439093053340912,
+          -0.036471396684646606,
+          1.4853676557540894
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          0.48593777418136597,
+          -0.8561465740203857,
+          0.17572008073329926
+        ]
+      },
+      {
+        "head_vertex": 6282,
+        "torso_vertex": 47975,
+        "position": [
+          0.033650584518909454,
+          -0.031103769317269325,
+          1.4853676557540894
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          0.6375742554664612,
+          -0.7361680269241333,
+          0.2270592898130417
+        ]
+      },
+      {
+        "head_vertex": 6281,
+        "torso_vertex": 47974,
+        "position": [
+          0.03956890106201172,
+          -0.024474309757351875,
+          1.4853676557540894
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          0.7633257508277893,
+          -0.5833451747894287,
+          0.27756431698799133
+        ]
+      },
+      {
+        "head_vertex": 6280,
+        "torso_vertex": 47973,
+        "position": [
+          0.04396660625934601,
+          -0.01686670631170273,
+          1.4853676557540894
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          0.8570518493652344,
+          -0.4042113125324249,
+          0.31949228048324585
+        ]
+      },
+      {
+        "head_vertex": 6279,
+        "torso_vertex": 47972,
+        "position": [
+          0.0466747023165226,
+          -0.008592448197305202,
+          1.4853676557540894
+        ],
+        "weights": {
+          "neck": 0.800000011920929,
+          "chest": 0.20000000298023224
+        },
+        "normal": [
+          0.9148199558258057,
+          -0.20671579241752625,
+          0.3469480872154236
+        ]
+      }
+    ]
+  },
+  "stress_poses": [
+    {
+      "clip": "hum_idle_relaxed",
+      "frame": 1.0,
+      "hair_top_intersections": {
+        "hair_old": 0,
+        "hair_new": 0
+      },
+      "head_top_intersections": {
+        "head_old": 0,
+        "head_new": 0
+      },
+      "existing_torso_collar_intersections": 50
+    },
+    {
+      "clip": "hum_idle_relaxed",
+      "frame": 46.0,
+      "hair_top_intersections": {
+        "hair_old": 0,
+        "hair_new": 0
+      },
+      "head_top_intersections": {
+        "head_old": 0,
+        "head_new": 0
+      },
+      "existing_torso_collar_intersections": 50
+    },
+    {
+      "clip": "hum_idle_relaxed",
+      "frame": 91.0,
+      "hair_top_intersections": {
+        "hair_old": 0,
+        "hair_new": 0
+      },
+      "head_top_intersections": {
+        "head_old": 0,
+        "head_new": 0
+      },
+      "existing_torso_collar_intersections": 50
+    },
+    {
+      "clip": "hum_walk_fwd",
+      "frame": 1.0,
+      "hair_top_intersections": {
+        "hair_old": 0,
+        "hair_new": 0
+      },
+      "head_top_intersections": {
+        "head_old": 0,
+        "head_new": 0
+      },
+      "existing_torso_collar_intersections": 50
+    },
+    {
+      "clip": "hum_walk_fwd",
+      "frame": 8.0,
+      "hair_top_intersections": {
+        "hair_old": 0,
+        "hair_new": 0
+      },
+      "head_top_intersections": {
+        "head_old": 0,
+        "head_new": 0
+      },
+      "existing_torso_collar_intersections": 50
+    },
+    {
+      "clip": "hum_walk_fwd",
+      "frame": 16.0,
+      "hair_top_intersections": {
+        "hair_old": 0,
+        "hair_new": 0
+      },
+      "head_top_intersections": {
+        "head_old": 0,
+        "head_new": 0
+      },
+      "existing_torso_collar_intersections": 50
+    },
+    {
+      "clip": "hum_walk_fwd",
+      "frame": 23.0,
+      "hair_top_intersections": {
+        "hair_old": 0,
+        "hair_new": 0
+      },
+      "head_top_intersections": {
+        "head_old": 0,
+        "head_new": 0
+      },
+      "existing_torso_collar_intersections": 50
+    },
+    {
+      "clip": "hum_walk_fwd",
+      "frame": 31.0,
+      "hair_top_intersections": {
+        "hair_old": 0,
+        "hair_new": 0
+      },
+      "head_top_intersections": {
+        "head_old": 0,
+        "head_new": 0
+      },
+      "existing_torso_collar_intersections": 50
+    },
+    {
+      "clip": "hum_run_fwd",
+      "frame": 1.0,
+      "hair_top_intersections": {
+        "hair_old": 0,
+        "hair_new": 0
+      },
+      "head_top_intersections": {
+        "head_old": 0,
+        "head_new": 0
+      },
+      "existing_torso_collar_intersections": 50
+    },
+    {
+      "clip": "hum_run_fwd",
+      "frame": 6.0,
+      "hair_top_intersections": {
+        "hair_old": 0,
+        "hair_new": 0
+      },
+      "head_top_intersections": {
+        "head_old": 0,
+        "head_new": 0
+      },
+      "existing_torso_collar_intersections": 50
+    },
+    {
+      "clip": "hum_run_fwd",
+      "frame": 11.0,
+      "hair_top_intersections": {
+        "hair_old": 0,
+        "hair_new": 0
+      },
+      "head_top_intersections": {
+        "head_old": 0,
+        "head_new": 0
+      },
+      "existing_torso_collar_intersections": 50
+    },
+    {
+      "clip": "hum_run_fwd",
+      "frame": 16.0,
+      "hair_top_intersections": {
+        "hair_old": 0,
+        "hair_new": 0
+      },
+      "head_top_intersections": {
+        "head_old": 0,
+        "head_new": 0
+      },
+      "existing_torso_collar_intersections": 50
+    },
+    {
+      "clip": "hum_run_fwd",
+      "frame": 21.0,
+      "hair_top_intersections": {
+        "hair_old": 0,
+        "hair_new": 0
+      },
+      "head_top_intersections": {
+        "head_old": 0,
+        "head_new": 0
+      },
+      "existing_torso_collar_intersections": 50
+    }
+  ],
+  "fixed_fit_surfaces": {
+    "cranium_z_min_m": 1.677,
+    "ear_components": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "max_displacement_m": 0.0,
+    "vertices": 16539
+  },
+  "rigid_fit_region": {
+    "head_z_min_m": 1.56,
+    "head_vertices": 33610,
+    "head_bone_weight": 1,
+    "hair_bone_weight": 1,
+    "explanation": "Hair and head fit region share the exact same head-bone transform, so relative scalp/ear fit is invariant throughout all three clips."
+  },
+  "dynamic_neck_max_gap_m": 0,
+  "root_max_matrix_delta": 0,
+  "loop_max_delta_m": {
+    "hum_idle_relaxed": 0.0,
+    "hum_walk_fwd": 0.0,
+    "hum_run_fwd": 0.0
+  }
+}

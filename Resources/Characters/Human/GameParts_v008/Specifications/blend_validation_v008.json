@@ -1,0 +1,178 @@
+{
+  "A_original": {
+    "visible_meshes": [
+      "hum_adult_top_game_v004",
+      "hum_adult_shoe_L_game_v004",
+      "hum_adult_shoe_R_game_v004",
+      "hum_adult_head_game_v005",
+      "hum_adult_hair_game_v005",
+      "hum_adult_hand_L_game_v006",
+      "hum_adult_hand_R_game_v006",
+      "hum_adult_torso_game_v007",
+      "hum_adult_arm_L_game_v007",
+      "hum_adult_arm_R_game_v007",
+      "hum_adult_leg_L_game_v007",
+      "hum_adult_leg_R_game_v007",
+      "hum_adult_bottom_game_v007"
+    ],
+    "scene_rigs": 1,
+    "bones": 49,
+    "action_curve_hashes_equal_v007": true,
+    "action_hashes": {
+      "hum_idle_relaxed": "7c8a75b0ba704d73a4712ca8983a032c355ab6315df6e6a9e1b39f146e2829f6",
+      "hum_run_fwd": "95898cddcbd2fade7a5a46a5f13529a4ba1df517f4972c480c8a8456735df6d3",
+      "hum_walk_fwd": "625931b57c160ef2b9174675975e65c873a62af491aaabb6f8b46a5061fca21d"
+    },
+    "libraries": [
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_arm_L_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_arm_R_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_bottom_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_foot_L_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_foot_R_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v005\\Parts\\hum_adult_hair_game_v005.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v008\\Parts\\hum_adult_hair_low_tied_game_v008.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v006\\Parts\\hum_adult_hand_L_game_v006.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v006\\Parts\\hum_adult_hand_R_game_v006.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v005\\Parts\\hum_adult_head_game_v005.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v008\\Parts\\hum_adult_head_resident_calm_game_v008.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_leg_L_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_leg_R_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v004\\Parts\\hum_adult_shoe_L_game_v004.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v004\\Parts\\hum_adult_shoe_R_game_v004.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v004\\Parts\\hum_adult_top_game_v004.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_torso_game_v007.blend"
+    ]
+  },
+  "B_calm_short": {
+    "visible_meshes": [
+      "hum_adult_top_game_v004",
+      "hum_adult_shoe_L_game_v004",
+      "hum_adult_shoe_R_game_v004",
+      "hum_adult_hair_game_v005",
+      "hum_adult_hand_L_game_v006",
+      "hum_adult_hand_R_game_v006",
+      "hum_adult_torso_game_v007",
+      "hum_adult_arm_L_game_v007",
+      "hum_adult_arm_R_game_v007",
+      "hum_adult_leg_L_game_v007",
+      "hum_adult_leg_R_game_v007",
+      "hum_adult_bottom_game_v007",
+      "hum_adult_head_resident_calm_game_v008"
+    ],
+    "scene_rigs": 1,
+    "bones": 49,
+    "action_curve_hashes_equal_v007": true,
+    "action_hashes": {
+      "hum_idle_relaxed": "7c8a75b0ba704d73a4712ca8983a032c355ab6315df6e6a9e1b39f146e2829f6",
+      "hum_run_fwd": "95898cddcbd2fade7a5a46a5f13529a4ba1df517f4972c480c8a8456735df6d3",
+      "hum_walk_fwd": "625931b57c160ef2b9174675975e65c873a62af491aaabb6f8b46a5061fca21d"
+    },
+    "libraries": [
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_arm_L_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_arm_R_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_bottom_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_foot_L_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_foot_R_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v005\\Parts\\hum_adult_hair_game_v005.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v008\\Parts\\hum_adult_hair_low_tied_game_v008.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v006\\Parts\\hum_adult_hand_L_game_v006.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v006\\Parts\\hum_adult_hand_R_game_v006.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v005\\Parts\\hum_adult_head_game_v005.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v008\\Parts\\hum_adult_head_resident_calm_game_v008.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_leg_L_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_leg_R_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v004\\Parts\\hum_adult_shoe_L_game_v004.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v004\\Parts\\hum_adult_shoe_R_game_v004.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v004\\Parts\\hum_adult_top_game_v004.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_torso_game_v007.blend"
+    ]
+  },
+  "C_original_tied": {
+    "visible_meshes": [
+      "hum_adult_top_game_v004",
+      "hum_adult_shoe_L_game_v004",
+      "hum_adult_shoe_R_game_v004",
+      "hum_adult_head_game_v005",
+      "hum_adult_hand_L_game_v006",
+      "hum_adult_hand_R_game_v006",
+      "hum_adult_torso_game_v007",
+      "hum_adult_arm_L_game_v007",
+      "hum_adult_arm_R_game_v007",
+      "hum_adult_leg_L_game_v007",
+      "hum_adult_leg_R_game_v007",
+      "hum_adult_bottom_game_v007",
+      "hum_adult_hair_low_tied_game_v008"
+    ],
+    "scene_rigs": 1,
+    "bones": 49,
+    "action_curve_hashes_equal_v007": true,
+    "action_hashes": {
+      "hum_idle_relaxed": "7c8a75b0ba704d73a4712ca8983a032c355ab6315df6e6a9e1b39f146e2829f6",
+      "hum_run_fwd": "95898cddcbd2fade7a5a46a5f13529a4ba1df517f4972c480c8a8456735df6d3",
+      "hum_walk_fwd": "625931b57c160ef2b9174675975e65c873a62af491aaabb6f8b46a5061fca21d"
+    },
+    "libraries": [
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_arm_L_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_arm_R_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_bottom_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_foot_L_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_foot_R_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v005\\Parts\\hum_adult_hair_game_v005.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v008\\Parts\\hum_adult_hair_low_tied_game_v008.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v006\\Parts\\hum_adult_hand_L_game_v006.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v006\\Parts\\hum_adult_hand_R_game_v006.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v005\\Parts\\hum_adult_head_game_v005.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v008\\Parts\\hum_adult_head_resident_calm_game_v008.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_leg_L_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_leg_R_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v004\\Parts\\hum_adult_shoe_L_game_v004.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v004\\Parts\\hum_adult_shoe_R_game_v004.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v004\\Parts\\hum_adult_top_game_v004.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_torso_game_v007.blend"
+    ]
+  },
+  "D_calm_tied": {
+    "visible_meshes": [
+      "hum_adult_top_game_v004",
+      "hum_adult_shoe_L_game_v004",
+      "hum_adult_shoe_R_game_v004",
+      "hum_adult_hand_L_game_v006",
+      "hum_adult_hand_R_game_v006",
+      "hum_adult_torso_game_v007",
+      "hum_adult_arm_L_game_v007",
+      "hum_adult_arm_R_game_v007",
+      "hum_adult_leg_L_game_v007",
+      "hum_adult_leg_R_game_v007",
+      "hum_adult_bottom_game_v007",
+      "hum_adult_head_resident_calm_game_v008",
+      "hum_adult_hair_low_tied_game_v008"
+    ],
+    "scene_rigs": 1,
+    "bones": 49,
+    "action_curve_hashes_equal_v007": true,
+    "action_hashes": {
+      "hum_idle_relaxed": "7c8a75b0ba704d73a4712ca8983a032c355ab6315df6e6a9e1b39f146e2829f6",
+      "hum_run_fwd": "95898cddcbd2fade7a5a46a5f13529a4ba1df517f4972c480c8a8456735df6d3",
+      "hum_walk_fwd": "625931b57c160ef2b9174675975e65c873a62af491aaabb6f8b46a5061fca21d"
+    },
+    "libraries": [
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_arm_L_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_arm_R_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_bottom_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_foot_L_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_foot_R_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v005\\Parts\\hum_adult_hair_game_v005.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v008\\Parts\\hum_adult_hair_low_tied_game_v008.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v006\\Parts\\hum_adult_hand_L_game_v006.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v006\\Parts\\hum_adult_hand_R_game_v006.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v005\\Parts\\hum_adult_head_game_v005.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v008\\Parts\\hum_adult_head_resident_calm_game_v008.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_leg_L_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_leg_R_game_v007.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v004\\Parts\\hum_adult_shoe_L_game_v004.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v004\\Parts\\hum_adult_shoe_R_game_v004.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v004\\Parts\\hum_adult_top_game_v004.blend",
+      "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_torso_game_v007.blend"
+    ]
+  }
+}

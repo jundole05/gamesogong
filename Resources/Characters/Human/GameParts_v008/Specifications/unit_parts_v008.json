@@ -38,8 +38,8 @@
     ]
   },
   "hair": {
-    "vertices": 43556,
-    "triangles": 86848,
+    "vertices": 43750,
+    "triangles": 87232,
     "boundary_edges": 0,
     "unexpected_nonmanifold_edges": 0,
     "degenerate_triangles": 0,

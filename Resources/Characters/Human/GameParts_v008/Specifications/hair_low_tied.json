@@ -3,9 +3,9 @@
   "slot": "hair",
   "variant": "low_tied",
   "counts": {
-    "vertices": 43556,
-    "triangles": 86848,
-    "polygons": 44496
+    "vertices": 43750,
+    "triangles": 87232,
+    "polygons": 44704
   },
   "surface_group_ids": {
     "cap_outer": 0,
@@ -67,21 +67,22 @@
     "rear_lock_1_09": 56,
     "rear_lock_1_10": 57,
     "rear_lock_1_11": 58,
-    "tied_bundle_0": 59,
-    "tied_bundle_1": 60,
-    "tied_bundle_2": 61,
-    "tied_bundle_3": 62,
-    "tied_bundle_4": 63,
-    "tied_bundle_5": 64,
-    "tied_bundle_6": 65,
-    "tied_bundle_7": 66,
-    "plain_tie": 67
+    "bundle_anchor": 59,
+    "tied_bundle_0": 60,
+    "tied_bundle_1": 61,
+    "tied_bundle_2": 62,
+    "tied_bundle_3": 63,
+    "tied_bundle_4": 64,
+    "tied_bundle_5": 65,
+    "tied_bundle_6": 66,
+    "tied_bundle_7": 67,
+    "plain_tie": 68
   },
   "bounds": [
     [
       -0.08620928972959518,
-      -0.16630718111991882,
-      1.5660243034362793
+      -0.1439923793077469,
+      1.574453592300415
     ],
     [
       0.08621183782815933,
@@ -108,18 +109,18 @@
   ],
   "material": "game_hair_flow_dark_brown_v008",
   "texture_creation": "Direct game UV flow textures; large locks modeled, fine grooves encoded in normal map. No high-density intermediate.",
-  "sha256": "5abd8ac931f6a777e5f74a697773517f64268b51ae562481a36abdfe4c300bc5",
+  "sha256": "4edc39dbe1a39e5ab9240a18da1b621cdc8cdd277e8642af76443cdd1ffb4cff",
   "glb_counts": {
     "meshes": [
       {
         "name": "hum_adult_hair_low_tied_game_v008",
-        "vertices": 48511,
-        "triangles": 86848,
+        "vertices": 48749,
+        "triangles": 87232,
         "primitives": 1
       }
     ],
-    "vertices": 48511,
-    "triangles": 86848,
+    "vertices": 48749,
+    "triangles": 87232,
     "materials": 1,
     "images": 3,
     "animations": []
