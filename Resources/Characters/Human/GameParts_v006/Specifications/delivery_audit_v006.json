@@ -1,0 +1,24 @@
+{
+  "protected_resources_files": 243,
+  "protected_resources_changed": [],
+  "packed_vs_external_texture_pixels_equal": 6,
+  "glb_vs_external_texture_pixels_equal": [
+    "hum_hand_L_normal_v006",
+    "hum_hand_L_basecolor_v006",
+    "hum_hand_L_metallic_roughness_v006",
+    "hum_hand_R_normal_v006",
+    "hum_hand_R_basecolor_v006",
+    "hum_hand_R_metallic_roughness_v006"
+  ],
+  "preview_images": 26,
+  "source_texture_images": 6,
+  "skin_component_boundary_edges": {
+    "L": 16,
+    "R": 16
+  },
+  "glb_sha256": "07e77b7b5e33ba3eb7341794fab79919d3c069d78524959df7365dc2571d7c5d",
+  "glb_vertices": 986495,
+  "glb_triangles": 1842253,
+  "markdown_links_valid": true,
+  "game_build_run_performed": false
+}

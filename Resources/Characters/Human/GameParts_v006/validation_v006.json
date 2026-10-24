@@ -1,0 +1,851 @@
+{
+  "parts": {
+    "L": {
+      "vertices": 45784,
+      "boundary_edges": 347,
+      "unexpected_nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bones": 49,
+      "actions": 0,
+      "libraries": [],
+      "packed_images": [
+        {
+          "name": "hum_hand_L_basecolor_v006",
+          "size": [
+            2048,
+            2048
+          ],
+          "packed": true
+        },
+        {
+          "name": "hum_hand_L_metallic_roughness_v006",
+          "size": [
+            2048,
+            2048
+          ],
+          "packed": true
+        },
+        {
+          "name": "hum_hand_L_normal_v006",
+          "size": [
+            2048,
+            2048
+          ],
+          "packed": true
+        }
+      ],
+      "triangles": 91209,
+      "max_influences": 3,
+      "weight_sum_max_error": 3.036984708160162e-08
+    },
+    "R": {
+      "vertices": 45787,
+      "boundary_edges": 353,
+      "unexpected_nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "bones": 49,
+      "actions": 0,
+      "libraries": [],
+      "packed_images": [
+        {
+          "name": "hum_hand_R_basecolor_v006",
+          "size": [
+            2048,
+            2048
+          ],
+          "packed": true
+        },
+        {
+          "name": "hum_hand_R_metallic_roughness_v006",
+          "size": [
+            2048,
+            2048
+          ],
+          "packed": true
+        },
+        {
+          "name": "hum_hand_R_normal_v006",
+          "size": [
+            2048,
+            2048
+          ],
+          "packed": true
+        }
+      ],
+      "triangles": 91209,
+      "max_influences": 3,
+      "weight_sum_max_error": 2.9802322387695312e-08
+    }
+  },
+  "seams": {
+    "L": {
+      "id": "join_arm.L_hand.L",
+      "pairs": [
+        {
+          "hand_index": 10834,
+          "arm_index": 143903,
+          "position": [
+            0.4542222321033478,
+            -0.0014138324186205864,
+            0.9827495217323303
+          ],
+          "weights": {
+            "forearm.L": 0.30000001192092896,
+            "hand.L": 0.699999988079071
+          },
+          "normal_angle_deg": 0.0009514770072984114
+        },
+        {
+          "hand_index": 10833,
+          "arm_index": 143902,
+          "position": [
+            0.4563140273094177,
+            -0.00847560539841652,
+            0.984152615070343
+          ],
+          "weights": {
+            "forearm.L": 0.30000001192092896,
+            "hand.L": 0.699999988079071
+          },
+          "normal_angle_deg": 0.00026162137794138356
+        },
+        {
+          "hand_index": 10832,
+          "arm_index": 143901,
+          "position": [
+            0.4611011743545532,
+            -0.014403175562620163,
+            0.9873114824295044
+          ],
+          "weights": {
+            "forearm.L": 0.30000001192092896,
+            "hand.L": 0.699999988079071
+          },
+          "normal_angle_deg": 0.0023475398744076154
+        },
+        {
+          "hand_index": 10823,
+          "arm_index": 143872,
+          "position": [
+            0.467935174703598,
+            -0.018306348472833633,
+            0.9918115735054016
+          ],
+          "weights": {
+            "forearm.L": 0.30000001192092896,
+            "hand.L": 0.699999988079071
+          },
+          "normal_angle_deg": 0.003639370378237492
+        },
+        {
+          "hand_index": 10822,
+          "arm_index": 143871,
+          "position": [
+            0.47634023427963257,
+            -0.019594790413975716,
+            0.9973578453063965
+          ],
+          "weights": {
+            "forearm.L": 0.30000001192092896,
+            "hand.L": 0.699999988079071
+          },
+          "normal_angle_deg": 0.0008063737287282034
+        },
+        {
+          "hand_index": 10821,
+          "arm_index": 143870,
+          "position": [
+            0.4841882586479187,
+            -0.018070364370942116,
+            1.002545952796936
+          ],
+          "weights": {
+            "forearm.L": 0.30000001192092896,
+            "hand.L": 0.699999988079071
+          },
+          "normal_angle_deg": 0.003283745525343039
+        },
+        {
+          "hand_index": 10811,
+          "arm_index": 143841,
+          "position": [
+            0.4908677637577057,
+            -0.013952182605862617,
+            1.006953477859497
+          ],
+          "weights": {
+            "forearm.L": 0.30000001192092896,
+            "hand.L": 0.699999988079071
+          },
+          "normal_angle_deg": 0.005132942405190194
+        },
+        {
+          "hand_index": 10810,
+          "arm_index": 143840,
+          "position": [
+            0.49519506096839905,
+            -0.007326348219066858,
+            1.009799599647522
+          ],
+          "weights": {
+            "forearm.L": 0.30000001192092896,
+            "hand.L": 0.699999988079071
+          },
+          "normal_angle_deg": 0.00028441684988223816
+        },
+        {
+          "hand_index": 10809,
+          "arm_index": 143839,
+          "position": [
+            0.49628573656082153,
+            0.001410175464116037,
+            1.0105193853378296
+          ],
+          "weights": {
+            "forearm.L": 0.30000001192092896,
+            "hand.L": 0.699999988079071
+          },
+          "normal_angle_deg": 0.002669259780072597
+        },
+        {
+          "hand_index": 10800,
+          "arm_index": 143810,
+          "position": [
+            0.4941866099834442,
+            0.00847560539841652,
+            1.009143590927124
+          ],
+          "weights": {
+            "forearm.L": 0.30000001192092896,
+            "hand.L": 0.699999988079071
+          },
+          "normal_angle_deg": 0.0024986436611029593
+        },
+        {
+          "hand_index": 10799,
+          "arm_index": 143809,
+          "position": [
+            0.4893994927406311,
+            0.014403175562620163,
+            1.0059847831726074
+          ],
+          "weights": {
+            "forearm.L": 0.30000001192092896,
+            "hand.L": 0.699999988079071
+          },
+          "normal_angle_deg": 0.0005117666229601181
+        },
+        {
+          "hand_index": 10798,
+          "arm_index": 143808,
+          "position": [
+            0.4825741946697235,
+            0.018306348472833633,
+            1.0014715194702148
+          ],
+          "weights": {
+            "forearm.L": 0.30000001192092896,
+            "hand.L": 0.699999988079071
+          },
+          "normal_angle_deg": 0.0022761871212510607
+        },
+        {
+          "hand_index": 10788,
+          "arm_index": 143779,
+          "position": [
+            0.47416913509368896,
+            0.019594790413975716,
+            0.9959251284599304
+          ],
+          "weights": {
+            "forearm.L": 0.30000001192092896,
+            "hand.L": 0.699999988079071
+          },
+          "normal_angle_deg": 0.0022579656245211594
+        },
+        {
+          "hand_index": 10787,
+          "arm_index": 143778,
+          "position": [
+            0.4663124680519104,
+            0.018070364370942116,
+            0.990750253200531
+          ],
+          "weights": {
+            "forearm.L": 0.30000001192092896,
+            "hand.L": 0.699999988079071
+          },
+          "normal_angle_deg": 0.0032562762340374264
+        },
+        {
+          "hand_index": 10786,
+          "arm_index": 143777,
+          "position": [
+            0.459629088640213,
+            0.013952420093119144,
+            0.9863235354423523
+          ],
+          "weights": {
+            "forearm.L": 0.30000001192092896,
+            "hand.L": 0.699999988079071
+          },
+          "normal_angle_deg": 0.00035826360594293634
+        },
+        {
+          "hand_index": 10774,
+          "arm_index": 143748,
+          "position": [
+            0.4552997946739197,
+            0.0073262229561805725,
+            0.9834604263305664
+          ],
+          "weights": {
+            "forearm.L": 0.30000001192092896,
+            "hand.L": 0.699999988079071
+          },
+          "normal_angle_deg": 0.004213958608789096
+        }
+      ],
+      "rest_max_gap_m": 0.0,
+      "weight_max_delta": 0.0,
+      "normal_max_angle_deg": 0.005132942405190194
+    },
+    "R": {
+      "id": "join_arm.R_hand.R",
+      "pairs": [
+        {
+          "hand_index": 11179,
+          "arm_index": 143903,
+          "position": [
+            -0.46045374870300293,
+            -0.01323297992348671,
+            0.9868746995925903
+          ],
+          "weights": {
+            "forearm.R": 0.30000001192092896,
+            "hand.R": 0.699999988079071
+          },
+          "normal_angle_deg": 0.0009827561441477816
+        },
+        {
+          "hand_index": 11178,
+          "arm_index": 143902,
+          "position": [
+            -0.46689602732658386,
+            -0.01764947921037674,
+            0.99113529920578
+          ],
+          "weights": {
+            "forearm.R": 0.30000001192092896,
+            "hand.R": 0.699999988079071
+          },
+          "normal_angle_deg": 0.0020920069506037108
+        },
+        {
+          "hand_index": 11177,
+          "arm_index": 143901,
+          "position": [
+            -0.47465208172798157,
+            -0.019552279263734818,
+            0.9962533116340637
+          ],
+          "weights": {
+            "forearm.R": 0.30000001192092896,
+            "hand.R": 0.699999988079071
+          },
+          "normal_angle_deg": 0.003079077691433268
+        },
+        {
+          "hand_index": 11176,
+          "arm_index": 143900,
+          "position": [
+            -0.48262402415275574,
+            -0.018642891198396683,
+            1.0015043020248413
+          ],
+          "weights": {
+            "forearm.R": 0.30000001192092896,
+            "hand.R": 0.699999988079071
+          },
+          "normal_angle_deg": 0.0012172698533358794
+        },
+        {
+          "hand_index": 11175,
+          "arm_index": 143899,
+          "position": [
+            -0.48990491032600403,
+            -0.014502248726785183,
+            1.0063087940216064
+          ],
+          "weights": {
+            "forearm.R": 0.30000001192092896,
+            "hand.R": 0.699999988079071
+          },
+          "normal_angle_deg": 9.640839837442293e-05
+        },
+        {
+          "hand_index": 11174,
+          "arm_index": 143898,
+          "position": [
+            -0.4945046603679657,
+            -0.007713887374848127,
+            1.0093533992767334
+          ],
+          "weights": {
+            "forearm.R": 0.30000001192092896,
+            "hand.R": 0.699999988079071
+          },
+          "normal_angle_deg": 0.0011579197863477064
+        },
+        {
+          "hand_index": 11173,
+          "arm_index": 143897,
+          "position": [
+            -0.4962334930896759,
+            -0.00019984797108918428,
+            1.0104942321777344
+          ],
+          "weights": {
+            "forearm.R": 0.30000001192092896,
+            "hand.R": 0.699999988079071
+          },
+          "normal_angle_deg": 0.0003926170734086161
+        },
+        {
+          "hand_index": 11172,
+          "arm_index": 143896,
+          "position": [
+            -0.49478819966316223,
+            0.006965870037674904,
+            1.0095311403274536
+          ],
+          "weights": {
+            "forearm.R": 0.30000001192092896,
+            "hand.R": 0.699999988079071
+          },
+          "normal_angle_deg": 0.00021750627221352658
+        },
+        {
+          "hand_index": 11171,
+          "arm_index": 143895,
+          "position": [
+            -0.4900556802749634,
+            0.01323297992348671,
+            1.0064080953598022
+          ],
+          "weights": {
+            "forearm.R": 0.30000001192092896,
+            "hand.R": 0.699999988079071
+          },
+          "normal_angle_deg": 0.0019364915097539747
+        },
+        {
+          "hand_index": 11170,
+          "arm_index": 143894,
+          "position": [
+            -0.48360463976860046,
+            0.01764947921037674,
+            1.0021607875823975
+          ],
+          "weights": {
+            "forearm.R": 0.30000001192092896,
+            "hand.R": 0.699999988079071
+          },
+          "normal_angle_deg": 0.005460338241788274
+        },
+        {
+          "hand_index": 11169,
+          "arm_index": 143893,
+          "position": [
+            -0.47584861516952515,
+            0.019552279263734818,
+            0.9970428943634033
+          ],
+          "weights": {
+            "forearm.R": 0.30000001192092896,
+            "hand.R": 0.699999988079071
+          },
+          "normal_angle_deg": 0.0015376117305168678
+        },
+        {
+          "hand_index": 11168,
+          "arm_index": 143892,
+          "position": [
+            -0.4678853750228882,
+            0.018642891198396683,
+            0.9917786121368408
+          ],
+          "weights": {
+            "forearm.R": 0.30000001192092896,
+            "hand.R": 0.699999988079071
+          },
+          "normal_angle_deg": 0.001893051072161694
+        },
+        {
+          "hand_index": 11167,
+          "arm_index": 143891,
+          "position": [
+            -0.46058961749076843,
+            0.014500372111797333,
+            0.9869505763053894
+          ],
+          "weights": {
+            "forearm.R": 0.30000001192092896,
+            "hand.R": 0.699999988079071
+          },
+          "normal_angle_deg": 0.0012142909552508951
+        },
+        {
+          "hand_index": 11166,
+          "arm_index": 143890,
+          "position": [
+            -0.4559861421585083,
+            0.007707387674599886,
+            0.983923077583313
+          ],
+          "weights": {
+            "forearm.R": 0.30000001192092896,
+            "hand.R": 0.699999988079071
+          },
+          "normal_angle_deg": 0.0014418505476275093
+        },
+        {
+          "hand_index": 11165,
+          "arm_index": 143889,
+          "position": [
+            -0.45426639914512634,
+            0.00019464234355837107,
+            0.9827874302864075
+          ],
+          "weights": {
+            "forearm.R": 0.30000001192092896,
+            "hand.R": 0.699999988079071
+          },
+          "normal_angle_deg": 0.0003240979189912846
+        },
+        {
+          "hand_index": 11164,
+          "arm_index": 143888,
+          "position": [
+            -0.4557211399078369,
+            -0.006965870037674904,
+            0.9837520122528076
+          ],
+          "weights": {
+            "forearm.R": 0.30000001192092896,
+            "hand.R": 0.699999988079071
+          },
+          "normal_angle_deg": 0.0011806760402854745
+        }
+      ],
+      "rest_max_gap_m": 0.0,
+      "weight_max_delta": 0.0,
+      "normal_max_angle_deg": 0.005460338241788274
+    }
+  },
+  "motion": {
+    "hum_idle_relaxed": {
+      "half_frame_samples": 181,
+      "wrist_max_gap_m": {
+        "L": 0,
+        "R": 0
+      },
+      "loop_max_vertex_delta_m": 0.0,
+      "root_max_matrix_delta": 0
+    },
+    "hum_walk_fwd": {
+      "half_frame_samples": 61,
+      "wrist_max_gap_m": {
+        "L": 0,
+        "R": 0
+      },
+      "loop_max_vertex_delta_m": 0.0,
+      "root_max_matrix_delta": 0
+    },
+    "hum_run_fwd": {
+      "half_frame_samples": 41,
+      "wrist_max_gap_m": {
+        "L": 0,
+        "R": 0
+      },
+      "loop_max_vertex_delta_m": 0.0,
+      "root_max_matrix_delta": 0
+    }
+  },
+  "fit_checks": [
+    {
+      "pose": "hum_idle_relaxed:1.0",
+      "hands": {
+        "L": {
+          "sample_vertices": 2227,
+          "posed_surface_distance_max_m": 2.993628368130885e-05,
+          "posed_surface_distance_mean_m": 1.8334621458822618e-06,
+          "new_hand_vs_top_triangle_pairs": 0,
+          "source_hand_vs_top_triangle_pairs": 0
+        },
+        "R": {
+          "sample_vertices": 2230,
+          "posed_surface_distance_max_m": 2.116613723046612e-05,
+          "posed_surface_distance_mean_m": 1.7942906743144186e-06,
+          "new_hand_vs_top_triangle_pairs": 0,
+          "source_hand_vs_top_triangle_pairs": 0
+        }
+      }
+    },
+    {
+      "pose": "hum_idle_relaxed:46.0",
+      "hands": {
+        "L": {
+          "sample_vertices": 2227,
+          "posed_surface_distance_max_m": 2.994940587086603e-05,
+          "posed_surface_distance_mean_m": 1.8333727145279576e-06,
+          "new_hand_vs_top_triangle_pairs": 0,
+          "source_hand_vs_top_triangle_pairs": 0
+        },
+        "R": {
+          "sample_vertices": 2230,
+          "posed_surface_distance_max_m": 2.1158803065191023e-05,
+          "posed_surface_distance_mean_m": 1.7944586542180478e-06,
+          "new_hand_vs_top_triangle_pairs": 0,
+          "source_hand_vs_top_triangle_pairs": 0
+        }
+      }
+    },
+    {
+      "pose": "hum_idle_relaxed:91.0",
+      "hands": {
+        "L": {
+          "sample_vertices": 2227,
+          "posed_surface_distance_max_m": 2.993628368130885e-05,
+          "posed_surface_distance_mean_m": 1.8334621458822618e-06,
+          "new_hand_vs_top_triangle_pairs": 0,
+          "source_hand_vs_top_triangle_pairs": 0
+        },
+        "R": {
+          "sample_vertices": 2230,
+          "posed_surface_distance_max_m": 2.116613723046612e-05,
+          "posed_surface_distance_mean_m": 1.7942906743144186e-06,
+          "new_hand_vs_top_triangle_pairs": 0,
+          "source_hand_vs_top_triangle_pairs": 0
+        }
+      }
+    },
+    {
+      "pose": "hum_walk_fwd:1.0",
+      "hands": {
+        "L": {
+          "sample_vertices": 2227,
+          "posed_surface_distance_max_m": 3.2580883271293715e-05,
+          "posed_surface_distance_mean_m": 1.889729636828421e-06,
+          "new_hand_vs_top_triangle_pairs": 0,
+          "source_hand_vs_top_triangle_pairs": 0
+        },
+        "R": {
+          "sample_vertices": 2230,
+          "posed_surface_distance_max_m": 2.3791812054696493e-05,
+          "posed_surface_distance_mean_m": 1.8518503744779576e-06,
+          "new_hand_vs_top_triangle_pairs": 0,
+          "source_hand_vs_top_triangle_pairs": 0
+        }
+      }
+    },
+    {
+      "pose": "hum_walk_fwd:8.0",
+      "hands": {
+        "L": {
+          "sample_vertices": 2227,
+          "posed_surface_distance_max_m": 3.260383891756646e-05,
+          "posed_surface_distance_mean_m": 1.8897012946769643e-06,
+          "new_hand_vs_top_triangle_pairs": 0,
+          "source_hand_vs_top_triangle_pairs": 0
+        },
+        "R": {
+          "sample_vertices": 2230,
+          "posed_surface_distance_max_m": 2.3813799998606555e-05,
+          "posed_surface_distance_mean_m": 1.8524181338445338e-06,
+          "new_hand_vs_top_triangle_pairs": 0,
+          "source_hand_vs_top_triangle_pairs": 0
+        }
+      }
+    },
+    {
+      "pose": "hum_walk_fwd:16.0",
+      "hands": {
+        "L": {
+          "sample_vertices": 2227,
+          "posed_surface_distance_max_m": 3.261783786001615e-05,
+          "posed_surface_distance_mean_m": 1.8898596016394739e-06,
+          "new_hand_vs_top_triangle_pairs": 0,
+          "source_hand_vs_top_triangle_pairs": 0
+        },
+        "R": {
+          "sample_vertices": 2230,
+          "posed_surface_distance_max_m": 2.37817603192525e-05,
+          "posed_surface_distance_mean_m": 1.8529396481847666e-06,
+          "new_hand_vs_top_triangle_pairs": 0,
+          "source_hand_vs_top_triangle_pairs": 0
+        }
+      }
+    },
+    {
+      "pose": "hum_walk_fwd:23.0",
+      "hands": {
+        "L": {
+          "sample_vertices": 2227,
+          "posed_surface_distance_max_m": 3.259570803493261e-05,
+          "posed_surface_distance_mean_m": 1.88939736160826e-06,
+          "new_hand_vs_top_triangle_pairs": 0,
+          "source_hand_vs_top_triangle_pairs": 0
+        },
+        "R": {
+          "sample_vertices": 2230,
+          "posed_surface_distance_max_m": 2.381821468588896e-05,
+          "posed_surface_distance_mean_m": 1.8527125082022091e-06,
+          "new_hand_vs_top_triangle_pairs": 0,
+          "source_hand_vs_top_triangle_pairs": 0
+        }
+      }
+    },
+    {
+      "pose": "hum_walk_fwd:31.0",
+      "hands": {
+        "L": {
+          "sample_vertices": 2227,
+          "posed_surface_distance_max_m": 3.2580883271293715e-05,
+          "posed_surface_distance_mean_m": 1.889729636828421e-06,
+          "new_hand_vs_top_triangle_pairs": 0,
+          "source_hand_vs_top_triangle_pairs": 0
+        },
+        "R": {
+          "sample_vertices": 2230,
+          "posed_surface_distance_max_m": 2.3791812054696493e-05,
+          "posed_surface_distance_mean_m": 1.8518503744779576e-06,
+          "new_hand_vs_top_triangle_pairs": 0,
+          "source_hand_vs_top_triangle_pairs": 0
+        }
+      }
+    },
+    {
+      "pose": "hum_run_fwd:1.0",
+      "hands": {
+        "L": {
+          "sample_vertices": 2227,
+          "posed_surface_distance_max_m": 7.057936454657465e-05,
+          "posed_surface_distance_mean_m": 2.43013827376579e-06,
+          "new_hand_vs_top_triangle_pairs": 0,
+          "source_hand_vs_top_triangle_pairs": 0
+        },
+        "R": {
+          "sample_vertices": 2230,
+          "posed_surface_distance_max_m": 6.218373164301738e-05,
+          "posed_surface_distance_mean_m": 2.324845636576394e-06,
+          "new_hand_vs_top_triangle_pairs": 0,
+          "source_hand_vs_top_triangle_pairs": 0
+        }
+      }
+    },
+    {
+      "pose": "hum_run_fwd:6.0",
+      "hands": {
+        "L": {
+          "sample_vertices": 2227,
+          "posed_surface_distance_max_m": 7.061711949063465e-05,
+          "posed_surface_distance_mean_m": 2.429416439867044e-06,
+          "new_hand_vs_top_triangle_pairs": 0,
+          "source_hand_vs_top_triangle_pairs": 0
+        },
+        "R": {
+          "sample_vertices": 2230,
+          "posed_surface_distance_max_m": 6.217956251930445e-05,
+          "posed_surface_distance_mean_m": 2.3227669725926538e-06,
+          "new_hand_vs_top_triangle_pairs": 0,
+          "source_hand_vs_top_triangle_pairs": 0
+        }
+      }
+    },
+    {
+      "pose": "hum_run_fwd:11.0",
+      "hands": {
+        "L": {
+          "sample_vertices": 2227,
+          "posed_surface_distance_max_m": 7.057313632685691e-05,
+          "posed_surface_distance_mean_m": 2.430519016556874e-06,
+          "new_hand_vs_top_triangle_pairs": 0,
+          "source_hand_vs_top_triangle_pairs": 0
+        },
+        "R": {
+          "sample_vertices": 2230,
+          "posed_surface_distance_max_m": 6.216430483618751e-05,
+          "posed_surface_distance_mean_m": 2.323354115538775e-06,
+          "new_hand_vs_top_triangle_pairs": 0,
+          "source_hand_vs_top_triangle_pairs": 0
+        }
+      }
+    },
+    {
+      "pose": "hum_run_fwd:16.0",
+      "hands": {
+        "L": {
+          "sample_vertices": 2227,
+          "posed_surface_distance_max_m": 7.058470509946346e-05,
+          "posed_surface_distance_mean_m": 2.4304332854575604e-06,
+          "new_hand_vs_top_triangle_pairs": 0,
+          "source_hand_vs_top_triangle_pairs": 0
+        },
+        "R": {
+          "sample_vertices": 2230,
+          "posed_surface_distance_max_m": 6.217956251930445e-05,
+          "posed_surface_distance_mean_m": 2.3225433372147747e-06,
+          "new_hand_vs_top_triangle_pairs": 0,
+          "source_hand_vs_top_triangle_pairs": 0
+        }
+      }
+    },
+    {
+      "pose": "hum_run_fwd:21.0",
+      "hands": {
+        "L": {
+          "sample_vertices": 2227,
+          "posed_surface_distance_max_m": 7.057936454657465e-05,
+          "posed_surface_distance_mean_m": 2.43013827376579e-06,
+          "new_hand_vs_top_triangle_pairs": 0,
+          "source_hand_vs_top_triangle_pairs": 0
+        },
+        "R": {
+          "sample_vertices": 2230,
+          "posed_surface_distance_max_m": 6.218373164301738e-05,
+          "posed_surface_distance_mean_m": 2.324845636576394e-06,
+          "new_hand_vs_top_triangle_pairs": 0,
+          "source_hand_vs_top_triangle_pairs": 0
+        }
+      }
+    }
+  ],
+  "finger_flex": {
+    "pose": "temporary finger flex: digits 35deg/joint, thumb 20deg/joint",
+    "hands": {
+      "L": {
+        "sample_vertices": 2227,
+        "posed_surface_distance_max_m": 0.00011036886280635372,
+        "posed_surface_distance_mean_m": 2.495056009150272e-06,
+        "new_hand_vs_top_triangle_pairs": 0,
+        "source_hand_vs_top_triangle_pairs": 0
+      },
+      "R": {
+        "sample_vertices": 2230,
+        "posed_surface_distance_max_m": 9.164775110548362e-05,
+        "posed_surface_distance_mean_m": 2.347890361079535e-06,
+        "new_hand_vs_top_triangle_pairs": 0,
+        "source_hand_vs_top_triangle_pairs": 0
+      }
+    }
+  },
+  "protected_resources": {
+    "files": 243,
+    "changed": []
+  },
+  "baseline_qc": {
+    "collar": "v004 collar/torso overlap retained: unchanged top, torso and masks.",
+    "ground": "v004/v005 walk -0.473mm and run -5.883mm interpolation intrusion retained; shoe/lower body geometry and animation bytes unchanged."
+  }
+}

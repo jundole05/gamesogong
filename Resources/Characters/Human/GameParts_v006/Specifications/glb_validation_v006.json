@@ -1,0 +1,134 @@
+{
+  "meshes": [
+    {
+      "name": "hum_adult_arm_L_production_v003",
+      "vertices": 93375,
+      "triangles": 185710,
+      "weight_sum_max_error": 0,
+      "normal_length_max_error": 1.1920928955078125e-07
+    },
+    {
+      "name": "hum_adult_arm_R_production_v003",
+      "vertices": 93335,
+      "triangles": 185630,
+      "weight_sum_max_error": 0,
+      "normal_length_max_error": 1.1920928955078125e-07
+    },
+    {
+      "name": "hum_adult_bottom_production_v003",
+      "vertices": 350000,
+      "triangles": 699996,
+      "weight_sum_max_error": 1.1920928955078125e-07,
+      "normal_length_max_error": 1.1920928955078125e-07
+    },
+    {
+      "name": "hum_adult_hair_game_v005",
+      "vertices": 55705,
+      "triangles": 83266,
+      "weight_sum_max_error": 0,
+      "normal_length_max_error": 1.1920928955078125e-07
+    },
+    {
+      "name": "hum_adult_hand_L_game_v006",
+      "vertices": 49362,
+      "triangles": 91209,
+      "weight_sum_max_error": 1.1920928955078125e-07,
+      "normal_length_max_error": 1.1920928955078125e-07
+    },
+    {
+      "name": "hum_adult_hand_R_game_v006",
+      "vertices": 49606,
+      "triangles": 91209,
+      "weight_sum_max_error": 1.1920928955078125e-07,
+      "normal_length_max_error": 1.1920928955078125e-07
+    },
+    {
+      "name": "hum_adult_head_game_v005",
+      "vertices": 46356,
+      "triangles": 83320,
+      "weight_sum_max_error": 5.960464477539063e-08,
+      "normal_length_max_error": 1.1920928955078125e-07
+    },
+    {
+      "name": "hum_adult_leg_L_production_v003",
+      "vertices": 23808,
+      "triangles": 46080,
+      "weight_sum_max_error": 0,
+      "normal_length_max_error": 1.1920928955078125e-07
+    },
+    {
+      "name": "hum_adult_leg_R_production_v003",
+      "vertices": 23808,
+      "triangles": 46080,
+      "weight_sum_max_error": 0,
+      "normal_length_max_error": 1.1920928955078125e-07
+    },
+    {
+      "name": "hum_adult_top_game_v004",
+      "vertices": 50363,
+      "triangles": 88008,
+      "weight_sum_max_error": 1.1920928955078125e-07,
+      "normal_length_max_error": 1.1920928955078125e-07
+    },
+    {
+      "name": "hum_adult_torso_production_v003",
+      "vertices": 45088,
+      "triangles": 89120,
+      "weight_sum_max_error": 0,
+      "normal_length_max_error": 1.1920928955078125e-07
+    },
+    {
+      "name": "hum_adult_shoe_L_game_v004",
+      "vertices": 52696,
+      "triangles": 76313,
+      "weight_sum_max_error": 0,
+      "normal_length_max_error": 1.1920928955078125e-07
+    },
+    {
+      "name": "hum_adult_shoe_R_game_v004",
+      "vertices": 52993,
+      "triangles": 76312,
+      "weight_sum_max_error": 0,
+      "normal_length_max_error": 1.1920928955078125e-07
+    }
+  ],
+  "clips": [
+    {
+      "name": "hum_idle_relaxed",
+      "start_s": 0.0,
+      "end_s": 3.0
+    },
+    {
+      "name": "hum_run_fwd",
+      "start_s": 0.0,
+      "end_s": 0.6666666865348816
+    },
+    {
+      "name": "hum_walk_fwd",
+      "start_s": 0.0,
+      "end_s": 1.0
+    }
+  ],
+  "skin_count": 1,
+  "joints": 49,
+  "images": 21,
+  "external_uris": [],
+  "vertices": 986495,
+  "triangles": 1842253,
+  "roundtrip": {
+    "hum_idle_relaxed": {
+      "samples": 91,
+      "max_skin_matrix_component_delta": 1.1622905731201172e-06
+    },
+    "hum_walk_fwd": {
+      "samples": 31,
+      "max_skin_matrix_component_delta": 1.430511474609375e-06
+    },
+    "hum_run_fwd": {
+      "samples": 21,
+      "max_skin_matrix_component_delta": 1.3709068298339844e-06
+    }
+  },
+  "sha256": "07e77b7b5e33ba3eb7341794fab79919d3c069d78524959df7365dc2571d7c5d",
+  "bytes": 85679772
+}

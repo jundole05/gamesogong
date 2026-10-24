@@ -340,14 +340,29 @@
     },
     "normal": {
       "mean_rgb": [
-        0.500158429145813,
-        0.5000194907188416,
-        0.9997037649154663
+        0.5019715019868579,
+        0.5018337259675434,
+        0.9998013982586114
       ],
       "nonzero_fraction": 1.0,
-      "neutralized_backfacing_fraction": 0.00021791458129882812
+      "neutralized_backfacing_fraction": 0.00021791458129882812,
+      "mean_source": "Final saved linear normal PNG"
     }
   },
   "normal_method": "Original shading normals projected from matching high-resolution islands; canonical wrist overridden; exploded high-to-low normal bake; back-facing projection rejected.",
-  "sha256": "0683e0246786b936163dfcb567f8a14bddeb0400330e0bba2467c458115b1bff"
+  "sha256": "0683e0246786b936163dfcb567f8a14bddeb0400330e0bba2467c458115b1bff",
+  "glb_counts": {
+    "name": "hum_adult_hand_L_game_v006",
+    "vertices": 49362,
+    "triangles": 91209,
+    "primitives": 1
+  },
+  "component_boundary_edges": {
+    "0": 16,
+    "1": 67,
+    "2": 57,
+    "3": 67,
+    "4": 65,
+    "5": 75
+  }
 }
