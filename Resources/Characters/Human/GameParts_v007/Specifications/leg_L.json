@@ -7104,5 +7104,27 @@
   "textures": [],
   "texture_policy": "Shared constant skin material; geometry and source shading normals retained. UV for future editing, omitted from current constant-skin GLB.",
   "shading_normals": "Barycentric projection of original corner shading normals, with exact canonical modular boundary overrides.",
-  "sha256": "9d6364426b4a949b114a3cae88229bf067d8d1dba928dc05e960cc9942409aa4"
+  "sha256": "b876974a606ac998f99aeac392547f02bd89b6501bfb584e88ffd916c0815dad",
+  "glb_full_counts": {
+    "meshes": [
+      {
+        "name": "hum_adult_leg_L_game_v007",
+        "vertices": 48020,
+        "triangles": 95992,
+        "primitives": 1
+      }
+    ],
+    "vertices": 48020,
+    "triangles": 95992,
+    "materials": 1,
+    "images": 0,
+    "animations": []
+  },
+  "worn_visible_counts": {
+    "name": "hum_adult_leg_L_game_v007",
+    "vertices": 3958,
+    "triangles": 6380,
+    "primitives": 1
+  },
+  "triangulation": "Explicit nondegenerate fan for collinear polygon corners; vertex positions, weights and canonical indices unchanged."
 }

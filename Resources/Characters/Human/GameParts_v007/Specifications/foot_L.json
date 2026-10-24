@@ -13,7 +13,7 @@
   "counts": {
     "vertices": 48011,
     "triangles": 95996,
-    "polygons": 95994
+    "polygons": 95996
   },
   "seams": {
     "join_foot.L_leg.L": [
@@ -468,5 +468,26 @@
   "textures": [],
   "texture_policy": "Shared constant skin material; geometry and source shading normals retained. UV for future editing, omitted from current constant-skin GLB.",
   "shading_normals": "Barycentric projection of original corner shading normals, with exact canonical modular boundary overrides.",
-  "sha256": "39613916f03708489e9734aaa2ef0d92b257a125f86ec75d4a51422915139e1e"
+  "sha256": "f27e7fd8bd4884a0165fe473642f72d7640591030611d945e83aab3b728cb86c",
+  "glb_full_counts": {
+    "meshes": [
+      {
+        "name": "hum_adult_foot_L_game_v007",
+        "vertices": 48011,
+        "triangles": 95996,
+        "primitives": 1
+      }
+    ],
+    "vertices": 48011,
+    "triangles": 95996,
+    "materials": 1,
+    "images": 0,
+    "animations": []
+  },
+  "worn_visible_counts": {
+    "vertices": 0,
+    "triangles": 0,
+    "note": "Bare feet hidden when shoes are worn."
+  },
+  "triangulation": "Explicit nondegenerate fan for collinear polygon corners; vertex positions, weights and canonical indices unchanged."
 }

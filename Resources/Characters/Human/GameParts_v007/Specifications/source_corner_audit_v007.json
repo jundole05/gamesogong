@@ -1,0 +1,34 @@
+{
+  "torso": {
+    "actual_corner_normals_vs_seam_spec_max_deg": 0.017956719506640375,
+    "zero_area_export_triangles": 0
+  },
+  "arm_L": {
+    "actual_corner_normals_vs_seam_spec_max_deg": 0.015464091236710564,
+    "zero_area_export_triangles": 0
+  },
+  "arm_R": {
+    "actual_corner_normals_vs_seam_spec_max_deg": 0.015560993080302931,
+    "zero_area_export_triangles": 0
+  },
+  "leg_L": {
+    "actual_corner_normals_vs_seam_spec_max_deg": 0.016431697175967905,
+    "zero_area_export_triangles": 0
+  },
+  "leg_R": {
+    "actual_corner_normals_vs_seam_spec_max_deg": 0.017144031180940614,
+    "zero_area_export_triangles": 0
+  },
+  "foot_L": {
+    "actual_corner_normals_vs_seam_spec_max_deg": 0.0130853817812338,
+    "zero_area_export_triangles": 0
+  },
+  "foot_R": {
+    "actual_corner_normals_vs_seam_spec_max_deg": 0.014986625900779281,
+    "zero_area_export_triangles": 0
+  },
+  "bottom": {
+    "actual_corner_normals_vs_seam_spec_max_deg": 0,
+    "zero_area_export_triangles": 0
+  }
+}

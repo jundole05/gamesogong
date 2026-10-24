@@ -1,0 +1,223 @@
+{
+  "baseline": "Characters\\Human\\GameParts_v006\\Examples\\hum_adult_game_hands_assembled_v006.blend",
+  "unchanged_parts": {
+    "hum_adult_top_game_v004": {
+      "vertices": 44008,
+      "triangles": 88008,
+      "hash": "e0e5771211e2b7c6ce5ca17804c456188aef19c6ac066771a384d935a4b33d43",
+      "materials": [
+        "game_top_baked_pbr_v004"
+      ]
+    },
+    "hum_adult_shoe_L_game_v004": {
+      "vertices": 38935,
+      "triangles": 76313,
+      "hash": "bed2974fa358ab251e1a92e03b4044b387c603ff4392b76733a3412970cc7f81",
+      "materials": [
+        "game_shoe_L_baked_pbr_v004"
+      ]
+    },
+    "hum_adult_shoe_R_game_v004": {
+      "vertices": 38932,
+      "triangles": 76312,
+      "hash": "b0c60ca93c4254a7f0b4761c7a810f59e9e745faa0a8da1eb7ff9b0e75023b20",
+      "materials": [
+        "game_shoe_R_baked_pbr_v004"
+      ]
+    },
+    "hum_adult_head_game_v005": {
+      "vertices": 42014,
+      "triangles": 83320,
+      "hash": "7ea48c9db401b07926506953aa738a7fff2f0c5bd4c4fb0c11aee7f994904091",
+      "materials": [
+        "game_head_baked_pbr_v005"
+      ]
+    },
+    "hum_adult_hair_game_v005": {
+      "vertices": 42155,
+      "triangles": 83266,
+      "hash": "07a7954cdfb62020a2c0401735887ca728b71ce0baf9c2e5ddc15ea293ca8f17",
+      "materials": [
+        "game_hair_baked_pbr_v005"
+      ]
+    },
+    "hum_adult_hand_L_game_v006": {
+      "vertices": 45784,
+      "triangles": 91209,
+      "hash": "2d97605b0296da16e91cec6bffa41341837f4844c3c1ea89210f107730b61633",
+      "materials": [
+        "game_hand_L_baked_pbr_v006"
+      ]
+    },
+    "hum_adult_hand_R_game_v006": {
+      "vertices": 45787,
+      "triangles": 91209,
+      "hash": "94d713172a63451326b8e6fa4ef8045463e4b8d3e68d3fdc9bdaaa4261cd8dc7",
+      "materials": [
+        "game_hand_R_baked_pbr_v006"
+      ]
+    }
+  },
+  "action_hashes": {
+    "hum_idle_relaxed": "7c8a75b0ba704d73a4712ca8983a032c355ab6315df6e6a9e1b39f146e2829f6",
+    "hum_run_fwd": "95898cddcbd2fade7a5a46a5f13529a4ba1df517f4972c480c8a8456735df6d3",
+    "hum_walk_fwd": "625931b57c160ef2b9174675975e65c873a62af491aaabb6f8b46a5061fca21d"
+  },
+  "new_part_bind_max_delta": {
+    "torso": 0.0,
+    "arm_L": 0.0,
+    "arm_R": 0.0,
+    "leg_L": 0.0,
+    "leg_R": 0.0,
+    "foot_L": 0.0,
+    "foot_R": 0.0,
+    "bottom": 0.0
+  },
+  "shared_skin_material": {
+    "name": "game_skin_common_v007",
+    "base_color_linear": [
+      0.4000000059604645,
+      0.26499998569488525,
+      0.17499999701976776,
+      1.0
+    ],
+    "roughness": 0.5699999928474426,
+    "metallic": 0.0,
+    "texture_images": 0,
+    "policy": "One shared constant PBR skin material across seven new body parts; original source has no skin texture or procedural bump."
+  },
+  "assemblies": {
+    "worn": {
+      "meshes": [
+        {
+          "name": "hum_adult_top_game_v004",
+          "vertices": 44008,
+          "triangles": 88008
+        },
+        {
+          "name": "hum_adult_shoe_L_game_v004",
+          "vertices": 38935,
+          "triangles": 76313
+        },
+        {
+          "name": "hum_adult_shoe_R_game_v004",
+          "vertices": 38932,
+          "triangles": 76312
+        },
+        {
+          "name": "hum_adult_head_game_v005",
+          "vertices": 42014,
+          "triangles": 83320
+        },
+        {
+          "name": "hum_adult_hair_game_v005",
+          "vertices": 42155,
+          "triangles": 83266
+        },
+        {
+          "name": "hum_adult_hand_L_game_v006",
+          "vertices": 45784,
+          "triangles": 91209
+        },
+        {
+          "name": "hum_adult_hand_R_game_v006",
+          "vertices": 45787,
+          "triangles": 91209
+        },
+        {
+          "name": "hum_adult_torso_game_v007",
+          "vertices": 5983,
+          "triangles": 10910
+        },
+        {
+          "name": "hum_adult_arm_L_game_v007",
+          "vertices": 10424,
+          "triangles": 19808
+        },
+        {
+          "name": "hum_adult_arm_R_game_v007",
+          "vertices": 10424,
+          "triangles": 19808
+        },
+        {
+          "name": "hum_adult_leg_L_game_v007",
+          "vertices": 3958,
+          "triangles": 6380
+        },
+        {
+          "name": "hum_adult_leg_R_game_v007",
+          "vertices": 3970,
+          "triangles": 6404
+        },
+        {
+          "name": "hum_adult_bottom_game_v007",
+          "vertices": 44014,
+          "triangles": 88024
+        }
+      ],
+      "vertices": 376388,
+      "triangles": 740971
+    },
+    "body": {
+      "meshes": [
+        {
+          "name": "hum_adult_head_game_v005",
+          "vertices": 42014,
+          "triangles": 83320
+        },
+        {
+          "name": "hum_adult_hair_game_v005",
+          "vertices": 42155,
+          "triangles": 83266
+        },
+        {
+          "name": "hum_adult_hand_L_game_v006",
+          "vertices": 45784,
+          "triangles": 91209
+        },
+        {
+          "name": "hum_adult_hand_R_game_v006",
+          "vertices": 45787,
+          "triangles": 91209
+        },
+        {
+          "name": "hum_adult_torso_game_v007",
+          "vertices": 48047,
+          "triangles": 95988
+        },
+        {
+          "name": "hum_adult_arm_L_game_v007",
+          "vertices": 48015,
+          "triangles": 95998
+        },
+        {
+          "name": "hum_adult_arm_R_game_v007",
+          "vertices": 48014,
+          "triangles": 95996
+        },
+        {
+          "name": "hum_adult_leg_L_game_v007",
+          "vertices": 48020,
+          "triangles": 95992
+        },
+        {
+          "name": "hum_adult_leg_R_game_v007",
+          "vertices": 48020,
+          "triangles": 95992
+        },
+        {
+          "name": "hum_adult_foot_L_game_v007",
+          "vertices": 48011,
+          "triangles": 95996
+        },
+        {
+          "name": "hum_adult_foot_R_game_v007",
+          "vertices": 48012,
+          "triangles": 95998
+        }
+      ],
+      "vertices": 511879,
+      "triangles": 1020964
+    }
+  }
+}

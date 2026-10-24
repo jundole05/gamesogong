@@ -13,7 +13,7 @@
   "counts": {
     "vertices": 48015,
     "triangles": 95998,
-    "polygons": 95992
+    "polygons": 95998
   },
   "seams": {
     "join_arm.L_hand.L": [
@@ -6410,5 +6410,27 @@
   "textures": [],
   "texture_policy": "Shared constant skin material; geometry and source shading normals retained. UV for future editing, omitted from current constant-skin GLB.",
   "shading_normals": "Barycentric projection of original corner shading normals, with exact canonical modular boundary overrides.",
-  "sha256": "59b65421127618b9ec3fc41300af133510e73a04d042f1a42e6ee45f7a3d3999"
+  "sha256": "606c27114f4c51dd73a2a93046db3cc95a8fa27c44556e7f6628d41b11a17576",
+  "glb_full_counts": {
+    "meshes": [
+      {
+        "name": "hum_adult_arm_L_game_v007",
+        "vertices": 48015,
+        "triangles": 95998,
+        "primitives": 1
+      }
+    ],
+    "vertices": 48015,
+    "triangles": 95998,
+    "materials": 1,
+    "images": 0,
+    "animations": []
+  },
+  "worn_visible_counts": {
+    "name": "hum_adult_arm_L_game_v007",
+    "vertices": 10424,
+    "triangles": 19808,
+    "primitives": 1
+  },
+  "triangulation": "Explicit nondegenerate fan for collinear polygon corners; vertex positions, weights and canonical indices unchanged."
 }

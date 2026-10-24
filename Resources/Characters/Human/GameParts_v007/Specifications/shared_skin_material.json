@@ -1,0 +1,13 @@
+{
+  "name": "game_skin_common_v007",
+  "base_color_linear": [
+    0.4000000059604645,
+    0.26499998569488525,
+    0.17499999701976776,
+    1.0
+  ],
+  "roughness": 0.5699999928474426,
+  "metallic": 0.0,
+  "texture_images": 0,
+  "policy": "One shared constant PBR skin material across seven new body parts; original source has no skin texture or procedural bump."
+}

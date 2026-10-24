@@ -1,0 +1,106 @@
+{
+  "mode": "body",
+  "bones": 49,
+  "mesh_count": 11,
+  "materials": 5,
+  "images": 12,
+  "animation_hashes": {
+    "hum_idle_relaxed": "2966142769f38be6b0a74700c730d912b4045364739b00978ba3c1db4062f50f",
+    "hum_run_fwd": "bb44e333bf5bfb32f0670fb3c67d64e237c3a26994cccfa09ea5c174ffb03293",
+    "hum_walk_fwd": "cfca4e8ce91dcc9f9f9a42093aa19f43baf7e018e2d6129a4a04af051c77160b"
+  },
+  "parts": [
+    {
+      "mesh": "hum_adult_hair_game_v005_mesh",
+      "vertices": 55705,
+      "triangles": 83266,
+      "tiny_triangles_below_1e-15_m2": 0,
+      "min_triangle_area_m2": 5.838039079941737e-11
+    },
+    {
+      "mesh": "hum_adult_hand_L_game_v006_mesh",
+      "vertices": 49362,
+      "triangles": 91209,
+      "tiny_triangles_below_1e-15_m2": 0,
+      "min_triangle_area_m2": 1.0292915408882664e-09
+    },
+    {
+      "mesh": "hum_adult_hand_R_game_v006_mesh",
+      "vertices": 49606,
+      "triangles": 91209,
+      "tiny_triangles_below_1e-15_m2": 0,
+      "min_triangle_area_m2": 7.17540582506615e-10
+    },
+    {
+      "mesh": "hum_adult_head_game_v005_mesh",
+      "vertices": 46356,
+      "triangles": 83320,
+      "tiny_triangles_below_1e-15_m2": 628,
+      "min_triangle_area_m2": 0.0
+    },
+    {
+      "mesh": "hum_adult_arm_L_game_v007_mesh",
+      "vertices": 48015,
+      "triangles": 95998,
+      "tiny_triangles_below_1e-15_m2": 0,
+      "min_triangle_area_m2": 1.3449684699295972e-09
+    },
+    {
+      "mesh": "hum_adult_arm_R_game_v007_mesh",
+      "vertices": 48020,
+      "triangles": 95996,
+      "tiny_triangles_below_1e-15_m2": 0,
+      "min_triangle_area_m2": 4.90633311756028e-09
+    },
+    {
+      "mesh": "hum_adult_foot_L_game_v007_mesh",
+      "vertices": 48011,
+      "triangles": 95996,
+      "tiny_triangles_below_1e-15_m2": 0,
+      "min_triangle_area_m2": 1.640857583140587e-08
+    },
+    {
+      "mesh": "hum_adult_foot_R_game_v007_mesh",
+      "vertices": 48012,
+      "triangles": 95998,
+      "tiny_triangles_below_1e-15_m2": 0,
+      "min_triangle_area_m2": 8.967502296286511e-09
+    },
+    {
+      "mesh": "hum_adult_leg_L_game_v007_mesh",
+      "vertices": 48020,
+      "triangles": 95992,
+      "tiny_triangles_below_1e-15_m2": 0,
+      "min_triangle_area_m2": 4.437761802478235e-08
+    },
+    {
+      "mesh": "hum_adult_leg_R_game_v007_mesh",
+      "vertices": 48020,
+      "triangles": 95992,
+      "tiny_triangles_below_1e-15_m2": 0,
+      "min_triangle_area_m2": 3.081420985040495e-08
+    },
+    {
+      "mesh": "hum_adult_torso_game_v007_mesh",
+      "vertices": 48047,
+      "triangles": 95988,
+      "tiny_triangles_below_1e-15_m2": 0,
+      "min_triangle_area_m2": 1.6130231915781335e-12
+    }
+  ],
+  "reimport": {
+    "hum_idle_relaxed": {
+      "integer_poses": 91,
+      "max_skin_matrix_component_error": 1.1622905731201172e-06
+    },
+    "hum_walk_fwd": {
+      "integer_poses": 31,
+      "max_skin_matrix_component_error": 1.430511474609375e-06
+    },
+    "hum_run_fwd": {
+      "integer_poses": 21,
+      "max_skin_matrix_component_error": 1.3709068298339844e-06
+    }
+  },
+  "max_skin_matrix_component_error": 1.430511474609375e-06
+}

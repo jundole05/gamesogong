@@ -13,7 +13,7 @@
   "counts": {
     "vertices": 44014,
     "triangles": 88024,
-    "polygons": 87964
+    "polygons": 88024
   },
   "seams": {},
   "coverage": {},
@@ -38,5 +38,26 @@
   ],
   "texture_policy": "2048px baked PBR basecolor/normal/metallicRoughness",
   "shading_normals": "Barycentric projection of original corner shading normals, with exact canonical modular boundary overrides.",
-  "sha256": "d3df97cd83f2684b831925871d7da4a90e9d3096de7c8c2a2e43141d65c7f7a6"
+  "sha256": "bcea695cbb3dd3ba0d6905840a24f20dad87d88f28731025c3f6b1ddf9b7883f",
+  "glb_full_counts": {
+    "meshes": [
+      {
+        "name": "hum_adult_bottom_game_v007",
+        "vertices": 48880,
+        "triangles": 88024,
+        "primitives": 1
+      }
+    ],
+    "vertices": 48880,
+    "triangles": 88024,
+    "materials": 1,
+    "images": 3,
+    "animations": []
+  },
+  "worn_visible_counts": {
+    "name": "hum_adult_bottom_game_v007",
+    "vertices": 48880,
+    "triangles": 88024,
+    "primitives": 1
+  }
 }

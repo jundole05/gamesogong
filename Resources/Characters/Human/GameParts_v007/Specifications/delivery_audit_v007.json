@@ -1,0 +1,5268 @@
+{
+  "protected_files": {
+    "count": 290,
+    "all_sha256_unchanged": true
+  },
+  "export_boundary_mapping": {
+    "torso": {
+      "full": {
+        "join_arm.L_torso": [
+          {
+            "blender_vertex": 48035,
+            "glb_vertices": [
+              48035
+            ]
+          },
+          {
+            "blender_vertex": 48034,
+            "glb_vertices": [
+              48034
+            ]
+          },
+          {
+            "blender_vertex": 48033,
+            "glb_vertices": [
+              48033
+            ]
+          },
+          {
+            "blender_vertex": 48032,
+            "glb_vertices": [
+              48032
+            ]
+          },
+          {
+            "blender_vertex": 48031,
+            "glb_vertices": [
+              48031
+            ]
+          },
+          {
+            "blender_vertex": 48030,
+            "glb_vertices": [
+              48030
+            ]
+          },
+          {
+            "blender_vertex": 48029,
+            "glb_vertices": [
+              48029
+            ]
+          },
+          {
+            "blender_vertex": 48028,
+            "glb_vertices": [
+              48028
+            ]
+          },
+          {
+            "blender_vertex": 48027,
+            "glb_vertices": [
+              48027
+            ]
+          },
+          {
+            "blender_vertex": 48026,
+            "glb_vertices": [
+              48026
+            ]
+          },
+          {
+            "blender_vertex": 48025,
+            "glb_vertices": [
+              48025
+            ]
+          },
+          {
+            "blender_vertex": 48024,
+            "glb_vertices": [
+              48024
+            ]
+          },
+          {
+            "blender_vertex": 48023,
+            "glb_vertices": [
+              48023
+            ]
+          },
+          {
+            "blender_vertex": 48022,
+            "glb_vertices": [
+              48022
+            ]
+          },
+          {
+            "blender_vertex": 48021,
+            "glb_vertices": [
+              48021
+            ]
+          },
+          {
+            "blender_vertex": 48020,
+            "glb_vertices": [
+              48020
+            ]
+          }
+        ],
+        "join_arm.R_torso": [
+          {
+            "blender_vertex": 48019,
+            "glb_vertices": [
+              48019
+            ]
+          },
+          {
+            "blender_vertex": 48018,
+            "glb_vertices": [
+              48018
+            ]
+          },
+          {
+            "blender_vertex": 48017,
+            "glb_vertices": [
+              48017
+            ]
+          },
+          {
+            "blender_vertex": 48016,
+            "glb_vertices": [
+              48016
+            ]
+          },
+          {
+            "blender_vertex": 48015,
+            "glb_vertices": [
+              48015
+            ]
+          },
+          {
+            "blender_vertex": 48014,
+            "glb_vertices": [
+              48014
+            ]
+          },
+          {
+            "blender_vertex": 48013,
+            "glb_vertices": [
+              48013
+            ]
+          },
+          {
+            "blender_vertex": 48012,
+            "glb_vertices": [
+              48012
+            ]
+          },
+          {
+            "blender_vertex": 48011,
+            "glb_vertices": [
+              48011
+            ]
+          },
+          {
+            "blender_vertex": 48010,
+            "glb_vertices": [
+              48010
+            ]
+          },
+          {
+            "blender_vertex": 48009,
+            "glb_vertices": [
+              48009
+            ]
+          },
+          {
+            "blender_vertex": 48008,
+            "glb_vertices": [
+              48008
+            ]
+          },
+          {
+            "blender_vertex": 48007,
+            "glb_vertices": [
+              48007
+            ]
+          },
+          {
+            "blender_vertex": 48006,
+            "glb_vertices": [
+              48006
+            ]
+          },
+          {
+            "blender_vertex": 48005,
+            "glb_vertices": [
+              48005
+            ]
+          },
+          {
+            "blender_vertex": 48004,
+            "glb_vertices": [
+              48004
+            ]
+          }
+        ],
+        "join_head_torso": [
+          {
+            "blender_vertex": 48003,
+            "glb_vertices": [
+              48003
+            ]
+          },
+          {
+            "blender_vertex": 48002,
+            "glb_vertices": [
+              48002
+            ]
+          },
+          {
+            "blender_vertex": 48001,
+            "glb_vertices": [
+              48001
+            ]
+          },
+          {
+            "blender_vertex": 48000,
+            "glb_vertices": [
+              48000
+            ]
+          },
+          {
+            "blender_vertex": 47999,
+            "glb_vertices": [
+              47999
+            ]
+          },
+          {
+            "blender_vertex": 47998,
+            "glb_vertices": [
+              47998
+            ]
+          },
+          {
+            "blender_vertex": 47997,
+            "glb_vertices": [
+              47997
+            ]
+          },
+          {
+            "blender_vertex": 47996,
+            "glb_vertices": [
+              47996
+            ]
+          },
+          {
+            "blender_vertex": 47995,
+            "glb_vertices": [
+              47995
+            ]
+          },
+          {
+            "blender_vertex": 47994,
+            "glb_vertices": [
+              47994
+            ]
+          },
+          {
+            "blender_vertex": 47993,
+            "glb_vertices": [
+              47993
+            ]
+          },
+          {
+            "blender_vertex": 47992,
+            "glb_vertices": [
+              47992
+            ]
+          },
+          {
+            "blender_vertex": 47991,
+            "glb_vertices": [
+              47991
+            ]
+          },
+          {
+            "blender_vertex": 47990,
+            "glb_vertices": [
+              47990
+            ]
+          },
+          {
+            "blender_vertex": 47989,
+            "glb_vertices": [
+              47989
+            ]
+          },
+          {
+            "blender_vertex": 47988,
+            "glb_vertices": [
+              47988
+            ]
+          },
+          {
+            "blender_vertex": 47987,
+            "glb_vertices": [
+              47987
+            ]
+          },
+          {
+            "blender_vertex": 47986,
+            "glb_vertices": [
+              47986
+            ]
+          },
+          {
+            "blender_vertex": 47985,
+            "glb_vertices": [
+              47985
+            ]
+          },
+          {
+            "blender_vertex": 47984,
+            "glb_vertices": [
+              47984
+            ]
+          },
+          {
+            "blender_vertex": 47983,
+            "glb_vertices": [
+              47983
+            ]
+          },
+          {
+            "blender_vertex": 47982,
+            "glb_vertices": [
+              47982
+            ]
+          },
+          {
+            "blender_vertex": 47981,
+            "glb_vertices": [
+              47981
+            ]
+          },
+          {
+            "blender_vertex": 47980,
+            "glb_vertices": [
+              47980
+            ]
+          },
+          {
+            "blender_vertex": 47979,
+            "glb_vertices": [
+              47979
+            ]
+          },
+          {
+            "blender_vertex": 47978,
+            "glb_vertices": [
+              47978
+            ]
+          },
+          {
+            "blender_vertex": 47977,
+            "glb_vertices": [
+              47977
+            ]
+          },
+          {
+            "blender_vertex": 47976,
+            "glb_vertices": [
+              47976
+            ]
+          },
+          {
+            "blender_vertex": 47975,
+            "glb_vertices": [
+              47975
+            ]
+          },
+          {
+            "blender_vertex": 47974,
+            "glb_vertices": [
+              47974
+            ]
+          },
+          {
+            "blender_vertex": 47973,
+            "glb_vertices": [
+              47973
+            ]
+          },
+          {
+            "blender_vertex": 47972,
+            "glb_vertices": [
+              47972
+            ]
+          }
+        ],
+        "join_leg.L_torso": [
+          {
+            "blender_vertex": 47971,
+            "glb_vertices": [
+              47971
+            ]
+          },
+          {
+            "blender_vertex": 47970,
+            "glb_vertices": [
+              47970
+            ]
+          },
+          {
+            "blender_vertex": 47969,
+            "glb_vertices": [
+              47969
+            ]
+          },
+          {
+            "blender_vertex": 47968,
+            "glb_vertices": [
+              47968
+            ]
+          },
+          {
+            "blender_vertex": 47967,
+            "glb_vertices": [
+              47967
+            ]
+          },
+          {
+            "blender_vertex": 47966,
+            "glb_vertices": [
+              47966
+            ]
+          },
+          {
+            "blender_vertex": 47965,
+            "glb_vertices": [
+              47965
+            ]
+          },
+          {
+            "blender_vertex": 47964,
+            "glb_vertices": [
+              47964
+            ]
+          },
+          {
+            "blender_vertex": 47963,
+            "glb_vertices": [
+              47963
+            ]
+          },
+          {
+            "blender_vertex": 47962,
+            "glb_vertices": [
+              47962
+            ]
+          },
+          {
+            "blender_vertex": 47961,
+            "glb_vertices": [
+              47961
+            ]
+          },
+          {
+            "blender_vertex": 47960,
+            "glb_vertices": [
+              47960
+            ]
+          },
+          {
+            "blender_vertex": 47959,
+            "glb_vertices": [
+              47959
+            ]
+          },
+          {
+            "blender_vertex": 47958,
+            "glb_vertices": [
+              47958
+            ]
+          },
+          {
+            "blender_vertex": 47957,
+            "glb_vertices": [
+              47957
+            ]
+          },
+          {
+            "blender_vertex": 47956,
+            "glb_vertices": [
+              47956
+            ]
+          },
+          {
+            "blender_vertex": 47955,
+            "glb_vertices": [
+              47955
+            ]
+          },
+          {
+            "blender_vertex": 47954,
+            "glb_vertices": [
+              47954
+            ]
+          },
+          {
+            "blender_vertex": 47953,
+            "glb_vertices": [
+              47953
+            ]
+          },
+          {
+            "blender_vertex": 47952,
+            "glb_vertices": [
+              47952
+            ]
+          },
+          {
+            "blender_vertex": 47951,
+            "glb_vertices": [
+              47951
+            ]
+          },
+          {
+            "blender_vertex": 47950,
+            "glb_vertices": [
+              47950
+            ]
+          },
+          {
+            "blender_vertex": 47949,
+            "glb_vertices": [
+              47949
+            ]
+          },
+          {
+            "blender_vertex": 47948,
+            "glb_vertices": [
+              47948
+            ]
+          }
+        ],
+        "join_leg.R_torso": [
+          {
+            "blender_vertex": 47947,
+            "glb_vertices": [
+              47947
+            ]
+          },
+          {
+            "blender_vertex": 47946,
+            "glb_vertices": [
+              47946
+            ]
+          },
+          {
+            "blender_vertex": 47945,
+            "glb_vertices": [
+              47945
+            ]
+          },
+          {
+            "blender_vertex": 47944,
+            "glb_vertices": [
+              47944
+            ]
+          },
+          {
+            "blender_vertex": 47943,
+            "glb_vertices": [
+              47943
+            ]
+          },
+          {
+            "blender_vertex": 47832,
+            "glb_vertices": [
+              47832
+            ]
+          },
+          {
+            "blender_vertex": 47831,
+            "glb_vertices": [
+              47831
+            ]
+          },
+          {
+            "blender_vertex": 47830,
+            "glb_vertices": [
+              47830
+            ]
+          },
+          {
+            "blender_vertex": 47829,
+            "glb_vertices": [
+              47829
+            ]
+          },
+          {
+            "blender_vertex": 47828,
+            "glb_vertices": [
+              47828
+            ]
+          },
+          {
+            "blender_vertex": 47827,
+            "glb_vertices": [
+              47827
+            ]
+          },
+          {
+            "blender_vertex": 47826,
+            "glb_vertices": [
+              47826
+            ]
+          },
+          {
+            "blender_vertex": 47825,
+            "glb_vertices": [
+              47825
+            ]
+          },
+          {
+            "blender_vertex": 47824,
+            "glb_vertices": [
+              47824
+            ]
+          },
+          {
+            "blender_vertex": 47823,
+            "glb_vertices": [
+              47823
+            ]
+          },
+          {
+            "blender_vertex": 47822,
+            "glb_vertices": [
+              47822
+            ]
+          },
+          {
+            "blender_vertex": 47821,
+            "glb_vertices": [
+              47821
+            ]
+          },
+          {
+            "blender_vertex": 47820,
+            "glb_vertices": [
+              47820
+            ]
+          },
+          {
+            "blender_vertex": 47819,
+            "glb_vertices": [
+              47819
+            ]
+          },
+          {
+            "blender_vertex": 47818,
+            "glb_vertices": [
+              47818
+            ]
+          },
+          {
+            "blender_vertex": 47817,
+            "glb_vertices": [
+              47817
+            ]
+          },
+          {
+            "blender_vertex": 47816,
+            "glb_vertices": [
+              47816
+            ]
+          },
+          {
+            "blender_vertex": 47815,
+            "glb_vertices": [
+              47815
+            ]
+          },
+          {
+            "blender_vertex": 47814,
+            "glb_vertices": [
+              47814
+            ]
+          }
+        ]
+      },
+      "worn": {
+        "join_arm.L_torso": [
+          {
+            "blender_vertex": 48035,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48034,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48033,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48032,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48031,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48030,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48029,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48028,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48027,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48026,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48025,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48024,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48023,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48022,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48021,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48020,
+            "glb_vertices": []
+          }
+        ],
+        "join_arm.R_torso": [
+          {
+            "blender_vertex": 48019,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48018,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48017,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48016,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48015,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48014,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48013,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48012,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48011,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48010,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48009,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48008,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48007,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48006,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48005,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48004,
+            "glb_vertices": []
+          }
+        ],
+        "join_head_torso": [
+          {
+            "blender_vertex": 48003,
+            "glb_vertices": [
+              5982
+            ]
+          },
+          {
+            "blender_vertex": 48002,
+            "glb_vertices": [
+              5981
+            ]
+          },
+          {
+            "blender_vertex": 48001,
+            "glb_vertices": [
+              5980
+            ]
+          },
+          {
+            "blender_vertex": 48000,
+            "glb_vertices": [
+              5979
+            ]
+          },
+          {
+            "blender_vertex": 47999,
+            "glb_vertices": [
+              5978
+            ]
+          },
+          {
+            "blender_vertex": 47998,
+            "glb_vertices": [
+              5977
+            ]
+          },
+          {
+            "blender_vertex": 47997,
+            "glb_vertices": [
+              5976
+            ]
+          },
+          {
+            "blender_vertex": 47996,
+            "glb_vertices": [
+              5975
+            ]
+          },
+          {
+            "blender_vertex": 47995,
+            "glb_vertices": [
+              5974
+            ]
+          },
+          {
+            "blender_vertex": 47994,
+            "glb_vertices": [
+              5973
+            ]
+          },
+          {
+            "blender_vertex": 47993,
+            "glb_vertices": [
+              5972
+            ]
+          },
+          {
+            "blender_vertex": 47992,
+            "glb_vertices": [
+              5971
+            ]
+          },
+          {
+            "blender_vertex": 47991,
+            "glb_vertices": [
+              5970
+            ]
+          },
+          {
+            "blender_vertex": 47990,
+            "glb_vertices": [
+              5969
+            ]
+          },
+          {
+            "blender_vertex": 47989,
+            "glb_vertices": [
+              5968
+            ]
+          },
+          {
+            "blender_vertex": 47988,
+            "glb_vertices": [
+              5967
+            ]
+          },
+          {
+            "blender_vertex": 47987,
+            "glb_vertices": [
+              5966
+            ]
+          },
+          {
+            "blender_vertex": 47986,
+            "glb_vertices": [
+              5965
+            ]
+          },
+          {
+            "blender_vertex": 47985,
+            "glb_vertices": [
+              5964
+            ]
+          },
+          {
+            "blender_vertex": 47984,
+            "glb_vertices": [
+              5963
+            ]
+          },
+          {
+            "blender_vertex": 47983,
+            "glb_vertices": [
+              5962
+            ]
+          },
+          {
+            "blender_vertex": 47982,
+            "glb_vertices": [
+              5961
+            ]
+          },
+          {
+            "blender_vertex": 47981,
+            "glb_vertices": [
+              5960
+            ]
+          },
+          {
+            "blender_vertex": 47980,
+            "glb_vertices": [
+              5959
+            ]
+          },
+          {
+            "blender_vertex": 47979,
+            "glb_vertices": [
+              5958
+            ]
+          },
+          {
+            "blender_vertex": 47978,
+            "glb_vertices": [
+              5957
+            ]
+          },
+          {
+            "blender_vertex": 47977,
+            "glb_vertices": [
+              5956
+            ]
+          },
+          {
+            "blender_vertex": 47976,
+            "glb_vertices": [
+              5955
+            ]
+          },
+          {
+            "blender_vertex": 47975,
+            "glb_vertices": [
+              5954
+            ]
+          },
+          {
+            "blender_vertex": 47974,
+            "glb_vertices": [
+              5953
+            ]
+          },
+          {
+            "blender_vertex": 47973,
+            "glb_vertices": [
+              5952
+            ]
+          },
+          {
+            "blender_vertex": 47972,
+            "glb_vertices": [
+              5951
+            ]
+          }
+        ],
+        "join_leg.L_torso": [
+          {
+            "blender_vertex": 47971,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47970,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47969,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47968,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47967,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47966,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47965,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47964,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47963,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47962,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47961,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47960,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47959,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47958,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47957,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47956,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47955,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47954,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47953,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47952,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47951,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47950,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47949,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47948,
+            "glb_vertices": []
+          }
+        ],
+        "join_leg.R_torso": [
+          {
+            "blender_vertex": 47947,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47946,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47945,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47944,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47943,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47832,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47831,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47830,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47829,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47828,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47827,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47826,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47825,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47824,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47823,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47822,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47821,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47820,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47819,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47818,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47817,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47816,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47815,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47814,
+            "glb_vertices": []
+          }
+        ]
+      },
+      "body": {
+        "join_arm.L_torso": [
+          {
+            "blender_vertex": 48035,
+            "glb_vertices": [
+              48035
+            ]
+          },
+          {
+            "blender_vertex": 48034,
+            "glb_vertices": [
+              48034
+            ]
+          },
+          {
+            "blender_vertex": 48033,
+            "glb_vertices": [
+              48033
+            ]
+          },
+          {
+            "blender_vertex": 48032,
+            "glb_vertices": [
+              48032
+            ]
+          },
+          {
+            "blender_vertex": 48031,
+            "glb_vertices": [
+              48031
+            ]
+          },
+          {
+            "blender_vertex": 48030,
+            "glb_vertices": [
+              48030
+            ]
+          },
+          {
+            "blender_vertex": 48029,
+            "glb_vertices": [
+              48029
+            ]
+          },
+          {
+            "blender_vertex": 48028,
+            "glb_vertices": [
+              48028
+            ]
+          },
+          {
+            "blender_vertex": 48027,
+            "glb_vertices": [
+              48027
+            ]
+          },
+          {
+            "blender_vertex": 48026,
+            "glb_vertices": [
+              48026
+            ]
+          },
+          {
+            "blender_vertex": 48025,
+            "glb_vertices": [
+              48025
+            ]
+          },
+          {
+            "blender_vertex": 48024,
+            "glb_vertices": [
+              48024
+            ]
+          },
+          {
+            "blender_vertex": 48023,
+            "glb_vertices": [
+              48023
+            ]
+          },
+          {
+            "blender_vertex": 48022,
+            "glb_vertices": [
+              48022
+            ]
+          },
+          {
+            "blender_vertex": 48021,
+            "glb_vertices": [
+              48021
+            ]
+          },
+          {
+            "blender_vertex": 48020,
+            "glb_vertices": [
+              48020
+            ]
+          }
+        ],
+        "join_arm.R_torso": [
+          {
+            "blender_vertex": 48019,
+            "glb_vertices": [
+              48019
+            ]
+          },
+          {
+            "blender_vertex": 48018,
+            "glb_vertices": [
+              48018
+            ]
+          },
+          {
+            "blender_vertex": 48017,
+            "glb_vertices": [
+              48017
+            ]
+          },
+          {
+            "blender_vertex": 48016,
+            "glb_vertices": [
+              48016
+            ]
+          },
+          {
+            "blender_vertex": 48015,
+            "glb_vertices": [
+              48015
+            ]
+          },
+          {
+            "blender_vertex": 48014,
+            "glb_vertices": [
+              48014
+            ]
+          },
+          {
+            "blender_vertex": 48013,
+            "glb_vertices": [
+              48013
+            ]
+          },
+          {
+            "blender_vertex": 48012,
+            "glb_vertices": [
+              48012
+            ]
+          },
+          {
+            "blender_vertex": 48011,
+            "glb_vertices": [
+              48011
+            ]
+          },
+          {
+            "blender_vertex": 48010,
+            "glb_vertices": [
+              48010
+            ]
+          },
+          {
+            "blender_vertex": 48009,
+            "glb_vertices": [
+              48009
+            ]
+          },
+          {
+            "blender_vertex": 48008,
+            "glb_vertices": [
+              48008
+            ]
+          },
+          {
+            "blender_vertex": 48007,
+            "glb_vertices": [
+              48007
+            ]
+          },
+          {
+            "blender_vertex": 48006,
+            "glb_vertices": [
+              48006
+            ]
+          },
+          {
+            "blender_vertex": 48005,
+            "glb_vertices": [
+              48005
+            ]
+          },
+          {
+            "blender_vertex": 48004,
+            "glb_vertices": [
+              48004
+            ]
+          }
+        ],
+        "join_head_torso": [
+          {
+            "blender_vertex": 48003,
+            "glb_vertices": [
+              48003
+            ]
+          },
+          {
+            "blender_vertex": 48002,
+            "glb_vertices": [
+              48002
+            ]
+          },
+          {
+            "blender_vertex": 48001,
+            "glb_vertices": [
+              48001
+            ]
+          },
+          {
+            "blender_vertex": 48000,
+            "glb_vertices": [
+              48000
+            ]
+          },
+          {
+            "blender_vertex": 47999,
+            "glb_vertices": [
+              47999
+            ]
+          },
+          {
+            "blender_vertex": 47998,
+            "glb_vertices": [
+              47998
+            ]
+          },
+          {
+            "blender_vertex": 47997,
+            "glb_vertices": [
+              47997
+            ]
+          },
+          {
+            "blender_vertex": 47996,
+            "glb_vertices": [
+              47996
+            ]
+          },
+          {
+            "blender_vertex": 47995,
+            "glb_vertices": [
+              47995
+            ]
+          },
+          {
+            "blender_vertex": 47994,
+            "glb_vertices": [
+              47994
+            ]
+          },
+          {
+            "blender_vertex": 47993,
+            "glb_vertices": [
+              47993
+            ]
+          },
+          {
+            "blender_vertex": 47992,
+            "glb_vertices": [
+              47992
+            ]
+          },
+          {
+            "blender_vertex": 47991,
+            "glb_vertices": [
+              47991
+            ]
+          },
+          {
+            "blender_vertex": 47990,
+            "glb_vertices": [
+              47990
+            ]
+          },
+          {
+            "blender_vertex": 47989,
+            "glb_vertices": [
+              47989
+            ]
+          },
+          {
+            "blender_vertex": 47988,
+            "glb_vertices": [
+              47988
+            ]
+          },
+          {
+            "blender_vertex": 47987,
+            "glb_vertices": [
+              47987
+            ]
+          },
+          {
+            "blender_vertex": 47986,
+            "glb_vertices": [
+              47986
+            ]
+          },
+          {
+            "blender_vertex": 47985,
+            "glb_vertices": [
+              47985
+            ]
+          },
+          {
+            "blender_vertex": 47984,
+            "glb_vertices": [
+              47984
+            ]
+          },
+          {
+            "blender_vertex": 47983,
+            "glb_vertices": [
+              47983
+            ]
+          },
+          {
+            "blender_vertex": 47982,
+            "glb_vertices": [
+              47982
+            ]
+          },
+          {
+            "blender_vertex": 47981,
+            "glb_vertices": [
+              47981
+            ]
+          },
+          {
+            "blender_vertex": 47980,
+            "glb_vertices": [
+              47980
+            ]
+          },
+          {
+            "blender_vertex": 47979,
+            "glb_vertices": [
+              47979
+            ]
+          },
+          {
+            "blender_vertex": 47978,
+            "glb_vertices": [
+              47978
+            ]
+          },
+          {
+            "blender_vertex": 47977,
+            "glb_vertices": [
+              47977
+            ]
+          },
+          {
+            "blender_vertex": 47976,
+            "glb_vertices": [
+              47976
+            ]
+          },
+          {
+            "blender_vertex": 47975,
+            "glb_vertices": [
+              47975
+            ]
+          },
+          {
+            "blender_vertex": 47974,
+            "glb_vertices": [
+              47974
+            ]
+          },
+          {
+            "blender_vertex": 47973,
+            "glb_vertices": [
+              47973
+            ]
+          },
+          {
+            "blender_vertex": 47972,
+            "glb_vertices": [
+              47972
+            ]
+          }
+        ],
+        "join_leg.L_torso": [
+          {
+            "blender_vertex": 47971,
+            "glb_vertices": [
+              47971
+            ]
+          },
+          {
+            "blender_vertex": 47970,
+            "glb_vertices": [
+              47970
+            ]
+          },
+          {
+            "blender_vertex": 47969,
+            "glb_vertices": [
+              47969
+            ]
+          },
+          {
+            "blender_vertex": 47968,
+            "glb_vertices": [
+              47968
+            ]
+          },
+          {
+            "blender_vertex": 47967,
+            "glb_vertices": [
+              47967
+            ]
+          },
+          {
+            "blender_vertex": 47966,
+            "glb_vertices": [
+              47966
+            ]
+          },
+          {
+            "blender_vertex": 47965,
+            "glb_vertices": [
+              47965
+            ]
+          },
+          {
+            "blender_vertex": 47964,
+            "glb_vertices": [
+              47964
+            ]
+          },
+          {
+            "blender_vertex": 47963,
+            "glb_vertices": [
+              47963
+            ]
+          },
+          {
+            "blender_vertex": 47962,
+            "glb_vertices": [
+              47962
+            ]
+          },
+          {
+            "blender_vertex": 47961,
+            "glb_vertices": [
+              47961
+            ]
+          },
+          {
+            "blender_vertex": 47960,
+            "glb_vertices": [
+              47960
+            ]
+          },
+          {
+            "blender_vertex": 47959,
+            "glb_vertices": [
+              47959
+            ]
+          },
+          {
+            "blender_vertex": 47958,
+            "glb_vertices": [
+              47958
+            ]
+          },
+          {
+            "blender_vertex": 47957,
+            "glb_vertices": [
+              47957
+            ]
+          },
+          {
+            "blender_vertex": 47956,
+            "glb_vertices": [
+              47956
+            ]
+          },
+          {
+            "blender_vertex": 47955,
+            "glb_vertices": [
+              47955
+            ]
+          },
+          {
+            "blender_vertex": 47954,
+            "glb_vertices": [
+              47954
+            ]
+          },
+          {
+            "blender_vertex": 47953,
+            "glb_vertices": [
+              47953
+            ]
+          },
+          {
+            "blender_vertex": 47952,
+            "glb_vertices": [
+              47952
+            ]
+          },
+          {
+            "blender_vertex": 47951,
+            "glb_vertices": [
+              47951
+            ]
+          },
+          {
+            "blender_vertex": 47950,
+            "glb_vertices": [
+              47950
+            ]
+          },
+          {
+            "blender_vertex": 47949,
+            "glb_vertices": [
+              47949
+            ]
+          },
+          {
+            "blender_vertex": 47948,
+            "glb_vertices": [
+              47948
+            ]
+          }
+        ],
+        "join_leg.R_torso": [
+          {
+            "blender_vertex": 47947,
+            "glb_vertices": [
+              47947
+            ]
+          },
+          {
+            "blender_vertex": 47946,
+            "glb_vertices": [
+              47946
+            ]
+          },
+          {
+            "blender_vertex": 47945,
+            "glb_vertices": [
+              47945
+            ]
+          },
+          {
+            "blender_vertex": 47944,
+            "glb_vertices": [
+              47944
+            ]
+          },
+          {
+            "blender_vertex": 47943,
+            "glb_vertices": [
+              47943
+            ]
+          },
+          {
+            "blender_vertex": 47832,
+            "glb_vertices": [
+              47832
+            ]
+          },
+          {
+            "blender_vertex": 47831,
+            "glb_vertices": [
+              47831
+            ]
+          },
+          {
+            "blender_vertex": 47830,
+            "glb_vertices": [
+              47830
+            ]
+          },
+          {
+            "blender_vertex": 47829,
+            "glb_vertices": [
+              47829
+            ]
+          },
+          {
+            "blender_vertex": 47828,
+            "glb_vertices": [
+              47828
+            ]
+          },
+          {
+            "blender_vertex": 47827,
+            "glb_vertices": [
+              47827
+            ]
+          },
+          {
+            "blender_vertex": 47826,
+            "glb_vertices": [
+              47826
+            ]
+          },
+          {
+            "blender_vertex": 47825,
+            "glb_vertices": [
+              47825
+            ]
+          },
+          {
+            "blender_vertex": 47824,
+            "glb_vertices": [
+              47824
+            ]
+          },
+          {
+            "blender_vertex": 47823,
+            "glb_vertices": [
+              47823
+            ]
+          },
+          {
+            "blender_vertex": 47822,
+            "glb_vertices": [
+              47822
+            ]
+          },
+          {
+            "blender_vertex": 47821,
+            "glb_vertices": [
+              47821
+            ]
+          },
+          {
+            "blender_vertex": 47820,
+            "glb_vertices": [
+              47820
+            ]
+          },
+          {
+            "blender_vertex": 47819,
+            "glb_vertices": [
+              47819
+            ]
+          },
+          {
+            "blender_vertex": 47818,
+            "glb_vertices": [
+              47818
+            ]
+          },
+          {
+            "blender_vertex": 47817,
+            "glb_vertices": [
+              47817
+            ]
+          },
+          {
+            "blender_vertex": 47816,
+            "glb_vertices": [
+              47816
+            ]
+          },
+          {
+            "blender_vertex": 47815,
+            "glb_vertices": [
+              47815
+            ]
+          },
+          {
+            "blender_vertex": 47814,
+            "glb_vertices": [
+              47814
+            ]
+          }
+        ]
+      }
+    },
+    "arm_L": {
+      "full": {
+        "join_arm.L_hand.L": [
+          {
+            "blender_vertex": 22192,
+            "glb_vertices": [
+              22192
+            ]
+          },
+          {
+            "blender_vertex": 22191,
+            "glb_vertices": [
+              22191
+            ]
+          },
+          {
+            "blender_vertex": 22190,
+            "glb_vertices": [
+              22190
+            ]
+          },
+          {
+            "blender_vertex": 22188,
+            "glb_vertices": [
+              22188
+            ]
+          },
+          {
+            "blender_vertex": 22187,
+            "glb_vertices": [
+              22187
+            ]
+          },
+          {
+            "blender_vertex": 22186,
+            "glb_vertices": [
+              22186
+            ]
+          },
+          {
+            "blender_vertex": 22179,
+            "glb_vertices": [
+              22179
+            ]
+          },
+          {
+            "blender_vertex": 22178,
+            "glb_vertices": [
+              22178
+            ]
+          },
+          {
+            "blender_vertex": 22177,
+            "glb_vertices": [
+              22177
+            ]
+          },
+          {
+            "blender_vertex": 22174,
+            "glb_vertices": [
+              22174
+            ]
+          },
+          {
+            "blender_vertex": 22173,
+            "glb_vertices": [
+              22173
+            ]
+          },
+          {
+            "blender_vertex": 22172,
+            "glb_vertices": [
+              22172
+            ]
+          },
+          {
+            "blender_vertex": 22166,
+            "glb_vertices": [
+              22166
+            ]
+          },
+          {
+            "blender_vertex": 22165,
+            "glb_vertices": [
+              22165
+            ]
+          },
+          {
+            "blender_vertex": 22164,
+            "glb_vertices": [
+              22164
+            ]
+          },
+          {
+            "blender_vertex": 22158,
+            "glb_vertices": [
+              22158
+            ]
+          }
+        ],
+        "join_arm.L_torso": [
+          {
+            "blender_vertex": 22157,
+            "glb_vertices": [
+              22157
+            ]
+          },
+          {
+            "blender_vertex": 22156,
+            "glb_vertices": [
+              22156
+            ]
+          },
+          {
+            "blender_vertex": 22151,
+            "glb_vertices": [
+              22151
+            ]
+          },
+          {
+            "blender_vertex": 22150,
+            "glb_vertices": [
+              22150
+            ]
+          },
+          {
+            "blender_vertex": 22149,
+            "glb_vertices": [
+              22149
+            ]
+          },
+          {
+            "blender_vertex": 22143,
+            "glb_vertices": [
+              22143
+            ]
+          },
+          {
+            "blender_vertex": 22142,
+            "glb_vertices": [
+              22142
+            ]
+          },
+          {
+            "blender_vertex": 22141,
+            "glb_vertices": [
+              22141
+            ]
+          },
+          {
+            "blender_vertex": 22137,
+            "glb_vertices": [
+              22137
+            ]
+          },
+          {
+            "blender_vertex": 22136,
+            "glb_vertices": [
+              22136
+            ]
+          },
+          {
+            "blender_vertex": 22135,
+            "glb_vertices": [
+              22135
+            ]
+          },
+          {
+            "blender_vertex": 22127,
+            "glb_vertices": [
+              22127
+            ]
+          },
+          {
+            "blender_vertex": 22126,
+            "glb_vertices": [
+              22126
+            ]
+          },
+          {
+            "blender_vertex": 22125,
+            "glb_vertices": [
+              22125
+            ]
+          },
+          {
+            "blender_vertex": 22118,
+            "glb_vertices": [
+              22118
+            ]
+          },
+          {
+            "blender_vertex": 22117,
+            "glb_vertices": [
+              22117
+            ]
+          }
+        ]
+      },
+      "worn": {
+        "join_arm.L_hand.L": [
+          {
+            "blender_vertex": 22192,
+            "glb_vertices": [
+              5630
+            ]
+          },
+          {
+            "blender_vertex": 22191,
+            "glb_vertices": [
+              5629
+            ]
+          },
+          {
+            "blender_vertex": 22190,
+            "glb_vertices": [
+              5628
+            ]
+          },
+          {
+            "blender_vertex": 22188,
+            "glb_vertices": [
+              5626
+            ]
+          },
+          {
+            "blender_vertex": 22187,
+            "glb_vertices": [
+              5625
+            ]
+          },
+          {
+            "blender_vertex": 22186,
+            "glb_vertices": [
+              5624
+            ]
+          },
+          {
+            "blender_vertex": 22179,
+            "glb_vertices": [
+              5617
+            ]
+          },
+          {
+            "blender_vertex": 22178,
+            "glb_vertices": [
+              5616
+            ]
+          },
+          {
+            "blender_vertex": 22177,
+            "glb_vertices": [
+              5615
+            ]
+          },
+          {
+            "blender_vertex": 22174,
+            "glb_vertices": [
+              5612
+            ]
+          },
+          {
+            "blender_vertex": 22173,
+            "glb_vertices": [
+              5611
+            ]
+          },
+          {
+            "blender_vertex": 22172,
+            "glb_vertices": [
+              5610
+            ]
+          },
+          {
+            "blender_vertex": 22166,
+            "glb_vertices": [
+              5604
+            ]
+          },
+          {
+            "blender_vertex": 22165,
+            "glb_vertices": [
+              5603
+            ]
+          },
+          {
+            "blender_vertex": 22164,
+            "glb_vertices": [
+              5602
+            ]
+          },
+          {
+            "blender_vertex": 22158,
+            "glb_vertices": [
+              5596
+            ]
+          }
+        ],
+        "join_arm.L_torso": [
+          {
+            "blender_vertex": 22157,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 22156,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 22151,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 22150,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 22149,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 22143,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 22142,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 22141,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 22137,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 22136,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 22135,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 22127,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 22126,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 22125,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 22118,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 22117,
+            "glb_vertices": []
+          }
+        ]
+      },
+      "body": {
+        "join_arm.L_hand.L": [
+          {
+            "blender_vertex": 22192,
+            "glb_vertices": [
+              22192
+            ]
+          },
+          {
+            "blender_vertex": 22191,
+            "glb_vertices": [
+              22191
+            ]
+          },
+          {
+            "blender_vertex": 22190,
+            "glb_vertices": [
+              22190
+            ]
+          },
+          {
+            "blender_vertex": 22188,
+            "glb_vertices": [
+              22188
+            ]
+          },
+          {
+            "blender_vertex": 22187,
+            "glb_vertices": [
+              22187
+            ]
+          },
+          {
+            "blender_vertex": 22186,
+            "glb_vertices": [
+              22186
+            ]
+          },
+          {
+            "blender_vertex": 22179,
+            "glb_vertices": [
+              22179
+            ]
+          },
+          {
+            "blender_vertex": 22178,
+            "glb_vertices": [
+              22178
+            ]
+          },
+          {
+            "blender_vertex": 22177,
+            "glb_vertices": [
+              22177
+            ]
+          },
+          {
+            "blender_vertex": 22174,
+            "glb_vertices": [
+              22174
+            ]
+          },
+          {
+            "blender_vertex": 22173,
+            "glb_vertices": [
+              22173
+            ]
+          },
+          {
+            "blender_vertex": 22172,
+            "glb_vertices": [
+              22172
+            ]
+          },
+          {
+            "blender_vertex": 22166,
+            "glb_vertices": [
+              22166
+            ]
+          },
+          {
+            "blender_vertex": 22165,
+            "glb_vertices": [
+              22165
+            ]
+          },
+          {
+            "blender_vertex": 22164,
+            "glb_vertices": [
+              22164
+            ]
+          },
+          {
+            "blender_vertex": 22158,
+            "glb_vertices": [
+              22158
+            ]
+          }
+        ],
+        "join_arm.L_torso": [
+          {
+            "blender_vertex": 22157,
+            "glb_vertices": [
+              22157
+            ]
+          },
+          {
+            "blender_vertex": 22156,
+            "glb_vertices": [
+              22156
+            ]
+          },
+          {
+            "blender_vertex": 22151,
+            "glb_vertices": [
+              22151
+            ]
+          },
+          {
+            "blender_vertex": 22150,
+            "glb_vertices": [
+              22150
+            ]
+          },
+          {
+            "blender_vertex": 22149,
+            "glb_vertices": [
+              22149
+            ]
+          },
+          {
+            "blender_vertex": 22143,
+            "glb_vertices": [
+              22143
+            ]
+          },
+          {
+            "blender_vertex": 22142,
+            "glb_vertices": [
+              22142
+            ]
+          },
+          {
+            "blender_vertex": 22141,
+            "glb_vertices": [
+              22141
+            ]
+          },
+          {
+            "blender_vertex": 22137,
+            "glb_vertices": [
+              22137
+            ]
+          },
+          {
+            "blender_vertex": 22136,
+            "glb_vertices": [
+              22136
+            ]
+          },
+          {
+            "blender_vertex": 22135,
+            "glb_vertices": [
+              22135
+            ]
+          },
+          {
+            "blender_vertex": 22127,
+            "glb_vertices": [
+              22127
+            ]
+          },
+          {
+            "blender_vertex": 22126,
+            "glb_vertices": [
+              22126
+            ]
+          },
+          {
+            "blender_vertex": 22125,
+            "glb_vertices": [
+              22125
+            ]
+          },
+          {
+            "blender_vertex": 22118,
+            "glb_vertices": [
+              22118
+            ]
+          },
+          {
+            "blender_vertex": 22117,
+            "glb_vertices": [
+              22117
+            ]
+          }
+        ]
+      }
+    },
+    "arm_R": {
+      "full": {
+        "join_arm.R_hand.R": [
+          {
+            "blender_vertex": 20868,
+            "glb_vertices": [
+              20869
+            ]
+          },
+          {
+            "blender_vertex": 20867,
+            "glb_vertices": [
+              20868
+            ]
+          },
+          {
+            "blender_vertex": 20866,
+            "glb_vertices": [
+              20867
+            ]
+          },
+          {
+            "blender_vertex": 20865,
+            "glb_vertices": [
+              20866
+            ]
+          },
+          {
+            "blender_vertex": 20864,
+            "glb_vertices": [
+              20865
+            ]
+          },
+          {
+            "blender_vertex": 20863,
+            "glb_vertices": [
+              20864
+            ]
+          },
+          {
+            "blender_vertex": 20862,
+            "glb_vertices": [
+              20863
+            ]
+          },
+          {
+            "blender_vertex": 20861,
+            "glb_vertices": [
+              20862
+            ]
+          },
+          {
+            "blender_vertex": 20860,
+            "glb_vertices": [
+              20861
+            ]
+          },
+          {
+            "blender_vertex": 20859,
+            "glb_vertices": [
+              20860
+            ]
+          },
+          {
+            "blender_vertex": 20858,
+            "glb_vertices": [
+              20859
+            ]
+          },
+          {
+            "blender_vertex": 20857,
+            "glb_vertices": [
+              20858
+            ]
+          },
+          {
+            "blender_vertex": 20856,
+            "glb_vertices": [
+              20857
+            ]
+          },
+          {
+            "blender_vertex": 20855,
+            "glb_vertices": [
+              20856
+            ]
+          },
+          {
+            "blender_vertex": 20854,
+            "glb_vertices": [
+              20855
+            ]
+          },
+          {
+            "blender_vertex": 20853,
+            "glb_vertices": [
+              20854
+            ]
+          }
+        ],
+        "join_arm.R_torso": [
+          {
+            "blender_vertex": 20852,
+            "glb_vertices": [
+              20853
+            ]
+          },
+          {
+            "blender_vertex": 20851,
+            "glb_vertices": [
+              20852
+            ]
+          },
+          {
+            "blender_vertex": 20850,
+            "glb_vertices": [
+              20851
+            ]
+          },
+          {
+            "blender_vertex": 20849,
+            "glb_vertices": [
+              20850
+            ]
+          },
+          {
+            "blender_vertex": 20848,
+            "glb_vertices": [
+              20849
+            ]
+          },
+          {
+            "blender_vertex": 20847,
+            "glb_vertices": [
+              20848
+            ]
+          },
+          {
+            "blender_vertex": 20846,
+            "glb_vertices": [
+              20847
+            ]
+          },
+          {
+            "blender_vertex": 20845,
+            "glb_vertices": [
+              20846
+            ]
+          },
+          {
+            "blender_vertex": 20844,
+            "glb_vertices": [
+              20845
+            ]
+          },
+          {
+            "blender_vertex": 20843,
+            "glb_vertices": [
+              20844
+            ]
+          },
+          {
+            "blender_vertex": 20842,
+            "glb_vertices": [
+              20843
+            ]
+          },
+          {
+            "blender_vertex": 20841,
+            "glb_vertices": [
+              20842
+            ]
+          },
+          {
+            "blender_vertex": 20840,
+            "glb_vertices": [
+              20841
+            ]
+          },
+          {
+            "blender_vertex": 20839,
+            "glb_vertices": [
+              20840
+            ]
+          },
+          {
+            "blender_vertex": 20838,
+            "glb_vertices": [
+              20839
+            ]
+          },
+          {
+            "blender_vertex": 20837,
+            "glb_vertices": [
+              20837,
+              20838
+            ]
+          }
+        ]
+      },
+      "worn": {
+        "join_arm.R_hand.R": [
+          {
+            "blender_vertex": 20868,
+            "glb_vertices": [
+              4830
+            ]
+          },
+          {
+            "blender_vertex": 20867,
+            "glb_vertices": [
+              4829
+            ]
+          },
+          {
+            "blender_vertex": 20866,
+            "glb_vertices": [
+              4828
+            ]
+          },
+          {
+            "blender_vertex": 20865,
+            "glb_vertices": [
+              4827
+            ]
+          },
+          {
+            "blender_vertex": 20864,
+            "glb_vertices": [
+              4826
+            ]
+          },
+          {
+            "blender_vertex": 20863,
+            "glb_vertices": [
+              4825
+            ]
+          },
+          {
+            "blender_vertex": 20862,
+            "glb_vertices": [
+              4824
+            ]
+          },
+          {
+            "blender_vertex": 20861,
+            "glb_vertices": [
+              4823
+            ]
+          },
+          {
+            "blender_vertex": 20860,
+            "glb_vertices": [
+              4822
+            ]
+          },
+          {
+            "blender_vertex": 20859,
+            "glb_vertices": [
+              4821
+            ]
+          },
+          {
+            "blender_vertex": 20858,
+            "glb_vertices": [
+              4820
+            ]
+          },
+          {
+            "blender_vertex": 20857,
+            "glb_vertices": [
+              4819
+            ]
+          },
+          {
+            "blender_vertex": 20856,
+            "glb_vertices": [
+              4818
+            ]
+          },
+          {
+            "blender_vertex": 20855,
+            "glb_vertices": [
+              4817
+            ]
+          },
+          {
+            "blender_vertex": 20854,
+            "glb_vertices": [
+              4816
+            ]
+          },
+          {
+            "blender_vertex": 20853,
+            "glb_vertices": [
+              4815
+            ]
+          }
+        ],
+        "join_arm.R_torso": [
+          {
+            "blender_vertex": 20852,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 20851,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 20850,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 20849,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 20848,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 20847,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 20846,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 20845,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 20844,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 20843,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 20842,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 20841,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 20840,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 20839,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 20838,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 20837,
+            "glb_vertices": []
+          }
+        ]
+      },
+      "body": {
+        "join_arm.R_hand.R": [
+          {
+            "blender_vertex": 20868,
+            "glb_vertices": [
+              20869
+            ]
+          },
+          {
+            "blender_vertex": 20867,
+            "glb_vertices": [
+              20868
+            ]
+          },
+          {
+            "blender_vertex": 20866,
+            "glb_vertices": [
+              20867
+            ]
+          },
+          {
+            "blender_vertex": 20865,
+            "glb_vertices": [
+              20866
+            ]
+          },
+          {
+            "blender_vertex": 20864,
+            "glb_vertices": [
+              20865
+            ]
+          },
+          {
+            "blender_vertex": 20863,
+            "glb_vertices": [
+              20864
+            ]
+          },
+          {
+            "blender_vertex": 20862,
+            "glb_vertices": [
+              20863
+            ]
+          },
+          {
+            "blender_vertex": 20861,
+            "glb_vertices": [
+              20862
+            ]
+          },
+          {
+            "blender_vertex": 20860,
+            "glb_vertices": [
+              20861
+            ]
+          },
+          {
+            "blender_vertex": 20859,
+            "glb_vertices": [
+              20860
+            ]
+          },
+          {
+            "blender_vertex": 20858,
+            "glb_vertices": [
+              20859
+            ]
+          },
+          {
+            "blender_vertex": 20857,
+            "glb_vertices": [
+              20858
+            ]
+          },
+          {
+            "blender_vertex": 20856,
+            "glb_vertices": [
+              20857
+            ]
+          },
+          {
+            "blender_vertex": 20855,
+            "glb_vertices": [
+              20856
+            ]
+          },
+          {
+            "blender_vertex": 20854,
+            "glb_vertices": [
+              20855
+            ]
+          },
+          {
+            "blender_vertex": 20853,
+            "glb_vertices": [
+              20854
+            ]
+          }
+        ],
+        "join_arm.R_torso": [
+          {
+            "blender_vertex": 20852,
+            "glb_vertices": [
+              20853
+            ]
+          },
+          {
+            "blender_vertex": 20851,
+            "glb_vertices": [
+              20852
+            ]
+          },
+          {
+            "blender_vertex": 20850,
+            "glb_vertices": [
+              20851
+            ]
+          },
+          {
+            "blender_vertex": 20849,
+            "glb_vertices": [
+              20850
+            ]
+          },
+          {
+            "blender_vertex": 20848,
+            "glb_vertices": [
+              20849
+            ]
+          },
+          {
+            "blender_vertex": 20847,
+            "glb_vertices": [
+              20848
+            ]
+          },
+          {
+            "blender_vertex": 20846,
+            "glb_vertices": [
+              20847
+            ]
+          },
+          {
+            "blender_vertex": 20845,
+            "glb_vertices": [
+              20846
+            ]
+          },
+          {
+            "blender_vertex": 20844,
+            "glb_vertices": [
+              20845
+            ]
+          },
+          {
+            "blender_vertex": 20843,
+            "glb_vertices": [
+              20844
+            ]
+          },
+          {
+            "blender_vertex": 20842,
+            "glb_vertices": [
+              20843
+            ]
+          },
+          {
+            "blender_vertex": 20841,
+            "glb_vertices": [
+              20842
+            ]
+          },
+          {
+            "blender_vertex": 20840,
+            "glb_vertices": [
+              20841
+            ]
+          },
+          {
+            "blender_vertex": 20839,
+            "glb_vertices": [
+              20840
+            ]
+          },
+          {
+            "blender_vertex": 20838,
+            "glb_vertices": [
+              20839
+            ]
+          },
+          {
+            "blender_vertex": 20837,
+            "glb_vertices": [
+              20837,
+              20838
+            ]
+          }
+        ]
+      }
+    },
+    "leg_L": {
+      "full": {
+        "join_foot.L_leg.L": [
+          {
+            "blender_vertex": 48019,
+            "glb_vertices": [
+              48019
+            ]
+          },
+          {
+            "blender_vertex": 48018,
+            "glb_vertices": [
+              48018
+            ]
+          },
+          {
+            "blender_vertex": 48017,
+            "glb_vertices": [
+              48017
+            ]
+          },
+          {
+            "blender_vertex": 48013,
+            "glb_vertices": [
+              48013
+            ]
+          },
+          {
+            "blender_vertex": 48012,
+            "glb_vertices": [
+              48012
+            ]
+          },
+          {
+            "blender_vertex": 48011,
+            "glb_vertices": [
+              48011
+            ]
+          },
+          {
+            "blender_vertex": 48007,
+            "glb_vertices": [
+              48007
+            ]
+          },
+          {
+            "blender_vertex": 48006,
+            "glb_vertices": [
+              48006
+            ]
+          },
+          {
+            "blender_vertex": 48005,
+            "glb_vertices": [
+              48005
+            ]
+          },
+          {
+            "blender_vertex": 47999,
+            "glb_vertices": [
+              47999
+            ]
+          },
+          {
+            "blender_vertex": 47998,
+            "glb_vertices": [
+              47998
+            ]
+          },
+          {
+            "blender_vertex": 47997,
+            "glb_vertices": [
+              47997
+            ]
+          },
+          {
+            "blender_vertex": 47991,
+            "glb_vertices": [
+              47991
+            ]
+          },
+          {
+            "blender_vertex": 47990,
+            "glb_vertices": [
+              47990
+            ]
+          },
+          {
+            "blender_vertex": 47989,
+            "glb_vertices": [
+              47989
+            ]
+          },
+          {
+            "blender_vertex": 47985,
+            "glb_vertices": [
+              47985
+            ]
+          },
+          {
+            "blender_vertex": 47984,
+            "glb_vertices": [
+              47984
+            ]
+          },
+          {
+            "blender_vertex": 47983,
+            "glb_vertices": [
+              47983
+            ]
+          },
+          {
+            "blender_vertex": 47976,
+            "glb_vertices": [
+              47976
+            ]
+          },
+          {
+            "blender_vertex": 47975,
+            "glb_vertices": [
+              47975
+            ]
+          },
+          {
+            "blender_vertex": 47974,
+            "glb_vertices": [
+              47974
+            ]
+          },
+          {
+            "blender_vertex": 47968,
+            "glb_vertices": [
+              47968
+            ]
+          },
+          {
+            "blender_vertex": 47967,
+            "glb_vertices": [
+              47967
+            ]
+          },
+          {
+            "blender_vertex": 47966,
+            "glb_vertices": [
+              47966
+            ]
+          }
+        ],
+        "join_leg.L_torso": [
+          {
+            "blender_vertex": 47959,
+            "glb_vertices": [
+              47959
+            ]
+          },
+          {
+            "blender_vertex": 47958,
+            "glb_vertices": [
+              47958
+            ]
+          },
+          {
+            "blender_vertex": 47957,
+            "glb_vertices": [
+              47957
+            ]
+          },
+          {
+            "blender_vertex": 47952,
+            "glb_vertices": [
+              47952
+            ]
+          },
+          {
+            "blender_vertex": 47951,
+            "glb_vertices": [
+              47951
+            ]
+          },
+          {
+            "blender_vertex": 47950,
+            "glb_vertices": [
+              47950
+            ]
+          },
+          {
+            "blender_vertex": 47945,
+            "glb_vertices": [
+              47945
+            ]
+          },
+          {
+            "blender_vertex": 47944,
+            "glb_vertices": [
+              47944
+            ]
+          },
+          {
+            "blender_vertex": 47943,
+            "glb_vertices": [
+              47943
+            ]
+          },
+          {
+            "blender_vertex": 47937,
+            "glb_vertices": [
+              47937
+            ]
+          },
+          {
+            "blender_vertex": 47936,
+            "glb_vertices": [
+              47936
+            ]
+          },
+          {
+            "blender_vertex": 47935,
+            "glb_vertices": [
+              47935
+            ]
+          },
+          {
+            "blender_vertex": 47927,
+            "glb_vertices": [
+              47927
+            ]
+          },
+          {
+            "blender_vertex": 47926,
+            "glb_vertices": [
+              47926
+            ]
+          },
+          {
+            "blender_vertex": 47925,
+            "glb_vertices": [
+              47925
+            ]
+          },
+          {
+            "blender_vertex": 47921,
+            "glb_vertices": [
+              47921
+            ]
+          },
+          {
+            "blender_vertex": 47920,
+            "glb_vertices": [
+              47920
+            ]
+          },
+          {
+            "blender_vertex": 47919,
+            "glb_vertices": [
+              47919
+            ]
+          },
+          {
+            "blender_vertex": 47912,
+            "glb_vertices": [
+              47912
+            ]
+          },
+          {
+            "blender_vertex": 47911,
+            "glb_vertices": [
+              47911
+            ]
+          },
+          {
+            "blender_vertex": 47910,
+            "glb_vertices": [
+              47910
+            ]
+          },
+          {
+            "blender_vertex": 47904,
+            "glb_vertices": [
+              47904
+            ]
+          },
+          {
+            "blender_vertex": 47903,
+            "glb_vertices": [
+              47903
+            ]
+          },
+          {
+            "blender_vertex": 47902,
+            "glb_vertices": [
+              47902
+            ]
+          }
+        ]
+      },
+      "worn": {
+        "join_foot.L_leg.L": [
+          {
+            "blender_vertex": 48019,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48018,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48017,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48013,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48012,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48011,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48007,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48006,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48005,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47999,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47998,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47997,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47991,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47990,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47989,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47985,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47984,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47983,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47976,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47975,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47974,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47968,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47967,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47966,
+            "glb_vertices": []
+          }
+        ],
+        "join_leg.L_torso": [
+          {
+            "blender_vertex": 47959,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47958,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47957,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47952,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47951,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47950,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47945,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47944,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47943,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47937,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47936,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47935,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47927,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47926,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47925,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47921,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47920,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47919,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47912,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47911,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47910,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47904,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47903,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47902,
+            "glb_vertices": []
+          }
+        ]
+      },
+      "body": {
+        "join_foot.L_leg.L": [
+          {
+            "blender_vertex": 48019,
+            "glb_vertices": [
+              48019
+            ]
+          },
+          {
+            "blender_vertex": 48018,
+            "glb_vertices": [
+              48018
+            ]
+          },
+          {
+            "blender_vertex": 48017,
+            "glb_vertices": [
+              48017
+            ]
+          },
+          {
+            "blender_vertex": 48013,
+            "glb_vertices": [
+              48013
+            ]
+          },
+          {
+            "blender_vertex": 48012,
+            "glb_vertices": [
+              48012
+            ]
+          },
+          {
+            "blender_vertex": 48011,
+            "glb_vertices": [
+              48011
+            ]
+          },
+          {
+            "blender_vertex": 48007,
+            "glb_vertices": [
+              48007
+            ]
+          },
+          {
+            "blender_vertex": 48006,
+            "glb_vertices": [
+              48006
+            ]
+          },
+          {
+            "blender_vertex": 48005,
+            "glb_vertices": [
+              48005
+            ]
+          },
+          {
+            "blender_vertex": 47999,
+            "glb_vertices": [
+              47999
+            ]
+          },
+          {
+            "blender_vertex": 47998,
+            "glb_vertices": [
+              47998
+            ]
+          },
+          {
+            "blender_vertex": 47997,
+            "glb_vertices": [
+              47997
+            ]
+          },
+          {
+            "blender_vertex": 47991,
+            "glb_vertices": [
+              47991
+            ]
+          },
+          {
+            "blender_vertex": 47990,
+            "glb_vertices": [
+              47990
+            ]
+          },
+          {
+            "blender_vertex": 47989,
+            "glb_vertices": [
+              47989
+            ]
+          },
+          {
+            "blender_vertex": 47985,
+            "glb_vertices": [
+              47985
+            ]
+          },
+          {
+            "blender_vertex": 47984,
+            "glb_vertices": [
+              47984
+            ]
+          },
+          {
+            "blender_vertex": 47983,
+            "glb_vertices": [
+              47983
+            ]
+          },
+          {
+            "blender_vertex": 47976,
+            "glb_vertices": [
+              47976
+            ]
+          },
+          {
+            "blender_vertex": 47975,
+            "glb_vertices": [
+              47975
+            ]
+          },
+          {
+            "blender_vertex": 47974,
+            "glb_vertices": [
+              47974
+            ]
+          },
+          {
+            "blender_vertex": 47968,
+            "glb_vertices": [
+              47968
+            ]
+          },
+          {
+            "blender_vertex": 47967,
+            "glb_vertices": [
+              47967
+            ]
+          },
+          {
+            "blender_vertex": 47966,
+            "glb_vertices": [
+              47966
+            ]
+          }
+        ],
+        "join_leg.L_torso": [
+          {
+            "blender_vertex": 47959,
+            "glb_vertices": [
+              47959
+            ]
+          },
+          {
+            "blender_vertex": 47958,
+            "glb_vertices": [
+              47958
+            ]
+          },
+          {
+            "blender_vertex": 47957,
+            "glb_vertices": [
+              47957
+            ]
+          },
+          {
+            "blender_vertex": 47952,
+            "glb_vertices": [
+              47952
+            ]
+          },
+          {
+            "blender_vertex": 47951,
+            "glb_vertices": [
+              47951
+            ]
+          },
+          {
+            "blender_vertex": 47950,
+            "glb_vertices": [
+              47950
+            ]
+          },
+          {
+            "blender_vertex": 47945,
+            "glb_vertices": [
+              47945
+            ]
+          },
+          {
+            "blender_vertex": 47944,
+            "glb_vertices": [
+              47944
+            ]
+          },
+          {
+            "blender_vertex": 47943,
+            "glb_vertices": [
+              47943
+            ]
+          },
+          {
+            "blender_vertex": 47937,
+            "glb_vertices": [
+              47937
+            ]
+          },
+          {
+            "blender_vertex": 47936,
+            "glb_vertices": [
+              47936
+            ]
+          },
+          {
+            "blender_vertex": 47935,
+            "glb_vertices": [
+              47935
+            ]
+          },
+          {
+            "blender_vertex": 47927,
+            "glb_vertices": [
+              47927
+            ]
+          },
+          {
+            "blender_vertex": 47926,
+            "glb_vertices": [
+              47926
+            ]
+          },
+          {
+            "blender_vertex": 47925,
+            "glb_vertices": [
+              47925
+            ]
+          },
+          {
+            "blender_vertex": 47921,
+            "glb_vertices": [
+              47921
+            ]
+          },
+          {
+            "blender_vertex": 47920,
+            "glb_vertices": [
+              47920
+            ]
+          },
+          {
+            "blender_vertex": 47919,
+            "glb_vertices": [
+              47919
+            ]
+          },
+          {
+            "blender_vertex": 47912,
+            "glb_vertices": [
+              47912
+            ]
+          },
+          {
+            "blender_vertex": 47911,
+            "glb_vertices": [
+              47911
+            ]
+          },
+          {
+            "blender_vertex": 47910,
+            "glb_vertices": [
+              47910
+            ]
+          },
+          {
+            "blender_vertex": 47904,
+            "glb_vertices": [
+              47904
+            ]
+          },
+          {
+            "blender_vertex": 47903,
+            "glb_vertices": [
+              47903
+            ]
+          },
+          {
+            "blender_vertex": 47902,
+            "glb_vertices": [
+              47902
+            ]
+          }
+        ]
+      }
+    },
+    "leg_R": {
+      "full": {
+        "join_foot.R_leg.R": [
+          {
+            "blender_vertex": 48019,
+            "glb_vertices": [
+              48019
+            ]
+          },
+          {
+            "blender_vertex": 48018,
+            "glb_vertices": [
+              48018
+            ]
+          },
+          {
+            "blender_vertex": 48017,
+            "glb_vertices": [
+              48017
+            ]
+          },
+          {
+            "blender_vertex": 48013,
+            "glb_vertices": [
+              48013
+            ]
+          },
+          {
+            "blender_vertex": 48012,
+            "glb_vertices": [
+              48012
+            ]
+          },
+          {
+            "blender_vertex": 48011,
+            "glb_vertices": [
+              48011
+            ]
+          },
+          {
+            "blender_vertex": 48007,
+            "glb_vertices": [
+              48007
+            ]
+          },
+          {
+            "blender_vertex": 48006,
+            "glb_vertices": [
+              48006
+            ]
+          },
+          {
+            "blender_vertex": 48005,
+            "glb_vertices": [
+              48005
+            ]
+          },
+          {
+            "blender_vertex": 48000,
+            "glb_vertices": [
+              48000
+            ]
+          },
+          {
+            "blender_vertex": 47999,
+            "glb_vertices": [
+              47999
+            ]
+          },
+          {
+            "blender_vertex": 47998,
+            "glb_vertices": [
+              47998
+            ]
+          },
+          {
+            "blender_vertex": 47992,
+            "glb_vertices": [
+              47992
+            ]
+          },
+          {
+            "blender_vertex": 47991,
+            "glb_vertices": [
+              47991
+            ]
+          },
+          {
+            "blender_vertex": 47990,
+            "glb_vertices": [
+              47990
+            ]
+          },
+          {
+            "blender_vertex": 47984,
+            "glb_vertices": [
+              47984
+            ]
+          },
+          {
+            "blender_vertex": 47983,
+            "glb_vertices": [
+              47983
+            ]
+          },
+          {
+            "blender_vertex": 47982,
+            "glb_vertices": [
+              47982
+            ]
+          },
+          {
+            "blender_vertex": 47976,
+            "glb_vertices": [
+              47976
+            ]
+          },
+          {
+            "blender_vertex": 47975,
+            "glb_vertices": [
+              47975
+            ]
+          },
+          {
+            "blender_vertex": 47974,
+            "glb_vertices": [
+              47974
+            ]
+          },
+          {
+            "blender_vertex": 47970,
+            "glb_vertices": [
+              47970
+            ]
+          },
+          {
+            "blender_vertex": 47969,
+            "glb_vertices": [
+              47969
+            ]
+          },
+          {
+            "blender_vertex": 47968,
+            "glb_vertices": [
+              47968
+            ]
+          }
+        ],
+        "join_leg.R_torso": [
+          {
+            "blender_vertex": 47962,
+            "glb_vertices": [
+              47962
+            ]
+          },
+          {
+            "blender_vertex": 47961,
+            "glb_vertices": [
+              47961
+            ]
+          },
+          {
+            "blender_vertex": 47960,
+            "glb_vertices": [
+              47960
+            ]
+          },
+          {
+            "blender_vertex": 47953,
+            "glb_vertices": [
+              47953
+            ]
+          },
+          {
+            "blender_vertex": 47952,
+            "glb_vertices": [
+              47952
+            ]
+          },
+          {
+            "blender_vertex": 47951,
+            "glb_vertices": [
+              47951
+            ]
+          },
+          {
+            "blender_vertex": 47946,
+            "glb_vertices": [
+              47946
+            ]
+          },
+          {
+            "blender_vertex": 47945,
+            "glb_vertices": [
+              47945
+            ]
+          },
+          {
+            "blender_vertex": 47944,
+            "glb_vertices": [
+              47944
+            ]
+          },
+          {
+            "blender_vertex": 47940,
+            "glb_vertices": [
+              47940
+            ]
+          },
+          {
+            "blender_vertex": 47939,
+            "glb_vertices": [
+              47939
+            ]
+          },
+          {
+            "blender_vertex": 47938,
+            "glb_vertices": [
+              47938
+            ]
+          },
+          {
+            "blender_vertex": 47933,
+            "glb_vertices": [
+              47933
+            ]
+          },
+          {
+            "blender_vertex": 47932,
+            "glb_vertices": [
+              47932
+            ]
+          },
+          {
+            "blender_vertex": 47931,
+            "glb_vertices": [
+              47931
+            ]
+          },
+          {
+            "blender_vertex": 47924,
+            "glb_vertices": [
+              47924
+            ]
+          },
+          {
+            "blender_vertex": 47923,
+            "glb_vertices": [
+              47923
+            ]
+          },
+          {
+            "blender_vertex": 47922,
+            "glb_vertices": [
+              47922
+            ]
+          },
+          {
+            "blender_vertex": 47916,
+            "glb_vertices": [
+              47916
+            ]
+          },
+          {
+            "blender_vertex": 47915,
+            "glb_vertices": [
+              47915
+            ]
+          },
+          {
+            "blender_vertex": 47914,
+            "glb_vertices": [
+              47914
+            ]
+          },
+          {
+            "blender_vertex": 47910,
+            "glb_vertices": [
+              47910
+            ]
+          },
+          {
+            "blender_vertex": 47909,
+            "glb_vertices": [
+              47909
+            ]
+          },
+          {
+            "blender_vertex": 47908,
+            "glb_vertices": [
+              47908
+            ]
+          }
+        ]
+      },
+      "worn": {
+        "join_foot.R_leg.R": [
+          {
+            "blender_vertex": 48019,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48018,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48017,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48013,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48012,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48011,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48007,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48006,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48005,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 48000,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47999,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47998,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47992,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47991,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47990,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47984,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47983,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47982,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47976,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47975,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47974,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47970,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47969,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47968,
+            "glb_vertices": []
+          }
+        ],
+        "join_leg.R_torso": [
+          {
+            "blender_vertex": 47962,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47961,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47960,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47953,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47952,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47951,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47946,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47945,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47944,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47940,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47939,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47938,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47933,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47932,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47931,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47924,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47923,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47922,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47916,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47915,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47914,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47910,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47909,
+            "glb_vertices": []
+          },
+          {
+            "blender_vertex": 47908,
+            "glb_vertices": []
+          }
+        ]
+      },
+      "body": {
+        "join_foot.R_leg.R": [
+          {
+            "blender_vertex": 48019,
+            "glb_vertices": [
+              48019
+            ]
+          },
+          {
+            "blender_vertex": 48018,
+            "glb_vertices": [
+              48018
+            ]
+          },
+          {
+            "blender_vertex": 48017,
+            "glb_vertices": [
+              48017
+            ]
+          },
+          {
+            "blender_vertex": 48013,
+            "glb_vertices": [
+              48013
+            ]
+          },
+          {
+            "blender_vertex": 48012,
+            "glb_vertices": [
+              48012
+            ]
+          },
+          {
+            "blender_vertex": 48011,
+            "glb_vertices": [
+              48011
+            ]
+          },
+          {
+            "blender_vertex": 48007,
+            "glb_vertices": [
+              48007
+            ]
+          },
+          {
+            "blender_vertex": 48006,
+            "glb_vertices": [
+              48006
+            ]
+          },
+          {
+            "blender_vertex": 48005,
+            "glb_vertices": [
+              48005
+            ]
+          },
+          {
+            "blender_vertex": 48000,
+            "glb_vertices": [
+              48000
+            ]
+          },
+          {
+            "blender_vertex": 47999,
+            "glb_vertices": [
+              47999
+            ]
+          },
+          {
+            "blender_vertex": 47998,
+            "glb_vertices": [
+              47998
+            ]
+          },
+          {
+            "blender_vertex": 47992,
+            "glb_vertices": [
+              47992
+            ]
+          },
+          {
+            "blender_vertex": 47991,
+            "glb_vertices": [
+              47991
+            ]
+          },
+          {
+            "blender_vertex": 47990,
+            "glb_vertices": [
+              47990
+            ]
+          },
+          {
+            "blender_vertex": 47984,
+            "glb_vertices": [
+              47984
+            ]
+          },
+          {
+            "blender_vertex": 47983,
+            "glb_vertices": [
+              47983
+            ]
+          },
+          {
+            "blender_vertex": 47982,
+            "glb_vertices": [
+              47982
+            ]
+          },
+          {
+            "blender_vertex": 47976,
+            "glb_vertices": [
+              47976
+            ]
+          },
+          {
+            "blender_vertex": 47975,
+            "glb_vertices": [
+              47975
+            ]
+          },
+          {
+            "blender_vertex": 47974,
+            "glb_vertices": [
+              47974
+            ]
+          },
+          {
+            "blender_vertex": 47970,
+            "glb_vertices": [
+              47970
+            ]
+          },
+          {
+            "blender_vertex": 47969,
+            "glb_vertices": [
+              47969
+            ]
+          },
+          {
+            "blender_vertex": 47968,
+            "glb_vertices": [
+              47968
+            ]
+          }
+        ],
+        "join_leg.R_torso": [
+          {
+            "blender_vertex": 47962,
+            "glb_vertices": [
+              47962
+            ]
+          },
+          {
+            "blender_vertex": 47961,
+            "glb_vertices": [
+              47961
+            ]
+          },
+          {
+            "blender_vertex": 47960,
+            "glb_vertices": [
+              47960
+            ]
+          },
+          {
+            "blender_vertex": 47953,
+            "glb_vertices": [
+              47953
+            ]
+          },
+          {
+            "blender_vertex": 47952,
+            "glb_vertices": [
+              47952
+            ]
+          },
+          {
+            "blender_vertex": 47951,
+            "glb_vertices": [
+              47951
+            ]
+          },
+          {
+            "blender_vertex": 47946,
+            "glb_vertices": [
+              47946
+            ]
+          },
+          {
+            "blender_vertex": 47945,
+            "glb_vertices": [
+              47945
+            ]
+          },
+          {
+            "blender_vertex": 47944,
+            "glb_vertices": [
+              47944
+            ]
+          },
+          {
+            "blender_vertex": 47940,
+            "glb_vertices": [
+              47940
+            ]
+          },
+          {
+            "blender_vertex": 47939,
+            "glb_vertices": [
+              47939
+            ]
+          },
+          {
+            "blender_vertex": 47938,
+            "glb_vertices": [
+              47938
+            ]
+          },
+          {
+            "blender_vertex": 47933,
+            "glb_vertices": [
+              47933
+            ]
+          },
+          {
+            "blender_vertex": 47932,
+            "glb_vertices": [
+              47932
+            ]
+          },
+          {
+            "blender_vertex": 47931,
+            "glb_vertices": [
+              47931
+            ]
+          },
+          {
+            "blender_vertex": 47924,
+            "glb_vertices": [
+              47924
+            ]
+          },
+          {
+            "blender_vertex": 47923,
+            "glb_vertices": [
+              47923
+            ]
+          },
+          {
+            "blender_vertex": 47922,
+            "glb_vertices": [
+              47922
+            ]
+          },
+          {
+            "blender_vertex": 47916,
+            "glb_vertices": [
+              47916
+            ]
+          },
+          {
+            "blender_vertex": 47915,
+            "glb_vertices": [
+              47915
+            ]
+          },
+          {
+            "blender_vertex": 47914,
+            "glb_vertices": [
+              47914
+            ]
+          },
+          {
+            "blender_vertex": 47910,
+            "glb_vertices": [
+              47910
+            ]
+          },
+          {
+            "blender_vertex": 47909,
+            "glb_vertices": [
+              47909
+            ]
+          },
+          {
+            "blender_vertex": 47908,
+            "glb_vertices": [
+              47908
+            ]
+          }
+        ]
+      }
+    },
+    "foot_L": {
+      "full": {
+        "join_foot.L_leg.L": [
+          {
+            "blender_vertex": 6117,
+            "glb_vertices": [
+              6117
+            ]
+          },
+          {
+            "blender_vertex": 6116,
+            "glb_vertices": [
+              6116
+            ]
+          },
+          {
+            "blender_vertex": 6115,
+            "glb_vertices": [
+              6115
+            ]
+          },
+          {
+            "blender_vertex": 6113,
+            "glb_vertices": [
+              6113
+            ]
+          },
+          {
+            "blender_vertex": 6112,
+            "glb_vertices": [
+              6112
+            ]
+          },
+          {
+            "blender_vertex": 6111,
+            "glb_vertices": [
+              6111
+            ]
+          },
+          {
+            "blender_vertex": 6103,
+            "glb_vertices": [
+              6103
+            ]
+          },
+          {
+            "blender_vertex": 6102,
+            "glb_vertices": [
+              6102
+            ]
+          },
+          {
+            "blender_vertex": 6101,
+            "glb_vertices": [
+              6101
+            ]
+          },
+          {
+            "blender_vertex": 6091,
+            "glb_vertices": [
+              6091
+            ]
+          },
+          {
+            "blender_vertex": 6090,
+            "glb_vertices": [
+              6090
+            ]
+          },
+          {
+            "blender_vertex": 6089,
+            "glb_vertices": [
+              6089
+            ]
+          },
+          {
+            "blender_vertex": 6087,
+            "glb_vertices": [
+              6087
+            ]
+          },
+          {
+            "blender_vertex": 6086,
+            "glb_vertices": [
+              6086
+            ]
+          },
+          {
+            "blender_vertex": 6085,
+            "glb_vertices": [
+              6085
+            ]
+          },
+          {
+            "blender_vertex": 6082,
+            "glb_vertices": [
+              6082
+            ]
+          },
+          {
+            "blender_vertex": 6081,
+            "glb_vertices": [
+              6081
+            ]
+          },
+          {
+            "blender_vertex": 6080,
+            "glb_vertices": [
+              6080
+            ]
+          },
+          {
+            "blender_vertex": 6076,
+            "glb_vertices": [
+              6076
+            ]
+          },
+          {
+            "blender_vertex": 6075,
+            "glb_vertices": [
+              6075
+            ]
+          },
+          {
+            "blender_vertex": 6074,
+            "glb_vertices": [
+              6074
+            ]
+          },
+          {
+            "blender_vertex": 6070,
+            "glb_vertices": [
+              6070
+            ]
+          },
+          {
+            "blender_vertex": 6069,
+            "glb_vertices": [
+              6069
+            ]
+          },
+          {
+            "blender_vertex": 6068,
+            "glb_vertices": [
+              6068
+            ]
+          }
+        ]
+      },
+      "body": {
+        "join_foot.L_leg.L": [
+          {
+            "blender_vertex": 6117,
+            "glb_vertices": [
+              6117
+            ]
+          },
+          {
+            "blender_vertex": 6116,
+            "glb_vertices": [
+              6116
+            ]
+          },
+          {
+            "blender_vertex": 6115,
+            "glb_vertices": [
+              6115
+            ]
+          },
+          {
+            "blender_vertex": 6113,
+            "glb_vertices": [
+              6113
+            ]
+          },
+          {
+            "blender_vertex": 6112,
+            "glb_vertices": [
+              6112
+            ]
+          },
+          {
+            "blender_vertex": 6111,
+            "glb_vertices": [
+              6111
+            ]
+          },
+          {
+            "blender_vertex": 6103,
+            "glb_vertices": [
+              6103
+            ]
+          },
+          {
+            "blender_vertex": 6102,
+            "glb_vertices": [
+              6102
+            ]
+          },
+          {
+            "blender_vertex": 6101,
+            "glb_vertices": [
+              6101
+            ]
+          },
+          {
+            "blender_vertex": 6091,
+            "glb_vertices": [
+              6091
+            ]
+          },
+          {
+            "blender_vertex": 6090,
+            "glb_vertices": [
+              6090
+            ]
+          },
+          {
+            "blender_vertex": 6089,
+            "glb_vertices": [
+              6089
+            ]
+          },
+          {
+            "blender_vertex": 6087,
+            "glb_vertices": [
+              6087
+            ]
+          },
+          {
+            "blender_vertex": 6086,
+            "glb_vertices": [
+              6086
+            ]
+          },
+          {
+            "blender_vertex": 6085,
+            "glb_vertices": [
+              6085
+            ]
+          },
+          {
+            "blender_vertex": 6082,
+            "glb_vertices": [
+              6082
+            ]
+          },
+          {
+            "blender_vertex": 6081,
+            "glb_vertices": [
+              6081
+            ]
+          },
+          {
+            "blender_vertex": 6080,
+            "glb_vertices": [
+              6080
+            ]
+          },
+          {
+            "blender_vertex": 6076,
+            "glb_vertices": [
+              6076
+            ]
+          },
+          {
+            "blender_vertex": 6075,
+            "glb_vertices": [
+              6075
+            ]
+          },
+          {
+            "blender_vertex": 6074,
+            "glb_vertices": [
+              6074
+            ]
+          },
+          {
+            "blender_vertex": 6070,
+            "glb_vertices": [
+              6070
+            ]
+          },
+          {
+            "blender_vertex": 6069,
+            "glb_vertices": [
+              6069
+            ]
+          },
+          {
+            "blender_vertex": 6068,
+            "glb_vertices": [
+              6068
+            ]
+          }
+        ]
+      }
+    },
+    "foot_R": {
+      "full": {
+        "join_foot.R_leg.R": [
+          {
+            "blender_vertex": 7335,
+            "glb_vertices": [
+              7335
+            ]
+          },
+          {
+            "blender_vertex": 7334,
+            "glb_vertices": [
+              7334
+            ]
+          },
+          {
+            "blender_vertex": 7333,
+            "glb_vertices": [
+              7333
+            ]
+          },
+          {
+            "blender_vertex": 7332,
+            "glb_vertices": [
+              7332
+            ]
+          },
+          {
+            "blender_vertex": 7331,
+            "glb_vertices": [
+              7331
+            ]
+          },
+          {
+            "blender_vertex": 7330,
+            "glb_vertices": [
+              7330
+            ]
+          },
+          {
+            "blender_vertex": 7323,
+            "glb_vertices": [
+              7323
+            ]
+          },
+          {
+            "blender_vertex": 7322,
+            "glb_vertices": [
+              7322
+            ]
+          },
+          {
+            "blender_vertex": 7321,
+            "glb_vertices": [
+              7321
+            ]
+          },
+          {
+            "blender_vertex": 7316,
+            "glb_vertices": [
+              7316
+            ]
+          },
+          {
+            "blender_vertex": 7315,
+            "glb_vertices": [
+              7315
+            ]
+          },
+          {
+            "blender_vertex": 7314,
+            "glb_vertices": [
+              7314
+            ]
+          },
+          {
+            "blender_vertex": 7310,
+            "glb_vertices": [
+              7310
+            ]
+          },
+          {
+            "blender_vertex": 7309,
+            "glb_vertices": [
+              7309
+            ]
+          },
+          {
+            "blender_vertex": 7308,
+            "glb_vertices": [
+              7308
+            ]
+          },
+          {
+            "blender_vertex": 7303,
+            "glb_vertices": [
+              7303
+            ]
+          },
+          {
+            "blender_vertex": 7302,
+            "glb_vertices": [
+              7302
+            ]
+          },
+          {
+            "blender_vertex": 7301,
+            "glb_vertices": [
+              7301
+            ]
+          },
+          {
+            "blender_vertex": 7294,
+            "glb_vertices": [
+              7294
+            ]
+          },
+          {
+            "blender_vertex": 7293,
+            "glb_vertices": [
+              7293
+            ]
+          },
+          {
+            "blender_vertex": 7292,
+            "glb_vertices": [
+              7292
+            ]
+          },
+          {
+            "blender_vertex": 7286,
+            "glb_vertices": [
+              7286
+            ]
+          },
+          {
+            "blender_vertex": 7285,
+            "glb_vertices": [
+              7285
+            ]
+          },
+          {
+            "blender_vertex": 7284,
+            "glb_vertices": [
+              7284
+            ]
+          }
+        ]
+      },
+      "body": {
+        "join_foot.R_leg.R": [
+          {
+            "blender_vertex": 7335,
+            "glb_vertices": [
+              7335
+            ]
+          },
+          {
+            "blender_vertex": 7334,
+            "glb_vertices": [
+              7334
+            ]
+          },
+          {
+            "blender_vertex": 7333,
+            "glb_vertices": [
+              7333
+            ]
+          },
+          {
+            "blender_vertex": 7332,
+            "glb_vertices": [
+              7332
+            ]
+          },
+          {
+            "blender_vertex": 7331,
+            "glb_vertices": [
+              7331
+            ]
+          },
+          {
+            "blender_vertex": 7330,
+            "glb_vertices": [
+              7330
+            ]
+          },
+          {
+            "blender_vertex": 7323,
+            "glb_vertices": [
+              7323
+            ]
+          },
+          {
+            "blender_vertex": 7322,
+            "glb_vertices": [
+              7322
+            ]
+          },
+          {
+            "blender_vertex": 7321,
+            "glb_vertices": [
+              7321
+            ]
+          },
+          {
+            "blender_vertex": 7316,
+            "glb_vertices": [
+              7316
+            ]
+          },
+          {
+            "blender_vertex": 7315,
+            "glb_vertices": [
+              7315
+            ]
+          },
+          {
+            "blender_vertex": 7314,
+            "glb_vertices": [
+              7314
+            ]
+          },
+          {
+            "blender_vertex": 7310,
+            "glb_vertices": [
+              7310
+            ]
+          },
+          {
+            "blender_vertex": 7309,
+            "glb_vertices": [
+              7309
+            ]
+          },
+          {
+            "blender_vertex": 7308,
+            "glb_vertices": [
+              7308
+            ]
+          },
+          {
+            "blender_vertex": 7303,
+            "glb_vertices": [
+              7303
+            ]
+          },
+          {
+            "blender_vertex": 7302,
+            "glb_vertices": [
+              7302
+            ]
+          },
+          {
+            "blender_vertex": 7301,
+            "glb_vertices": [
+              7301
+            ]
+          },
+          {
+            "blender_vertex": 7294,
+            "glb_vertices": [
+              7294
+            ]
+          },
+          {
+            "blender_vertex": 7293,
+            "glb_vertices": [
+              7293
+            ]
+          },
+          {
+            "blender_vertex": 7292,
+            "glb_vertices": [
+              7292
+            ]
+          },
+          {
+            "blender_vertex": 7286,
+            "glb_vertices": [
+              7286
+            ]
+          },
+          {
+            "blender_vertex": 7285,
+            "glb_vertices": [
+              7285
+            ]
+          },
+          {
+            "blender_vertex": 7284,
+            "glb_vertices": [
+              7284
+            ]
+          }
+        ]
+      }
+    },
+    "bottom": {
+      "full": {},
+      "worn": {}
+    }
+  },
+  "preserved_materials": {
+    "worn": [
+      "hum_adult_hair_game_v005",
+      "hum_adult_hand_L_game_v006",
+      "hum_adult_hand_R_game_v006",
+      "hum_adult_head_game_v005",
+      "hum_adult_top_game_v004",
+      "hum_adult_shoe_L_game_v004",
+      "hum_adult_shoe_R_game_v004"
+    ],
+    "body": [
+      "hum_adult_hair_game_v005",
+      "hum_adult_hand_L_game_v006",
+      "hum_adult_hand_R_game_v006",
+      "hum_adult_head_game_v005"
+    ]
+  },
+  "textures": {
+    "basecolor": {
+      "size": [
+        2048,
+        2048
+      ],
+      "glb_pixels_equal_external_png": true
+    },
+    "normal": {
+      "size": [
+        2048,
+        2048
+      ],
+      "glb_pixels_equal_external_png": true
+    },
+    "metallic_roughness": {
+      "size": [
+        2048,
+        2048
+      ],
+      "glb_pixels_equal_external_png": true
+    }
+  },
+  "standalone_rest_skin_matrix_error": {
+    "torso": 5.306193883885036e-07,
+    "arm_L": 5.306193883885036e-07,
+    "arm_R": 5.306193883885036e-07,
+    "leg_L": 5.306193883885036e-07,
+    "leg_R": 5.306193883885036e-07,
+    "foot_L": 5.306193883885036e-07,
+    "foot_R": 5.306193883885036e-07,
+    "bottom": 5.306193883885036e-07
+  },
+  "standalone_degenerate_triangles": {
+    "torso": 0,
+    "arm_L": 0,
+    "arm_R": 0,
+    "leg_L": 0,
+    "leg_R": 0,
+    "foot_L": 0,
+    "foot_R": 0,
+    "bottom": 0
+  }
+}
