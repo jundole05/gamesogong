@@ -1,0 +1,1929 @@
+{
+  "foundation_tile_2m": {
+    "object": "cot_foundation_tile_2m_v001",
+    "origin": "tile southwest structural corner at finished floor level",
+    "nominal_m": [
+      2,
+      2,
+      0.17
+    ],
+    "mesh_bounds_local_m": [
+      [
+        0.0,
+        0.0,
+        -0.25
+      ],
+      [
+        2.0,
+        2.0,
+        -0.07999999821186066
+      ]
+    ],
+    "blender_vertices": 32,
+    "triangles": 60,
+    "materials": [
+      "cottage_stone_v001"
+    ],
+    "components": [
+      {
+        "material": "stone",
+        "vertices": [
+          0,
+          32
+        ]
+      }
+    ],
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "glb": {
+      "unique_mesh_vertices": 100,
+      "unique_mesh_triangles": 60,
+      "placed_vertices": 100,
+      "placed_triangles": 60,
+      "mesh_nodes": 1,
+      "unique_meshes": 1,
+      "materials": 1,
+      "images": 3,
+      "skins": 0,
+      "animations": 0,
+      "mesh_rows": [
+        {
+          "mesh": "cot_foundation_tile_2m_v001_mesh",
+          "vertices": 100,
+          "triangles": 60,
+          "primitives": 1
+        }
+      ]
+    }
+  },
+  "floor_tile_2m": {
+    "object": "cot_floor_tile_2m_v001",
+    "origin": "tile southwest corner, top z=0",
+    "nominal_m": [
+      2,
+      2,
+      0.08
+    ],
+    "mesh_bounds_local_m": [
+      [
+        0.0,
+        0.0,
+        -0.07999999821186066
+      ],
+      [
+        2.0,
+        2.0,
+        0.0
+      ]
+    ],
+    "blender_vertices": 544,
+    "triangles": 1020,
+    "materials": [
+      "cottage_wood_v001"
+    ],
+    "components": [
+      {
+        "material": "wood",
+        "vertices": [
+          0,
+          32
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          32,
+          64
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          64,
+          96
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          96,
+          128
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          128,
+          160
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          160,
+          192
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          192,
+          224
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          224,
+          256
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          256,
+          288
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          288,
+          320
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          320,
+          352
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          352,
+          384
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          384,
+          416
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          416,
+          448
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          448,
+          480
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          480,
+          512
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          512,
+          544
+        ]
+      }
+    ],
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "glb": {
+      "unique_mesh_vertices": 1730,
+      "unique_mesh_triangles": 1020,
+      "placed_vertices": 1730,
+      "placed_triangles": 1020,
+      "mesh_nodes": 1,
+      "unique_meshes": 1,
+      "materials": 1,
+      "images": 3,
+      "skins": 0,
+      "animations": 0,
+      "mesh_rows": [
+        {
+          "mesh": "cot_floor_tile_2m_v001_mesh",
+          "vertices": 1730,
+          "triangles": 1020,
+          "primitives": 1
+        }
+      ]
+    }
+  },
+  "foundation_edge_2m": {
+    "object": "cot_foundation_edge_2m_v001",
+    "origin": "wall structural bay start, exterior -Y",
+    "nominal_m": [
+      2,
+      0.24,
+      0.17
+    ],
+    "mesh_bounds_local_m": [
+      [
+        0.10300000011920929,
+        -0.11999999731779099,
+        -0.24799999594688416
+      ],
+      [
+        1.8969999551773071,
+        0.11999999731779099,
+        -0.0820000022649765
+      ]
+    ],
+    "blender_vertices": 256,
+    "triangles": 480,
+    "materials": [
+      "cottage_stone_v001"
+    ],
+    "components": [
+      {
+        "material": "stone",
+        "vertices": [
+          0,
+          32
+        ]
+      },
+      {
+        "material": "stone",
+        "vertices": [
+          32,
+          64
+        ]
+      },
+      {
+        "material": "stone",
+        "vertices": [
+          64,
+          96
+        ]
+      },
+      {
+        "material": "stone",
+        "vertices": [
+          96,
+          128
+        ]
+      },
+      {
+        "material": "stone",
+        "vertices": [
+          128,
+          160
+        ]
+      },
+      {
+        "material": "stone",
+        "vertices": [
+          160,
+          192
+        ]
+      },
+      {
+        "material": "stone",
+        "vertices": [
+          192,
+          224
+        ]
+      },
+      {
+        "material": "stone",
+        "vertices": [
+          224,
+          256
+        ]
+      }
+    ],
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "glb": {
+      "unique_mesh_vertices": 768,
+      "unique_mesh_triangles": 480,
+      "placed_vertices": 768,
+      "placed_triangles": 480,
+      "mesh_nodes": 1,
+      "unique_meshes": 1,
+      "materials": 1,
+      "images": 3,
+      "skins": 0,
+      "animations": 0,
+      "mesh_rows": [
+        {
+          "mesh": "cot_foundation_edge_2m_v001_mesh",
+          "vertices": 768,
+          "triangles": 480,
+          "primitives": 1
+        }
+      ]
+    }
+  },
+  "wall_plain_2m": {
+    "object": "cot_wall_plain_2m_v001",
+    "origin": "wall structural start, exterior -Y, bay ends reserved for posts",
+    "nominal_m": [
+      2,
+      0.2,
+      2.75
+    ],
+    "mesh_bounds_local_m": [
+      [
+        0.10000000149011612,
+        -0.11949999630451202,
+        -0.07999999821186066
+      ],
+      [
+        1.899999976158142,
+        0.11949999630451202,
+        2.75
+      ]
+    ],
+    "blender_vertices": 256,
+    "triangles": 480,
+    "materials": [
+      "cottage_plaster_v001",
+      "cottage_wood_v001"
+    ],
+    "components": [
+      {
+        "material": "plaster",
+        "vertices": [
+          0,
+          32
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          32,
+          64
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          64,
+          96
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          96,
+          128
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          128,
+          160
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          160,
+          192
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          192,
+          224
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          224,
+          256
+        ]
+      }
+    ],
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "glb": {
+      "unique_mesh_vertices": 812,
+      "unique_mesh_triangles": 480,
+      "placed_vertices": 812,
+      "placed_triangles": 480,
+      "mesh_nodes": 1,
+      "unique_meshes": 1,
+      "materials": 2,
+      "images": 6,
+      "skins": 0,
+      "animations": 0,
+      "mesh_rows": [
+        {
+          "mesh": "cot_wall_plain_2m_v001_mesh",
+          "vertices": 812,
+          "triangles": 480,
+          "primitives": 2
+        }
+      ]
+    }
+  },
+  "wall_door_2m": {
+    "object": "cot_wall_door_2m_v001",
+    "origin": "wall start; door hinge socket (0.50,0,0); integrated threshold and step",
+    "nominal_m": [
+      2,
+      0.2,
+      2.75
+    ],
+    "mesh_bounds_local_m": [
+      [
+        0.10000000149011612,
+        -0.550000011920929,
+        -0.25
+      ],
+      [
+        1.899999976158142,
+        0.11500000208616257,
+        2.75
+      ]
+    ],
+    "blender_vertices": 280,
+    "triangles": 524,
+    "materials": [
+      "cottage_plaster_v001",
+      "cottage_wood_v001",
+      "cottage_stone_v001"
+    ],
+    "components": [
+      {
+        "material": "plaster",
+        "vertices": [
+          0,
+          24
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          24,
+          56
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          56,
+          88
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          88,
+          120
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          120,
+          152
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          152,
+          184
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          184,
+          216
+        ]
+      },
+      {
+        "material": "stone",
+        "vertices": [
+          216,
+          248
+        ]
+      },
+      {
+        "material": "stone",
+        "vertices": [
+          248,
+          280
+        ]
+      }
+    ],
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "glb": {
+      "unique_mesh_vertices": 838,
+      "unique_mesh_triangles": 524,
+      "placed_vertices": 838,
+      "placed_triangles": 524,
+      "mesh_nodes": 1,
+      "unique_meshes": 1,
+      "materials": 3,
+      "images": 9,
+      "skins": 0,
+      "animations": 0,
+      "mesh_rows": [
+        {
+          "mesh": "cot_wall_door_2m_v001_mesh",
+          "vertices": 838,
+          "triangles": 524,
+          "primitives": 3
+        }
+      ]
+    }
+  },
+  "door_leaf_1m": {
+    "object": "cot_door_leaf_1m_v001",
+    "origin": "left hinge axis; +Z inward rotation; leaf extends local +X",
+    "nominal_m": [
+      1,
+      0.045,
+      2.1
+    ],
+    "mesh_bounds_local_m": [
+      [
+        -0.013000000268220901,
+        -0.07950000464916229,
+        0.02500000037252903
+      ],
+      [
+        0.9990000128746033,
+        0.02250000089406967,
+        2.125
+      ]
+    ],
+    "blender_vertices": 520,
+    "triangles": 960,
+    "materials": [
+      "cottage_wood_v001",
+      "cottage_iron_v001"
+    ],
+    "components": [
+      {
+        "material": "wood",
+        "vertices": [
+          0,
+          32
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          32,
+          64
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          64,
+          96
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          96,
+          128
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          128,
+          160
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          160,
+          192
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          192,
+          224
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          224,
+          256
+        ]
+      },
+      {
+        "material": "iron",
+        "vertices": [
+          256,
+          288
+        ]
+      },
+      {
+        "material": "iron",
+        "vertices": [
+          288,
+          312
+        ]
+      },
+      {
+        "material": "iron",
+        "vertices": [
+          312,
+          328
+        ]
+      },
+      {
+        "material": "iron",
+        "vertices": [
+          328,
+          344
+        ]
+      },
+      {
+        "material": "iron",
+        "vertices": [
+          344,
+          360
+        ]
+      },
+      {
+        "material": "iron",
+        "vertices": [
+          360,
+          392
+        ]
+      },
+      {
+        "material": "iron",
+        "vertices": [
+          392,
+          416
+        ]
+      },
+      {
+        "material": "iron",
+        "vertices": [
+          416,
+          432
+        ]
+      },
+      {
+        "material": "iron",
+        "vertices": [
+          432,
+          448
+        ]
+      },
+      {
+        "material": "iron",
+        "vertices": [
+          448,
+          464
+        ]
+      },
+      {
+        "material": "iron",
+        "vertices": [
+          464,
+          488
+        ]
+      },
+      {
+        "material": "iron",
+        "vertices": [
+          488,
+          520
+        ]
+      }
+    ],
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "glb": {
+      "unique_mesh_vertices": 1629,
+      "unique_mesh_triangles": 960,
+      "placed_vertices": 1629,
+      "placed_triangles": 960,
+      "mesh_nodes": 1,
+      "unique_meshes": 1,
+      "materials": 2,
+      "images": 3,
+      "skins": 0,
+      "animations": 0,
+      "mesh_rows": [
+        {
+          "mesh": "cot_door_leaf_1m_v001_mesh",
+          "vertices": 1629,
+          "triangles": 960,
+          "primitives": 2
+        }
+      ]
+    }
+  },
+  "wall_window_2m": {
+    "object": "cot_wall_window_2m_v001",
+    "origin": "wall start; open window 0.95 x 1.05m, sill at 0.95m",
+    "nominal_m": [
+      2,
+      0.2,
+      2.75
+    ],
+    "mesh_bounds_local_m": [
+      [
+        0.10000000149011612,
+        -0.18000000715255737,
+        -0.07999999821186066
+      ],
+      [
+        1.899999976158142,
+        0.14000000059604645,
+        2.75
+      ]
+    ],
+    "blender_vertices": 320,
+    "triangles": 604,
+    "materials": [
+      "cottage_plaster_v001",
+      "cottage_wood_v001"
+    ],
+    "components": [
+      {
+        "material": "plaster",
+        "vertices": [
+          0,
+          32
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          32,
+          64
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          64,
+          96
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          96,
+          128
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          128,
+          160
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          160,
+          192
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          192,
+          224
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          224,
+          256
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          256,
+          288
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          288,
+          320
+        ]
+      }
+    ],
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "glb": {
+      "unique_mesh_vertices": 975,
+      "unique_mesh_triangles": 604,
+      "placed_vertices": 975,
+      "placed_triangles": 604,
+      "mesh_nodes": 1,
+      "unique_meshes": 1,
+      "materials": 2,
+      "images": 6,
+      "skins": 0,
+      "animations": 0,
+      "mesh_rows": [
+        {
+          "mesh": "cot_wall_window_2m_v001_mesh",
+          "vertices": 975,
+          "triangles": 604,
+          "primitives": 2
+        }
+      ]
+    }
+  },
+  "joint_post_2p75m": {
+    "object": "cot_joint_post_2p75m_v001",
+    "origin": "structural grid joint center; shared at corners and bay joints",
+    "nominal_m": [
+      0.2,
+      0.2,
+      2.75
+    ],
+    "mesh_bounds_local_m": [
+      [
+        -0.11999999731779099,
+        -0.11999999731779099,
+        -0.25
+      ],
+      [
+        0.11999999731779099,
+        0.11999999731779099,
+        2.75
+      ]
+    ],
+    "blender_vertices": 64,
+    "triangles": 120,
+    "materials": [
+      "cottage_stone_v001",
+      "cottage_wood_v001"
+    ],
+    "components": [
+      {
+        "material": "stone",
+        "vertices": [
+          0,
+          32
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          32,
+          64
+        ]
+      }
+    ],
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "glb": {
+      "unique_mesh_vertices": 196,
+      "unique_mesh_triangles": 120,
+      "placed_vertices": 196,
+      "placed_triangles": 120,
+      "mesh_nodes": 1,
+      "unique_meshes": 1,
+      "materials": 2,
+      "images": 6,
+      "skins": 0,
+      "animations": 0,
+      "mesh_rows": [
+        {
+          "mesh": "cot_joint_post_2p75m_v001_mesh",
+          "vertices": 196,
+          "triangles": 120,
+          "primitives": 2
+        }
+      ]
+    }
+  },
+  "gable_4m": {
+    "object": "cot_gable_4m_v001",
+    "origin": "4m gable structural start, placed at wall top z=2.75",
+    "nominal_m": [
+      4,
+      0.22,
+      1.2
+    ],
+    "mesh_bounds_local_m": [
+      [
+        -0.031384240835905075,
+        -0.11500000208616257,
+        -0.08867931365966797
+      ],
+      [
+        4.031384468078613,
+        0.11500000208616257,
+        1.2186793088912964
+      ]
+    ],
+    "blender_vertices": 102,
+    "triangles": 188,
+    "materials": [
+      "cottage_plaster_v001",
+      "cottage_wood_v001"
+    ],
+    "components": [
+      {
+        "material": "plaster",
+        "vertices": [
+          0,
+          6
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          6,
+          38
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          38,
+          70
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          70,
+          102
+        ]
+      }
+    ],
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "glb": {
+      "unique_mesh_vertices": 314,
+      "unique_mesh_triangles": 188,
+      "placed_vertices": 314,
+      "placed_triangles": 188,
+      "mesh_nodes": 1,
+      "unique_meshes": 1,
+      "materials": 2,
+      "images": 6,
+      "skins": 0,
+      "animations": 0,
+      "mesh_rows": [
+        {
+          "mesh": "cot_gable_4m_v001_mesh",
+          "vertices": 314,
+          "triangles": 188,
+          "primitives": 2
+        }
+      ]
+    }
+  },
+  "roof_half_bay_2m": {
+    "object": "cot_roof_half_bay_2m_v001",
+    "origin": "one eave bearing start; rise 0.6m per +X m; depth local +Y",
+    "nominal_m": [
+      2,
+      2,
+      1.2
+    ],
+    "mesh_bounds_local_m": [
+      [
+        -0.25,
+        -9.999999747378752e-05,
+        -0.17499999701976776
+      ],
+      [
+        2.0199999809265137,
+        2.0,
+        1.2580000162124634
+      ]
+    ],
+    "blender_vertices": 584,
+    "triangles": 888,
+    "materials": [
+      "cottage_wood_v001",
+      "cottage_roof_v001"
+    ],
+    "components": [
+      {
+        "material": "wood",
+        "vertices": [
+          0,
+          8
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          8,
+          16
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          16,
+          24
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          24,
+          32
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          32,
+          40
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          40,
+          48
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          48,
+          56
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          56,
+          64
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          64,
+          72
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          72,
+          80
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          80,
+          88
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          88,
+          96
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          96,
+          104
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          104,
+          112
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          112,
+          120
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          120,
+          128
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          128,
+          136
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          136,
+          144
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          144,
+          152
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          152,
+          160
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          160,
+          168
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          168,
+          176
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          176,
+          184
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          184,
+          192
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          192,
+          200
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          200,
+          208
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          208,
+          216
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          216,
+          224
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          224,
+          232
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          232,
+          240
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          240,
+          248
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          248,
+          256
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          256,
+          264
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          264,
+          272
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          272,
+          280
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          280,
+          288
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          288,
+          296
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          296,
+          304
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          304,
+          312
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          312,
+          320
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          320,
+          328
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          328,
+          336
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          336,
+          344
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          344,
+          352
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          352,
+          360
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          360,
+          368
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          368,
+          376
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          376,
+          384
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          384,
+          392
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          392,
+          400
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          400,
+          408
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          408,
+          416
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          416,
+          424
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          424,
+          432
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          432,
+          440
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          440,
+          448
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          448,
+          456
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          456,
+          464
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          464,
+          472
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          472,
+          480
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          480,
+          488
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          488,
+          496
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          496,
+          504
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          504,
+          512
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          512,
+          520
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          520,
+          528
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          528,
+          536
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          536,
+          544
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          544,
+          552
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          552,
+          584
+        ]
+      }
+    ],
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "glb": {
+      "unique_mesh_vertices": 1752,
+      "unique_mesh_triangles": 888,
+      "placed_vertices": 1752,
+      "placed_triangles": 888,
+      "mesh_nodes": 1,
+      "unique_meshes": 1,
+      "materials": 2,
+      "images": 3,
+      "skins": 0,
+      "animations": 0,
+      "mesh_rows": [
+        {
+          "mesh": "cot_roof_half_bay_2m_v001_mesh",
+          "vertices": 1752,
+          "triangles": 888,
+          "primitives": 2
+        }
+      ]
+    }
+  },
+  "roof_half_end_0p25m": {
+    "object": "cot_roof_half_end_0p25m_v001",
+    "origin": "same slope as roof bay; 0.25m end strip local +Y",
+    "nominal_m": [
+      2,
+      0.25,
+      1.2
+    ],
+    "mesh_bounds_local_m": [
+      [
+        -0.2736667990684509,
+        -9.999999747378752e-05,
+        -0.24081666767597198
+      ],
+      [
+        2.0436668395996094,
+        0.25,
+        1.2580000162124634
+      ]
+    ],
+    "blender_vertices": 200,
+    "triangles": 336,
+    "materials": [
+      "cottage_wood_v001",
+      "cottage_roof_v001"
+    ],
+    "components": [
+      {
+        "material": "wood",
+        "vertices": [
+          0,
+          8
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          8,
+          16
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          16,
+          24
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          24,
+          32
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          32,
+          40
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          40,
+          48
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          48,
+          56
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          56,
+          64
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          64,
+          72
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          72,
+          80
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          80,
+          88
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          88,
+          96
+        ]
+      },
+      {
+        "material": "roof",
+        "vertices": [
+          96,
+          104
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          104,
+          136
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          136,
+          168
+        ]
+      },
+      {
+        "material": "wood",
+        "vertices": [
+          168,
+          200
+        ]
+      }
+    ],
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "glb": {
+      "unique_mesh_vertices": 605,
+      "unique_mesh_triangles": 336,
+      "placed_vertices": 605,
+      "placed_triangles": 336,
+      "mesh_nodes": 1,
+      "unique_meshes": 1,
+      "materials": 2,
+      "images": 3,
+      "skins": 0,
+      "animations": 0,
+      "mesh_rows": [
+        {
+          "mesh": "cot_roof_half_end_0p25m_v001_mesh",
+          "vertices": 605,
+          "triangles": 336,
+          "primitives": 2
+        }
+      ]
+    }
+  },
+  "ridge_cap_2m": {
+    "object": "cot_ridge_cap_2m_v001",
+    "origin": "ridge center (world x=2,z=3.95), depth +Y",
+    "nominal_m": [
+      0.32,
+      2,
+      0.14
+    ],
+    "mesh_bounds_local_m": [
+      [
+        -0.1599999964237213,
+        0.0,
+        -0.03999999910593033
+      ],
+      [
+        0.1599999964237213,
+        2.0,
+        0.07000000029802322
+      ]
+    ],
+    "blender_vertices": 12,
+    "triangles": 20,
+    "materials": [
+      "cottage_roof_v001"
+    ],
+    "components": [
+      {
+        "material": "roof",
+        "vertices": [
+          0,
+          12
+        ]
+      }
+    ],
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "glb": {
+      "unique_mesh_vertices": 36,
+      "unique_mesh_triangles": 20,
+      "placed_vertices": 36,
+      "placed_triangles": 20,
+      "mesh_nodes": 1,
+      "unique_meshes": 1,
+      "materials": 1,
+      "images": 3,
+      "skins": 0,
+      "animations": 0,
+      "mesh_rows": [
+        {
+          "mesh": "cot_ridge_cap_2m_v001_mesh",
+          "vertices": 36,
+          "triangles": 20,
+          "primitives": 1
+        }
+      ]
+    }
+  },
+  "ridge_end_0p25m": {
+    "object": "cot_ridge_end_0p25m_v001",
+    "origin": "ridge center, 0.25m end strip depth +Y",
+    "nominal_m": [
+      0.32,
+      0.25,
+      0.14
+    ],
+    "mesh_bounds_local_m": [
+      [
+        -0.1599999964237213,
+        0.0,
+        -0.03999999910593033
+      ],
+      [
+        0.1599999964237213,
+        0.25,
+        0.07000000029802322
+      ]
+    ],
+    "blender_vertices": 12,
+    "triangles": 20,
+    "materials": [
+      "cottage_roof_v001"
+    ],
+    "components": [
+      {
+        "material": "roof",
+        "vertices": [
+          0,
+          12
+        ]
+      }
+    ],
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "glb": {
+      "unique_mesh_vertices": 36,
+      "unique_mesh_triangles": 20,
+      "placed_vertices": 36,
+      "placed_triangles": 20,
+      "mesh_nodes": 1,
+      "unique_meshes": 1,
+      "materials": 1,
+      "images": 3,
+      "skins": 0,
+      "animations": 0,
+      "mesh_rows": [
+        {
+          "mesh": "cot_ridge_end_0p25m_v001_mesh",
+          "vertices": 36,
+          "triangles": 20,
+          "primitives": 1
+        }
+      ]
+    }
+  },
+  "wall_top_beam_2m": {
+    "object": "cot_wall_top_beam_2m_v001",
+    "origin": "structural bay start at wall top; cap extends below origin",
+    "nominal_m": [
+      2,
+      0.24,
+      0.115
+    ],
+    "mesh_bounds_local_m": [
+      [
+        0.0,
+        -0.11999999731779099,
+        -0.11500000208616257
+      ],
+      [
+        2.0,
+        0.11999999731779099,
+        0.0
+      ]
+    ],
+    "blender_vertices": 32,
+    "triangles": 60,
+    "materials": [
+      "cottage_wood_v001"
+    ],
+    "components": [
+      {
+        "material": "wood",
+        "vertices": [
+          0,
+          32
+        ]
+      }
+    ],
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "glb": {
+      "unique_mesh_vertices": 96,
+      "unique_mesh_triangles": 60,
+      "placed_vertices": 96,
+      "placed_triangles": 60,
+      "mesh_nodes": 1,
+      "unique_meshes": 1,
+      "materials": 1,
+      "images": 3,
+      "skins": 0,
+      "animations": 0,
+      "mesh_rows": [
+        {
+          "mesh": "cot_wall_top_beam_2m_v001_mesh",
+          "vertices": 96,
+          "triangles": 60,
+          "primitives": 1
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "4x4": {
+    "wall_surface_samples": 541,
+    "unexpected_wall_openings": [],
+    "roof_surface_samples": 81,
+    "unexpected_roof_openings": [],
+    "note": "Ray samples near module seams and field interiors; intentional door/window apertures excluded. Not a proof for all rays or engine collision."
+  },
+  "4x6": {
+    "wall_surface_samples": 681,
+    "unexpected_wall_openings": [],
+    "roof_surface_samples": 108,
+    "unexpected_roof_openings": [],
+    "note": "Ray samples near module seams and field interiors; intentional door/window apertures excluded. Not a proof for all rays or engine collision."
+  }
+}

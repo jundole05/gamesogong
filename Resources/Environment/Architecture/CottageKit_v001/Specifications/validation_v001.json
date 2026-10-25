@@ -1,0 +1,735 @@
+{
+  "parts": {
+    "foundation_tile_2m": {
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "min_triangle_area_m2": 0.0002459999754056332,
+      "signed_sum_volume_m3": 0.6798503183176244,
+      "glb_tangents_finite_orthogonal": true,
+      "glb": {
+        "unique_mesh_vertices": 100,
+        "unique_mesh_triangles": 60,
+        "placed_vertices": 100,
+        "placed_triangles": 60,
+        "mesh_nodes": 1,
+        "unique_meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "mesh_rows": [
+          {
+            "mesh": "cot_foundation_tile_2m_v001_mesh",
+            "vertices": 100,
+            "triangles": 60,
+            "primitives": 1
+          }
+        ]
+      }
+    },
+    "floor_tile_2m": {
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "min_triangle_area_m2": 1.4559078681076337e-05,
+      "signed_sum_volume_m3": 0.3262519956573795,
+      "glb_tangents_finite_orthogonal": true,
+      "glb": {
+        "unique_mesh_vertices": 1730,
+        "unique_mesh_triangles": 1020,
+        "placed_vertices": 1730,
+        "placed_triangles": 1020,
+        "mesh_nodes": 1,
+        "unique_meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "mesh_rows": [
+          {
+            "mesh": "cot_floor_tile_2m_v001_mesh",
+            "vertices": 1730,
+            "triangles": 1020,
+            "primitives": 1
+          }
+        ]
+      }
+    },
+    "foundation_edge_2m": {
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "min_triangle_area_m2": 0.00028349437648245157,
+      "signed_sum_volume_m3": 0.06716131306123564,
+      "glb_tangents_finite_orthogonal": true,
+      "glb": {
+        "unique_mesh_vertices": 768,
+        "unique_mesh_triangles": 480,
+        "placed_vertices": 768,
+        "placed_triangles": 480,
+        "mesh_nodes": 1,
+        "unique_meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "mesh_rows": [
+          {
+            "mesh": "cot_foundation_edge_2m_v001_mesh",
+            "vertices": 768,
+            "triangles": 480,
+            "primitives": 1
+          }
+        ]
+      }
+    },
+    "wall_plain_2m": {
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "min_triangle_area_m2": 0.00011099949622206395,
+      "signed_sum_volume_m3": 0.8984897161593176,
+      "glb_tangents_finite_orthogonal": true,
+      "glb": {
+        "unique_mesh_vertices": 812,
+        "unique_mesh_triangles": 480,
+        "placed_vertices": 812,
+        "placed_triangles": 480,
+        "mesh_nodes": 1,
+        "unique_meshes": 1,
+        "materials": 2,
+        "images": 6,
+        "skins": 0,
+        "animations": 0,
+        "mesh_rows": [
+          {
+            "mesh": "cot_wall_plain_2m_v001_mesh",
+            "vertices": 812,
+            "triangles": 480,
+            "primitives": 2
+          }
+        ]
+      }
+    },
+    "wall_door_2m": {
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "min_triangle_area_m2": 0.0001439979610466935,
+      "signed_sum_volume_m3": 0.7065440848167708,
+      "glb_tangents_finite_orthogonal": true,
+      "glb": {
+        "unique_mesh_vertices": 838,
+        "unique_mesh_triangles": 524,
+        "placed_vertices": 838,
+        "placed_triangles": 524,
+        "mesh_nodes": 1,
+        "unique_meshes": 1,
+        "materials": 3,
+        "images": 9,
+        "skins": 0,
+        "animations": 0,
+        "mesh_rows": [
+          {
+            "mesh": "cot_wall_door_2m_v001_mesh",
+            "vertices": 838,
+            "triangles": 524,
+            "primitives": 3
+          }
+        ]
+      }
+    },
+    "door_leaf_1m": {
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "min_triangle_area_m2": 1.1320849139932388e-05,
+      "signed_sum_volume_m3": 0.14908830987761343,
+      "glb_tangents_finite_orthogonal": true,
+      "glb": {
+        "unique_mesh_vertices": 1629,
+        "unique_mesh_triangles": 960,
+        "placed_vertices": 1629,
+        "placed_triangles": 960,
+        "mesh_nodes": 1,
+        "unique_meshes": 1,
+        "materials": 2,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "mesh_rows": [
+          {
+            "mesh": "cot_door_leaf_1m_v001_mesh",
+            "vertices": 1629,
+            "triangles": 960,
+            "primitives": 2
+          }
+        ]
+      }
+    },
+    "wall_window_2m": {
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "min_triangle_area_m2": 5.09982099572819e-05,
+      "signed_sum_volume_m3": 0.7963992720083141,
+      "glb_tangents_finite_orthogonal": true,
+      "glb": {
+        "unique_mesh_vertices": 975,
+        "unique_mesh_triangles": 604,
+        "placed_vertices": 975,
+        "placed_triangles": 604,
+        "mesh_nodes": 1,
+        "unique_meshes": 1,
+        "materials": 2,
+        "images": 6,
+        "skins": 0,
+        "animations": 0,
+        "mesh_rows": [
+          {
+            "mesh": "cot_wall_window_2m_v001_mesh",
+            "vertices": 975,
+            "triangles": 604,
+            "primitives": 2
+          }
+        ]
+      }
+    },
+    "joint_post_2p75m": {
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "min_triangle_area_m2": 0.0005639990673064754,
+      "signed_sum_volume_m3": 0.12261778349870675,
+      "glb_tangents_finite_orthogonal": true,
+      "glb": {
+        "unique_mesh_vertices": 196,
+        "unique_mesh_triangles": 120,
+        "placed_vertices": 196,
+        "placed_triangles": 120,
+        "mesh_nodes": 1,
+        "unique_meshes": 1,
+        "materials": 2,
+        "images": 6,
+        "skins": 0,
+        "animations": 0,
+        "mesh_rows": [
+          {
+            "mesh": "cot_joint_post_2p75m_v001_mesh",
+            "vertices": 196,
+            "triangles": 120,
+            "primitives": 2
+          }
+        ]
+      }
+    },
+    "gable_4m": {
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "min_triangle_area_m2": 0.000204000268042126,
+      "signed_sum_volume_m3": 0.5096410306041363,
+      "glb_tangents_finite_orthogonal": true,
+      "glb": {
+        "unique_mesh_vertices": 314,
+        "unique_mesh_triangles": 188,
+        "placed_vertices": 314,
+        "placed_triangles": 188,
+        "mesh_nodes": 1,
+        "unique_meshes": 1,
+        "materials": 2,
+        "images": 6,
+        "skins": 0,
+        "animations": 0,
+        "mesh_rows": [
+          {
+            "mesh": "cot_gable_4m_v001_mesh",
+            "vertices": 314,
+            "triangles": 188,
+            "primitives": 2
+          }
+        ]
+      }
+    },
+    "roof_half_bay_2m": {
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "min_triangle_area_m2": 2.099999757838671e-05,
+      "signed_sum_volume_m3": 0.3684785152033981,
+      "glb_tangents_finite_orthogonal": true,
+      "glb": {
+        "unique_mesh_vertices": 1752,
+        "unique_mesh_triangles": 888,
+        "placed_vertices": 1752,
+        "placed_triangles": 888,
+        "mesh_nodes": 1,
+        "unique_meshes": 1,
+        "materials": 2,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "mesh_rows": [
+          {
+            "mesh": "cot_roof_half_bay_2m_v001_mesh",
+            "vertices": 1752,
+            "triangles": 888,
+            "primitives": 2
+          }
+        ]
+      }
+    },
+    "roof_half_end_0p25m": {
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "min_triangle_area_m2": 2.0999995948572372e-05,
+      "signed_sum_volume_m3": 0.08005271261864483,
+      "glb_tangents_finite_orthogonal": true,
+      "glb": {
+        "unique_mesh_vertices": 605,
+        "unique_mesh_triangles": 336,
+        "placed_vertices": 605,
+        "placed_triangles": 336,
+        "mesh_nodes": 1,
+        "unique_meshes": 1,
+        "materials": 2,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "mesh_rows": [
+          {
+            "mesh": "cot_roof_half_end_0p25m_v001_mesh",
+            "vertices": 605,
+            "triangles": 336,
+            "primitives": 2
+          }
+        ]
+      }
+    },
+    "ridge_cap_2m": {
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "min_triangle_area_m2": 0.0013124999757856137,
+      "signed_sum_volume_m3": 0.012289999707639217,
+      "glb_tangents_finite_orthogonal": true,
+      "glb": {
+        "unique_mesh_vertices": 36,
+        "unique_mesh_triangles": 20,
+        "placed_vertices": 36,
+        "placed_triangles": 20,
+        "mesh_nodes": 1,
+        "unique_meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "mesh_rows": [
+          {
+            "mesh": "cot_ridge_cap_2m_v001_mesh",
+            "vertices": 36,
+            "triangles": 20,
+            "primitives": 1
+          }
+        ]
+      }
+    },
+    "ridge_end_0p25m": {
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "min_triangle_area_m2": 0.0013124999757856137,
+      "signed_sum_volume_m3": 0.0015362499634549022,
+      "glb_tangents_finite_orthogonal": true,
+      "glb": {
+        "unique_mesh_vertices": 36,
+        "unique_mesh_triangles": 20,
+        "placed_vertices": 36,
+        "placed_triangles": 20,
+        "mesh_nodes": 1,
+        "unique_meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "mesh_rows": [
+          {
+            "mesh": "cot_ridge_end_0p25m_v001_mesh",
+            "vertices": 36,
+            "triangles": 20,
+            "primitives": 1
+          }
+        ]
+      }
+    },
+    "wall_top_beam_2m": {
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "min_triangle_area_m2": 0.00026249999175779527,
+      "signed_sum_volume_m3": 0.054966499099639354,
+      "glb_tangents_finite_orthogonal": true,
+      "glb": {
+        "unique_mesh_vertices": 96,
+        "unique_mesh_triangles": 60,
+        "placed_vertices": 96,
+        "placed_triangles": 60,
+        "mesh_nodes": 1,
+        "unique_meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "mesh_rows": [
+          {
+            "mesh": "cot_wall_top_beam_2m_v001_mesh",
+            "vertices": 96,
+            "triangles": 60,
+            "primitives": 1
+          }
+        ]
+      }
+    }
+  },
+  "assemblies": {
+    "4x4": {
+      "building_bounds_m": [
+        [
+          -0.2736667990684509,
+          -0.550000011920929,
+          -0.25
+        ],
+        [
+          4.273666858673096,
+          4.250100135803223,
+          4.019999980926514
+        ]
+      ],
+      "character_idle_height_m": 1.749903917312622,
+      "character_idle_width_m": 0.5567457675933838,
+      "portal_headroom_margin_m": 0.40009608268737784,
+      "portal_width_margin_m": 0.49325423240661626,
+      "reference_bones": 49,
+      "building_glb_bones": 0,
+      "missing_libraries": [],
+      "door_pivot_glb_translation_m": [
+        0.5,
+        0,
+        0
+      ],
+      "glb": {
+        "unique_mesh_vertices": 9887,
+        "unique_mesh_triangles": 5760,
+        "placed_vertices": 34419,
+        "placed_triangles": 20052,
+        "mesh_nodes": 51,
+        "unique_meshes": 14,
+        "materials": 5,
+        "images": 9,
+        "skins": 0,
+        "animations": 0,
+        "mesh_rows": [
+          {
+            "mesh": "cot_door_leaf_1m_v001_mesh",
+            "vertices": 1629,
+            "triangles": 960,
+            "primitives": 2
+          },
+          {
+            "mesh": "cot_floor_tile_2m_v001_mesh",
+            "vertices": 1730,
+            "triangles": 1020,
+            "primitives": 1
+          },
+          {
+            "mesh": "cot_foundation_edge_2m_v001_mesh",
+            "vertices": 768,
+            "triangles": 480,
+            "primitives": 1
+          },
+          {
+            "mesh": "cot_foundation_tile_2m_v001_mesh",
+            "vertices": 100,
+            "triangles": 60,
+            "primitives": 1
+          },
+          {
+            "mesh": "cot_gable_4m_v001_mesh",
+            "vertices": 314,
+            "triangles": 188,
+            "primitives": 2
+          },
+          {
+            "mesh": "cot_joint_post_2p75m_v001_mesh",
+            "vertices": 196,
+            "triangles": 120,
+            "primitives": 2
+          },
+          {
+            "mesh": "cot_ridge_cap_2m_v001_mesh",
+            "vertices": 36,
+            "triangles": 20,
+            "primitives": 1
+          },
+          {
+            "mesh": "cot_ridge_end_0p25m_v001_mesh",
+            "vertices": 36,
+            "triangles": 20,
+            "primitives": 1
+          },
+          {
+            "mesh": "cot_roof_half_bay_2m_v001_mesh",
+            "vertices": 1752,
+            "triangles": 888,
+            "primitives": 2
+          },
+          {
+            "mesh": "cot_roof_half_end_0p25m_v001_mesh",
+            "vertices": 605,
+            "triangles": 336,
+            "primitives": 2
+          },
+          {
+            "mesh": "cot_wall_door_2m_v001_mesh",
+            "vertices": 838,
+            "triangles": 524,
+            "primitives": 3
+          },
+          {
+            "mesh": "cot_wall_plain_2m_v001_mesh",
+            "vertices": 812,
+            "triangles": 480,
+            "primitives": 2
+          },
+          {
+            "mesh": "cot_wall_top_beam_2m_v001_mesh",
+            "vertices": 96,
+            "triangles": 60,
+            "primitives": 1
+          },
+          {
+            "mesh": "cot_wall_window_2m_v001_mesh",
+            "vertices": 975,
+            "triangles": 604,
+            "primitives": 2
+          }
+        ]
+      }
+    },
+    "4x6": {
+      "building_bounds_m": [
+        [
+          -0.2736667990684509,
+          -0.550000011920929,
+          -0.25
+        ],
+        [
+          4.273666858673096,
+          6.250100135803223,
+          4.019999980926514
+        ]
+      ],
+      "character_idle_height_m": 1.749903917312622,
+      "character_idle_width_m": 0.5567457675933838,
+      "portal_headroom_margin_m": 0.40009608268737784,
+      "portal_width_margin_m": 0.49325423240661626,
+      "reference_bones": 49,
+      "building_glb_bones": 0,
+      "missing_libraries": [],
+      "door_pivot_glb_translation_m": [
+        0.5,
+        0,
+        0
+      ],
+      "glb": {
+        "unique_mesh_vertices": 9887,
+        "unique_mesh_triangles": 5760,
+        "placed_vertices": 45171,
+        "placed_triangles": 26168,
+        "mesh_nodes": 64,
+        "unique_meshes": 14,
+        "materials": 5,
+        "images": 9,
+        "skins": 0,
+        "animations": 0,
+        "mesh_rows": [
+          {
+            "mesh": "cot_door_leaf_1m_v001_mesh",
+            "vertices": 1629,
+            "triangles": 960,
+            "primitives": 2
+          },
+          {
+            "mesh": "cot_floor_tile_2m_v001_mesh",
+            "vertices": 1730,
+            "triangles": 1020,
+            "primitives": 1
+          },
+          {
+            "mesh": "cot_foundation_edge_2m_v001_mesh",
+            "vertices": 768,
+            "triangles": 480,
+            "primitives": 1
+          },
+          {
+            "mesh": "cot_foundation_tile_2m_v001_mesh",
+            "vertices": 100,
+            "triangles": 60,
+            "primitives": 1
+          },
+          {
+            "mesh": "cot_gable_4m_v001_mesh",
+            "vertices": 314,
+            "triangles": 188,
+            "primitives": 2
+          },
+          {
+            "mesh": "cot_joint_post_2p75m_v001_mesh",
+            "vertices": 196,
+            "triangles": 120,
+            "primitives": 2
+          },
+          {
+            "mesh": "cot_ridge_cap_2m_v001_mesh",
+            "vertices": 36,
+            "triangles": 20,
+            "primitives": 1
+          },
+          {
+            "mesh": "cot_ridge_end_0p25m_v001_mesh",
+            "vertices": 36,
+            "triangles": 20,
+            "primitives": 1
+          },
+          {
+            "mesh": "cot_roof_half_bay_2m_v001_mesh",
+            "vertices": 1752,
+            "triangles": 888,
+            "primitives": 2
+          },
+          {
+            "mesh": "cot_roof_half_end_0p25m_v001_mesh",
+            "vertices": 605,
+            "triangles": 336,
+            "primitives": 2
+          },
+          {
+            "mesh": "cot_wall_door_2m_v001_mesh",
+            "vertices": 838,
+            "triangles": 524,
+            "primitives": 3
+          },
+          {
+            "mesh": "cot_wall_plain_2m_v001_mesh",
+            "vertices": 812,
+            "triangles": 480,
+            "primitives": 2
+          },
+          {
+            "mesh": "cot_wall_top_beam_2m_v001_mesh",
+            "vertices": 96,
+            "triangles": 60,
+            "primitives": 1
+          },
+          {
+            "mesh": "cot_wall_window_2m_v001_mesh",
+            "vertices": 975,
+            "triangles": 604,
+            "primitives": 2
+          }
+        ]
+      }
+    }
+  },
+  "door_sweep": {
+    "angles_degrees": [
+      0,
+      90
+    ],
+    "samples": 91,
+    "max_triangle_surface_crossings": 0,
+    "counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "note": "Geometric source-mesh clearance only; no collision component or runtime door logic."
+  },
+  "door_opening_sample_rays": 63
+}

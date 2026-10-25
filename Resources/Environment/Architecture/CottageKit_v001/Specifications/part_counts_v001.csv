@@ -1,0 +1,15 @@
+﻿part,label_ko,Blender_vertices,GLB_vertices,triangles,materials,blend,glb
+foundation_tile_2m,기단 타일,32,100,60,1,Parts/cot_foundation_tile_2m_v001.blend,Exports/Parts/cot_foundation_tile_2m_v001.glb
+floor_tile_2m,판재 바닥,544,1730,1020,1,Parts/cot_floor_tile_2m_v001.blend,Exports/Parts/cot_floor_tile_2m_v001.glb
+foundation_edge_2m,석재 기단 마감,256,768,480,1,Parts/cot_foundation_edge_2m_v001.blend,Exports/Parts/cot_foundation_edge_2m_v001.glb
+wall_plain_2m,일반 벽,256,812,480,2,Parts/cot_wall_plain_2m_v001.blend,Exports/Parts/cot_wall_plain_2m_v001.glb
+wall_door_2m,출입구 벽·문틀·디딤돌,280,838,524,3,Parts/cot_wall_door_2m_v001.blend,Exports/Parts/cot_wall_door_2m_v001.glb
+door_leaf_1m,독립 문짝,520,1629,960,2,Parts/cot_door_leaf_1m_v001.blend,Exports/Parts/cot_door_leaf_1m_v001.glb
+wall_window_2m,창문 벽·창틀,320,975,604,2,Parts/cot_wall_window_2m_v001.blend,Exports/Parts/cot_wall_window_2m_v001.glb
+joint_post_2p75m,공용 기둥·석재 받침,64,196,120,2,Parts/cot_joint_post_2p75m_v001.blend,Exports/Parts/cot_joint_post_2p75m_v001.glb
+gable_4m,박공,102,314,188,2,Parts/cot_gable_4m_v001.blend,Exports/Parts/cot_gable_4m_v001.glb
+roof_half_bay_2m,너와 지붕 경사,584,1752,888,2,Parts/cot_roof_half_bay_2m_v001.blend,Exports/Parts/cot_roof_half_bay_2m_v001.glb
+roof_half_end_0p25m,지붕 끝 처마,200,605,336,2,Parts/cot_roof_half_end_0p25m_v001.blend,Exports/Parts/cot_roof_half_end_0p25m_v001.glb
+ridge_cap_2m,용마루,12,36,20,1,Parts/cot_ridge_cap_2m_v001.blend,Exports/Parts/cot_ridge_cap_2m_v001.glb
+ridge_end_0p25m,용마루 끝 마감,12,36,20,1,Parts/cot_ridge_end_0p25m_v001.blend,Exports/Parts/cot_ridge_end_0p25m_v001.glb
+wall_top_beam_2m,상부 마감 보,32,96,60,1,Parts/cot_wall_top_beam_2m_v001.blend,Exports/Parts/cot_wall_top_beam_2m_v001.glb

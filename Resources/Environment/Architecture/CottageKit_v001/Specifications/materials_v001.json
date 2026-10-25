@@ -1,0 +1,47 @@
+{
+  "wood": {
+    "color": [
+      0.38,
+      0.25,
+      0.15,
+      1
+    ],
+    "images": "wood"
+  },
+  "plaster": {
+    "color": [
+      0.82,
+      0.74,
+      0.59,
+      1
+    ],
+    "images": "plaster"
+  },
+  "stone": {
+    "color": [
+      0.48,
+      0.51,
+      0.45,
+      1
+    ],
+    "images": "stone"
+  },
+  "roof": {
+    "color": [
+      0.27,
+      0.3,
+      0.25,
+      1
+    ],
+    "images": "wood"
+  },
+  "iron": {
+    "color": [
+      0.13,
+      0.15,
+      0.15,
+      1
+    ],
+    "images": null
+  }
+}

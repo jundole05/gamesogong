@@ -1,0 +1,16 @@
+{
+  "foundation_tile_2m": "기단 타일",
+  "floor_tile_2m": "판재 바닥",
+  "foundation_edge_2m": "석재 기단 마감",
+  "wall_plain_2m": "일반 벽",
+  "wall_door_2m": "출입구 벽·문틀·디딤돌",
+  "door_leaf_1m": "독립 문짝",
+  "wall_window_2m": "창문 벽·창틀",
+  "joint_post_2p75m": "공용 기둥·석재 받침",
+  "gable_4m": "박공",
+  "roof_half_bay_2m": "너와 지붕 경사",
+  "roof_half_end_0p25m": "지붕 끝 처마",
+  "ridge_cap_2m": "용마루",
+  "ridge_end_0p25m": "용마루 끝 마감",
+  "wall_top_beam_2m": "상부 마감 보"
+}

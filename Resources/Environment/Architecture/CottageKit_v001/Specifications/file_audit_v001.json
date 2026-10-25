@@ -1,0 +1,306 @@
+{
+  "existing_resource_files_unchanged": 516,
+  "files": {
+    "Exports/cottage_4x4m_v001.glb": {
+      "sha256": "7a3250264752508522ad6b08a3b3ae62a4e41c2fd5f22b961b8dce43da3e063d",
+      "bytes": 6793488,
+      "static_no_skin_no_animation": true,
+      "nondegenerate_triangles": true,
+      "exact_shared_texture_pixel_matches": [
+        "cottage_wood_normal_v001: RGB identical",
+        "cottage_wood_basecolor_v001: RGB identical",
+        "cottage_wood_metallic_roughness_v001: roughness G pixels identical; R unused and B masked by metallicFactor=0",
+        "cottage_stone_normal_v001: RGB identical",
+        "cottage_stone_basecolor_v001: RGB identical",
+        "cottage_stone_metallic_roughness_v001: roughness G pixels identical; R unused and B masked by metallicFactor=0",
+        "cottage_plaster_normal_v001: RGB identical",
+        "cottage_plaster_basecolor_v001: RGB identical",
+        "cottage_plaster_metallic_roughness_v001: roughness G pixels identical; R unused and B masked by metallicFactor=0"
+      ]
+    },
+    "Exports/cottage_4x6m_v001.glb": {
+      "sha256": "4faa3879032689b516e6bb7a7a135455707266073c719818928c7c4d9c01284b",
+      "bytes": 6799312,
+      "static_no_skin_no_animation": true,
+      "nondegenerate_triangles": true,
+      "exact_shared_texture_pixel_matches": [
+        "cottage_wood_normal_v001: RGB identical",
+        "cottage_wood_basecolor_v001: RGB identical",
+        "cottage_wood_metallic_roughness_v001: roughness G pixels identical; R unused and B masked by metallicFactor=0",
+        "cottage_stone_normal_v001: RGB identical",
+        "cottage_stone_basecolor_v001: RGB identical",
+        "cottage_stone_metallic_roughness_v001: roughness G pixels identical; R unused and B masked by metallicFactor=0",
+        "cottage_plaster_normal_v001: RGB identical",
+        "cottage_plaster_basecolor_v001: RGB identical",
+        "cottage_plaster_metallic_roughness_v001: roughness G pixels identical; R unused and B masked by metallicFactor=0"
+      ]
+    },
+    "Exports/Parts/cot_door_leaf_1m_v001.glb": {
+      "sha256": "6431958dc0e7fd55e0e1a5eeb75b2d36e65f576524824c5ffe7249e39f56a3ed",
+      "bytes": 618472,
+      "static_no_skin_no_animation": true,
+      "nondegenerate_triangles": true,
+      "exact_shared_texture_pixel_matches": [
+        "cottage_wood_normal_v001: RGB identical",
+        "cottage_wood_basecolor_v001: RGB identical",
+        "cottage_wood_metallic_roughness_v001: roughness G pixels identical; R unused and B masked by metallicFactor=0"
+      ]
+    },
+    "Exports/Parts/cot_floor_tile_2m_v001.glb": {
+      "sha256": "92c240c4b38730168b7b87f7d03ef88759988fb8dc8558c3ad9f9a0937ff3ed9",
+      "bytes": 622396,
+      "static_no_skin_no_animation": true,
+      "nondegenerate_triangles": true,
+      "exact_shared_texture_pixel_matches": [
+        "cottage_wood_normal_v001: RGB identical",
+        "cottage_wood_basecolor_v001: RGB identical",
+        "cottage_wood_metallic_roughness_v001: roughness G pixels identical; R unused and B masked by metallicFactor=0"
+      ]
+    },
+    "Exports/Parts/cot_foundation_edge_2m_v001.glb": {
+      "sha256": "61aaf1c6b6ed740e506ba23508b3deb111a9eee2a1a8e737fe7fa28dc2b84c81",
+      "bytes": 3280748,
+      "static_no_skin_no_animation": true,
+      "nondegenerate_triangles": true,
+      "exact_shared_texture_pixel_matches": [
+        "cottage_stone_normal_v001: RGB identical",
+        "cottage_stone_basecolor_v001: RGB identical",
+        "cottage_stone_metallic_roughness_v001: roughness G pixels identical; R unused and B masked by metallicFactor=0"
+      ]
+    },
+    "Exports/Parts/cot_foundation_tile_2m_v001.glb": {
+      "sha256": "44a3856706f1d24764a29cba5f8ed0b032e04166c454813e53fffb33e947231d",
+      "bytes": 3246088,
+      "static_no_skin_no_animation": true,
+      "nondegenerate_triangles": true,
+      "exact_shared_texture_pixel_matches": [
+        "cottage_stone_normal_v001: RGB identical",
+        "cottage_stone_basecolor_v001: RGB identical",
+        "cottage_stone_metallic_roughness_v001: roughness G pixels identical; R unused and B masked by metallicFactor=0"
+      ]
+    },
+    "Exports/Parts/cot_gable_4m_v001.glb": {
+      "sha256": "8aa0005f525193587c39837a8ddab0b29358e39bd0f1d99f953c5e084a28b416",
+      "bytes": 3020212,
+      "static_no_skin_no_animation": true,
+      "nondegenerate_triangles": true,
+      "exact_shared_texture_pixel_matches": [
+        "cottage_plaster_normal_v001: RGB identical",
+        "cottage_plaster_basecolor_v001: RGB identical",
+        "cottage_plaster_metallic_roughness_v001: roughness G pixels identical; R unused and B masked by metallicFactor=0",
+        "cottage_wood_normal_v001: RGB identical",
+        "cottage_wood_basecolor_v001: RGB identical",
+        "cottage_wood_metallic_roughness_v001: roughness G pixels identical; R unused and B masked by metallicFactor=0"
+      ]
+    },
+    "Exports/Parts/cot_joint_post_2p75m_v001.glb": {
+      "sha256": "e4623aa59add07c0ed1ed01d0d85c128119e4b13dd8b20c5368eacd665fd89e9",
+      "bytes": 3783704,
+      "static_no_skin_no_animation": true,
+      "nondegenerate_triangles": true,
+      "exact_shared_texture_pixel_matches": [
+        "cottage_stone_normal_v001: RGB identical",
+        "cottage_stone_basecolor_v001: RGB identical",
+        "cottage_stone_metallic_roughness_v001: roughness G pixels identical; R unused and B masked by metallicFactor=0",
+        "cottage_wood_normal_v001: RGB identical",
+        "cottage_wood_basecolor_v001: RGB identical",
+        "cottage_wood_metallic_roughness_v001: roughness G pixels identical; R unused and B masked by metallicFactor=0"
+      ]
+    },
+    "Exports/Parts/cot_ridge_cap_2m_v001.glb": {
+      "sha256": "8195eca775d67b4531e8ab03cd1929032398c1bf84e53c029d525bec3ae3425f",
+      "bytes": 535116,
+      "static_no_skin_no_animation": true,
+      "nondegenerate_triangles": true,
+      "exact_shared_texture_pixel_matches": [
+        "cottage_wood_normal_v001: RGB identical",
+        "cottage_wood_basecolor_v001: RGB identical",
+        "cottage_wood_metallic_roughness_v001: roughness G pixels identical; R unused and B masked by metallicFactor=0"
+      ]
+    },
+    "Exports/Parts/cot_ridge_end_0p25m_v001.glb": {
+      "sha256": "fcb329b9677425b50028dddc2447ee8e0e43e69b27a5393b436c66b38455edee",
+      "bytes": 535128,
+      "static_no_skin_no_animation": true,
+      "nondegenerate_triangles": true,
+      "exact_shared_texture_pixel_matches": [
+        "cottage_wood_normal_v001: RGB identical",
+        "cottage_wood_basecolor_v001: RGB identical",
+        "cottage_wood_metallic_roughness_v001: roughness G pixels identical; R unused and B masked by metallicFactor=0"
+      ]
+    },
+    "Exports/Parts/cot_roof_half_bay_2m_v001.glb": {
+      "sha256": "83d006862060725849f2676f44005ab6f28bcc6650be3e5c2ffa4ab1d2c519b6",
+      "bytes": 624040,
+      "static_no_skin_no_animation": true,
+      "nondegenerate_triangles": true,
+      "exact_shared_texture_pixel_matches": [
+        "cottage_wood_normal_v001: RGB identical",
+        "cottage_wood_basecolor_v001: RGB identical",
+        "cottage_wood_metallic_roughness_v001: roughness G pixels identical; R unused and B masked by metallicFactor=0"
+      ]
+    },
+    "Exports/Parts/cot_roof_half_end_0p25m_v001.glb": {
+      "sha256": "a7ae2736d0e7de0f47a375b5d83d9c41b679546f43cd1283a340676205377101",
+      "bytes": 565684,
+      "static_no_skin_no_animation": true,
+      "nondegenerate_triangles": true,
+      "exact_shared_texture_pixel_matches": [
+        "cottage_wood_normal_v001: RGB identical",
+        "cottage_wood_basecolor_v001: RGB identical",
+        "cottage_wood_metallic_roughness_v001: roughness G pixels identical; R unused and B masked by metallicFactor=0"
+      ]
+    },
+    "Exports/Parts/cot_wall_door_2m_v001.glb": {
+      "sha256": "f75550374f90ebd1748d01cfd00b3f4f97956545eadfe127d789e20f5043d8fa",
+      "bytes": 6287624,
+      "static_no_skin_no_animation": true,
+      "nondegenerate_triangles": true,
+      "exact_shared_texture_pixel_matches": [
+        "cottage_plaster_normal_v001: RGB identical",
+        "cottage_plaster_basecolor_v001: RGB identical",
+        "cottage_plaster_metallic_roughness_v001: roughness G pixels identical; R unused and B masked by metallicFactor=0",
+        "cottage_wood_normal_v001: RGB identical",
+        "cottage_wood_basecolor_v001: RGB identical",
+        "cottage_wood_metallic_roughness_v001: roughness G pixels identical; R unused and B masked by metallicFactor=0",
+        "cottage_stone_normal_v001: RGB identical",
+        "cottage_stone_basecolor_v001: RGB identical",
+        "cottage_stone_metallic_roughness_v001: roughness G pixels identical; R unused and B masked by metallicFactor=0"
+      ]
+    },
+    "Exports/Parts/cot_wall_plain_2m_v001.glb": {
+      "sha256": "3fd124c1945fb3195d210e639bcfb5ad9530f267caa1e717c3e647e799a97200",
+      "bytes": 3045908,
+      "static_no_skin_no_animation": true,
+      "nondegenerate_triangles": true,
+      "exact_shared_texture_pixel_matches": [
+        "cottage_plaster_normal_v001: RGB identical",
+        "cottage_plaster_basecolor_v001: RGB identical",
+        "cottage_plaster_metallic_roughness_v001: roughness G pixels identical; R unused and B masked by metallicFactor=0",
+        "cottage_wood_normal_v001: RGB identical",
+        "cottage_wood_basecolor_v001: RGB identical",
+        "cottage_wood_metallic_roughness_v001: roughness G pixels identical; R unused and B masked by metallicFactor=0"
+      ]
+    },
+    "Exports/Parts/cot_wall_top_beam_2m_v001.glb": {
+      "sha256": "96ad1071e742d7ea94f5c3dbb3a0b4f904c43b532e95f342149f754db8c3fdc8",
+      "bytes": 538256,
+      "static_no_skin_no_animation": true,
+      "nondegenerate_triangles": true,
+      "exact_shared_texture_pixel_matches": [
+        "cottage_wood_normal_v001: RGB identical",
+        "cottage_wood_basecolor_v001: RGB identical",
+        "cottage_wood_metallic_roughness_v001: roughness G pixels identical; R unused and B masked by metallicFactor=0"
+      ]
+    },
+    "Exports/Parts/cot_wall_window_2m_v001.glb": {
+      "sha256": "66cdd49be498ffcf10357e2efa831b1fd311f07eeab396479848313fda3c26e9",
+      "bytes": 3054468,
+      "static_no_skin_no_animation": true,
+      "nondegenerate_triangles": true,
+      "exact_shared_texture_pixel_matches": [
+        "cottage_plaster_normal_v001: RGB identical",
+        "cottage_plaster_basecolor_v001: RGB identical",
+        "cottage_plaster_metallic_roughness_v001: roughness G pixels identical; R unused and B masked by metallicFactor=0",
+        "cottage_wood_normal_v001: RGB identical",
+        "cottage_wood_basecolor_v001: RGB identical",
+        "cottage_wood_metallic_roughness_v001: roughness G pixels identical; R unused and B masked by metallicFactor=0"
+      ]
+    },
+    "Parts/cottage_common_kit_v001.blend": {
+      "sha256": "57025c9b8154c01f2df0bbd3ec1833fd0e3045da34b22ecadb55c82c53bb4544",
+      "bytes": 5962005
+    },
+    "Parts/cot_door_leaf_1m_v001.blend": {
+      "sha256": "78b8c6d779a7f659c2c58cf2ee4eaff5dcbebe16738e273d661cfd4f30f37f97",
+      "bytes": 545145
+    },
+    "Parts/cot_floor_tile_2m_v001.blend": {
+      "sha256": "777f038f6c9648b81fea18b23d1845ee9f7ab54f80b1482162e05e9b8cbe0ddd",
+      "bytes": 543104
+    },
+    "Parts/cot_foundation_edge_2m_v001.blend": {
+      "sha256": "337570bd1595923d9dcc2bc06ce88a7454011c2338f3f3b2a4306ced23547bde",
+      "bytes": 3145929
+    },
+    "Parts/cot_foundation_tile_2m_v001.blend": {
+      "sha256": "6fb50fdef85e5e7176eabc11512fbcd3187bf70ac15baff54a21d7f656978366",
+      "bytes": 3138813
+    },
+    "Parts/cot_gable_4m_v001.blend": {
+      "sha256": "8c6cf97c8a24413a124e01e88febd15276a85b6613eed5916f98385d007e43a9",
+      "bytes": 2831800
+    },
+    "Parts/cot_joint_post_2p75m_v001.blend": {
+      "sha256": "12d458c1528ff224d0eeef4bfd31e2ba00db1c3e6f9ae15b695e2a3787fa7639",
+      "bytes": 3578026
+    },
+    "Parts/cot_ridge_cap_2m_v001.blend": {
+      "sha256": "dbfc9b071cba16dceaaf5e7764888cf51005b37fd03008720ccd6046f57935f3",
+      "bytes": 527039
+    },
+    "Parts/cot_ridge_end_0p25m_v001.blend": {
+      "sha256": "577f788f6dfaa1b861782e809f776690517e466350d35d6ec5076de8df274964",
+      "bytes": 527044
+    },
+    "Parts/cot_roof_half_bay_2m_v001.blend": {
+      "sha256": "9ff7058de47fcd7f8b5329bedb4ed638bf1a34c901489ab82873bbb0651de206",
+      "bytes": 544619
+    },
+    "Parts/cot_roof_half_end_0p25m_v001.blend": {
+      "sha256": "741a62430f303acc0d2eb6f02bb12be08841809853f8be12587d20ee15b9cd66",
+      "bytes": 535269
+    },
+    "Parts/cot_wall_door_2m_v001.blend": {
+      "sha256": "1ae3a957de3fde4dc1a032fc2da425e5090a8376318dddf334dc16d67badc068",
+      "bytes": 5886933
+    },
+    "Parts/cot_wall_plain_2m_v001.blend": {
+      "sha256": "01d3a6804b3a13e1541d93a66f46ab62f0391eaec30f5bc6994c9ff1569241a3",
+      "bytes": 2837903
+    },
+    "Parts/cot_wall_top_beam_2m_v001.blend": {
+      "sha256": "a485f09dd4dcac5f67e97e6aee8c9e46bd19c9891f54333320e9139712d5ad2e",
+      "bytes": 527589
+    },
+    "Parts/cot_wall_window_2m_v001.blend": {
+      "sha256": "55bdc8a6a47b7719b7e7d74a22de815f7ed175e6b04bb39c0ac97f9adf9a021b",
+      "bytes": 2838769
+    }
+  },
+  "texture_repeat": {
+    "cottage_plaster_basecolor_v001.png": {
+      "edge_difference_rgb8_mean": [
+        0.912109375,
+        0.9375
+      ],
+      "interior_adjacent_difference_mean": [
+        0.9239464962121212,
+        0.9221174700635386
+      ],
+      "note": "Periodic noise/UV texture, wrap difference should be evaluated relative to adjacent texels; not identical first and last texels."
+    },
+    "cottage_stone_basecolor_v001.png": {
+      "edge_difference_rgb8_mean": [
+        1.9423828125,
+        1.9140625
+      ],
+      "interior_adjacent_difference_mean": [
+        1.8640267977150538,
+        1.863705095307918
+      ],
+      "note": "Periodic noise/UV texture, wrap difference should be evaluated relative to adjacent texels; not identical first and last texels."
+    },
+    "cottage_wood_basecolor_v001.png": {
+      "edge_difference_rgb8_mean": [
+        0.177734375,
+        0.1494140625
+      ],
+      "interior_adjacent_difference_mean": [
+        0.43253222751710657,
+        0.15440092711388073
+      ],
+      "note": "Periodic noise/UV texture, wrap difference should be evaluated relative to adjacent texels; not identical first and last texels."
+    }
+  }
+}

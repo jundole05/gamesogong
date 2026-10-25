@@ -1,0 +1,1527 @@
+{
+  "4x4": {
+    "structural_footprint_m": [
+      4,
+      4
+    ],
+    "clear_interior_m": [
+      3.8,
+      3.8
+    ],
+    "ceiling_wall_top_m": 2.75,
+    "door_clear_opening_m": [
+      1.05,
+      2.15
+    ],
+    "recipe": [
+      {
+        "instance": "house_foundation_tile_2m_000",
+        "part": "foundation_tile_2m",
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_floor_tile_2m_001",
+        "part": "floor_tile_2m",
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Floor"
+      },
+      {
+        "instance": "house_foundation_tile_2m_002",
+        "part": "foundation_tile_2m",
+        "position_m": [
+          0,
+          2,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_floor_tile_2m_003",
+        "part": "floor_tile_2m",
+        "position_m": [
+          0,
+          2,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Floor"
+      },
+      {
+        "instance": "house_foundation_tile_2m_004",
+        "part": "foundation_tile_2m",
+        "position_m": [
+          2,
+          0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_floor_tile_2m_005",
+        "part": "floor_tile_2m",
+        "position_m": [
+          2,
+          0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Floor"
+      },
+      {
+        "instance": "house_foundation_tile_2m_006",
+        "part": "foundation_tile_2m",
+        "position_m": [
+          2,
+          2,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_floor_tile_2m_007",
+        "part": "floor_tile_2m",
+        "position_m": [
+          2,
+          2,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Floor"
+      },
+      {
+        "instance": "house_wall_door_2m_008",
+        "part": "wall_door_2m",
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_foundation_edge_2m_009",
+        "part": "foundation_edge_2m",
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_wall_window_2m_010",
+        "part": "wall_window_2m",
+        "position_m": [
+          2,
+          0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_foundation_edge_2m_011",
+        "part": "foundation_edge_2m",
+        "position_m": [
+          2,
+          0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_wall_window_2m_012",
+        "part": "wall_window_2m",
+        "position_m": [
+          4,
+          0,
+          0
+        ],
+        "rotation_z_degrees": 90,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_foundation_edge_2m_013",
+        "part": "foundation_edge_2m",
+        "position_m": [
+          4,
+          0,
+          0
+        ],
+        "rotation_z_degrees": 90,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_wall_plain_2m_014",
+        "part": "wall_plain_2m",
+        "position_m": [
+          4,
+          2,
+          0
+        ],
+        "rotation_z_degrees": 90,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_foundation_edge_2m_015",
+        "part": "foundation_edge_2m",
+        "position_m": [
+          4,
+          2,
+          0
+        ],
+        "rotation_z_degrees": 90,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_wall_plain_2m_016",
+        "part": "wall_plain_2m",
+        "position_m": [
+          4,
+          4,
+          0
+        ],
+        "rotation_z_degrees": 180,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_foundation_edge_2m_017",
+        "part": "foundation_edge_2m",
+        "position_m": [
+          4,
+          4,
+          0
+        ],
+        "rotation_z_degrees": 180,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_wall_window_2m_018",
+        "part": "wall_window_2m",
+        "position_m": [
+          2,
+          4,
+          0
+        ],
+        "rotation_z_degrees": 180,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_foundation_edge_2m_019",
+        "part": "foundation_edge_2m",
+        "position_m": [
+          2,
+          4,
+          0
+        ],
+        "rotation_z_degrees": 180,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_wall_plain_2m_020",
+        "part": "wall_plain_2m",
+        "position_m": [
+          0,
+          4,
+          0
+        ],
+        "rotation_z_degrees": 270,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_foundation_edge_2m_021",
+        "part": "foundation_edge_2m",
+        "position_m": [
+          0,
+          4,
+          0
+        ],
+        "rotation_z_degrees": 270,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_wall_window_2m_022",
+        "part": "wall_window_2m",
+        "position_m": [
+          0,
+          2,
+          0
+        ],
+        "rotation_z_degrees": 270,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_foundation_edge_2m_023",
+        "part": "foundation_edge_2m",
+        "position_m": [
+          0,
+          2,
+          0
+        ],
+        "rotation_z_degrees": 270,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_joint_post_2p75m_024",
+        "part": "joint_post_2p75m",
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_joint_post_2p75m_025",
+        "part": "joint_post_2p75m",
+        "position_m": [
+          -0.0,
+          2.0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_joint_post_2p75m_026",
+        "part": "joint_post_2p75m",
+        "position_m": [
+          0.0,
+          4.0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_joint_post_2p75m_027",
+        "part": "joint_post_2p75m",
+        "position_m": [
+          2.0,
+          0.0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_joint_post_2p75m_028",
+        "part": "joint_post_2p75m",
+        "position_m": [
+          2.0,
+          4.0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_joint_post_2p75m_029",
+        "part": "joint_post_2p75m",
+        "position_m": [
+          4.0,
+          0.0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_joint_post_2p75m_030",
+        "part": "joint_post_2p75m",
+        "position_m": [
+          4.0,
+          2.0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_joint_post_2p75m_031",
+        "part": "joint_post_2p75m",
+        "position_m": [
+          4.0,
+          4.0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_door_leaf_1m_032",
+        "part": "door_leaf_1m",
+        "position_m": [
+          0.5,
+          0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Door"
+      },
+      {
+        "instance": "house_roof_half_bay_2m_033",
+        "part": "roof_half_bay_2m",
+        "position_m": [
+          0,
+          0,
+          2.75
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_roof_half_bay_2m_034",
+        "part": "roof_half_bay_2m",
+        "position_m": [
+          4,
+          2,
+          2.75
+        ],
+        "rotation_z_degrees": 180,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_ridge_cap_2m_035",
+        "part": "ridge_cap_2m",
+        "position_m": [
+          2,
+          0,
+          3.95
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_roof_half_bay_2m_036",
+        "part": "roof_half_bay_2m",
+        "position_m": [
+          0,
+          2,
+          2.75
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_roof_half_bay_2m_037",
+        "part": "roof_half_bay_2m",
+        "position_m": [
+          4,
+          4,
+          2.75
+        ],
+        "rotation_z_degrees": 180,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_ridge_cap_2m_038",
+        "part": "ridge_cap_2m",
+        "position_m": [
+          2,
+          2,
+          3.95
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_roof_half_end_0p25m_039",
+        "part": "roof_half_end_0p25m",
+        "position_m": [
+          0,
+          -0.25,
+          2.75
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_roof_half_end_0p25m_040",
+        "part": "roof_half_end_0p25m",
+        "position_m": [
+          4,
+          0,
+          2.75
+        ],
+        "rotation_z_degrees": 180,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_roof_half_end_0p25m_041",
+        "part": "roof_half_end_0p25m",
+        "position_m": [
+          0,
+          4,
+          2.75
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_roof_half_end_0p25m_042",
+        "part": "roof_half_end_0p25m",
+        "position_m": [
+          4,
+          4.25,
+          2.75
+        ],
+        "rotation_z_degrees": 180,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_ridge_end_0p25m_043",
+        "part": "ridge_end_0p25m",
+        "position_m": [
+          2,
+          -0.25,
+          3.95
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_ridge_end_0p25m_044",
+        "part": "ridge_end_0p25m",
+        "position_m": [
+          2,
+          4,
+          3.95
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_gable_4m_045",
+        "part": "gable_4m",
+        "position_m": [
+          0,
+          0,
+          2.75
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_gable_4m_046",
+        "part": "gable_4m",
+        "position_m": [
+          4,
+          4,
+          2.75
+        ],
+        "rotation_z_degrees": 180,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_wall_top_beam_2m_047",
+        "part": "wall_top_beam_2m",
+        "position_m": [
+          0,
+          0,
+          2.75
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_wall_top_beam_2m_048",
+        "part": "wall_top_beam_2m",
+        "position_m": [
+          2,
+          0,
+          2.75
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_wall_top_beam_2m_049",
+        "part": "wall_top_beam_2m",
+        "position_m": [
+          4,
+          4,
+          2.75
+        ],
+        "rotation_z_degrees": 180,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_wall_top_beam_2m_050",
+        "part": "wall_top_beam_2m",
+        "position_m": [
+          2,
+          4,
+          2.75
+        ],
+        "rotation_z_degrees": 180,
+        "category": "Walls"
+      }
+    ],
+    "counts": {
+      "placed_blender_vertices": 11228,
+      "placed_triangles": 20052,
+      "unique_blender_vertices": 3214
+    },
+    "glb": {
+      "unique_mesh_vertices": 9887,
+      "unique_mesh_triangles": 5760,
+      "placed_vertices": 34419,
+      "placed_triangles": 20052,
+      "mesh_nodes": 51,
+      "unique_meshes": 14,
+      "materials": 5,
+      "images": 9,
+      "skins": 0,
+      "animations": 0,
+      "mesh_rows": [
+        {
+          "mesh": "cot_door_leaf_1m_v001_mesh",
+          "vertices": 1629,
+          "triangles": 960,
+          "primitives": 2
+        },
+        {
+          "mesh": "cot_floor_tile_2m_v001_mesh",
+          "vertices": 1730,
+          "triangles": 1020,
+          "primitives": 1
+        },
+        {
+          "mesh": "cot_foundation_edge_2m_v001_mesh",
+          "vertices": 768,
+          "triangles": 480,
+          "primitives": 1
+        },
+        {
+          "mesh": "cot_foundation_tile_2m_v001_mesh",
+          "vertices": 100,
+          "triangles": 60,
+          "primitives": 1
+        },
+        {
+          "mesh": "cot_gable_4m_v001_mesh",
+          "vertices": 314,
+          "triangles": 188,
+          "primitives": 2
+        },
+        {
+          "mesh": "cot_joint_post_2p75m_v001_mesh",
+          "vertices": 196,
+          "triangles": 120,
+          "primitives": 2
+        },
+        {
+          "mesh": "cot_ridge_cap_2m_v001_mesh",
+          "vertices": 36,
+          "triangles": 20,
+          "primitives": 1
+        },
+        {
+          "mesh": "cot_ridge_end_0p25m_v001_mesh",
+          "vertices": 36,
+          "triangles": 20,
+          "primitives": 1
+        },
+        {
+          "mesh": "cot_roof_half_bay_2m_v001_mesh",
+          "vertices": 1752,
+          "triangles": 888,
+          "primitives": 2
+        },
+        {
+          "mesh": "cot_roof_half_end_0p25m_v001_mesh",
+          "vertices": 605,
+          "triangles": 336,
+          "primitives": 2
+        },
+        {
+          "mesh": "cot_wall_door_2m_v001_mesh",
+          "vertices": 838,
+          "triangles": 524,
+          "primitives": 3
+        },
+        {
+          "mesh": "cot_wall_plain_2m_v001_mesh",
+          "vertices": 812,
+          "triangles": 480,
+          "primitives": 2
+        },
+        {
+          "mesh": "cot_wall_top_beam_2m_v001_mesh",
+          "vertices": 96,
+          "triangles": 60,
+          "primitives": 1
+        },
+        {
+          "mesh": "cot_wall_window_2m_v001_mesh",
+          "vertices": 975,
+          "triangles": 604,
+          "primitives": 2
+        }
+      ]
+    },
+    "character_reference": {
+      "source": "Characters\\Human\\GameParts_v009\\Examples\\hum_adult_D_work_apron_assembled_v009.blend",
+      "mesh_objects": 14,
+      "included_in_building_glb": false,
+      "placement_m": [
+        1.15,
+        -1.2,
+        -0.25
+      ]
+    }
+  },
+  "4x6": {
+    "structural_footprint_m": [
+      4,
+      6
+    ],
+    "clear_interior_m": [
+      3.8,
+      5.8
+    ],
+    "ceiling_wall_top_m": 2.75,
+    "door_clear_opening_m": [
+      1.05,
+      2.15
+    ],
+    "recipe": [
+      {
+        "instance": "house_foundation_tile_2m_000",
+        "part": "foundation_tile_2m",
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_floor_tile_2m_001",
+        "part": "floor_tile_2m",
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Floor"
+      },
+      {
+        "instance": "house_foundation_tile_2m_002",
+        "part": "foundation_tile_2m",
+        "position_m": [
+          0,
+          2,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_floor_tile_2m_003",
+        "part": "floor_tile_2m",
+        "position_m": [
+          0,
+          2,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Floor"
+      },
+      {
+        "instance": "house_foundation_tile_2m_004",
+        "part": "foundation_tile_2m",
+        "position_m": [
+          0,
+          4,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_floor_tile_2m_005",
+        "part": "floor_tile_2m",
+        "position_m": [
+          0,
+          4,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Floor"
+      },
+      {
+        "instance": "house_foundation_tile_2m_006",
+        "part": "foundation_tile_2m",
+        "position_m": [
+          2,
+          0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_floor_tile_2m_007",
+        "part": "floor_tile_2m",
+        "position_m": [
+          2,
+          0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Floor"
+      },
+      {
+        "instance": "house_foundation_tile_2m_008",
+        "part": "foundation_tile_2m",
+        "position_m": [
+          2,
+          2,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_floor_tile_2m_009",
+        "part": "floor_tile_2m",
+        "position_m": [
+          2,
+          2,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Floor"
+      },
+      {
+        "instance": "house_foundation_tile_2m_010",
+        "part": "foundation_tile_2m",
+        "position_m": [
+          2,
+          4,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_floor_tile_2m_011",
+        "part": "floor_tile_2m",
+        "position_m": [
+          2,
+          4,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Floor"
+      },
+      {
+        "instance": "house_wall_door_2m_012",
+        "part": "wall_door_2m",
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_foundation_edge_2m_013",
+        "part": "foundation_edge_2m",
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_wall_window_2m_014",
+        "part": "wall_window_2m",
+        "position_m": [
+          2,
+          0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_foundation_edge_2m_015",
+        "part": "foundation_edge_2m",
+        "position_m": [
+          2,
+          0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_wall_window_2m_016",
+        "part": "wall_window_2m",
+        "position_m": [
+          4,
+          0,
+          0
+        ],
+        "rotation_z_degrees": 90,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_foundation_edge_2m_017",
+        "part": "foundation_edge_2m",
+        "position_m": [
+          4,
+          0,
+          0
+        ],
+        "rotation_z_degrees": 90,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_wall_plain_2m_018",
+        "part": "wall_plain_2m",
+        "position_m": [
+          4,
+          2,
+          0
+        ],
+        "rotation_z_degrees": 90,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_foundation_edge_2m_019",
+        "part": "foundation_edge_2m",
+        "position_m": [
+          4,
+          2,
+          0
+        ],
+        "rotation_z_degrees": 90,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_wall_plain_2m_020",
+        "part": "wall_plain_2m",
+        "position_m": [
+          4,
+          4,
+          0
+        ],
+        "rotation_z_degrees": 90,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_foundation_edge_2m_021",
+        "part": "foundation_edge_2m",
+        "position_m": [
+          4,
+          4,
+          0
+        ],
+        "rotation_z_degrees": 90,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_wall_plain_2m_022",
+        "part": "wall_plain_2m",
+        "position_m": [
+          4,
+          6,
+          0
+        ],
+        "rotation_z_degrees": 180,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_foundation_edge_2m_023",
+        "part": "foundation_edge_2m",
+        "position_m": [
+          4,
+          6,
+          0
+        ],
+        "rotation_z_degrees": 180,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_wall_window_2m_024",
+        "part": "wall_window_2m",
+        "position_m": [
+          2,
+          6,
+          0
+        ],
+        "rotation_z_degrees": 180,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_foundation_edge_2m_025",
+        "part": "foundation_edge_2m",
+        "position_m": [
+          2,
+          6,
+          0
+        ],
+        "rotation_z_degrees": 180,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_wall_plain_2m_026",
+        "part": "wall_plain_2m",
+        "position_m": [
+          0,
+          6,
+          0
+        ],
+        "rotation_z_degrees": 270,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_foundation_edge_2m_027",
+        "part": "foundation_edge_2m",
+        "position_m": [
+          0,
+          6,
+          0
+        ],
+        "rotation_z_degrees": 270,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_wall_plain_2m_028",
+        "part": "wall_plain_2m",
+        "position_m": [
+          0,
+          4,
+          0
+        ],
+        "rotation_z_degrees": 270,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_foundation_edge_2m_029",
+        "part": "foundation_edge_2m",
+        "position_m": [
+          0,
+          4,
+          0
+        ],
+        "rotation_z_degrees": 270,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_wall_window_2m_030",
+        "part": "wall_window_2m",
+        "position_m": [
+          0,
+          2,
+          0
+        ],
+        "rotation_z_degrees": 270,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_foundation_edge_2m_031",
+        "part": "foundation_edge_2m",
+        "position_m": [
+          0,
+          2,
+          0
+        ],
+        "rotation_z_degrees": 270,
+        "category": "Foundation"
+      },
+      {
+        "instance": "house_joint_post_2p75m_032",
+        "part": "joint_post_2p75m",
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_joint_post_2p75m_033",
+        "part": "joint_post_2p75m",
+        "position_m": [
+          -0.0,
+          2.0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_joint_post_2p75m_034",
+        "part": "joint_post_2p75m",
+        "position_m": [
+          -0.0,
+          4.0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_joint_post_2p75m_035",
+        "part": "joint_post_2p75m",
+        "position_m": [
+          0.0,
+          6.0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_joint_post_2p75m_036",
+        "part": "joint_post_2p75m",
+        "position_m": [
+          2.0,
+          0.0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_joint_post_2p75m_037",
+        "part": "joint_post_2p75m",
+        "position_m": [
+          2.0,
+          6.0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_joint_post_2p75m_038",
+        "part": "joint_post_2p75m",
+        "position_m": [
+          4.0,
+          0.0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_joint_post_2p75m_039",
+        "part": "joint_post_2p75m",
+        "position_m": [
+          4.0,
+          2.0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_joint_post_2p75m_040",
+        "part": "joint_post_2p75m",
+        "position_m": [
+          4.0,
+          4.0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_joint_post_2p75m_041",
+        "part": "joint_post_2p75m",
+        "position_m": [
+          4.0,
+          6.0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_door_leaf_1m_042",
+        "part": "door_leaf_1m",
+        "position_m": [
+          0.5,
+          0,
+          0
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Door"
+      },
+      {
+        "instance": "house_roof_half_bay_2m_043",
+        "part": "roof_half_bay_2m",
+        "position_m": [
+          0,
+          0,
+          2.75
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_roof_half_bay_2m_044",
+        "part": "roof_half_bay_2m",
+        "position_m": [
+          4,
+          2,
+          2.75
+        ],
+        "rotation_z_degrees": 180,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_ridge_cap_2m_045",
+        "part": "ridge_cap_2m",
+        "position_m": [
+          2,
+          0,
+          3.95
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_roof_half_bay_2m_046",
+        "part": "roof_half_bay_2m",
+        "position_m": [
+          0,
+          2,
+          2.75
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_roof_half_bay_2m_047",
+        "part": "roof_half_bay_2m",
+        "position_m": [
+          4,
+          4,
+          2.75
+        ],
+        "rotation_z_degrees": 180,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_ridge_cap_2m_048",
+        "part": "ridge_cap_2m",
+        "position_m": [
+          2,
+          2,
+          3.95
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_roof_half_bay_2m_049",
+        "part": "roof_half_bay_2m",
+        "position_m": [
+          0,
+          4,
+          2.75
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_roof_half_bay_2m_050",
+        "part": "roof_half_bay_2m",
+        "position_m": [
+          4,
+          6,
+          2.75
+        ],
+        "rotation_z_degrees": 180,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_ridge_cap_2m_051",
+        "part": "ridge_cap_2m",
+        "position_m": [
+          2,
+          4,
+          3.95
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_roof_half_end_0p25m_052",
+        "part": "roof_half_end_0p25m",
+        "position_m": [
+          0,
+          -0.25,
+          2.75
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_roof_half_end_0p25m_053",
+        "part": "roof_half_end_0p25m",
+        "position_m": [
+          4,
+          0,
+          2.75
+        ],
+        "rotation_z_degrees": 180,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_roof_half_end_0p25m_054",
+        "part": "roof_half_end_0p25m",
+        "position_m": [
+          0,
+          6,
+          2.75
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_roof_half_end_0p25m_055",
+        "part": "roof_half_end_0p25m",
+        "position_m": [
+          4,
+          6.25,
+          2.75
+        ],
+        "rotation_z_degrees": 180,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_ridge_end_0p25m_056",
+        "part": "ridge_end_0p25m",
+        "position_m": [
+          2,
+          -0.25,
+          3.95
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_ridge_end_0p25m_057",
+        "part": "ridge_end_0p25m",
+        "position_m": [
+          2,
+          6,
+          3.95
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Roof"
+      },
+      {
+        "instance": "house_gable_4m_058",
+        "part": "gable_4m",
+        "position_m": [
+          0,
+          0,
+          2.75
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_gable_4m_059",
+        "part": "gable_4m",
+        "position_m": [
+          4,
+          6,
+          2.75
+        ],
+        "rotation_z_degrees": 180,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_wall_top_beam_2m_060",
+        "part": "wall_top_beam_2m",
+        "position_m": [
+          0,
+          0,
+          2.75
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_wall_top_beam_2m_061",
+        "part": "wall_top_beam_2m",
+        "position_m": [
+          2,
+          0,
+          2.75
+        ],
+        "rotation_z_degrees": 0,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_wall_top_beam_2m_062",
+        "part": "wall_top_beam_2m",
+        "position_m": [
+          4,
+          6,
+          2.75
+        ],
+        "rotation_z_degrees": 180,
+        "category": "Walls"
+      },
+      {
+        "instance": "house_wall_top_beam_2m_063",
+        "part": "wall_top_beam_2m",
+        "position_m": [
+          2,
+          6,
+          2.75
+        ],
+        "rotation_z_degrees": 180,
+        "category": "Walls"
+      }
+    ],
+    "counts": {
+      "placed_blender_vertices": 14712,
+      "placed_triangles": 26168,
+      "unique_blender_vertices": 3214
+    },
+    "glb": {
+      "unique_mesh_vertices": 9887,
+      "unique_mesh_triangles": 5760,
+      "placed_vertices": 45171,
+      "placed_triangles": 26168,
+      "mesh_nodes": 64,
+      "unique_meshes": 14,
+      "materials": 5,
+      "images": 9,
+      "skins": 0,
+      "animations": 0,
+      "mesh_rows": [
+        {
+          "mesh": "cot_door_leaf_1m_v001_mesh",
+          "vertices": 1629,
+          "triangles": 960,
+          "primitives": 2
+        },
+        {
+          "mesh": "cot_floor_tile_2m_v001_mesh",
+          "vertices": 1730,
+          "triangles": 1020,
+          "primitives": 1
+        },
+        {
+          "mesh": "cot_foundation_edge_2m_v001_mesh",
+          "vertices": 768,
+          "triangles": 480,
+          "primitives": 1
+        },
+        {
+          "mesh": "cot_foundation_tile_2m_v001_mesh",
+          "vertices": 100,
+          "triangles": 60,
+          "primitives": 1
+        },
+        {
+          "mesh": "cot_gable_4m_v001_mesh",
+          "vertices": 314,
+          "triangles": 188,
+          "primitives": 2
+        },
+        {
+          "mesh": "cot_joint_post_2p75m_v001_mesh",
+          "vertices": 196,
+          "triangles": 120,
+          "primitives": 2
+        },
+        {
+          "mesh": "cot_ridge_cap_2m_v001_mesh",
+          "vertices": 36,
+          "triangles": 20,
+          "primitives": 1
+        },
+        {
+          "mesh": "cot_ridge_end_0p25m_v001_mesh",
+          "vertices": 36,
+          "triangles": 20,
+          "primitives": 1
+        },
+        {
+          "mesh": "cot_roof_half_bay_2m_v001_mesh",
+          "vertices": 1752,
+          "triangles": 888,
+          "primitives": 2
+        },
+        {
+          "mesh": "cot_roof_half_end_0p25m_v001_mesh",
+          "vertices": 605,
+          "triangles": 336,
+          "primitives": 2
+        },
+        {
+          "mesh": "cot_wall_door_2m_v001_mesh",
+          "vertices": 838,
+          "triangles": 524,
+          "primitives": 3
+        },
+        {
+          "mesh": "cot_wall_plain_2m_v001_mesh",
+          "vertices": 812,
+          "triangles": 480,
+          "primitives": 2
+        },
+        {
+          "mesh": "cot_wall_top_beam_2m_v001_mesh",
+          "vertices": 96,
+          "triangles": 60,
+          "primitives": 1
+        },
+        {
+          "mesh": "cot_wall_window_2m_v001_mesh",
+          "vertices": 975,
+          "triangles": 604,
+          "primitives": 2
+        }
+      ]
+    },
+    "character_reference": {
+      "source": "Characters\\Human\\GameParts_v009\\Examples\\hum_adult_D_work_apron_assembled_v009.blend",
+      "mesh_objects": 14,
+      "included_in_building_glb": false,
+      "placement_m": [
+        1.15,
+        -1.2,
+        -0.25
+      ]
+    }
+  }
+}
