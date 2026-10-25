@@ -1,0 +1,202 @@
+{
+  "CANINE_SPEC.md": {
+    "bytes": 7880,
+    "sha256": "5fa3726e57505ba591917b059509741b07409062bfcd1f8ed7bc2980299e93d9"
+  },
+  "Examples/canine_wolf_cottage_scale_v001.blend": {
+    "bytes": 92523,
+    "sha256": "135a5dca3a5641ec5929a17312b345910cc6e5772eb7e00829684e1a37230661"
+  },
+  "Examples/canine_wolf_static_joint_qc_v001.blend": {
+    "bytes": 1804775,
+    "sha256": "53f46d664605f91a816726a246644255e3241e2d9b87b8635dc76ee5724cecfb"
+  },
+  "Exports/canine_wolf_base_v001.glb": {
+    "bytes": 1835660,
+    "sha256": "20d287224ae7cb8c709c6c549b51fce5628e94236b0e113dec343e2754424405"
+  },
+  "HANDOFF.md": {
+    "bytes": 2563,
+    "sha256": "784e0629019f21863578edd269f3fb01a27f30086eb72d9735e6dbac2da055d0"
+  },
+  "Parts/canine_medium_common_v001.blend": {
+    "bytes": 91819,
+    "sha256": "aed3699f6425b0514223a98bc640e5e150b96d933dcca41d476e3551a719ef4b"
+  },
+  "Parts/canine_wolf_base_v001.blend": {
+    "bytes": 1791898,
+    "sha256": "b300ea5e2d646f4ef35e4d863b92be67bd7b68ab8aa31bdb8bc3e854f6a9702d"
+  },
+  "Previews/qc_foreleg_flex_v001.png": {
+    "bytes": 686504,
+    "sha256": "53358900006e5da649cc57d8cdfea189ee2626bcbb06ade25d3e0957c1b3d9ac"
+  },
+  "Previews/qc_hindleg_flex_v001.png": {
+    "bytes": 686106,
+    "sha256": "1c376d34f69fb260abbb6459c6231c0e355066ac14db35d5b65e581986d1c8ce"
+  },
+  "Previews/qc_jaw_open_v001.png": {
+    "bytes": 739118,
+    "sha256": "876053e551fe3e0bc18c1b3701c55fd08c576bd21b271bfd3d8e276c661996d8"
+  },
+  "Previews/qc_neck_turn_v001.png": {
+    "bytes": 693149,
+    "sha256": "aedc837d6f6dd127cd18d0698a8006599a08e5d5f756acaf4c688d3b21cadf47"
+  },
+  "Previews/qc_tail_bend_v001.png": {
+    "bytes": 684868,
+    "sha256": "eac445f2273779578bd735778f51c41db0b8d7b8e6c6049db0ebb5dece182e8e"
+  },
+  "Previews/wolf_adult_scale_v001.png": {
+    "bytes": 1578719,
+    "sha256": "3d020beaabc2fa0c67be987aa3dc6332c4377d29e2bed8a4c559f767fd00e1bc"
+  },
+  "Previews/wolf_cottage_landscape_v001.png": {
+    "bytes": 1701875,
+    "sha256": "c623c3605ef154d4f13feb23641d5d639ae0685e3cc038693ab227210dae3eea"
+  },
+  "Previews/wolf_detail_contactsheet_v001.png": {
+    "bytes": 406704,
+    "sha256": "c4c4fddf497c244125eb000e1c0b5bf9011e243028fd5f162a77e253164247bb"
+  },
+  "Previews/wolf_fore_joint_detail_v001.png": {
+    "bytes": 721864,
+    "sha256": "16ceeb016f37494f385987924d2dcbf59301540588e289a42b701242926fbff8"
+  },
+  "Previews/wolf_four_views_v001.png": {
+    "bytes": 730184,
+    "sha256": "f76f444302b92a9fec5e205bcc0e39e89aa7e57708712b196951fa9b8cd6fe61"
+  },
+  "Previews/wolf_front_v001.png": {
+    "bytes": 691699,
+    "sha256": "209643e82650c46361989f92a868ad80ef52cf3b1466d7c299b294cf80c0f887"
+  },
+  "Previews/wolf_head_detail_v001.png": {
+    "bytes": 719840,
+    "sha256": "346309045bfbd8c88423f900109b5bbe17e5d27344ec3f7355e9b06c058c7fec"
+  },
+  "Previews/wolf_hind_joint_detail_v001.png": {
+    "bytes": 737914,
+    "sha256": "b48a6b9157151e60fb53cafa04df3eba63eb3a6246ce44552b6a434153d05877"
+  },
+  "Previews/wolf_joint_qc_contactsheet_v001.png": {
+    "bytes": 1128959,
+    "sha256": "53d5c574e8c06b7429bc9388c9952a09443876edbc17da2e79df8d5f1d11afb6"
+  },
+  "Previews/wolf_paws_detail_v001.png": {
+    "bytes": 758933,
+    "sha256": "8a9b4023ef68adf801cf169ec8e8fa58c580431d9b734295a24348fb661e5793"
+  },
+  "Previews/wolf_quarter_v001.png": {
+    "bytes": 667226,
+    "sha256": "4299aade0ed0c9ec86c7a8c120416972c292d202573124fb46cb122867f481a0"
+  },
+  "Previews/wolf_rear_v001.png": {
+    "bytes": 679187,
+    "sha256": "a481b33788c5f2a068908af5d614a888824804c6a8173a9ca965b9b81d9c4bec"
+  },
+  "Previews/wolf_side_v001.png": {
+    "bytes": 686933,
+    "sha256": "7e4501afe65d31c24c3e859abc0a1b2ba94cc6f7077712c5ca3d21ee16dbfd1e"
+  },
+  "Previews/wolf_skeleton_front_labeled_v001.png": {
+    "bytes": 463038,
+    "sha256": "36abf018e34725f856acac394876686525463f03449540952db3a75ac15d382e"
+  },
+  "Previews/wolf_skeleton_side_labeled_v001.png": {
+    "bytes": 458576,
+    "sha256": "573249cdd32f5a0033117b172996fad91f1a53784ace93b7d7d87075cd446ee0"
+  },
+  "Previews/wolf_small_native_256_v001.png": {
+    "bytes": 57451,
+    "sha256": "110dd49bcffae87321bd02783b5cf7b5fd240654ac57112ec557e48ac5143baa"
+  },
+  "Previews/wolf_small_size_comparison_v001.png": {
+    "bytes": 268341,
+    "sha256": "cc2a0b90a50867b4b771bff68ce3572106181d0a7156a6ad43bb1a184fc72b4d"
+  },
+  "Previews/wolf_tail_root_detail_v001.png": {
+    "bytes": 724290,
+    "sha256": "dbfe9659937c25dadb6090eaa3b0fdc27ccb2fcaa0d39f71edca7ddbb96ab8a7"
+  },
+  "QC_REPORT.md": {
+    "bytes": 6359,
+    "sha256": "6a368abc83a03205fcfefc521dc325dc246c18fbbfb0758dff56b08c561a5597"
+  },
+  "README.md": {
+    "bytes": 3598,
+    "sha256": "df38e83b42dd9da50bd762a3e356b2ff172c1d1d76c96213c804730381221845"
+  },
+  "REFERENCES.md": {
+    "bytes": 1591,
+    "sha256": "1637d3d935b24e66749d8773c4b6552b1d470c3aaee31e450297a366407eca48"
+  },
+  "Specifications/asset_checks_v001.json": {
+    "bytes": 647,
+    "sha256": "527e1173d89abae907e15528fb771e87cbdd9d1bc633c4b2884ef26ef5e95270"
+  },
+  "Specifications/asset_counts_v001.csv": {
+    "bytes": 185,
+    "sha256": "c26d5f01bd9a393b3d3d1f59d7b3f63ef3860bef2d2eba08b8ed0228e7b6f2d5"
+  },
+  "Specifications/blender_roundtrip_v001.json": {
+    "bytes": 17764,
+    "sha256": "361f8f7b2a220cfcd547d59b311ba119d547869b52d8a9ca064d9e3456d0ad66"
+  },
+  "Specifications/bones_v001.csv": {
+    "bytes": 4412,
+    "sha256": "7bdcb0577fa572ab3045313b0bc6dacbea19226acda589bd9c173b7ff93ce99a"
+  },
+  "Specifications/construction_v001.json": {
+    "bytes": 264981,
+    "sha256": "288be7bc899d9fbdf60a3437b35d8826427f60daa4f077e87b64b0bdc7450624"
+  },
+  "Specifications/delivery_check_v001.json": {
+    "bytes": 269,
+    "sha256": "0f894a0171a84c3f0de0eade416acec0967350f0b52d15d7ed61d0f315b2c051"
+  },
+  "Specifications/example_checks_v001.json": {
+    "bytes": 8021,
+    "sha256": "9e79dc6196fc30739ce6c2cf69d901ddb15576379ffee5ad8d4ce5bcd1574e08"
+  },
+  "Specifications/glb_audit_v001.json": {
+    "bytes": 952,
+    "sha256": "01654e9e44369d25751059d69657af654a04ec91f4ac726f229487796bcffe84"
+  },
+  "Specifications/preservation_check_v001.json": {
+    "bytes": 97,
+    "sha256": "5fe47098729deff586232fa0cef976e3ff7073bc9f7c560c13bd77a4c1c7a80c"
+  },
+  "Specifications/protected_resources.json": {
+    "bytes": 136956,
+    "sha256": "6946b283cd7c19a58f8173300c7da46203478c2d8e83a46cf0d0b4d40c47a582"
+  },
+  "Specifications/rig_only_check_v001.json": {
+    "bytes": 181,
+    "sha256": "a6603f1db80257dc6a7b249a2959edf7b24dd5757e3292d453517da236621d4a"
+  },
+  "Specifications/scale_scene_v001.json": {
+    "bytes": 1377,
+    "sha256": "899ad3ae4357fafa0d9050ad4bea3ebec0f4cb5b47ae820a08d3eb5b8fad848e"
+  },
+  "Specifications/static_poses_v001.json": {
+    "bytes": 4934,
+    "sha256": "3bed22a1f90fa8cb99c6a25c5c9c0b8295c507d88cfd042953b776d197529f9d"
+  },
+  "Textures/wolf_graybrown_basecolor_v001.png": {
+    "bytes": 367253,
+    "sha256": "a02e8d6783e0a1f6fb5d0f9b4347a1e441fe7f7494793ba5f8a99cb61bb91f38"
+  },
+  "Textures/wolf_graybrown_metallicroughness_v001.png": {
+    "bytes": 68120,
+    "sha256": "eb7cb4e994a647bda52f6d78a1d7bcece18df8257aae1c94ad7b30773d402b6d"
+  },
+  "Textures/wolf_graybrown_normal_v001.png": {
+    "bytes": 1117161,
+    "sha256": "397e67c059539cdd2b596912d89a77c5796402d5f574daa4231d8f3d417cc136"
+  },
+  "WORK_PLAN.md": {
+    "bytes": 2231,
+    "sha256": "714c844ec08c31d20abc425397840ba567b487c67cfda7863985d70fc466b8df"
+  }
+}

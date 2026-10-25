@@ -912,7 +912,7 @@
     "vertices": 3470,
     "bones": 33,
     "actions": 0,
-    "nearest_source_position_max_error_m": 2.6656007889869215e-07,
+    "nearest_source_position_max_error_m": 4.16094309230175e-07,
     "bone_names_equal": true
   }
 }

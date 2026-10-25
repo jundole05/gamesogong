@@ -1,0 +1,219 @@
+{
+  "poses": {
+    "neutral": {},
+    "foreleg_flex": {
+      "scapula.R": {
+        "axis": "X",
+        "degrees": -3,
+        "local_quaternion": [
+          0.9996573328971863,
+          -0.026176920160651207,
+          -0.0,
+          -0.0
+        ]
+      },
+      "fore_upper.R": {
+        "axis": "X",
+        "degrees": -12,
+        "local_quaternion": [
+          0.9945219159126282,
+          -0.10452846437692642,
+          -0.0,
+          -0.0
+        ]
+      },
+      "forearm.R": {
+        "axis": "X",
+        "degrees": 30,
+        "local_quaternion": [
+          0.9659258127212524,
+          0.2588191032409668,
+          0.0,
+          0.0
+        ]
+      },
+      "paw_fore.R": {
+        "axis": "X",
+        "degrees": -15,
+        "local_quaternion": [
+          0.9914448857307434,
+          -0.13052617013454437,
+          -0.0,
+          -0.0
+        ]
+      },
+      "toes_fore.R": {
+        "axis": "X",
+        "degrees": 8,
+        "local_quaternion": [
+          0.9975640773773193,
+          0.06975643336772919,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "hindleg_flex": {
+      "thigh.R": {
+        "axis": "X",
+        "degrees": 18,
+        "local_quaternion": [
+          0.9876883625984192,
+          0.15643441677093506,
+          0.0,
+          0.0
+        ]
+      },
+      "shin.R": {
+        "axis": "X",
+        "degrees": -28,
+        "local_quaternion": [
+          0.9702957272529602,
+          -0.24192194640636444,
+          -0.0,
+          -0.0
+        ]
+      },
+      "metatarsal.R": {
+        "axis": "X",
+        "degrees": 16,
+        "local_quaternion": [
+          0.9902680516242981,
+          0.13917315006256104,
+          0.0,
+          0.0
+        ]
+      },
+      "paw_hind.R": {
+        "axis": "X",
+        "degrees": -6,
+        "local_quaternion": [
+          0.9986295104026794,
+          -0.05233601853251457,
+          -0.0,
+          -0.0
+        ]
+      }
+    },
+    "neck_turn": {
+      "neck_01": {
+        "axis": "X",
+        "degrees": -5,
+        "local_quaternion": [
+          0.9990482330322266,
+          -0.04361937940120697,
+          -0.0,
+          -0.0
+        ]
+      },
+      "neck_02": {
+        "axis": "worldZ",
+        "degrees": -18,
+        "local_quaternion": [
+          0.9876883625984192,
+          2.4161694867075312e-08,
+          -0.06270190328359604,
+          -0.1433185189962387
+        ]
+      },
+      "head": {
+        "axis": "worldZ",
+        "degrees": -8,
+        "local_quaternion": [
+          0.9975640773773193,
+          4.125701558166384e-09,
+          0.00865222979336977,
+          -0.06921777129173279
+        ]
+      },
+      "ear.R": {
+        "axis": "X",
+        "degrees": -8,
+        "local_quaternion": [
+          0.9975640773773193,
+          -0.06975643336772919,
+          -0.0,
+          -0.0
+        ]
+      }
+    },
+    "jaw_open": {
+      "jaw": {
+        "axis": "X",
+        "degrees": -22,
+        "local_quaternion": [
+          0.9816271662712097,
+          -0.1908089816570282,
+          -0.0,
+          -0.0
+        ]
+      }
+    },
+    "tail_bend": {
+      "tail_01": {
+        "axis": "worldZ",
+        "degrees": 18,
+        "local_quaternion": [
+          0.9876883625984192,
+          3.46958337615888e-08,
+          -0.08677416294813156,
+          -0.1301613301038742
+        ]
+      },
+      "tail_02": {
+        "axis": "worldZ",
+        "degrees": 12,
+        "local_quaternion": [
+          0.9945219159126282,
+          1.3550074839940862e-08,
+          -0.07588271796703339,
+          -0.07188887894153595
+        ]
+      },
+      "tail_03": {
+        "axis": "X",
+        "degrees": -10,
+        "local_quaternion": [
+          0.9961947202682495,
+          -0.08715572208166122,
+          -0.0,
+          -0.0
+        ]
+      }
+    }
+  },
+  "checks": {
+    "neutral": {
+      "finite": true,
+      "minimum_local_z": -1.5467405134472756e-08,
+      "maximum_local_z": 1.1249998807907104
+    },
+    "foreleg_flex": {
+      "finite": true,
+      "minimum_local_z": -1.5467405134472756e-08,
+      "maximum_local_z": 1.1249998807907104
+    },
+    "hindleg_flex": {
+      "finite": true,
+      "minimum_local_z": -1.5467405134472756e-08,
+      "maximum_local_z": 1.1249998807907104
+    },
+    "neck_turn": {
+      "finite": true,
+      "minimum_local_z": -1.5467405134472756e-08,
+      "maximum_local_z": 1.0913602113723755
+    },
+    "jaw_open": {
+      "finite": true,
+      "minimum_local_z": -1.5467405134472756e-08,
+      "maximum_local_z": 1.1249998807907104
+    },
+    "tail_bend": {
+      "finite": true,
+      "minimum_local_z": -1.5467405134472756e-08,
+      "maximum_local_z": 1.1249998807907104
+    }
+  },
+  "keyframes": 0,
+  "actions": 0
+}

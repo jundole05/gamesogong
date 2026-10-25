@@ -1,0 +1,156 @@
+{
+  "source_mirror_nearest_position_max_error_m": 0.003509208559989929,
+  "static_pose_checks": {
+    "neutral": {
+      "triangles": 5808,
+      "zero_area_triangles": 0,
+      "min_triangle_area_m2": 1.7365693891742887e-06,
+      "has_animation_data": false,
+      "constraints": 0
+    },
+    "foreleg_flex": {
+      "triangles": 5808,
+      "zero_area_triangles": 0,
+      "min_triangle_area_m2": 1.7365693891742887e-06,
+      "has_animation_data": false,
+      "constraints": 0
+    },
+    "hindleg_flex": {
+      "triangles": 5808,
+      "zero_area_triangles": 0,
+      "min_triangle_area_m2": 1.7365693891742887e-06,
+      "has_animation_data": false,
+      "constraints": 0
+    },
+    "neck_turn": {
+      "triangles": 5808,
+      "zero_area_triangles": 0,
+      "min_triangle_area_m2": 1.7365183029969223e-06,
+      "has_animation_data": false,
+      "constraints": 0
+    },
+    "jaw_open": {
+      "triangles": 5808,
+      "zero_area_triangles": 0,
+      "min_triangle_area_m2": 1.7365693891742887e-06,
+      "has_animation_data": false,
+      "constraints": 0
+    },
+    "tail_bend": {
+      "triangles": 5808,
+      "zero_area_triangles": 0,
+      "min_triangle_area_m2": 1.7365693891742887e-06,
+      "has_animation_data": false,
+      "constraints": 0
+    }
+  },
+  "static_pose_actions": 0,
+  "scale_libraries": [
+    {
+      "path": "//..\\Parts\\canine_wolf_base_v001.blend",
+      "resolved": "C:\\GitGit\\gamesogong\\Resources\\Creatures\\Canine\\Wolf_v001\\Examples\\..\\Parts\\canine_wolf_base_v001.blend",
+      "exists": true
+    },
+    {
+      "path": "//..\\..\\..\\..\\Environment\\Architecture\\CottageKit_v001\\Examples\\cottage_4x4m_assembled_v001.blend",
+      "resolved": "C:\\GitGit\\gamesogong\\Resources\\Creatures\\Canine\\Wolf_v001\\Examples\\..\\..\\..\\..\\Environment\\Architecture\\CottageKit_v001\\Examples\\cottage_4x4m_assembled_v001.blend",
+      "exists": true
+    },
+    {
+      "path": "//..\\..\\..\\..\\Environment\\Architecture\\CottageKit_v001\\Parts\\cottage_common_kit_v001.blend",
+      "resolved": "C:\\GitGit\\gamesogong\\Resources\\Creatures\\Canine\\Wolf_v001\\Examples\\..\\..\\..\\..\\Environment\\Architecture\\CottageKit_v001\\Parts\\cottage_common_kit_v001.blend",
+      "exists": true
+    },
+    {
+      "path": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_arm_L_game_v007.blend",
+      "resolved": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_arm_L_game_v007.blend",
+      "exists": true
+    },
+    {
+      "path": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_arm_R_game_v007.blend",
+      "resolved": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_arm_R_game_v007.blend",
+      "exists": true
+    },
+    {
+      "path": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_bottom_game_v007.blend",
+      "resolved": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_bottom_game_v007.blend",
+      "exists": true
+    },
+    {
+      "path": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v008\\Parts\\hum_adult_hair_low_tied_game_v008.blend",
+      "resolved": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v008\\Parts\\hum_adult_hair_low_tied_game_v008.blend",
+      "exists": true
+    },
+    {
+      "path": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v006\\Parts\\hum_adult_hand_L_game_v006.blend",
+      "resolved": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v006\\Parts\\hum_adult_hand_L_game_v006.blend",
+      "exists": true
+    },
+    {
+      "path": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v006\\Parts\\hum_adult_hand_R_game_v006.blend",
+      "resolved": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v006\\Parts\\hum_adult_hand_R_game_v006.blend",
+      "exists": true
+    },
+    {
+      "path": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v008\\Parts\\hum_adult_head_resident_calm_game_v008.blend",
+      "resolved": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v008\\Parts\\hum_adult_head_resident_calm_game_v008.blend",
+      "exists": true
+    },
+    {
+      "path": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_leg_L_game_v007.blend",
+      "resolved": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_leg_L_game_v007.blend",
+      "exists": true
+    },
+    {
+      "path": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_leg_R_game_v007.blend",
+      "resolved": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_leg_R_game_v007.blend",
+      "exists": true
+    },
+    {
+      "path": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v004\\Parts\\hum_adult_shoe_L_game_v004.blend",
+      "resolved": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v004\\Parts\\hum_adult_shoe_L_game_v004.blend",
+      "exists": true
+    },
+    {
+      "path": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v004\\Parts\\hum_adult_shoe_R_game_v004.blend",
+      "resolved": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v004\\Parts\\hum_adult_shoe_R_game_v004.blend",
+      "exists": true
+    },
+    {
+      "path": "//..\\..\\..\\..\\Characters\\Human\\Combat\\SwordBasic_v004\\Examples\\hum_adult_sword_free_arm_relaxed_v004.blend",
+      "resolved": "C:\\GitGit\\gamesogong\\Resources\\Creatures\\Canine\\Wolf_v001\\Examples\\..\\..\\..\\..\\Characters\\Human\\Combat\\SwordBasic_v004\\Examples\\hum_adult_sword_free_arm_relaxed_v004.blend",
+      "exists": true
+    },
+    {
+      "path": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v009\\Parts\\hum_adult_top_work_game_v009.blend",
+      "resolved": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v009\\Parts\\hum_adult_top_work_game_v009.blend",
+      "exists": true
+    },
+    {
+      "path": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_torso_game_v007.blend",
+      "resolved": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\GameParts_v007\\Parts\\hum_adult_torso_game_v007.blend",
+      "exists": true
+    },
+    {
+      "path": "//..\\..\\..\\..\\Environment\\Nature\\RockSoil_v001\\Parts\\rock_soil_common_v001.blend",
+      "resolved": "C:\\GitGit\\gamesogong\\Resources\\Creatures\\Canine\\Wolf_v001\\Examples\\..\\..\\..\\..\\Environment\\Nature\\RockSoil_v001\\Parts\\rock_soil_common_v001.blend",
+      "exists": true
+    },
+    {
+      "path": "//..\\..\\..\\..\\Environment\\Nature\\RockSoil_v001\\Examples\\rock_soil_landscape_v001.blend",
+      "resolved": "C:\\GitGit\\gamesogong\\Resources\\Creatures\\Canine\\Wolf_v001\\Examples\\..\\..\\..\\..\\Environment\\Nature\\RockSoil_v001\\Examples\\rock_soil_landscape_v001.blend",
+      "exists": true
+    },
+    {
+      "path": "//..\\..\\..\\..\\Environment\\Nature\\StarterVegetation_v001\\Parts\\vegetation_common_v001.blend",
+      "resolved": "C:\\GitGit\\gamesogong\\Resources\\Creatures\\Canine\\Wolf_v001\\Examples\\..\\..\\..\\..\\Environment\\Nature\\StarterVegetation_v001\\Parts\\vegetation_common_v001.blend",
+      "exists": true
+    },
+    {
+      "path": "//..\\..\\..\\..\\Environment\\Nature\\StarterVegetation_v001\\Examples\\vegetation_cottage_landscape_v001.blend",
+      "resolved": "C:\\GitGit\\gamesogong\\Resources\\Creatures\\Canine\\Wolf_v001\\Examples\\..\\..\\..\\..\\Environment\\Nature\\StarterVegetation_v001\\Examples\\vegetation_cottage_landscape_v001.blend",
+      "exists": true
+    }
+  ],
+  "missing_scale_libraries": 0
+}

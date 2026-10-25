@@ -1,0 +1,40 @@
+{
+  "sources": {
+    "cottage": "Environment/Architecture/CottageKit_v001/Examples/cottage_4x4m_assembled_v001.blend",
+    "vegetation": "Environment/Nature/StarterVegetation_v001/Examples/vegetation_cottage_landscape_v001.blend",
+    "rocksoil": "Environment/Nature/RockSoil_v001/Examples/rock_soil_landscape_v001.blend",
+    "adult": "Characters/Human/Combat/SwordBasic_v004/Examples/hum_adult_sword_free_arm_relaxed_v004.blend",
+    "wolf": "Creatures/Canine/Wolf_v001/Parts/canine_wolf_base_v001.blend"
+  },
+  "adult_linked_objects": [
+    "hum_adult_shoe_L_game_v004",
+    "hum_adult_shoe_R_game_v004",
+    "hum_adult_hand_L_game_v006",
+    "hum_adult_hand_R_game_v006",
+    "hum_adult_torso_game_v007",
+    "hum_adult_arm_L_game_v007",
+    "hum_adult_arm_R_game_v007",
+    "hum_adult_leg_L_game_v007",
+    "hum_adult_leg_R_game_v007",
+    "hum_adult_bottom_game_v007",
+    "hum_adult_head_resident_calm_game_v008",
+    "hum_adult_hair_low_tied_game_v008",
+    "hum_adult_top_work_game_v009",
+    "prop_sword_common_v001",
+    "rig_hum_adult_common_v001"
+  ],
+  "wolf_instance_location": [
+    0.05000000074505806,
+    -3.1500000953674316,
+    -0.25
+  ],
+  "adult_instance_location": [
+    -1.5,
+    -3.049999952316284,
+    -0.25
+  ],
+  "ground_z": -0.25,
+  "frame": 1,
+  "existing_assets_modified": false,
+  "placement_only": true
+}
