@@ -1,0 +1,412 @@
+{
+  "source": "Characters\\Human\\Combat\\SwordBasic_v003\\Examples\\hum_adult_sword_low_ready_attack_v003.blend",
+  "character_right_free_arm_legacy_suffix": ".L",
+  "sword_parent_bone": "hand.R",
+  "character_left_sword_arm_legacy_suffix": ".R",
+  "modified_bones": [
+    "upperarm.L",
+    "forearm.L",
+    "hand.L",
+    "index_01.L",
+    "index_02.L",
+    "middle_01.L",
+    "middle_02.L",
+    "ring_01.L",
+    "ring_02.L",
+    "little_01.L",
+    "little_02.L",
+    "thumb_01.L",
+    "thumb_02.L"
+  ],
+  "free_arm_reference": "hum_idle_relaxed frame 1",
+  "geometry_material_skin_changes": false,
+  "original_action_hashes": {
+    "hum_attack_sword": "502b31539e719718d9e1787a8bf56a5be85a6ac1be203ed988a0609ed4e9c4a3",
+    "hum_idle_relaxed": "3171968173b04e9bf4ff0df0a6a2a141244093f96476b3789c3faf2e7473f6b9",
+    "hum_run_fwd": "670f1ec21b5c06ef2adf1c6816f455a249b0c0bcb315a1f0db0ca4be3fc6f50b",
+    "hum_walk_fwd": "3e58bc3d6facbbd6fd3fdd8e1d89463fa2e095494643ed1b2379328e882f9e69",
+    "qc_idle_low_ready_attack_idle_v003": "7bb27b5f70bd54fccc2ad7971549ab76a4c7f598d402cd28ce47f2642923b93a"
+  },
+  "three_original_actions_equal": {
+    "hum_idle_relaxed": true,
+    "hum_walk_fwd": true,
+    "hum_run_fwd": true
+  },
+  "samples": [
+    {
+      "frame": 1,
+      "free_wrist_before": [
+        0.2500001788139343,
+        0.10000001639127731,
+        1.0200001001358032
+      ],
+      "free_wrist_after": [
+        0.22598280012607574,
+        0.023947352543473244,
+        0.8897345066070557
+      ],
+      "held_sword_matrix_error": 0.0,
+      "held_chain_matrix_error": 0.0
+    },
+    {
+      "frame": 2,
+      "free_wrist_before": [
+        0.2500002086162567,
+        0.09999997913837433,
+        1.0232630968093872
+      ],
+      "free_wrist_after": [
+        0.22533473372459412,
+        0.03252779692411423,
+        0.8900115489959717
+      ],
+      "held_sword_matrix_error": 0.0,
+      "held_chain_matrix_error": 0.0
+    },
+    {
+      "frame": 3,
+      "free_wrist_before": [
+        0.25000008940696716,
+        0.10000000894069672,
+        1.026470422744751
+      ],
+      "free_wrist_after": [
+        0.22310182452201843,
+        0.04803485423326492,
+        0.8902466893196106
+      ],
+      "held_sword_matrix_error": 0.0,
+      "held_chain_matrix_error": 0.0
+    },
+    {
+      "frame": 4,
+      "free_wrist_before": [
+        0.24999983608722687,
+        0.09999996423721313,
+        1.0295668840408325
+      ],
+      "free_wrist_after": [
+        0.219195157289505,
+        0.0658976212143898,
+        0.8904763460159302
+      ],
+      "held_sword_matrix_error": 0.0,
+      "held_chain_matrix_error": 0.0
+    },
+    {
+      "frame": 5,
+      "free_wrist_before": [
+        0.2499999701976776,
+        0.09999989718198776,
+        1.0324996709823608
+      ],
+      "free_wrist_after": [
+        0.21461297571659088,
+        0.08168771117925644,
+        0.8906691670417786
+      ],
+      "held_sword_matrix_error": 0.0,
+      "held_chain_matrix_error": 0.0
+    },
+    {
+      "frame": 6,
+      "free_wrist_before": [
+        0.24999986588954926,
+        0.09999999403953552,
+        1.0352190732955933
+      ],
+      "free_wrist_after": [
+        0.2106017768383026,
+        0.09340132027864456,
+        0.8907760977745056
+      ],
+      "held_sword_matrix_error": 0.0,
+      "held_chain_matrix_error": 0.0
+    },
+    {
+      "frame": 7,
+      "free_wrist_before": [
+        0.24999988079071045,
+        0.09999991208314896,
+        1.0376777648925781
+      ],
+      "free_wrist_after": [
+        0.20681454241275787,
+        0.10316769778728485,
+        0.8908255696296692
+      ],
+      "held_sword_matrix_error": 0.0,
+      "held_chain_matrix_error": 0.0
+    },
+    {
+      "frame": 8,
+      "free_wrist_before": [
+        0.25,
+        0.09999994188547134,
+        1.039833426475525
+      ],
+      "free_wrist_after": [
+        0.20565761625766754,
+        0.10675708949565887,
+        0.8907048106193542
+      ],
+      "held_sword_matrix_error": 0.0,
+      "held_chain_matrix_error": 0.0
+    },
+    {
+      "frame": 9,
+      "free_wrist_before": [
+        0.25000008940696716,
+        0.09999999403953552,
+        1.041650652885437
+      ],
+      "free_wrist_after": [
+        0.20919011533260345,
+        0.10040951520204544,
+        0.8902802467346191
+      ],
+      "held_sword_matrix_error": 0.0,
+      "held_chain_matrix_error": 0.0
+    },
+    {
+      "frame": 10,
+      "free_wrist_before": [
+        0.24999991059303284,
+        0.1000000461935997,
+        1.0430971384048462
+      ],
+      "free_wrist_after": [
+        0.21566522121429443,
+        0.08572010695934296,
+        0.8895796537399292
+      ],
+      "held_sword_matrix_error": 0.0,
+      "held_chain_matrix_error": 0.0
+    },
+    {
+      "frame": 11,
+      "free_wrist_before": [
+        0.2500000596046448,
+        0.09999997168779373,
+        1.0441480875015259
+      ],
+      "free_wrist_after": [
+        0.2221834808588028,
+        0.06638277322053909,
+        0.888739287853241
+      ],
+      "held_sword_matrix_error": 0.0,
+      "held_chain_matrix_error": 0.0
+    },
+    {
+      "frame": 12,
+      "free_wrist_before": [
+        0.24999994039535522,
+        0.10000006854534149,
+        1.0447860956192017
+      ],
+      "free_wrist_after": [
+        0.22904793918132782,
+        0.03168941289186478,
+        0.8874513506889343
+      ],
+      "held_sword_matrix_error": 0.0,
+      "held_chain_matrix_error": 0.0
+    },
+    {
+      "frame": 13,
+      "free_wrist_before": [
+        0.2500000298023224,
+        0.09999997913837433,
+        1.0449998378753662
+      ],
+      "free_wrist_after": [
+        0.23043997585773468,
+        0.0138293681666255,
+        0.886803925037384
+      ],
+      "held_sword_matrix_error": 0.0,
+      "held_chain_matrix_error": 0.0
+    },
+    {
+      "frame": 14,
+      "free_wrist_before": [
+        0.2500000298023224,
+        0.10000012814998627,
+        1.044785976409912
+      ],
+      "free_wrist_after": [
+        0.23048076033592224,
+        -0.0005377451307140291,
+        0.8864058256149292
+      ],
+      "held_sword_matrix_error": 0.0,
+      "held_chain_matrix_error": 0.0
+    },
+    {
+      "frame": 15,
+      "free_wrist_before": [
+        0.25000011920928955,
+        0.10000002384185791,
+        1.0441478490829468
+      ],
+      "free_wrist_after": [
+        0.23004794120788574,
+        -0.008301524445414543,
+        0.8863710761070251
+      ],
+      "held_sword_matrix_error": 0.0,
+      "held_chain_matrix_error": 0.0
+    },
+    {
+      "frame": 16,
+      "free_wrist_before": [
+        0.2500001788139343,
+        0.1000000387430191,
+        1.0430973768234253
+      ],
+      "free_wrist_after": [
+        0.22999107837677002,
+        -0.006277730688452721,
+        0.8867773413658142
+      ],
+      "held_sword_matrix_error": 0.0,
+      "held_chain_matrix_error": 0.0
+    },
+    {
+      "frame": 17,
+      "free_wrist_before": [
+        0.25000014901161194,
+        0.10000006854534149,
+        1.041650652885437
+      ],
+      "free_wrist_after": [
+        0.2300068438053131,
+        0.0015268096467480063,
+        0.887439489364624
+      ],
+      "held_sword_matrix_error": 0.0,
+      "held_chain_matrix_error": 0.0
+    },
+    {
+      "frame": 18,
+      "free_wrist_before": [
+        0.25000008940696716,
+        0.10000000894069672,
+        1.0398340225219727
+      ],
+      "free_wrist_after": [
+        0.22970278561115265,
+        0.008306900039315224,
+        0.8881025910377502
+      ],
+      "held_sword_matrix_error": 0.0,
+      "held_chain_matrix_error": 0.0
+    },
+    {
+      "frame": 19,
+      "free_wrist_before": [
+        0.2500000298023224,
+        0.09999995678663254,
+        1.0376776456832886
+      ],
+      "free_wrist_after": [
+        0.22918052971363068,
+        0.013996711932122707,
+        0.8887230753898621
+      ],
+      "held_sword_matrix_error": 0.0,
+      "held_chain_matrix_error": 0.0
+    },
+    {
+      "frame": 20,
+      "free_wrist_before": [
+        0.24999992549419403,
+        0.09999992698431015,
+        1.035219430923462
+      ],
+      "free_wrist_after": [
+        0.2284642457962036,
+        0.019601896405220032,
+        0.889281153678894
+      ],
+      "held_sword_matrix_error": 0.0,
+      "held_chain_matrix_error": 0.0
+    },
+    {
+      "frame": 21,
+      "free_wrist_before": [
+        0.24999992549419403,
+        0.09999995678663254,
+        1.0325005054473877
+      ],
+      "free_wrist_after": [
+        0.2276647537946701,
+        0.02412283979356289,
+        0.8897140622138977
+      ],
+      "held_sword_matrix_error": 0.0,
+      "held_chain_matrix_error": 0.0
+    },
+    {
+      "frame": 22,
+      "free_wrist_before": [
+        0.2500000298023224,
+        0.1000000461935997,
+        1.0295672416687012
+      ],
+      "free_wrist_after": [
+        0.22696252167224884,
+        0.026663823053240776,
+        0.8899800181388855
+      ],
+      "held_sword_matrix_error": 0.0,
+      "held_chain_matrix_error": 0.0
+    },
+    {
+      "frame": 23,
+      "free_wrist_before": [
+        0.24999992549419403,
+        0.09999995678663254,
+        1.0264703035354614
+      ],
+      "free_wrist_after": [
+        0.2264252007007599,
+        0.027466773986816406,
+        0.8900710344314575
+      ],
+      "held_sword_matrix_error": 0.0,
+      "held_chain_matrix_error": 0.0
+    },
+    {
+      "frame": 24,
+      "free_wrist_before": [
+        0.25,
+        0.1000000610947609,
+        1.0232630968093872
+      ],
+      "free_wrist_after": [
+        0.22609131038188934,
+        0.026606449857354164,
+        0.8899859189987183
+      ],
+      "held_sword_matrix_error": 0.0,
+      "held_chain_matrix_error": 0.0
+    },
+    {
+      "frame": 25,
+      "free_wrist_before": [
+        0.2500001788139343,
+        0.10000001639127731,
+        1.0200001001358032
+      ],
+      "free_wrist_after": [
+        0.22598280012607574,
+        0.023947352543473244,
+        0.8897345066070557
+      ],
+      "held_sword_matrix_error": 0.0,
+      "held_chain_matrix_error": 0.0
+    }
+  ]
+}

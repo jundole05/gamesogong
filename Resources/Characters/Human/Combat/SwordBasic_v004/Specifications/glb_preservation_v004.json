@@ -1,0 +1,21 @@
+{
+  "changed_attack_rotation_bones": [
+    "upperarm.L",
+    "forearm.L",
+    "hand.L",
+    "index_01.L",
+    "index_02.L",
+    "little_01.L",
+    "little_02.L",
+    "middle_01.L",
+    "middle_02.L",
+    "ring_01.L",
+    "ring_02.L",
+    "thumb_01.L",
+    "thumb_02.L"
+  ],
+  "meshes_materials_images_skins_nodes_equal": true,
+  "three_original_clips_equal": true,
+  "old_binary_prefix_equal": true,
+  "held_arm_attack_samplers_equal": true
+}
