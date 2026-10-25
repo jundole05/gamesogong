@@ -1,0 +1,71 @@
+{
+  "glb_vertices": 3470,
+  "triangles": 5808,
+  "bones": 33,
+  "materials": 1,
+  "textures": 3,
+  "images": [
+    {
+      "name": "wolf_graybrown_normal_v001",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    {
+      "name": "wolf_graybrown_basecolor_v001",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    {
+      "name": "wolf_graybrown_metallicroughness_v001",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    }
+  ],
+  "animations": {
+    "canine_idle_relaxed": {
+      "start_s": 0.0,
+      "end_s": 3.0,
+      "duration_s": 3.0,
+      "channels": 99,
+      "loop_channel_endpoint_max_error": 0,
+      "root_channel_max_change": 0,
+      "interpolation": [
+        "LINEAR"
+      ]
+    },
+    "canine_run": {
+      "start_s": 0.0,
+      "end_s": 0.800000011920929,
+      "duration_s": 0.800000011920929,
+      "channels": 99,
+      "loop_channel_endpoint_max_error": 0,
+      "root_channel_max_change": 0,
+      "interpolation": [
+        "LINEAR"
+      ]
+    },
+    "canine_walk": {
+      "start_s": 0.0,
+      "end_s": 1.2000000476837158,
+      "duration_s": 1.2000000476837158,
+      "channels": 99,
+      "loop_channel_endpoint_max_error": 0,
+      "root_channel_max_change": 0,
+      "interpolation": [
+        "LINEAR"
+      ]
+    }
+  },
+  "weight_sum_max_error": 1.1920928955078125e-07,
+  "max_influences": 4,
+  "self_contained": true
+}

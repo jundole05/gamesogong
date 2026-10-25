@@ -1,0 +1,86 @@
+{
+  "canine_idle_relaxed": {
+    "frames": 180,
+    "duration": 3.0,
+    "fps": 60,
+    "speed": 0,
+    "gait": "relaxed_stand",
+    "contacts": {
+      "HR": {
+        "phase": 0,
+        "duty": 1
+      },
+      "FR": {
+        "phase": 0,
+        "duty": 1
+      },
+      "HL": {
+        "phase": 0,
+        "duty": 1
+      },
+      "FL": {
+        "phase": 0,
+        "duty": 1
+      }
+    },
+    "stride_m": 0.0,
+    "frame_start": 1,
+    "frame_end": 181
+  },
+  "canine_walk": {
+    "frames": 72,
+    "duration": 1.2,
+    "fps": 60,
+    "speed": 0.65,
+    "gait": "four_beat_lateral_sequence_walk",
+    "contacts": {
+      "HR": {
+        "phase": 0.0,
+        "duty": 0.62
+      },
+      "FR": {
+        "phase": 0.25,
+        "duty": 0.62
+      },
+      "HL": {
+        "phase": 0.5,
+        "duty": 0.62
+      },
+      "FL": {
+        "phase": 0.75,
+        "duty": 0.62
+      }
+    },
+    "stride_m": 0.78,
+    "frame_start": 1,
+    "frame_end": 73
+  },
+  "canine_run": {
+    "frames": 48,
+    "duration": 0.8,
+    "fps": 60,
+    "speed": 2.0,
+    "gait": "left_lead_three_beat_canter",
+    "contacts": {
+      "HR": {
+        "phase": 0,
+        "duty": 0.25
+      },
+      "HL": {
+        "phase": 0.24,
+        "duty": 0.25
+      },
+      "FR": {
+        "phase": 0.24,
+        "duty": 0.26
+      },
+      "FL": {
+        "phase": 0.48,
+        "duty": 0.3
+      }
+    },
+    "stride_m": 1.6,
+    "frame_start": 1,
+    "frame_end": 49
+  }
+}

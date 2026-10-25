@@ -1,0 +1,493 @@
+{
+  "preserved_from_Wolf_v001": {
+    "coordinates": true,
+    "faces": true,
+    "uv": true,
+    "weights": false,
+    "bind": true,
+    "parents": true,
+    "active_materials": true
+  },
+  "edit_vertices": 2980,
+  "triangles": 5808,
+  "bones": 33,
+  "max_bone_influences": 4,
+  "constraints": 0,
+  "action_names": [
+    "canine_idle_relaxed",
+    "canine_run",
+    "canine_walk"
+  ],
+  "clips": {
+    "canine_idle_relaxed": {
+      "frame_range": [
+        1,
+        181
+      ],
+      "fps": 60,
+      "duration_s": 3.0,
+      "sample_rate_hz": 120,
+      "sample_count": 361,
+      "loop_mesh_max_error_m": 0.0,
+      "minimum_mesh_z_m": -2.1652267889749055e-07,
+      "minimum_triangle_area_ratio": 0.8997033301421342,
+      "worst_area": {
+        "frame": 82.0,
+        "triangle": 2211,
+        "ids": [
+          682,
+          1144,
+          1143
+        ],
+        "regions": [
+          "body",
+          "fore_leg.R",
+          "fore_leg.R"
+        ],
+        "original_xyz": [
+          [
+            0.03559389337897301,
+            0.24603284895420074,
+            0.4376961886882782
+          ],
+          [
+            0.08604142814874649,
+            0.30922678112983704,
+            0.4590960443019867
+          ],
+          [
+            0.07524294406175613,
+            0.2836010456085205,
+            0.4547451138496399
+          ]
+        ],
+        "posed_xyz": [
+          [
+            0.03279697149991989,
+            0.2480534017086029,
+            0.44037726521492004
+          ],
+          [
+            0.08234262466430664,
+            0.31179079413414,
+            0.46120697259902954
+          ],
+          [
+            0.0712067112326622,
+            0.2863651216030121,
+            0.4567289352416992
+          ]
+        ],
+        "weights": [
+          {
+            "chest": 0.31504741311073303,
+            "neck_01": 0.2639910876750946,
+            "fore_upper.R": 0.2565973103046417,
+            "forearm.R": 0.16436418890953064
+          },
+          {
+            "fore_upper.R": 0.3314763307571411,
+            "forearm.R": 0.28368809819221497,
+            "neck_01": 0.2349904626607895,
+            "chest": 0.14984510838985443
+          },
+          {
+            "fore_upper.R": 0.3459405303001404,
+            "forearm.R": 0.29742002487182617,
+            "chest": 0.2026904970407486,
+            "neck_01": 0.15394894778728485
+          }
+        ]
+      },
+      "finite_vertices": true,
+      "root_local_motion_max": 0,
+      "feet": {
+        "FR": {
+          "support_z_abs_max_m": 2.1652267889749055e-07,
+          "support_xy_error_max_m": 2.0886024044894157e-07,
+          "stance_speed_error_max_m_s": 2.983957529067993e-05,
+          "swing_z_max_m": 0
+        },
+        "FL": {
+          "support_z_abs_max_m": 2.252890141107855e-07,
+          "support_xy_error_max_m": 1.8962421783283358e-07,
+          "stance_speed_error_max_m_s": 2.86102294921875e-05,
+          "swing_z_max_m": 0
+        },
+        "HR": {
+          "support_z_abs_max_m": 1.6605474684183719e-07,
+          "support_xy_error_max_m": 1.9613067893440188e-07,
+          "stance_speed_error_max_m_s": 2.380460500717163e-05,
+          "swing_z_max_m": 0
+        },
+        "HL": {
+          "support_z_abs_max_m": 1.6573360994698305e-07,
+          "support_xy_error_max_m": 1.9650944819819251e-07,
+          "stance_speed_error_max_m_s": 2.559274435043335e-05,
+          "swing_z_max_m": 0
+        }
+      }
+    },
+    "canine_walk": {
+      "frame_range": [
+        1,
+        73
+      ],
+      "fps": 60,
+      "duration_s": 1.2,
+      "sample_rate_hz": 120,
+      "sample_count": 145,
+      "loop_mesh_max_error_m": 0.0,
+      "minimum_mesh_z_m": -0.00023274256091099232,
+      "minimum_triangle_area_ratio": 0.3072871312219439,
+      "worst_area": {
+        "frame": 3.0,
+        "triangle": 1311,
+        "ids": [
+          683,
+          684,
+          662
+        ],
+        "regions": [
+          "body",
+          "body",
+          "body"
+        ],
+        "original_xyz": [
+          [
+            0.17300917208194733,
+            0.24196437001228333,
+            0.5803108811378479
+          ],
+          [
+            0.16500453650951385,
+            0.3100000023841858,
+            0.6499999761581421
+          ],
+          [
+            0.1740000993013382,
+            0.23999999463558197,
+            0.6200000047683716
+          ]
+        ],
+        "posed_xyz": [
+          [
+            0.17001348733901978,
+            0.22434493899345398,
+            0.5790413618087769
+          ],
+          [
+            0.16468864679336548,
+            0.3067047894001007,
+            0.6256449222564697
+          ],
+          [
+            0.17388495802879333,
+            0.23959513008594513,
+            0.5965882539749146
+          ]
+        ],
+        "weights": [
+          {
+            "chest": 0.38290318846702576,
+            "neck_01": 0.2414645403623581,
+            "fore_upper.R": 0.23113660514354706,
+            "forearm.R": 0.14449568092823029
+          },
+          {
+            "neck_01": 0.49579012393951416,
+            "chest": 0.38612210750579834,
+            "fore_upper.R": 0.07842034101486206,
+            "forearm.R": 0.03966742381453514
+          },
+          {
+            "chest": 0.5644412636756897,
+            "neck_01": 0.2669096291065216,
+            "fore_upper.R": 0.10299534350633621,
+            "spine_01": 0.06565376371145248
+          }
+        ]
+      },
+      "finite_vertices": true,
+      "root_local_motion_max": 0,
+      "feet": {
+        "FR": {
+          "support_z_abs_max_m": 0.00012684449029620737,
+          "support_xy_error_max_m": 0.00010623298683203436,
+          "stance_speed_error_max_m_s": 0.012753406167030357,
+          "swing_z_max_m": 0.058344777673482895
+        },
+        "FL": {
+          "support_z_abs_max_m": 0.00023274256091099232,
+          "support_xy_error_max_m": 7.921961091709216e-05,
+          "stance_speed_error_max_m_s": 0.00949351638555529,
+          "swing_z_max_m": 0.05834492668509483
+        },
+        "HR": {
+          "support_z_abs_max_m": 4.95987078465987e-05,
+          "support_xy_error_max_m": 0.00019951600849941182,
+          "stance_speed_error_max_m_s": 0.023946264386177085,
+          "swing_z_max_m": 0.05834481865167618
+        },
+        "HL": {
+          "support_z_abs_max_m": 4.925275788991712e-05,
+          "support_xy_error_max_m": 0.00019949862556977127,
+          "stance_speed_error_max_m_s": 0.023945146799087547,
+          "swing_z_max_m": 0.05834486335515976
+        }
+      }
+    },
+    "canine_run": {
+      "frame_range": [
+        1,
+        49
+      ],
+      "fps": 60,
+      "duration_s": 0.8,
+      "sample_rate_hz": 120,
+      "sample_count": 97,
+      "loop_mesh_max_error_m": 0.0,
+      "minimum_mesh_z_m": -0.0005022636614739895,
+      "minimum_triangle_area_ratio": 0.09656124580512404,
+      "worst_area": {
+        "frame": 39.0,
+        "triangle": 1270,
+        "ids": [
+          661,
+          683,
+          662
+        ],
+        "regions": [
+          "body",
+          "body",
+          "body"
+        ],
+        "original_xyz": [
+          [
+            0.17019537091255188,
+            0.1680549830198288,
+            0.5745593905448914
+          ],
+          [
+            0.17300917208194733,
+            0.24196437001228333,
+            0.5803108811378479
+          ],
+          [
+            0.1740000993013382,
+            0.23999999463558197,
+            0.6200000047683716
+          ]
+        ],
+        "posed_xyz": [
+          [
+            0.16326214373111725,
+            0.1546858847141266,
+            0.5703186988830566
+          ],
+          [
+            0.16655534505844116,
+            0.2239638864994049,
+            0.5686319470405579
+          ],
+          [
+            0.17124712467193604,
+            0.24232839047908783,
+            0.5696913003921509
+          ]
+        ],
+        "weights": [
+          {
+            "chest": 0.4513861835002899,
+            "fore_upper.R": 0.2185303121805191,
+            "spine_01": 0.19932615756988525,
+            "forearm.R": 0.13075733184814453
+          },
+          {
+            "chest": 0.38290318846702576,
+            "neck_01": 0.2414645403623581,
+            "fore_upper.R": 0.23113660514354706,
+            "forearm.R": 0.14449568092823029
+          },
+          {
+            "chest": 0.5644412636756897,
+            "neck_01": 0.2669096291065216,
+            "fore_upper.R": 0.10299534350633621,
+            "spine_01": 0.06565376371145248
+          }
+        ]
+      },
+      "finite_vertices": true,
+      "root_local_motion_max": 0,
+      "feet": {
+        "FR": {
+          "support_z_abs_max_m": 0.00047281637671403587,
+          "support_xy_error_max_m": 5.58367331998396e-05,
+          "stance_speed_error_max_m_s": 0.006552405655384064,
+          "swing_z_max_m": 0.10330693423748016
+        },
+        "FL": {
+          "support_z_abs_max_m": 0.0005022636614739895,
+          "support_xy_error_max_m": 6.351164006168178e-05,
+          "stance_speed_error_max_m_s": 0.007491026073694229,
+          "swing_z_max_m": 0.1033015251159668
+        },
+        "HR": {
+          "support_z_abs_max_m": 0.0004308270290493965,
+          "support_xy_error_max_m": 0.00010471856133463571,
+          "stance_speed_error_max_m_s": 0.011799827218055725,
+          "swing_z_max_m": 0.10335364937782288
+        },
+        "HL": {
+          "support_z_abs_max_m": 0.00043853139504790306,
+          "support_xy_error_max_m": 0.0004895727477865601,
+          "stance_speed_error_max_m_s": 0.058634549379348755,
+          "swing_z_max_m": 0.10317191481590271
+        }
+      }
+    }
+  },
+  "key_pose_samples": {
+    "canine_idle_relaxed": [
+      {
+        "frame": 1.0,
+        "phase": 0.0,
+        "minimum_z": -5.7059331481923437e-08
+      },
+      {
+        "frame": 23.5,
+        "phase": 0.125,
+        "minimum_z": -8.40464053908363e-08
+      },
+      {
+        "frame": 46.0,
+        "phase": 0.25,
+        "minimum_z": 7.330985596354367e-09
+      },
+      {
+        "frame": 68.5,
+        "phase": 0.375,
+        "minimum_z": -4.047587509603545e-08
+      },
+      {
+        "frame": 91.0,
+        "phase": 0.5,
+        "minimum_z": 1.5532155117625734e-08
+      },
+      {
+        "frame": 113.5,
+        "phase": 0.625,
+        "minimum_z": -5.6842676343649146e-08
+      },
+      {
+        "frame": 136.0,
+        "phase": 0.75,
+        "minimum_z": 8.868949663565218e-08
+      },
+      {
+        "frame": 158.5,
+        "phase": 0.875,
+        "minimum_z": -1.316976181442442e-07
+      },
+      {
+        "frame": 181.0,
+        "phase": 0.0,
+        "minimum_z": -5.7059331481923437e-08
+      }
+    ],
+    "canine_walk": [
+      {
+        "frame": 1.0,
+        "phase": 0.0,
+        "minimum_z": -5.3454968451660534e-08
+      },
+      {
+        "frame": 10.0,
+        "phase": 0.125,
+        "minimum_z": 3.548847971046598e-08
+      },
+      {
+        "frame": 19.0,
+        "phase": 0.25,
+        "minimum_z": 6.737048607874385e-08
+      },
+      {
+        "frame": 28.0,
+        "phase": 0.375,
+        "minimum_z": 6.459266899128124e-09
+      },
+      {
+        "frame": 37.0,
+        "phase": 0.5,
+        "minimum_z": -5.328297802975612e-08
+      },
+      {
+        "frame": 46.0,
+        "phase": 0.625,
+        "minimum_z": -3.181549246278337e-08
+      },
+      {
+        "frame": 55.0,
+        "phase": 0.75,
+        "minimum_z": -4.743497328263402e-08
+      },
+      {
+        "frame": 64.0,
+        "phase": 0.875,
+        "minimum_z": 6.106292360641419e-09
+      },
+      {
+        "frame": 73.0,
+        "phase": 0.0,
+        "minimum_z": -5.3454968451660534e-08
+      }
+    ],
+    "canine_run": [
+      {
+        "frame": 1.0,
+        "phase": 0.0,
+        "minimum_z": 5.165549055163865e-08
+      },
+      {
+        "frame": 7.0,
+        "phase": 0.125,
+        "minimum_z": 3.644128199198349e-08
+      },
+      {
+        "frame": 13.0,
+        "phase": 0.25,
+        "minimum_z": -1.0058791843903236e-07
+      },
+      {
+        "frame": 19.0,
+        "phase": 0.375,
+        "minimum_z": -5.4543232153037025e-08
+      },
+      {
+        "frame": 25.0,
+        "phase": 0.5,
+        "minimum_z": -2.6505295736001244e-08
+      },
+      {
+        "frame": 31.0,
+        "phase": 0.625,
+        "minimum_z": 5.914071721235814e-08
+      },
+      {
+        "frame": 37.0,
+        "phase": 0.75,
+        "minimum_z": 1.581007325057726e-08
+      },
+      {
+        "frame": 43.0,
+        "phase": 0.875,
+        "minimum_z": 0.0176528412848711
+      },
+      {
+        "frame": 49.0,
+        "phase": 0.0,
+        "minimum_z": 5.165549055163865e-08
+      }
+    ]
+  }
+}

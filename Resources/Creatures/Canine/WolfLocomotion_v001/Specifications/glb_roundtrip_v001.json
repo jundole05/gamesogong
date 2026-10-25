@@ -1,0 +1,34 @@
+{
+  "imported_bones": 33,
+  "imported_skinned_vertices": 3470,
+  "imported_actions": 3,
+  "clips": {
+    "canine_idle_relaxed": {
+      "import_action_name": "canine_idle_relaxed",
+      "import_frame_range": [
+        0.0,
+        180.0
+      ],
+      "sampled_poses": 14,
+      "maximum_nearest_source_evaluated_vertex_error_m": 7.285204901563702e-07
+    },
+    "canine_walk": {
+      "import_action_name": "canine_walk",
+      "import_frame_range": [
+        0.0,
+        72.0
+      ],
+      "sampled_poses": 14,
+      "maximum_nearest_source_evaluated_vertex_error_m": 7.17773616543127e-07
+    },
+    "canine_run": {
+      "import_action_name": "canine_run",
+      "import_frame_range": [
+        0.0,
+        48.0
+      ],
+      "sampled_poses": 14,
+      "maximum_nearest_source_evaluated_vertex_error_m": 6.447228315664688e-07
+    }
+  }
+}
