@@ -2,40 +2,62 @@
   "asset_id": "hum_adult_apron_waist_game_v009",
   "slot": "apron.waist",
   "counts": {
-    "vertices": 29368,
-    "triangles": 58720,
-    "polygons": 29360
+    "vertices": 29570,
+    "triangles": 59120,
+    "polygons": 29560
   },
   "section_ids": {
-    "panel": 0,
-    "pocket": 1,
-    "waist_band": 2,
-    "tie_R": 3,
-    "tie_L": 4
+    "panel_R": 0,
+    "panel_L": 1,
+    "pocket": 2,
+    "waist_band": 3,
+    "tie_R": 4,
+    "tie_L": 5
   },
-  "hem_rest_z_m": 0.72,
+  "hem_rest_z_m": 0.79,
   "waist_rest_z_m": [
-    0.985,
-    1.012
+    1.054,
+    1.08
   ],
   "pocket_count": 1,
   "palette": "apron",
+  "leg_clearance": "Overlapping central pleat; existing shin influences provide knee-bend clearance without extra bones, physics or morph targets.",
   "texture_policy": "Shares the exact three fabric images with work top.",
   "budget": "Already lighter than 50000 vertices; no extra subdivision solely to fill target.",
-  "sha256": "4fbf9f2e9c9dd3e6887aba67e70cc9e37036b208c8a94493c6df2f2e47f1b2a3",
+  "sha256": "3aea7db6f6df242b259b3e30bdb98acabe9eac52c40b63a01b401d62d9d8b8aa",
+  "waist_binding": {
+    "vertices": 6184,
+    "candidate_bones": [
+      "pelvis",
+      "spine_01",
+      "spine_02",
+      "chest"
+    ],
+    "reference_poses": 13,
+    "max_position_residual_m": 0.0002651587820596648,
+    "p99_position_residual_m": 7.044535559676856e-05,
+    "method": "Nonnegative normalized existing torso-bone weights fitted to the posed source-shirt triangle surface. Geometry, skeleton and clips unchanged."
+  },
   "glb_counts": {
     "meshes": [
       {
         "name": "hum_adult_apron_waist_game_v009",
-        "vertices": 31486,
-        "triangles": 58720,
+        "vertices": 32090,
+        "triangles": 59120,
         "primitives": 1
       }
     ],
-    "vertices": 31486,
-    "triangles": 58720,
+    "vertices": 32090,
+    "triangles": 59120,
     "materials": 1,
     "images": 3,
     "animations": []
+  },
+  "short_drape_revision": {
+    "hem_m": 0.79,
+    "max_shin_influence": 0.33,
+    "overlap_separation_m": 0.003,
+    "upper_panel_front_offset_m": 0.004,
+    "reason": "Shorten the panel and reduce knee-following lift; preserve optimized upper waist weights."
   }
 }

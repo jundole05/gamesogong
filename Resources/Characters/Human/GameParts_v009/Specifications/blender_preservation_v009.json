@@ -1,0 +1,150 @@
+{
+  "rig_sha256": "942f0e6c19a5d7c80baffc1ab78f3a2b6d047a3ab91c36ebe6ddeb406599afda",
+  "source_actions": {
+    "hum_idle_relaxed": "4f9f4989632203e8d60632919db08cbda8e771634e234007e83b97d9d638ef69",
+    "hum_run_fwd": "9acfaad602e994b88bc9248855a22156152fd716c321e13bca73bb585f235bc6",
+    "hum_walk_fwd": "fc1ec9a94453bb58f312c972f27731aadcb8f8db0be47b4a6b1b9a4c74c03ece"
+  },
+  "examples": {
+    "A_basic": {
+      "scene_rigs": 1,
+      "bones": 49,
+      "source_meshes_and_original_weights_preserved": 17,
+      "source_actions_exact": true,
+      "missing_libraries": [],
+      "visible_meshes": [
+        "hum_adult_top_game_v004",
+        "hum_adult_shoe_L_game_v004",
+        "hum_adult_shoe_R_game_v004",
+        "hum_adult_hand_L_game_v006",
+        "hum_adult_hand_R_game_v006",
+        "hum_adult_torso_game_v007",
+        "hum_adult_arm_L_game_v007",
+        "hum_adult_arm_R_game_v007",
+        "hum_adult_leg_L_game_v007",
+        "hum_adult_leg_R_game_v007",
+        "hum_adult_bottom_game_v007",
+        "hum_adult_head_resident_calm_game_v008",
+        "hum_adult_hair_low_tied_game_v008"
+      ],
+      "fps": 30
+    },
+    "B_work": {
+      "scene_rigs": 1,
+      "bones": 49,
+      "source_meshes_and_original_weights_preserved": 17,
+      "source_actions_exact": true,
+      "missing_libraries": [],
+      "visible_meshes": [
+        "hum_adult_shoe_L_game_v004",
+        "hum_adult_shoe_R_game_v004",
+        "hum_adult_hand_L_game_v006",
+        "hum_adult_hand_R_game_v006",
+        "hum_adult_torso_game_v007",
+        "hum_adult_arm_L_game_v007",
+        "hum_adult_arm_R_game_v007",
+        "hum_adult_leg_L_game_v007",
+        "hum_adult_leg_R_game_v007",
+        "hum_adult_bottom_game_v007",
+        "hum_adult_head_resident_calm_game_v008",
+        "hum_adult_hair_low_tied_game_v008",
+        "hum_adult_top_work_game_v009"
+      ],
+      "fps": 30
+    },
+    "C_basic_apron": {
+      "scene_rigs": 1,
+      "bones": 49,
+      "source_meshes_and_original_weights_preserved": 17,
+      "source_actions_exact": true,
+      "missing_libraries": [],
+      "visible_meshes": [
+        "hum_adult_top_game_v004",
+        "hum_adult_shoe_L_game_v004",
+        "hum_adult_shoe_R_game_v004",
+        "hum_adult_hand_L_game_v006",
+        "hum_adult_hand_R_game_v006",
+        "hum_adult_torso_game_v007",
+        "hum_adult_arm_L_game_v007",
+        "hum_adult_arm_R_game_v007",
+        "hum_adult_leg_L_game_v007",
+        "hum_adult_leg_R_game_v007",
+        "hum_adult_bottom_game_v007",
+        "hum_adult_head_resident_calm_game_v008",
+        "hum_adult_hair_low_tied_game_v008",
+        "hum_adult_apron_waist_game_v009"
+      ],
+      "fps": 30
+    },
+    "D_work_apron": {
+      "scene_rigs": 1,
+      "bones": 49,
+      "source_meshes_and_original_weights_preserved": 17,
+      "source_actions_exact": true,
+      "missing_libraries": [],
+      "visible_meshes": [
+        "hum_adult_shoe_L_game_v004",
+        "hum_adult_shoe_R_game_v004",
+        "hum_adult_hand_L_game_v006",
+        "hum_adult_hand_R_game_v006",
+        "hum_adult_torso_game_v007",
+        "hum_adult_arm_L_game_v007",
+        "hum_adult_arm_R_game_v007",
+        "hum_adult_leg_L_game_v007",
+        "hum_adult_leg_R_game_v007",
+        "hum_adult_bottom_game_v007",
+        "hum_adult_head_resident_calm_game_v008",
+        "hum_adult_hair_low_tied_game_v008",
+        "hum_adult_top_work_game_v009",
+        "hum_adult_apron_waist_game_v009"
+      ],
+      "fps": 30
+    },
+    "B_work_slate": {
+      "scene_rigs": 1,
+      "bones": 49,
+      "source_meshes_and_original_weights_preserved": 17,
+      "source_actions_exact": true,
+      "missing_libraries": [],
+      "visible_meshes": [
+        "hum_adult_shoe_L_game_v004",
+        "hum_adult_shoe_R_game_v004",
+        "hum_adult_hand_L_game_v006",
+        "hum_adult_hand_R_game_v006",
+        "hum_adult_torso_game_v007",
+        "hum_adult_arm_L_game_v007",
+        "hum_adult_arm_R_game_v007",
+        "hum_adult_leg_L_game_v007",
+        "hum_adult_leg_R_game_v007",
+        "hum_adult_bottom_game_v007",
+        "hum_adult_head_resident_calm_game_v008",
+        "hum_adult_hair_low_tied_game_v008",
+        "hum_adult_top_work_game_v009"
+      ],
+      "fps": 30
+    },
+    "B_work_moss": {
+      "scene_rigs": 1,
+      "bones": 49,
+      "source_meshes_and_original_weights_preserved": 17,
+      "source_actions_exact": true,
+      "missing_libraries": [],
+      "visible_meshes": [
+        "hum_adult_shoe_L_game_v004",
+        "hum_adult_shoe_R_game_v004",
+        "hum_adult_hand_L_game_v006",
+        "hum_adult_hand_R_game_v006",
+        "hum_adult_torso_game_v007",
+        "hum_adult_arm_L_game_v007",
+        "hum_adult_arm_R_game_v007",
+        "hum_adult_leg_L_game_v007",
+        "hum_adult_leg_R_game_v007",
+        "hum_adult_bottom_game_v007",
+        "hum_adult_head_resident_calm_game_v008",
+        "hum_adult_hair_low_tied_game_v008",
+        "hum_adult_top_work_game_v009"
+      ],
+      "fps": 30
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "combination": "C_basic_apron",
+  "joint_count": 49,
+  "parts": [
+    {
+      "name": "hum_adult_arm_L_game_v007",
+      "vertices": 10424,
+      "triangles": 19808,
+      "triangles_below_1e-15_m2": 0
+    },
+    {
+      "name": "hum_adult_arm_R_game_v007",
+      "vertices": 10424,
+      "triangles": 19808,
+      "triangles_below_1e-15_m2": 0
+    },
+    {
+      "name": "hum_adult_bottom_game_v007",
+      "vertices": 48880,
+      "triangles": 88024,
+      "triangles_below_1e-15_m2": 0
+    },
+    {
+      "name": "hum_adult_hair_low_tied_game_v008",
+      "vertices": 48749,
+      "triangles": 87232,
+      "triangles_below_1e-15_m2": 0
+    },
+    {
+      "name": "hum_adult_hand_L_game_v006",
+      "vertices": 49362,
+      "triangles": 91209,
+      "triangles_below_1e-15_m2": 0
+    },
+    {
+      "name": "hum_adult_hand_R_game_v006",
+      "vertices": 49606,
+      "triangles": 91209,
+      "triangles_below_1e-15_m2": 0
+    },
+    {
+      "name": "hum_adult_head_resident_calm_game_v008",
+      "vertices": 46355,
+      "triangles": 83320,
+      "triangles_below_1e-15_m2": 0
+    },
+    {
+      "name": "hum_adult_leg_L_game_v007",
+      "vertices": 3958,
+      "triangles": 6380,
+      "triangles_below_1e-15_m2": 0
+    },
+    {
+      "name": "hum_adult_leg_R_game_v007",
+      "vertices": 3970,
+      "triangles": 6404,
+      "triangles_below_1e-15_m2": 0
+    },
+    {
+      "name": "hum_adult_top_game_v004",
+      "vertices": 50363,
+      "triangles": 88008,
+      "triangles_below_1e-15_m2": 24
+    },
+    {
+      "name": "hum_adult_torso_game_v007",
+      "vertices": 5983,
+      "triangles": 10910,
+      "triangles_below_1e-15_m2": 0
+    },
+    {
+      "name": "hum_adult_shoe_L_game_v004",
+      "vertices": 52696,
+      "triangles": 76313,
+      "triangles_below_1e-15_m2": 0
+    },
+    {
+      "name": "hum_adult_shoe_R_game_v004",
+      "vertices": 52993,
+      "triangles": 76312,
+      "triangles_below_1e-15_m2": 0
+    },
+    {
+      "name": "hum_adult_apron_waist_game_v009",
+      "vertices": 32090,
+      "triangles": 59120,
+      "triangles_below_1e-15_m2": 0
+    }
+  ],
+  "reimport": {
+    "hum_idle_relaxed": {
+      "integer_poses": 91,
+      "max_skin_matrix_component_error": 1.1622905731201172e-06
+    },
+    "hum_walk_fwd": {
+      "integer_poses": 31,
+      "max_skin_matrix_component_error": 1.430511474609375e-06
+    },
+    "hum_run_fwd": {
+      "integer_poses": 21,
+      "max_skin_matrix_component_error": 1.3709068298339844e-06
+    }
+  },
+  "max_skin_matrix_component_error": 1.430511474609375e-06
+}

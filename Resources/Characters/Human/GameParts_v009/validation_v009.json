@@ -1,0 +1,3076 @@
+{
+  "representative_checks": {
+    "poses": [
+      {
+        "clip": "hum_idle_relaxed",
+        "frame": 1,
+        "pairs": {
+          "top__torso_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__arm_L_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__arm_R_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hand_L": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hand_R": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hair": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__oldtop": {
+            "count": 47,
+            "bounds": [
+              [
+                -0.16527797281742096,
+                -0.005259757395833731,
+                1.0479902029037476
+              ],
+              [
+                0.1650485396385193,
+                0.005530104041099548,
+                1.0646179914474487
+              ]
+            ]
+          },
+          "apron__top": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__bottom": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__hand_L": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__hand_R": {
+            "count": 0,
+            "bounds": []
+          }
+        }
+      },
+      {
+        "clip": "hum_idle_relaxed",
+        "frame": 46,
+        "pairs": {
+          "top__torso_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__arm_L_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__arm_R_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hand_L": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hand_R": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hair": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__oldtop": {
+            "count": 33,
+            "bounds": [
+              [
+                0.16504395008087158,
+                0.002792080631479621,
+                1.0537667274475098
+              ],
+              [
+                0.1650485396385193,
+                0.0055410549975931644,
+                1.0660514831542969
+              ]
+            ]
+          },
+          "apron__top": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__bottom": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__hand_L": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__hand_R": {
+            "count": 0,
+            "bounds": []
+          }
+        }
+      },
+      {
+        "clip": "hum_idle_relaxed",
+        "frame": 91,
+        "pairs": {
+          "top__torso_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__arm_L_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__arm_R_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hand_L": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hand_R": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hair": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__oldtop": {
+            "count": 47,
+            "bounds": [
+              [
+                -0.16527797281742096,
+                -0.005259757395833731,
+                1.0479902029037476
+              ],
+              [
+                0.1650485396385193,
+                0.005530104041099548,
+                1.0646179914474487
+              ]
+            ]
+          },
+          "apron__top": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__bottom": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__hand_L": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__hand_R": {
+            "count": 0,
+            "bounds": []
+          }
+        }
+      },
+      {
+        "clip": "hum_walk_fwd",
+        "frame": 1,
+        "pairs": {
+          "top__torso_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__arm_L_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__arm_R_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hand_L": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hand_R": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hair": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__oldtop": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__top": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__bottom": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__hand_L": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__hand_R": {
+            "count": 0,
+            "bounds": []
+          }
+        }
+      },
+      {
+        "clip": "hum_walk_fwd",
+        "frame": 8,
+        "pairs": {
+          "top__torso_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__arm_L_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__arm_R_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hand_L": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hand_R": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hair": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__oldtop": {
+            "count": 532,
+            "bounds": [
+              [
+                -0.15028546750545502,
+                -0.009055562317371368,
+                1.0371695756912231
+              ],
+              [
+                0.17873574793338776,
+                0.04106836020946503,
+                1.0635305643081665
+              ]
+            ]
+          },
+          "apron__top": {
+            "count": 139,
+            "bounds": [
+              [
+                0.1767200231552124,
+                -0.0009567075758241117,
+                1.0467779636383057
+              ],
+              [
+                0.17884624004364014,
+                0.017968706786632538,
+                1.063455581665039
+              ]
+            ]
+          },
+          "apron__bottom": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__hand_L": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__hand_R": {
+            "count": 0,
+            "bounds": []
+          }
+        }
+      },
+      {
+        "clip": "hum_walk_fwd",
+        "frame": 16,
+        "pairs": {
+          "top__torso_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__arm_L_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__arm_R_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hand_L": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hand_R": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hair": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__oldtop": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__top": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__bottom": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__hand_L": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__hand_R": {
+            "count": 0,
+            "bounds": []
+          }
+        }
+      },
+      {
+        "clip": "hum_walk_fwd",
+        "frame": 23,
+        "pairs": {
+          "top__torso_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__arm_L_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__arm_R_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hand_L": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hand_R": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hair": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__oldtop": {
+            "count": 368,
+            "bounds": [
+              [
+                -0.17896346747875214,
+                -0.016879795119166374,
+                0.9941033720970154
+              ],
+              [
+                0.147830992937088,
+                0.05759304761886597,
+                1.0635815858840942
+              ]
+            ]
+          },
+          "apron__top": {
+            "count": 115,
+            "bounds": [
+              [
+                -0.1793697029352188,
+                -0.0010335823753848672,
+                1.0453869104385376
+              ],
+              [
+                -0.17720496654510498,
+                0.017979107797145844,
+                1.063430666923523
+              ]
+            ]
+          },
+          "apron__bottom": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__hand_L": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__hand_R": {
+            "count": 0,
+            "bounds": []
+          }
+        }
+      },
+      {
+        "clip": "hum_walk_fwd",
+        "frame": 31,
+        "pairs": {
+          "top__torso_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__arm_L_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__arm_R_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hand_L": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hand_R": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hair": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__oldtop": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__top": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__bottom": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__hand_L": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__hand_R": {
+            "count": 0,
+            "bounds": []
+          }
+        }
+      },
+      {
+        "clip": "hum_run_fwd",
+        "frame": 1,
+        "pairs": {
+          "top__torso_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__arm_L_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__arm_R_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hand_L": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hand_R": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hair": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__oldtop": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__top": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__bottom": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__hand_L": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__hand_R": {
+            "count": 0,
+            "bounds": []
+          }
+        }
+      },
+      {
+        "clip": "hum_run_fwd",
+        "frame": 6,
+        "pairs": {
+          "top__torso_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__arm_L_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__arm_R_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hand_L": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hand_R": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hair": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__oldtop": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__top": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__bottom": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__hand_L": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__hand_R": {
+            "count": 0,
+            "bounds": []
+          }
+        }
+      },
+      {
+        "clip": "hum_run_fwd",
+        "frame": 11,
+        "pairs": {
+          "top__torso_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__arm_L_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__arm_R_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hand_L": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hand_R": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hair": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__oldtop": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__top": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__bottom": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__hand_L": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__hand_R": {
+            "count": 0,
+            "bounds": []
+          }
+        }
+      },
+      {
+        "clip": "hum_run_fwd",
+        "frame": 16,
+        "pairs": {
+          "top__torso_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__arm_L_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__arm_R_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hand_L": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hand_R": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hair": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__oldtop": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__top": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__bottom": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__hand_L": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__hand_R": {
+            "count": 0,
+            "bounds": []
+          }
+        }
+      },
+      {
+        "clip": "hum_run_fwd",
+        "frame": 21,
+        "pairs": {
+          "top__torso_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__arm_L_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__arm_R_work": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hand_L": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hand_R": {
+            "count": 0,
+            "bounds": []
+          },
+          "top__hair": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__oldtop": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__top": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__bottom": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__hand_L": {
+            "count": 0,
+            "bounds": []
+          },
+          "apron__hand_R": {
+            "count": 0,
+            "bounds": []
+          }
+        }
+      }
+    ],
+    "sampling": "Representative integer poses; triangle surface crossings, not penetration depth."
+  },
+  "sampling": {
+    "hum_idle_relaxed": 181,
+    "hum_walk_fwd": 61,
+    "hum_run_fwd": 41
+  },
+  "all_pose_apron_checks": {
+    "hum_idle_relaxed": [
+      {
+        "frame": 1.0,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 1.5,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 2.0,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 2.5,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 3.0,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 3.5,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 4.0,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 4.5,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 5.0,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 5.5,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 6.0,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 6.5,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 7.0,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 7.5,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 8.0,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 8.5,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 9.0,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 9.5,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 10.0,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 10.5,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 11.0,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 11.5,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 12.0,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 12.5,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 13.0,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 13.5,
+        "pairs": {
+          "apron__oldtop": 45,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 14.0,
+        "pairs": {
+          "apron__oldtop": 45,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 14.5,
+        "pairs": {
+          "apron__oldtop": 45,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 15.0,
+        "pairs": {
+          "apron__oldtop": 45,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 15.5,
+        "pairs": {
+          "apron__oldtop": 45,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 16.0,
+        "pairs": {
+          "apron__oldtop": 45,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 16.5,
+        "pairs": {
+          "apron__oldtop": 45,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 17.0,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 17.5,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 18.0,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 18.5,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 19.0,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 19.5,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 20.0,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 20.5,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 21.0,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 21.5,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 22.0,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 22.5,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 23.0,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 23.5,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 24.0,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 24.5,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 25.0,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 25.5,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 26.0,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 26.5,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 27.0,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 27.5,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 28.0,
+        "pairs": {
+          "apron__oldtop": 41,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 28.5,
+        "pairs": {
+          "apron__oldtop": 41,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 29.0,
+        "pairs": {
+          "apron__oldtop": 41,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 29.5,
+        "pairs": {
+          "apron__oldtop": 41,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 30.0,
+        "pairs": {
+          "apron__oldtop": 37,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 30.5,
+        "pairs": {
+          "apron__oldtop": 37,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 31.0,
+        "pairs": {
+          "apron__oldtop": 37,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 31.5,
+        "pairs": {
+          "apron__oldtop": 35,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 32.0,
+        "pairs": {
+          "apron__oldtop": 35,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 32.5,
+        "pairs": {
+          "apron__oldtop": 29,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 33.0,
+        "pairs": {
+          "apron__oldtop": 29,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 33.5,
+        "pairs": {
+          "apron__oldtop": 31,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 34.0,
+        "pairs": {
+          "apron__oldtop": 31,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 34.5,
+        "pairs": {
+          "apron__oldtop": 31,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 35.0,
+        "pairs": {
+          "apron__oldtop": 31,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 35.5,
+        "pairs": {
+          "apron__oldtop": 31,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 36.0,
+        "pairs": {
+          "apron__oldtop": 31,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 36.5,
+        "pairs": {
+          "apron__oldtop": 31,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 37.0,
+        "pairs": {
+          "apron__oldtop": 31,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 37.5,
+        "pairs": {
+          "apron__oldtop": 31,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 38.0,
+        "pairs": {
+          "apron__oldtop": 31,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 38.5,
+        "pairs": {
+          "apron__oldtop": 31,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 39.0,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 39.5,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 40.0,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 40.5,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 41.0,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 41.5,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 42.0,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 42.5,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 43.0,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 43.5,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 44.0,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 44.5,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 45.0,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 45.5,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 46.0,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 46.5,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 47.0,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 47.5,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 48.0,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 48.5,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 49.0,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 49.5,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 50.0,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 50.5,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 51.0,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 51.5,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 52.0,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 52.5,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 53.0,
+        "pairs": {
+          "apron__oldtop": 33,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 53.5,
+        "pairs": {
+          "apron__oldtop": 31,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 54.0,
+        "pairs": {
+          "apron__oldtop": 31,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 54.5,
+        "pairs": {
+          "apron__oldtop": 31,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 55.0,
+        "pairs": {
+          "apron__oldtop": 31,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 55.5,
+        "pairs": {
+          "apron__oldtop": 31,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 56.0,
+        "pairs": {
+          "apron__oldtop": 31,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 56.5,
+        "pairs": {
+          "apron__oldtop": 31,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 57.0,
+        "pairs": {
+          "apron__oldtop": 31,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 57.5,
+        "pairs": {
+          "apron__oldtop": 31,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 58.0,
+        "pairs": {
+          "apron__oldtop": 31,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 58.5,
+        "pairs": {
+          "apron__oldtop": 31,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 59.0,
+        "pairs": {
+          "apron__oldtop": 29,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 59.5,
+        "pairs": {
+          "apron__oldtop": 29,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 60.0,
+        "pairs": {
+          "apron__oldtop": 35,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 60.5,
+        "pairs": {
+          "apron__oldtop": 35,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 61.0,
+        "pairs": {
+          "apron__oldtop": 37,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 61.5,
+        "pairs": {
+          "apron__oldtop": 37,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 62.0,
+        "pairs": {
+          "apron__oldtop": 37,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 62.5,
+        "pairs": {
+          "apron__oldtop": 41,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 63.0,
+        "pairs": {
+          "apron__oldtop": 41,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 63.5,
+        "pairs": {
+          "apron__oldtop": 41,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 64.0,
+        "pairs": {
+          "apron__oldtop": 41,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 64.5,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 65.0,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 65.5,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 66.0,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 66.5,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 67.0,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 67.5,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 68.0,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 68.5,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 69.0,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 69.5,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 70.0,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 70.5,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 71.0,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 71.5,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 72.0,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 72.5,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 73.0,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 73.5,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 74.0,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 74.5,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 75.0,
+        "pairs": {
+          "apron__oldtop": 43,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 75.5,
+        "pairs": {
+          "apron__oldtop": 45,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 76.0,
+        "pairs": {
+          "apron__oldtop": 45,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 76.5,
+        "pairs": {
+          "apron__oldtop": 45,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 77.0,
+        "pairs": {
+          "apron__oldtop": 45,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 77.5,
+        "pairs": {
+          "apron__oldtop": 45,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 78.0,
+        "pairs": {
+          "apron__oldtop": 45,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 78.5,
+        "pairs": {
+          "apron__oldtop": 45,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 79.0,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 79.5,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 80.0,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 80.5,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 81.0,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 81.5,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 82.0,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 82.5,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 83.0,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 83.5,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 84.0,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 84.5,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 85.0,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 85.5,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 86.0,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 86.5,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 87.0,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 87.5,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 88.0,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 88.5,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 89.0,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 89.5,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 90.0,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 90.5,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 91.0,
+        "pairs": {
+          "apron__oldtop": 47,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      }
+    ],
+    "hum_walk_fwd": [
+      {
+        "frame": 1.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 1.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 2.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 2.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 3.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 3.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 4.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 4.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 5.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 5.5,
+        "pairs": {
+          "apron__oldtop": 92,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 6.0,
+        "pairs": {
+          "apron__oldtop": 250,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 6.5,
+        "pairs": {
+          "apron__oldtop": 329,
+          "apron__top": 58,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 7.0,
+        "pairs": {
+          "apron__oldtop": 348,
+          "apron__top": 82,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 7.5,
+        "pairs": {
+          "apron__oldtop": 454,
+          "apron__top": 149,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 8.0,
+        "pairs": {
+          "apron__oldtop": 532,
+          "apron__top": 139,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 8.5,
+        "pairs": {
+          "apron__oldtop": 616,
+          "apron__top": 48,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 9.0,
+        "pairs": {
+          "apron__oldtop": 567,
+          "apron__top": 29,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 9.5,
+        "pairs": {
+          "apron__oldtop": 368,
+          "apron__top": 67,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 10.0,
+        "pairs": {
+          "apron__oldtop": 288,
+          "apron__top": 143,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 10.5,
+        "pairs": {
+          "apron__oldtop": 279,
+          "apron__top": 143,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 11.0,
+        "pairs": {
+          "apron__oldtop": 301,
+          "apron__top": 102,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 11.5,
+        "pairs": {
+          "apron__oldtop": 300,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 12.0,
+        "pairs": {
+          "apron__oldtop": 241,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 12.5,
+        "pairs": {
+          "apron__oldtop": 120,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 13.0,
+        "pairs": {
+          "apron__oldtop": 63,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 13.5,
+        "pairs": {
+          "apron__oldtop": 34,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 14.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 14.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 15.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 15.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 16.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 16.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 17.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 17.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 18.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 18.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 19.0,
+        "pairs": {
+          "apron__oldtop": 50,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 19.5,
+        "pairs": {
+          "apron__oldtop": 99,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 20.0,
+        "pairs": {
+          "apron__oldtop": 199,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 20.5,
+        "pairs": {
+          "apron__oldtop": 288,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 21.0,
+        "pairs": {
+          "apron__oldtop": 325,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 21.5,
+        "pairs": {
+          "apron__oldtop": 299,
+          "apron__top": 119,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 22.0,
+        "pairs": {
+          "apron__oldtop": 290,
+          "apron__top": 208,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 22.5,
+        "pairs": {
+          "apron__oldtop": 286,
+          "apron__top": 193,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 23.0,
+        "pairs": {
+          "apron__oldtop": 368,
+          "apron__top": 115,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 23.5,
+        "pairs": {
+          "apron__oldtop": 559,
+          "apron__top": 28,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 24.0,
+        "pairs": {
+          "apron__oldtop": 669,
+          "apron__top": 28,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 24.5,
+        "pairs": {
+          "apron__oldtop": 511,
+          "apron__top": 113,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 25.0,
+        "pairs": {
+          "apron__oldtop": 383,
+          "apron__top": 140,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 25.5,
+        "pairs": {
+          "apron__oldtop": 348,
+          "apron__top": 79,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 26.0,
+        "pairs": {
+          "apron__oldtop": 330,
+          "apron__top": 49,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 26.5,
+        "pairs": {
+          "apron__oldtop": 236,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 27.0,
+        "pairs": {
+          "apron__oldtop": 83,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 27.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 28.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 28.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 29.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 29.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 30.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 30.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 31.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      }
+    ],
+    "hum_run_fwd": [
+      {
+        "frame": 1.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 1.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 2.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 2.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 3.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 3.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 4.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 4.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 5.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 5.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 6.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 6.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 7.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 7.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 8.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 8.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 9.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 9.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 10.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 10.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 11.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 11.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 12.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 12.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 13.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 13.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 14.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 14.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 15.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 15.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 16.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 16.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 17.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 17.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 18.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 18.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 19.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 19.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 20.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 20.5,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      },
+      {
+        "frame": 21.0,
+        "pairs": {
+          "apron__oldtop": 0,
+          "apron__top": 0,
+          "apron__bottom": 0
+        }
+      }
+    ]
+  },
+  "source_shirt_self_checks": [
+    {
+      "clip": "hum_idle_relaxed",
+      "frame": 1,
+      "checks": {
+        "oldtop": 390,
+        "top": 0
+      }
+    },
+    {
+      "clip": "hum_walk_fwd",
+      "frame": 8,
+      "checks": {
+        "oldtop": 424,
+        "top": 0
+      }
+    },
+    {
+      "clip": "hum_walk_fwd",
+      "frame": 23,
+      "checks": {
+        "oldtop": 558,
+        "top": 0
+      }
+    },
+    {
+      "clip": "hum_run_fwd",
+      "frame": 6,
+      "checks": {
+        "oldtop": 0,
+        "top": 0
+      }
+    },
+    {
+      "clip": "hum_run_fwd",
+      "frame": 16,
+      "checks": {
+        "oldtop": 0,
+        "top": 0
+      }
+    }
+  ],
+  "root_matrix_max_delta": 0,
+  "loop_max_vertex_delta_m": {
+    "hum_idle_relaxed": 0.0,
+    "hum_walk_fwd": 0.0,
+    "hum_run_fwd": 0.0
+  },
+  "max_triangle_pairs_by_clip": {
+    "hum_idle_relaxed": {
+      "apron__oldtop": 47,
+      "apron__top": 0,
+      "apron__bottom": 0
+    },
+    "hum_walk_fwd": {
+      "apron__oldtop": 669,
+      "apron__top": 208,
+      "apron__bottom": 0
+    },
+    "hum_run_fwd": {
+      "apron__oldtop": 0,
+      "apron__top": 0,
+      "apron__bottom": 0
+    }
+  }
+}

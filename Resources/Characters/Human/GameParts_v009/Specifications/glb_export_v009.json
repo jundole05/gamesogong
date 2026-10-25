@@ -1,0 +1,454 @@
+{
+  "parts": {
+    "top": {
+      "meshes": [
+        {
+          "name": "hum_adult_top_work_game_v009",
+          "vertices": 47336,
+          "triangles": 83656,
+          "primitives": 1
+        }
+      ],
+      "vertices": 47336,
+      "triangles": 83656,
+      "materials": 1,
+      "images": 3,
+      "animations": []
+    },
+    "apron": {
+      "meshes": [
+        {
+          "name": "hum_adult_apron_waist_game_v009",
+          "vertices": 32090,
+          "triangles": 59120,
+          "primitives": 1
+        }
+      ],
+      "vertices": 32090,
+      "triangles": 59120,
+      "materials": 1,
+      "images": 3,
+      "animations": []
+    }
+  },
+  "combinations": {
+    "A_basic": {
+      "meshes": [
+        {
+          "name": "hum_adult_arm_L_game_v007",
+          "vertices": 10424,
+          "triangles": 19808,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_arm_R_game_v007",
+          "vertices": 10424,
+          "triangles": 19808,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_bottom_game_v007",
+          "vertices": 48880,
+          "triangles": 88024,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_hair_low_tied_game_v008",
+          "vertices": 48749,
+          "triangles": 87232,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_hand_L_game_v006",
+          "vertices": 49362,
+          "triangles": 91209,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_hand_R_game_v006",
+          "vertices": 49606,
+          "triangles": 91209,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_head_resident_calm_game_v008",
+          "vertices": 46355,
+          "triangles": 83320,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_leg_L_game_v007",
+          "vertices": 3958,
+          "triangles": 6380,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_leg_R_game_v007",
+          "vertices": 3970,
+          "triangles": 6404,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_top_game_v004",
+          "vertices": 50363,
+          "triangles": 88008,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_torso_game_v007",
+          "vertices": 5983,
+          "triangles": 10910,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_shoe_L_game_v004",
+          "vertices": 52696,
+          "triangles": 76313,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_shoe_R_game_v004",
+          "vertices": 52993,
+          "triangles": 76312,
+          "primitives": 1
+        }
+      ],
+      "vertices": 433763,
+      "triangles": 744937,
+      "materials": 9,
+      "images": 24,
+      "animations": [
+        "hum_idle_relaxed",
+        "hum_run_fwd",
+        "hum_walk_fwd"
+      ]
+    },
+    "B_work": {
+      "meshes": [
+        {
+          "name": "hum_adult_arm_L_game_v007",
+          "vertices": 19256,
+          "triangles": 38045,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_arm_R_game_v007",
+          "vertices": 19306,
+          "triangles": 38160,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_bottom_game_v007",
+          "vertices": 48880,
+          "triangles": 88024,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_hair_low_tied_game_v008",
+          "vertices": 48749,
+          "triangles": 87232,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_hand_L_game_v006",
+          "vertices": 49362,
+          "triangles": 91209,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_hand_R_game_v006",
+          "vertices": 49606,
+          "triangles": 91209,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_head_resident_calm_game_v008",
+          "vertices": 46355,
+          "triangles": 83320,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_leg_L_game_v007",
+          "vertices": 3958,
+          "triangles": 6380,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_leg_R_game_v007",
+          "vertices": 3970,
+          "triangles": 6404,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_top_work_game_v009",
+          "vertices": 47336,
+          "triangles": 83656,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_torso_game_v007",
+          "vertices": 7510,
+          "triangles": 13815,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_shoe_L_game_v004",
+          "vertices": 52696,
+          "triangles": 76313,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_shoe_R_game_v004",
+          "vertices": 52993,
+          "triangles": 76312,
+          "primitives": 1
+        }
+      ],
+      "vertices": 449977,
+      "triangles": 780079,
+      "materials": 9,
+      "images": 24,
+      "animations": [
+        "hum_idle_relaxed",
+        "hum_run_fwd",
+        "hum_walk_fwd"
+      ],
+      "preserved_geometry_material_image_hashes": {
+        "hum_adult_bottom_game_v007": "90e58c57e54d593dac93ce78a5feefcd8b3be0fe6391f1f552ad8c18357b23c0",
+        "hum_adult_hair_low_tied_game_v008": "0ab513235db202856584904f835a42b92b8e1f5198b764bee0e2bc008cb0fbf0",
+        "hum_adult_hand_L_game_v006": "8fffe033b8ecbcc2a61fc972a644b47a08816c058eb05a3ca140e9640a37fcf9",
+        "hum_adult_hand_R_game_v006": "37780660c38d39f1f005300111aa2c8faa73582fec20d42bd1c76739899d3f36",
+        "hum_adult_head_resident_calm_game_v008": "e973991bcffc3bf819c18fd267292dbd15cd831bafa3f12d1a365f409ae96d43",
+        "hum_adult_leg_L_game_v007": "671062b5cf295441e6992d2924c56967b387ca0bf60a745a94da3327bd58cc7d",
+        "hum_adult_leg_R_game_v007": "f221d4c7bc75babebf34c61c4138bfd55c77c779d21f820d4962342443cee833",
+        "hum_adult_shoe_L_game_v004": "a6b3ee343e349b53ffe1d033de6553914b489b4241af924f1d94ce4252bce8d9",
+        "hum_adult_shoe_R_game_v004": "c22dbea229e4582e959f1756c3f66827434601f99c9cb569472533a614befef2"
+      }
+    },
+    "C_basic_apron": {
+      "meshes": [
+        {
+          "name": "hum_adult_arm_L_game_v007",
+          "vertices": 10424,
+          "triangles": 19808,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_arm_R_game_v007",
+          "vertices": 10424,
+          "triangles": 19808,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_bottom_game_v007",
+          "vertices": 48880,
+          "triangles": 88024,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_hair_low_tied_game_v008",
+          "vertices": 48749,
+          "triangles": 87232,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_hand_L_game_v006",
+          "vertices": 49362,
+          "triangles": 91209,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_hand_R_game_v006",
+          "vertices": 49606,
+          "triangles": 91209,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_head_resident_calm_game_v008",
+          "vertices": 46355,
+          "triangles": 83320,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_leg_L_game_v007",
+          "vertices": 3958,
+          "triangles": 6380,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_leg_R_game_v007",
+          "vertices": 3970,
+          "triangles": 6404,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_top_game_v004",
+          "vertices": 50363,
+          "triangles": 88008,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_torso_game_v007",
+          "vertices": 5983,
+          "triangles": 10910,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_shoe_L_game_v004",
+          "vertices": 52696,
+          "triangles": 76313,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_shoe_R_game_v004",
+          "vertices": 52993,
+          "triangles": 76312,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_apron_waist_game_v009",
+          "vertices": 32090,
+          "triangles": 59120,
+          "primitives": 1
+        }
+      ],
+      "vertices": 465853,
+      "triangles": 804057,
+      "materials": 10,
+      "images": 27,
+      "animations": [
+        "hum_idle_relaxed",
+        "hum_run_fwd",
+        "hum_walk_fwd"
+      ],
+      "preserved_geometry_material_image_hashes": {
+        "hum_adult_arm_L_game_v007": "0aa0db6bee9465330cedc4e849c676d633f064132c0f5d554df2261c1e9debae",
+        "hum_adult_arm_R_game_v007": "15fa2d1c29bc3578b7d507dd560cd3a94930352141d09d944a2b96f1e540cec1",
+        "hum_adult_bottom_game_v007": "90e58c57e54d593dac93ce78a5feefcd8b3be0fe6391f1f552ad8c18357b23c0",
+        "hum_adult_hair_low_tied_game_v008": "0ab513235db202856584904f835a42b92b8e1f5198b764bee0e2bc008cb0fbf0",
+        "hum_adult_hand_L_game_v006": "8fffe033b8ecbcc2a61fc972a644b47a08816c058eb05a3ca140e9640a37fcf9",
+        "hum_adult_hand_R_game_v006": "37780660c38d39f1f005300111aa2c8faa73582fec20d42bd1c76739899d3f36",
+        "hum_adult_head_resident_calm_game_v008": "e973991bcffc3bf819c18fd267292dbd15cd831bafa3f12d1a365f409ae96d43",
+        "hum_adult_leg_L_game_v007": "671062b5cf295441e6992d2924c56967b387ca0bf60a745a94da3327bd58cc7d",
+        "hum_adult_leg_R_game_v007": "f221d4c7bc75babebf34c61c4138bfd55c77c779d21f820d4962342443cee833",
+        "hum_adult_top_game_v004": "e2551fd516cd29343e7b4f16e43265d8e9fc569d3a78e0ff89c932044a64739b",
+        "hum_adult_torso_game_v007": "20aa1ed48dab90db4ebc3e5ced73c69411aef0ff50b1f928aa8ae57398c624f8",
+        "hum_adult_shoe_L_game_v004": "a6b3ee343e349b53ffe1d033de6553914b489b4241af924f1d94ce4252bce8d9",
+        "hum_adult_shoe_R_game_v004": "c22dbea229e4582e959f1756c3f66827434601f99c9cb569472533a614befef2"
+      }
+    },
+    "D_work_apron": {
+      "meshes": [
+        {
+          "name": "hum_adult_arm_L_game_v007",
+          "vertices": 19256,
+          "triangles": 38045,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_arm_R_game_v007",
+          "vertices": 19306,
+          "triangles": 38160,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_bottom_game_v007",
+          "vertices": 48880,
+          "triangles": 88024,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_hair_low_tied_game_v008",
+          "vertices": 48749,
+          "triangles": 87232,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_hand_L_game_v006",
+          "vertices": 49362,
+          "triangles": 91209,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_hand_R_game_v006",
+          "vertices": 49606,
+          "triangles": 91209,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_head_resident_calm_game_v008",
+          "vertices": 46355,
+          "triangles": 83320,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_leg_L_game_v007",
+          "vertices": 3958,
+          "triangles": 6380,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_leg_R_game_v007",
+          "vertices": 3970,
+          "triangles": 6404,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_top_work_game_v009",
+          "vertices": 47336,
+          "triangles": 83656,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_torso_game_v007",
+          "vertices": 7510,
+          "triangles": 13815,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_shoe_L_game_v004",
+          "vertices": 52696,
+          "triangles": 76313,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_shoe_R_game_v004",
+          "vertices": 52993,
+          "triangles": 76312,
+          "primitives": 1
+        },
+        {
+          "name": "hum_adult_apron_waist_game_v009",
+          "vertices": 32090,
+          "triangles": 59120,
+          "primitives": 1
+        }
+      ],
+      "vertices": 482067,
+      "triangles": 839199,
+      "materials": 10,
+      "images": 24,
+      "animations": [
+        "hum_idle_relaxed",
+        "hum_run_fwd",
+        "hum_walk_fwd"
+      ],
+      "preserved_geometry_material_image_hashes": {
+        "hum_adult_bottom_game_v007": "90e58c57e54d593dac93ce78a5feefcd8b3be0fe6391f1f552ad8c18357b23c0",
+        "hum_adult_hair_low_tied_game_v008": "0ab513235db202856584904f835a42b92b8e1f5198b764bee0e2bc008cb0fbf0",
+        "hum_adult_hand_L_game_v006": "8fffe033b8ecbcc2a61fc972a644b47a08816c058eb05a3ca140e9640a37fcf9",
+        "hum_adult_hand_R_game_v006": "37780660c38d39f1f005300111aa2c8faa73582fec20d42bd1c76739899d3f36",
+        "hum_adult_head_resident_calm_game_v008": "e973991bcffc3bf819c18fd267292dbd15cd831bafa3f12d1a365f409ae96d43",
+        "hum_adult_leg_L_game_v007": "671062b5cf295441e6992d2924c56967b387ca0bf60a745a94da3327bd58cc7d",
+        "hum_adult_leg_R_game_v007": "f221d4c7bc75babebf34c61c4138bfd55c77c779d21f820d4962342443cee833",
+        "hum_adult_shoe_L_game_v004": "a6b3ee343e349b53ffe1d033de6553914b489b4241af924f1d94ce4252bce8d9",
+        "hum_adult_shoe_R_game_v004": "c22dbea229e4582e959f1756c3f66827434601f99c9cb569472533a614befef2"
+      }
+    }
+  },
+  "animation_hashes": {
+    "hum_idle_relaxed": "2966142769f38be6b0a74700c730d912b4045364739b00978ba3c1db4062f50f",
+    "hum_run_fwd": "bb44e333bf5bfb32f0670fb3c67d64e237c3a26994cccfa09ea5c174ffb03293",
+    "hum_walk_fwd": "cfca4e8ce91dcc9f9f9a42093aa19f43baf7e018e2d6129a4a04af051c77160b"
+  }
+}

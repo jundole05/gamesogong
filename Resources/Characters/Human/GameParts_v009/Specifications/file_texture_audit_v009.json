@@ -1,0 +1,27 @@
+{
+  "preexisting_resource_files_preserved": 441,
+  "parts": {
+    "top": {
+      "source_sha256_matches": true,
+      "embedded_texture_pixels": {
+        "basecolor": "RGB pixels identical to shared PNG",
+        "normal": "RGB pixels identical to shared PNG",
+        "metallic_roughness": "RGB pixels identical to shared PNG"
+      },
+      "joint_count": 49,
+      "static_bind_only": true
+    },
+    "apron": {
+      "source_sha256_matches": true,
+      "embedded_texture_pixels": {
+        "basecolor": "RGB pixels identical to shared PNG",
+        "normal": "RGB pixels identical to shared PNG",
+        "metallic_roughness": "RGB pixels identical to shared PNG"
+      },
+      "joint_count": 49,
+      "static_bind_only": true
+    }
+  },
+  "palette_variants_geometry_and_textures_identical": true,
+  "game_build_run_performance_test": false
+}
