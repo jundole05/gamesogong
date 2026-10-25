@@ -1,0 +1,34 @@
+{
+  "tree": {
+    "scene_meshes": 1,
+    "external_libraries": 0,
+    "actions": 0,
+    "packed_images": 6,
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "grass": {
+    "scene_meshes": 1,
+    "external_libraries": 0,
+    "actions": 0,
+    "packed_images": 3,
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ]
+  }
+}

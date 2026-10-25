@@ -1,0 +1,163 @@
+{
+  "assets": {
+    "tree": {
+      "min_triangle_area_m2": 3.7917583167251308e-06,
+      "expected_thin_foliage_boundary_edges": 3960,
+      "unexpected_nonmanifold_edges": 0,
+      "loose_vertices": 0,
+      "ground_min_z_m": 0.0,
+      "height_m": 5.599999904632568,
+      "glb": {
+        "unique_vertices": 6938,
+        "unique_triangles": 5932,
+        "placed_vertices": 6938,
+        "placed_triangles": 5932,
+        "meshes": [
+          {
+            "mesh": "veg_tree_broadleaf_medium_v001_mesh",
+            "vertices": 6938,
+            "triangles": 5932,
+            "instances": 1,
+            "primitives": 2
+          }
+        ],
+        "materials": 2,
+        "images": 6,
+        "skins": 0,
+        "animations": 0
+      },
+      "leaf_bases_checked": 660,
+      "max_leaf_base_distance_to_bark_surface_m": 0.0019437033915892243,
+      "leaf_count": 660,
+      "front_back_ray_hits": [
+        true,
+        true
+      ],
+      "tangent_checks": [
+        {
+          "material": "veg_bark_v001",
+          "max_normal_length_error": 1.1920928955078125e-07,
+          "max_normal_dot_tangent": 0.00012219324707984924,
+          "dot_tolerance": 0.001
+        },
+        {
+          "material": "veg_foliage_atlas_v001",
+          "max_normal_length_error": 1.1920928955078125e-07,
+          "max_normal_dot_tangent": 0.000141829252243042,
+          "dot_tolerance": 0.001
+        }
+      ]
+    },
+    "grass": {
+      "min_triangle_area_m2": 0.00025953576781675313,
+      "expected_thin_foliage_boundary_edges": 168,
+      "unexpected_nonmanifold_edges": 0,
+      "loose_vertices": 0,
+      "ground_min_z_m": 0.0,
+      "height_m": 0.38261088728904724,
+      "glb": {
+        "unique_vertices": 168,
+        "unique_triangles": 120,
+        "placed_vertices": 168,
+        "placed_triangles": 120,
+        "meshes": [
+          {
+            "mesh": "veg_grass_clump_v001_mesh",
+            "vertices": 168,
+            "triangles": 120,
+            "instances": 1,
+            "primitives": 1
+          }
+        ],
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0
+      },
+      "blade_count": 24,
+      "grounded_base_vertices": 48,
+      "front_back_ray_hits": [
+        true,
+        true
+      ],
+      "tangent_checks": [
+        {
+          "material": "veg_foliage_atlas_v001",
+          "max_normal_length_error": 1.1920928955078125e-07,
+          "max_normal_dot_tangent": 7.961690425872803e-05,
+          "dot_tolerance": 0.001
+        }
+      ]
+    }
+  },
+  "roundtrip": {
+    "tree": {
+      "bounds_max_error_m": 0.0,
+      "origin_world_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armatures": 0
+    },
+    "grass": {
+      "bounds_max_error_m": 0.0,
+      "origin_world_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armatures": 0
+    }
+  },
+  "landscape": {
+    "missing_libraries": [],
+    "plant_instances": 39,
+    "shared_plant_meshes": 2,
+    "max_ground_origin_error_m": 0.0,
+    "only_uniform_scales": true,
+    "vegetation_house_surface_crossings": {
+      "tree_instance_000": 0,
+      "tree_instance_001": 0,
+      "tree_instance_002": 0,
+      "grass_instance_003": 0,
+      "grass_instance_004": 0,
+      "grass_instance_005": 0,
+      "grass_instance_006": 0,
+      "grass_instance_007": 0,
+      "grass_instance_008": 0,
+      "grass_instance_009": 0,
+      "grass_instance_010": 0,
+      "grass_instance_011": 0,
+      "grass_instance_012": 0,
+      "grass_instance_013": 0,
+      "grass_instance_014": 0,
+      "grass_instance_015": 0,
+      "grass_instance_016": 0,
+      "grass_instance_017": 0,
+      "grass_instance_018": 0,
+      "grass_instance_019": 0,
+      "grass_instance_020": 0,
+      "grass_instance_021": 0,
+      "grass_instance_022": 0,
+      "grass_instance_023": 0,
+      "grass_instance_024": 0,
+      "grass_instance_025": 0,
+      "grass_instance_026": 0,
+      "grass_instance_027": 0,
+      "grass_instance_028": 0,
+      "grass_instance_029": 0,
+      "grass_instance_030": 0,
+      "grass_instance_031": 0,
+      "grass_instance_032": 0,
+      "grass_instance_033": 0,
+      "grass_instance_034": 0,
+      "grass_instance_035": 0,
+      "grass_instance_036": 0,
+      "grass_instance_037": 0,
+      "grass_instance_038": 0
+    },
+    "reference_rigs": 1,
+    "reference_rig_bones": 49
+  }
+}

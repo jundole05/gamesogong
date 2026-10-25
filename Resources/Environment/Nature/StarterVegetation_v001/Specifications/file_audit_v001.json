@@ -1,0 +1,156 @@
+{
+  "existing_resources_preserved": 606,
+  "files": {
+    "Exports/vegetation_instances_v001.glb": {
+      "bytes": 2675124,
+      "sha256": "579f19bfc6c731697c91cf3c5cd0b360ab4270539b6851710f19af4fc1c3ee35",
+      "embedded_pixel_checks": [
+        {
+          "image": "veg_foliage_atlas_normal_v001",
+          "match": "RGB pixels identical"
+        },
+        {
+          "image": "veg_foliage_atlas_basecolor_v001",
+          "match": "RGB pixels identical"
+        },
+        {
+          "image": "veg_foliage_atlas_metallic_roughness_v001",
+          "match": "G roughness identical; R unused and B masked by metallicFactor=0"
+        },
+        {
+          "image": "veg_bark_normal_v001",
+          "match": "RGB pixels identical"
+        },
+        {
+          "image": "veg_bark_basecolor_v001",
+          "match": "RGB pixels identical"
+        },
+        {
+          "image": "veg_bark_metallic_roughness_v001",
+          "match": "G roughness identical; R unused and B masked by metallicFactor=0"
+        }
+      ],
+      "alpha_modes": [
+        "OPAQUE",
+        "OPAQUE"
+      ]
+    },
+    "Exports/veg_grass_clump_v001.glb": {
+      "bytes": 869700,
+      "sha256": "feaefda540c6ad3171084f444bdcdec7f4589a677d7f63cd6838ba76e8d84592",
+      "embedded_pixel_checks": [
+        {
+          "image": "veg_foliage_atlas_normal_v001",
+          "match": "RGB pixels identical"
+        },
+        {
+          "image": "veg_foliage_atlas_basecolor_v001",
+          "match": "RGB pixels identical"
+        },
+        {
+          "image": "veg_foliage_atlas_metallic_roughness_v001",
+          "match": "G roughness identical; R unused and B masked by metallicFactor=0"
+        }
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ]
+    },
+    "Exports/veg_tree_broadleaf_medium_v001.glb": {
+      "bytes": 2645096,
+      "sha256": "d016453220f94c67711134b84f3ee8b6ab5d9bb4a17bda0c0abe28f9757d6662",
+      "embedded_pixel_checks": [
+        {
+          "image": "veg_bark_normal_v001",
+          "match": "RGB pixels identical"
+        },
+        {
+          "image": "veg_bark_basecolor_v001",
+          "match": "RGB pixels identical"
+        },
+        {
+          "image": "veg_bark_metallic_roughness_v001",
+          "match": "G roughness identical; R unused and B masked by metallicFactor=0"
+        },
+        {
+          "image": "veg_foliage_atlas_normal_v001",
+          "match": "RGB pixels identical"
+        },
+        {
+          "image": "veg_foliage_atlas_basecolor_v001",
+          "match": "RGB pixels identical"
+        },
+        {
+          "image": "veg_foliage_atlas_metallic_roughness_v001",
+          "match": "G roughness identical; R unused and B masked by metallicFactor=0"
+        }
+      ],
+      "alpha_modes": [
+        "OPAQUE",
+        "OPAQUE"
+      ]
+    },
+    "Parts/vegetation_common_v001.blend": {
+      "bytes": 2210395,
+      "sha256": "a058aeb41da963ab01a7f46c082c215aa495819938a650cd3b411ca78f073de9"
+    },
+    "Parts/veg_grass_clump_v001.blend": {
+      "bytes": 793999,
+      "sha256": "2fd00cf2a1970059ef0c94d06cb2047fd5f0fe90e2a361257a0fce83cfd12806"
+    },
+    "Parts/veg_tree_broadleaf_medium_v001.blend": {
+      "bytes": 2202686,
+      "sha256": "b92f879c78ec6db3a2dfc96b1833f4fdfb0bde83fc0aeba1969d4cf001a3f2a8"
+    }
+  },
+  "textures": {
+    "veg_bark_basecolor_v001.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "channels": "RGB",
+      "sha256": "4a7ac069cc977565eac3f8779876ef5479be478a791eb37ad4bf99e749d9706d"
+    },
+    "veg_bark_metallic_roughness_v001.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "channels": "RGB",
+      "sha256": "ecafc05ebf5c206a8008135013b6089d1386cdd4654d30a3c56aab36c5844971"
+    },
+    "veg_bark_normal_v001.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "channels": "RGB",
+      "sha256": "42b648233caa6d42af7a8d65a6b74c0975f356a42027aa1f8677c3f7a8ae701f"
+    },
+    "veg_foliage_atlas_basecolor_v001.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "channels": "RGB",
+      "sha256": "660202d26bc30611c2ebd006a1d6da3f68ae824a912ce92721298c1389334bb7"
+    },
+    "veg_foliage_atlas_metallic_roughness_v001.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "channels": "RGB",
+      "sha256": "98c90909592438e68fa1aeda42ce2724017448a0a2d25700bf3546fa4bf7c5a3"
+    },
+    "veg_foliage_atlas_normal_v001.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "channels": "RGB",
+      "sha256": "111fdc6f13d010a95080f870ad51a258c45fb1ebe02ac29aeaa5d37351200f67"
+    }
+  }
+}

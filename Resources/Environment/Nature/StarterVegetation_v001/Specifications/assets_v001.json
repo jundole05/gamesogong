@@ -1,0 +1,137 @@
+{
+  "tree": {
+    "object": "veg_tree_broadleaf_medium_v001",
+    "blender_vertices": 5820,
+    "triangles": 5932,
+    "bounds_local_m": [
+      [
+        -2.522029399871826,
+        -1.9114679098129272,
+        0.0
+      ],
+      [
+        2.821143865585327,
+        2.8365206718444824,
+        5.599999904632568
+      ]
+    ],
+    "dimensions_m": [
+      5.343173265457153,
+      4.74798858165741,
+      5.599999904632568
+    ],
+    "materials": [
+      "veg_bark_v001",
+      "veg_foliage_atlas_v001"
+    ],
+    "origin_m": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "rotation_euler": [
+      0,
+      0,
+      0
+    ],
+    "alpha_mode": "OPAQUE",
+    "foliage_double_sided": true,
+    "bark_double_sided": false,
+    "section_ids": {
+      "trunk": 0,
+      "primary_branch": 1,
+      "secondary_branch": 2,
+      "leaf_twig": 3,
+      "leaf": 4
+    },
+    "glb": {
+      "unique_vertices": 6938,
+      "unique_triangles": 5932,
+      "placed_vertices": 6938,
+      "placed_triangles": 5932,
+      "meshes": [
+        {
+          "mesh": "veg_tree_broadleaf_medium_v001_mesh",
+          "vertices": 6938,
+          "triangles": 5932,
+          "instances": 1,
+          "primitives": 2
+        }
+      ],
+      "materials": 2,
+      "images": 6,
+      "skins": 0,
+      "animations": 0
+    }
+  },
+  "grass": {
+    "object": "veg_grass_clump_v001",
+    "blender_vertices": 168,
+    "triangles": 120,
+    "bounds_local_m": [
+      [
+        -0.2661142945289612,
+        -0.3131297826766968,
+        0.0
+      ],
+      [
+        0.24672247469425201,
+        0.2793635129928589,
+        0.38261088728904724
+      ]
+    ],
+    "dimensions_m": [
+      0.5128367692232132,
+      0.5924932956695557,
+      0.38261088728904724
+    ],
+    "materials": [
+      "veg_foliage_atlas_v001"
+    ],
+    "origin_m": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "rotation_euler": [
+      0,
+      0,
+      0
+    ],
+    "alpha_mode": "OPAQUE",
+    "foliage_double_sided": true,
+    "bark_double_sided": false,
+    "section_ids": {
+      "grass_blade": 0
+    },
+    "glb": {
+      "unique_vertices": 168,
+      "unique_triangles": 120,
+      "placed_vertices": 168,
+      "placed_triangles": 120,
+      "meshes": [
+        {
+          "mesh": "veg_grass_clump_v001_mesh",
+          "vertices": 168,
+          "triangles": 120,
+          "instances": 1,
+          "primitives": 1
+        }
+      ],
+      "materials": 1,
+      "images": 3,
+      "skins": 0,
+      "animations": 0
+    }
+  }
+}

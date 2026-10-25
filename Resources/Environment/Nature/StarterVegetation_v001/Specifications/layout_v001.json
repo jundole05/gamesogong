@@ -1,0 +1,465 @@
+{
+  "ground_level_m": -0.25,
+  "source_cottage": "Environment\\Architecture\\CottageKit_v001\\Examples\\cottage_4x4m_assembled_v001.blend",
+  "reference_is_linked_unmodified": true,
+  "tree_instances": 3,
+  "grass_instances": 36,
+  "recipe": [
+    {
+      "instance": "tree_instance_000",
+      "asset": "tree",
+      "position_m": [
+        -3.5,
+        2.8,
+        -0.25
+      ],
+      "rotation_z_degrees": 12,
+      "uniform_scale": 1
+    },
+    {
+      "instance": "tree_instance_001",
+      "asset": "tree",
+      "position_m": [
+        7.6,
+        5.9,
+        -0.25
+      ],
+      "rotation_z_degrees": 151,
+      "uniform_scale": 0.92
+    },
+    {
+      "instance": "tree_instance_002",
+      "asset": "tree",
+      "position_m": [
+        0.1,
+        9.2,
+        -0.25
+      ],
+      "rotation_z_degrees": 267,
+      "uniform_scale": 1.05
+    },
+    {
+      "instance": "grass_instance_003",
+      "asset": "grass",
+      "position_m": [
+        -1.007914194638104,
+        -1.7906273576123475,
+        -0.25
+      ],
+      "rotation_z_degrees": 202.04011570773622,
+      "uniform_scale": 0.85
+    },
+    {
+      "instance": "grass_instance_004",
+      "asset": "grass",
+      "position_m": [
+        -1.295540235645696,
+        -1.4647108811917835,
+        -0.25
+      ],
+      "rotation_z_degrees": 197.3817221629099,
+      "uniform_scale": 1.0
+    },
+    {
+      "instance": "grass_instance_005",
+      "asset": "grass",
+      "position_m": [
+        -1.4888933703799088,
+        -1.9548330891837893,
+        -0.25
+      ],
+      "rotation_z_degrees": 175.01704155818862,
+      "uniform_scale": 0.85
+    },
+    {
+      "instance": "grass_instance_006",
+      "asset": "grass",
+      "position_m": [
+        -1.6396596366771998,
+        -0.895215204637986,
+        -0.25
+      ],
+      "rotation_z_degrees": 30.765654425351897,
+      "uniform_scale": 1.1
+    },
+    {
+      "instance": "grass_instance_007",
+      "asset": "grass",
+      "position_m": [
+        -1.3367741808732654,
+        -1.070239064658876,
+        -0.25
+      ],
+      "rotation_z_degrees": 43.79448586803194,
+      "uniform_scale": 0.85
+    },
+    {
+      "instance": "grass_instance_008",
+      "asset": "grass",
+      "position_m": [
+        -0.40934561734411834,
+        -0.923099958043718,
+        -0.25
+      ],
+      "rotation_z_degrees": 56.419522917165715,
+      "uniform_scale": 0.95
+    },
+    {
+      "instance": "grass_instance_009",
+      "asset": "grass",
+      "position_m": [
+        3.3043369375468328,
+        -0.7722851857959345,
+        -0.25
+      ],
+      "rotation_z_degrees": 287.89759032130144,
+      "uniform_scale": 0.85
+    },
+    {
+      "instance": "grass_instance_010",
+      "asset": "grass",
+      "position_m": [
+        -0.6104247767547937,
+        -0.9260453644839466,
+        -0.25
+      ],
+      "rotation_z_degrees": 70.24577278543497,
+      "uniform_scale": 1.0
+    },
+    {
+      "instance": "grass_instance_011",
+      "asset": "grass",
+      "position_m": [
+        -0.46043734730947694,
+        -1.7129994636735053,
+        -0.25
+      ],
+      "rotation_z_degrees": 41.217383288856254,
+      "uniform_scale": 1.0
+    },
+    {
+      "instance": "grass_instance_012",
+      "asset": "grass",
+      "position_m": [
+        -1.718299223553783,
+        1.0636531440748835,
+        -0.25
+      ],
+      "rotation_z_degrees": 25.745158200354254,
+      "uniform_scale": 1.0
+    },
+    {
+      "instance": "grass_instance_013",
+      "asset": "grass",
+      "position_m": [
+        -1.304262257883677,
+        4.211840156464851,
+        -0.25
+      ],
+      "rotation_z_degrees": 355.9147255141446,
+      "uniform_scale": 1.1
+    },
+    {
+      "instance": "grass_instance_014",
+      "asset": "grass",
+      "position_m": [
+        -1.8626674498699098,
+        3.295007765742934,
+        -0.25
+      ],
+      "rotation_z_degrees": 348.7941397683599,
+      "uniform_scale": 1.1
+    },
+    {
+      "instance": "grass_instance_015",
+      "asset": "grass",
+      "position_m": [
+        -2.596874385967805,
+        3.565365873117669,
+        -0.25
+      ],
+      "rotation_z_degrees": 319.58938995579103,
+      "uniform_scale": 0.95
+    },
+    {
+      "instance": "grass_instance_016",
+      "asset": "grass",
+      "position_m": [
+        -2.1280083613812897,
+        4.801628657133666,
+        -0.25
+      ],
+      "rotation_z_degrees": 252.33915126728118,
+      "uniform_scale": 0.85
+    },
+    {
+      "instance": "grass_instance_017",
+      "asset": "grass",
+      "position_m": [
+        -0.8116655138310485,
+        2.3177705764993908,
+        -0.25
+      ],
+      "rotation_z_degrees": 66.84886890994788,
+      "uniform_scale": 0.95
+    },
+    {
+      "instance": "grass_instance_018",
+      "asset": "grass",
+      "position_m": [
+        -1.0123978403272387,
+        1.5905742491130743,
+        -0.25
+      ],
+      "rotation_z_degrees": 38.66433977080383,
+      "uniform_scale": 1.1
+    },
+    {
+      "instance": "grass_instance_019",
+      "asset": "grass",
+      "position_m": [
+        -1.4564718872861768,
+        4.879574974354937,
+        -0.25
+      ],
+      "rotation_z_degrees": 321.69674056784237,
+      "uniform_scale": 0.85
+    },
+    {
+      "instance": "grass_instance_020",
+      "asset": "grass",
+      "position_m": [
+        -1.5408544533933282,
+        2.6901797288314677,
+        -0.25
+      ],
+      "rotation_z_degrees": 94.2674339877075,
+      "uniform_scale": 0.95
+    },
+    {
+      "instance": "grass_instance_021",
+      "asset": "grass",
+      "position_m": [
+        5.38625414682915,
+        4.879573372618953,
+        -0.25
+      ],
+      "rotation_z_degrees": 345.1861408360503,
+      "uniform_scale": 0.85
+    },
+    {
+      "instance": "grass_instance_022",
+      "asset": "grass",
+      "position_m": [
+        4.863787759892721,
+        5.190899873680705,
+        -0.25
+      ],
+      "rotation_z_degrees": 46.88230160039528,
+      "uniform_scale": 1.0
+    },
+    {
+      "instance": "grass_instance_023",
+      "asset": "grass",
+      "position_m": [
+        5.981735790282411,
+        5.596249154432026,
+        -0.25
+      ],
+      "rotation_z_degrees": 58.827693318676324,
+      "uniform_scale": 1.1
+    },
+    {
+      "instance": "grass_instance_024",
+      "asset": "grass",
+      "position_m": [
+        5.835296604986045,
+        4.835389516031084,
+        -0.25
+      ],
+      "rotation_z_degrees": 53.6794676764322,
+      "uniform_scale": 1.0
+    },
+    {
+      "instance": "grass_instance_025",
+      "asset": "grass",
+      "position_m": [
+        5.651625583305461,
+        0.9112564653135321,
+        -0.25
+      ],
+      "rotation_z_degrees": 47.13005596027842,
+      "uniform_scale": 0.95
+    },
+    {
+      "instance": "grass_instance_026",
+      "asset": "grass",
+      "position_m": [
+        5.287604819249664,
+        5.126856041911965,
+        -0.25
+      ],
+      "rotation_z_degrees": 292.9678058973478,
+      "uniform_scale": 0.95
+    },
+    {
+      "instance": "grass_instance_027",
+      "asset": "grass",
+      "position_m": [
+        5.691461641232859,
+        4.658004614070752,
+        -0.25
+      ],
+      "rotation_z_degrees": 133.4809311199014,
+      "uniform_scale": 0.85
+    },
+    {
+      "instance": "grass_instance_028",
+      "asset": "grass",
+      "position_m": [
+        4.8222072932239595,
+        3.658481024943926,
+        -0.25
+      ],
+      "rotation_z_degrees": 214.44905025705143,
+      "uniform_scale": 0.95
+    },
+    {
+      "instance": "grass_instance_029",
+      "asset": "grass",
+      "position_m": [
+        4.744789268077748,
+        3.965793062717563,
+        -0.25
+      ],
+      "rotation_z_degrees": 73.24312106769983,
+      "uniform_scale": 1.1
+    },
+    {
+      "instance": "grass_instance_030",
+      "asset": "grass",
+      "position_m": [
+        3.064683074957113,
+        7.097779525366688,
+        -0.25
+      ],
+      "rotation_z_degrees": 272.6514728234009,
+      "uniform_scale": 1.1
+    },
+    {
+      "instance": "grass_instance_031",
+      "asset": "grass",
+      "position_m": [
+        5.6328352980740535,
+        6.002784815508738,
+        -0.25
+      ],
+      "rotation_z_degrees": 97.3227214881378,
+      "uniform_scale": 1.1
+    },
+    {
+      "instance": "grass_instance_032",
+      "asset": "grass",
+      "position_m": [
+        0.20960770543211127,
+        5.4917145650243695,
+        -0.25
+      ],
+      "rotation_z_degrees": 290.57135207486823,
+      "uniform_scale": 1.0
+    },
+    {
+      "instance": "grass_instance_033",
+      "asset": "grass",
+      "position_m": [
+        2.9159009329615397,
+        5.90284468328415,
+        -0.25
+      ],
+      "rotation_z_degrees": 197.7861370886756,
+      "uniform_scale": 1.1
+    },
+    {
+      "instance": "grass_instance_034",
+      "asset": "grass",
+      "position_m": [
+        1.1074576006086967,
+        6.541791319524372,
+        -0.25
+      ],
+      "rotation_z_degrees": 156.0953284924163,
+      "uniform_scale": 0.95
+    },
+    {
+      "instance": "grass_instance_035",
+      "asset": "grass",
+      "position_m": [
+        3.601315943213133,
+        5.8266026954617045,
+        -0.25
+      ],
+      "rotation_z_degrees": 214.92203067353788,
+      "uniform_scale": 0.95
+    },
+    {
+      "instance": "grass_instance_036",
+      "asset": "grass",
+      "position_m": [
+        4.832845358015428,
+        7.247176738265066,
+        -0.25
+      ],
+      "rotation_z_degrees": 136.0477614070862,
+      "uniform_scale": 0.95
+    },
+    {
+      "instance": "grass_instance_037",
+      "asset": "grass",
+      "position_m": [
+        0.844046533986744,
+        6.283171734198603,
+        -0.25
+      ],
+      "rotation_z_degrees": 148.55882244900693,
+      "uniform_scale": 0.85
+    },
+    {
+      "instance": "grass_instance_038",
+      "asset": "grass",
+      "position_m": [
+        -0.703970730621466,
+        5.695397846219509,
+        -0.25
+      ],
+      "rotation_z_degrees": 254.51410257904692,
+      "uniform_scale": 1.0
+    }
+  ],
+  "vegetation_only_glb": {
+    "unique_vertices": 7106,
+    "unique_triangles": 6052,
+    "placed_vertices": 26862,
+    "placed_triangles": 22116,
+    "meshes": [
+      {
+        "mesh": "veg_grass_clump_v001_mesh",
+        "vertices": 168,
+        "triangles": 120,
+        "instances": 36,
+        "primitives": 1
+      },
+      {
+        "mesh": "veg_tree_broadleaf_medium_v001_mesh",
+        "vertices": 6938,
+        "triangles": 5932,
+        "instances": 3,
+        "primitives": 2
+      }
+    ],
+    "materials": 2,
+    "images": 6,
+    "skins": 0,
+    "animations": 0
+  },
+  "reference_ground": "Viewport-only flat plane, hidden in renders and excluded from GLB; not authored terrain material."
+}
