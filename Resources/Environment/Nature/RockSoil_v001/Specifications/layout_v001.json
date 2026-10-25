@@ -1,0 +1,100 @@
+{
+  "reference": "Environment\\Nature\\StarterVegetation_v001\\Examples\\vegetation_cottage_landscape_v001.blend",
+  "reference_collections_linked_unmodified": true,
+  "excluded_reference_objects": [
+    "qc_ground_reference_only"
+  ],
+  "outside_ground_m": -0.25,
+  "finished_floor_m": 0,
+  "recipe": [
+    {
+      "instance": "rock_instance_00",
+      "asset": "rock",
+      "position_m": [
+        -3.65,
+        -1.35,
+        -0.25
+      ],
+      "rotation_z_degrees": 18,
+      "uniform_scale": 1.0
+    },
+    {
+      "instance": "rock_instance_01",
+      "asset": "rock",
+      "position_m": [
+        5.7,
+        -1.3,
+        -0.25
+      ],
+      "rotation_z_degrees": 131,
+      "uniform_scale": 0.9
+    },
+    {
+      "instance": "rock_instance_02",
+      "asset": "rock",
+      "position_m": [
+        -5.5,
+        5.4,
+        -0.25
+      ],
+      "rotation_z_degrees": 247,
+      "uniform_scale": 1.1
+    },
+    {
+      "instance": "rock_instance_03",
+      "asset": "rock",
+      "position_m": [
+        6.9,
+        7.6,
+        -0.25
+      ],
+      "rotation_z_degrees": 310,
+      "uniform_scale": 0.95
+    },
+    {
+      "instance": "soil_landscape_flat_field_v001",
+      "asset": "soil_material_on_flat_field",
+      "position_m": [
+        -12,
+        -10,
+        -0.25
+      ],
+      "dimensions_m": [
+        32,
+        32,
+        0
+      ],
+      "uv_repeats": [
+        16,
+        16
+      ],
+      "meters_per_repeat": 2
+    }
+  ],
+  "glb_new_assets_only": {
+    "unique_vertices": 498,
+    "unique_triangles": 526,
+    "placed_vertices": 1980,
+    "placed_triangles": 2098,
+    "meshes": [
+      {
+        "mesh": "nat_rock_fieldstone_medium_v001_mesh",
+        "vertices": 494,
+        "triangles": 524,
+        "instances": 4,
+        "primitives": 1
+      },
+      {
+        "mesh": "soil_landscape_flat_field_v001_mesh",
+        "vertices": 4,
+        "triangles": 2,
+        "instances": 1,
+        "primitives": 1
+      }
+    ],
+    "materials": 2,
+    "images": 6,
+    "skins": 0,
+    "animations": 0
+  }
+}

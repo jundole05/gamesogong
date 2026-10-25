@@ -1,0 +1,193 @@
+{
+  "assets": {
+    "rock": {
+      "boundary_edges": 0,
+      "unexpected_nonmanifold_edges": 0,
+      "min_triangle_area_m2": 5.214668988426984e-05,
+      "min_z_m": 0.0,
+      "max_z_m": 0.6800000071525574,
+      "signed_volume_m3": 0.3446432736712678,
+      "glb": {
+        "unique_vertices": 494,
+        "unique_triangles": 524,
+        "placed_vertices": 494,
+        "placed_triangles": 524,
+        "meshes": [
+          {
+            "mesh": "nat_rock_fieldstone_medium_v001_mesh",
+            "vertices": 494,
+            "triangles": 524,
+            "instances": 1,
+            "primitives": 1
+          }
+        ],
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0
+      },
+      "uv_bounds": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.9999999403953552,
+          1.0
+        ]
+      ],
+      "contact_centroid_m": [
+        5.650202148181498e-09,
+        9.817001280340949e-11,
+        0.0
+      ],
+      "contact_area_m2": 0.3835985287632462,
+      "max_normal_dot_tangent": 0.00012099742889404297,
+      "standalone_packed_images": 3,
+      "standalone_libraries": 0
+    },
+    "soil": {
+      "boundary_edges": 4,
+      "unexpected_nonmanifold_edges": 0,
+      "min_triangle_area_m2": 2.0,
+      "min_z_m": 0.0,
+      "max_z_m": 0.0,
+      "signed_volume_m3": null,
+      "glb": {
+        "unique_vertices": 4,
+        "unique_triangles": 2,
+        "placed_vertices": 4,
+        "placed_triangles": 2,
+        "meshes": [
+          {
+            "mesh": "nat_soil_tile_2m_v001_mesh",
+            "vertices": 4,
+            "triangles": 2,
+            "instances": 1,
+            "primitives": 1
+          }
+        ],
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0
+      },
+      "uv_bounds": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "flat_no_displacement": true,
+      "max_normal_dot_tangent": 0.0,
+      "standalone_packed_images": 3,
+      "standalone_libraries": 0
+    }
+  },
+  "roundtrip": {
+    "rock": {
+      "bounds_max_error_m": 0.0,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armatures": 0
+    },
+    "soil": {
+      "bounds_max_error_m": 0.0,
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armatures": 0
+    }
+  },
+  "repeat": {
+    "tile_count": 4,
+    "shared_meshes": 1,
+    "tile_size_m": [
+      2,
+      2
+    ],
+    "coverage_m": [
+      4,
+      4
+    ],
+    "flat_z": 0,
+    "uv_repeat_per_tile": [
+      1,
+      1
+    ],
+    "geometry_edge_gap_m": 0,
+    "glb": {
+      "unique_vertices": 4,
+      "unique_triangles": 2,
+      "placed_vertices": 16,
+      "placed_triangles": 8,
+      "meshes": [
+        {
+          "mesh": "nat_soil_tile_2m_v001_mesh",
+          "vertices": 4,
+          "triangles": 2,
+          "instances": 4,
+          "primitives": 1
+        }
+      ],
+      "materials": 1,
+      "images": 3,
+      "skins": 0,
+      "animations": 0
+    }
+  },
+  "landscape": {
+    "rock_instances": 4,
+    "shared_rock_meshes": 1,
+    "ground_height_m": -0.25,
+    "rock_origin_heights_m": [
+      -0.25,
+      -0.25,
+      -0.25,
+      -0.25
+    ],
+    "only_uniform_scales": true,
+    "excluded_old_qa_plane": true,
+    "missing_libraries": [],
+    "surface_crossings": {
+      "rock_instance_00": {
+        "house": 0,
+        "vegetation": 0
+      },
+      "rock_instance_01": {
+        "house": 0,
+        "vegetation": 0
+      },
+      "rock_instance_02": {
+        "house": 0,
+        "vegetation": 0
+      },
+      "rock_instance_03": {
+        "house": 0,
+        "vegetation": 0
+      }
+    },
+    "reference_rigs": 1,
+    "reference_bones": 49,
+    "field_dimensions_m": [
+      32.0,
+      32.0,
+      0.0
+    ],
+    "field_uv_repeats": [
+      16,
+      16
+    ],
+    "meters_per_repeat": 2
+  },
+  "procedural_authoring_same_game_mesh": true
+}

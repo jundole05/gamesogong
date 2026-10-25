@@ -1,0 +1,139 @@
+{
+  "rock": {
+    "object": "nat_rock_fieldstone_medium_v001",
+    "blender_vertices": 264,
+    "triangles": 524,
+    "bounds_local_m": [
+      [
+        -0.5610116720199585,
+        -0.4355238080024719,
+        0.0
+      ],
+      [
+        0.5189883708953857,
+        0.42447617650032043,
+        0.6800000071525574
+      ]
+    ],
+    "dimensions_m": [
+      1.0800000429153442,
+      0.8599999845027924,
+      0.6800000071525574
+    ],
+    "origin_m": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "materials": [
+      "nat_rock_pbr_v001"
+    ],
+    "texture_resolution": [
+      1024,
+      1024
+    ],
+    "alpha_mode": "OPAQUE",
+    "double_sided": false,
+    "contact_area_m2": 0.3835985273032617,
+    "contact_centroid_m": [
+      0,
+      0,
+      0
+    ],
+    "glb": {
+      "unique_vertices": 494,
+      "unique_triangles": 524,
+      "placed_vertices": 494,
+      "placed_triangles": 524,
+      "meshes": [
+        {
+          "mesh": "nat_rock_fieldstone_medium_v001_mesh",
+          "vertices": 494,
+          "triangles": 524,
+          "instances": 1,
+          "primitives": 1
+        }
+      ],
+      "materials": 1,
+      "images": 3,
+      "skins": 0,
+      "animations": 0
+    }
+  },
+  "soil": {
+    "object": "nat_soil_tile_2m_v001",
+    "blender_vertices": 4,
+    "triangles": 2,
+    "bounds_local_m": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        2.0,
+        2.0,
+        0.0
+      ]
+    ],
+    "dimensions_m": [
+      2.0,
+      2.0,
+      0.0
+    ],
+    "origin_m": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "materials": [
+      "nat_soil_pbr_v001"
+    ],
+    "texture_resolution": [
+      1024,
+      1024
+    ],
+    "alpha_mode": "OPAQUE",
+    "double_sided": false,
+    "meters_per_repeat": 2,
+    "uv_range": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "glb": {
+      "unique_vertices": 4,
+      "unique_triangles": 2,
+      "placed_vertices": 4,
+      "placed_triangles": 2,
+      "meshes": [
+        {
+          "mesh": "nat_soil_tile_2m_v001_mesh",
+          "vertices": 4,
+          "triangles": 2,
+          "instances": 1,
+          "primitives": 1
+        }
+      ],
+      "materials": 1,
+      "images": 3,
+      "skins": 0,
+      "animations": 0
+    }
+  }
+}

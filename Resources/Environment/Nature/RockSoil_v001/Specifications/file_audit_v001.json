@@ -1,0 +1,206 @@
+{
+  "existing_resources_preserved": 658,
+  "files": {
+    "Exports/nat_rock_fieldstone_medium_v001.glb": {
+      "bytes": 2488536,
+      "sha256": "5fa713716dafd6c3fc457a16e543bc3c9428ff9734db372e6e0ef34cf1ad31f9",
+      "embedded_pixel_checks": [
+        {
+          "image": "nat_rock_normal_v001",
+          "pixel_match": "RGB identical"
+        },
+        {
+          "image": "nat_rock_basecolor_v001",
+          "pixel_match": "RGB identical"
+        },
+        {
+          "image": "nat_rock_metallic_roughness_v001",
+          "pixel_match": "G roughness; B masked by metallicFactor=0, R unused"
+        }
+      ]
+    },
+    "Exports/nat_soil_tile_2m_v001.glb": {
+      "bytes": 2782576,
+      "sha256": "5921a53a0fe0b3bf0cd281f2f390491ee67cc198a0ab8be5ccf4f47139572844",
+      "embedded_pixel_checks": [
+        {
+          "image": "nat_soil_normal_v001",
+          "pixel_match": "RGB identical"
+        },
+        {
+          "image": "nat_soil_basecolor_v001",
+          "pixel_match": "RGB identical"
+        },
+        {
+          "image": "nat_soil_metallic_roughness_v001",
+          "pixel_match": "G roughness; B masked by metallicFactor=0, R unused"
+        }
+      ]
+    },
+    "Exports/rock_soil_instances_v001.glb": {
+      "bytes": 5272256,
+      "sha256": "c16472953deaabe43e9626cf2b916c2bea3e9389718a4b7fa926355c340c5dc9",
+      "embedded_pixel_checks": [
+        {
+          "image": "nat_rock_normal_v001",
+          "pixel_match": "RGB identical"
+        },
+        {
+          "image": "nat_rock_basecolor_v001",
+          "pixel_match": "RGB identical"
+        },
+        {
+          "image": "nat_rock_metallic_roughness_v001",
+          "pixel_match": "G roughness; B masked by metallicFactor=0, R unused"
+        },
+        {
+          "image": "nat_soil_normal_v001",
+          "pixel_match": "RGB identical"
+        },
+        {
+          "image": "nat_soil_basecolor_v001",
+          "pixel_match": "RGB identical"
+        },
+        {
+          "image": "nat_soil_metallic_roughness_v001",
+          "pixel_match": "G roughness; B masked by metallicFactor=0, R unused"
+        }
+      ]
+    },
+    "Exports/soil_repeat_2x2_v001.glb": {
+      "bytes": 2783156,
+      "sha256": "2df733bd9f3cf1220f9ac24008da331053d3faa13552f4706baaf5894af68ef0",
+      "embedded_pixel_checks": [
+        {
+          "image": "nat_soil_normal_v001",
+          "pixel_match": "RGB identical"
+        },
+        {
+          "image": "nat_soil_basecolor_v001",
+          "pixel_match": "RGB identical"
+        },
+        {
+          "image": "nat_soil_metallic_roughness_v001",
+          "pixel_match": "G roughness; B masked by metallicFactor=0, R unused"
+        }
+      ]
+    },
+    "Parts/nat_rock_fieldstone_medium_v001.blend": {
+      "bytes": 2571781,
+      "sha256": "a0c501962549b8c1313c975f060acacf69171e66255ddd13486e38a8d4e9b47e"
+    },
+    "Parts/nat_soil_tile_2m_v001.blend": {
+      "bytes": 2635609,
+      "sha256": "89ccb53ae32f521132bb8b2658c8c2705f9edbf295e5e921d547b65367f0b39d"
+    },
+    "Parts/rock_soil_common_v001.blend": {
+      "bytes": 5119600,
+      "sha256": "4e1c705c3569e85aaba95bd731c0d96c74301037f19625d9aaad1f97aa97f9a8"
+    },
+    "Materials/material_review_v001.blend": {
+      "bytes": 5120439,
+      "sha256": "3a5d3f69bf1dc4671c1b1f383d9f2c621d8a780fdfb4378ba7bf1ef091683116"
+    },
+    "Materials/rock_surface_authoring_v001.blend": {
+      "bytes": 115558,
+      "sha256": "e1fb85bac8304000d7bae3c78d8de3ec6ebcb90c93e97b8c64fc52636c1a503d"
+    }
+  },
+  "soil_repeat_pixels": {
+    "nat_soil_basecolor_v001.png": {
+      "edge_adjacent_difference_rgb8_mean": [
+        0.8723958333333334,
+        0.8284505208333334
+      ],
+      "interior_adjacent_difference_mean": [
+        0.8881099299446074,
+        0.88919277197377
+      ],
+      "ratio": [
+        0.9823061356692024,
+        0.9316883210761991
+      ],
+      "note": "Periodically generated texture; wrap neighbors are compared to ordinary adjacent texels, not forced identical endpoints."
+    },
+    "nat_soil_metallic_roughness_v001.png": {
+      "edge_adjacent_difference_rgb8_mean": [
+        0.48828125,
+        0.4762369791666667
+      ],
+      "interior_adjacent_difference_mean": [
+        0.5044058274275008,
+        0.5038524738310525
+      ],
+      "ratio": [
+        0.9680325314444975,
+        0.9451913087685949
+      ],
+      "note": "Periodically generated texture; wrap neighbors are compared to ordinary adjacent texels, not forced identical endpoints."
+    },
+    "nat_soil_normal_v001.png": {
+      "edge_adjacent_difference_rgb8_mean": [
+        2.2477213541666665,
+        2.279296875
+      ],
+      "interior_adjacent_difference_mean": [
+        2.3402399117179864,
+        2.3424001863391983
+      ],
+      "ratio": [
+        0.9604662081489751,
+        0.9730604054306284
+      ],
+      "note": "Periodically generated texture; wrap neighbors are compared to ordinary adjacent texels, not forced identical endpoints."
+    }
+  },
+  "textures": {
+    "nat_rock_basecolor_v001.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "channels": "RGB",
+      "sha256": "3a457c8961db9eddf7c367e87af21938548bb38ec2cc1361f639c04e4dfae3bf"
+    },
+    "nat_rock_metallic_roughness_v001.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "channels": "RGB",
+      "sha256": "a9f6f7ca749d0f8fc3af4e2bf36a27ab2e60447e1846aff4b54490d3b10cc88f"
+    },
+    "nat_rock_normal_v001.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "channels": "RGB",
+      "sha256": "5bcbb1c93f382b78655a618b25bb4cc1772887a3c16b32ca36965bd584ac3b83"
+    },
+    "nat_soil_basecolor_v001.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "channels": "RGB",
+      "sha256": "04ab8941d13fbda9f88c0ff29c4f8e5f2058820d108c7232a91ec65661d2b7ce"
+    },
+    "nat_soil_metallic_roughness_v001.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "channels": "RGB",
+      "sha256": "23b222392089e8ecf75067158749f785eccfa49c6d88b688f08922aeb28ac714"
+    },
+    "nat_soil_normal_v001.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "channels": "RGB",
+      "sha256": "a1de152fd8800370ff42b30f70f73a954f155c01b5830fbce57052b482bc4b20"
+    }
+  }
+}
