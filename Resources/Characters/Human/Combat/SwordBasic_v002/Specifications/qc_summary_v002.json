@@ -1,0 +1,24 @@
+{
+  "attack_sample_count": 49,
+  "collision_samples_nonzero": [],
+  "minimum_adjacent_half_frame_quaternion_dot": 0.9970508217811584,
+  "maximum_half_frame_rotation_degrees": 8.802882943600823,
+  "start_end_matrix_error": 1.2824925854377361e-17,
+  "minimum_shoe_z_m": -2.2633748812950216e-06,
+  "maximum_sole_displacement_m": 6.6488223637861665e-06,
+  "glb_max_bone_matrix_error": 1.3709068298339844e-06,
+  "glb_max_sword_matrix_error": 1.0281801223754883e-06,
+  "bone_count": 49,
+  "axial_y_twist_diagnostic": {
+    "v001": {
+      "upperarm.R": 108.27708553023895,
+      "forearm.R": 149.9890755024178,
+      "hand.R": 1.3961685112917621e-05
+    },
+    "v002": {
+      "upperarm.R": 4.291316492785597,
+      "forearm.R": 75.00000555972717,
+      "hand.R": 0.0
+    }
+  }
+}

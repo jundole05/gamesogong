@@ -1,0 +1,1328 @@
+{
+  "samples": [
+    {
+      "frame": 1.0,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 1,
+          "step_degrees": 0.0
+        },
+        "forearm.R": {
+          "previous_dot": 1,
+          "step_degrees": 0.0
+        },
+        "hand.R": {
+          "previous_dot": 1,
+          "step_degrees": 0.0
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -4.10999696498493e-08,
+        "hum_adult_shoe_R_game_v004": -1.078932854170489e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 0.0,
+        "hum_adult_shoe_R_game_v004": 0.0
+      }
+    },
+    {
+      "frame": 1.5,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9999402761459351,
+          "step_degrees": 1.2524018492401128
+        },
+        "forearm.R": {
+          "previous_dot": 1.0000001192092896,
+          "step_degrees": 0.0
+        },
+        "hand.R": {
+          "previous_dot": 1.0,
+          "step_degrees": 0.0
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -4.2497962482457297e-08,
+        "hum_adult_shoe_R_game_v004": -1.5401437281070685e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 2.9805269718963245e-07,
+        "hum_adult_shoe_R_game_v004": 3.214905461845774e-07
+      }
+    },
+    {
+      "frame": 2.0,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9999403357505798,
+          "step_degrees": 1.2517767359959997
+        },
+        "forearm.R": {
+          "previous_dot": 1.0,
+          "step_degrees": 0.0
+        },
+        "hand.R": {
+          "previous_dot": 1.0,
+          "step_degrees": 0.0
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": 8.90883189441638e-09,
+        "hum_adult_shoe_R_game_v004": -1.0279138251689801e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 9.532559630542892e-08,
+        "hum_adult_shoe_R_game_v004": 3.0695037622763266e-08
+      }
+    },
+    {
+      "frame": 2.5,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.999603807926178,
+          "step_degrees": 3.225780832630018
+        },
+        "forearm.R": {
+          "previous_dot": 1.0,
+          "step_degrees": 0.0
+        },
+        "hand.R": {
+          "previous_dot": 1.0,
+          "step_degrees": 0.0
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -3.6149376114735787e-07,
+        "hum_adult_shoe_R_game_v004": -5.956426321063191e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.9016471242139232e-06,
+        "hum_adult_shoe_R_game_v004": 2.2770332179788966e-06
+      }
+    },
+    {
+      "frame": 3.0,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9996039867401123,
+          "step_degrees": 3.2250527542766596
+        },
+        "forearm.R": {
+          "previous_dot": 1.0000001192092896,
+          "step_degrees": 0.0
+        },
+        "hand.R": {
+          "previous_dot": 1.0,
+          "step_degrees": 0.0
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -2.6755454740623463e-08,
+        "hum_adult_shoe_R_game_v004": -1.5753811055674305e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 6.82352663261554e-08,
+        "hum_adult_shoe_R_game_v004": 7.616409902766463e-08
+      }
+    },
+    {
+      "frame": 3.5,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9992620944976807,
+          "step_degrees": 4.402452811344143
+        },
+        "forearm.R": {
+          "previous_dot": 1.0000001192092896,
+          "step_degrees": 0.0
+        },
+        "hand.R": {
+          "previous_dot": 1.0,
+          "step_degrees": 0.0
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.14346141799615e-06,
+        "hum_adult_shoe_R_game_v004": -1.2755822353938129e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 3.824729901680257e-06,
+        "hum_adult_shoe_R_game_v004": 4.332812750362791e-06
+      }
+    },
+    {
+      "frame": 4.0,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9992619752883911,
+          "step_degrees": 4.402808450814525
+        },
+        "forearm.R": {
+          "previous_dot": 1.000000238418579,
+          "step_degrees": 0.0
+        },
+        "hand.R": {
+          "previous_dot": 1.0,
+          "step_degrees": 0.0
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.956010322601287e-07,
+        "hum_adult_shoe_R_game_v004": -1.3938698373294756e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.6727067020383402e-07,
+        "hum_adult_shoe_R_game_v004": 9.894898056472812e-08
+      }
+    },
+    {
+      "frame": 4.5,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9991283416748047,
+          "step_degrees": 4.784893969918899
+        },
+        "forearm.R": {
+          "previous_dot": 1.000000238418579,
+          "step_degrees": 0.0
+        },
+        "hand.R": {
+          "previous_dot": 1.0,
+          "step_degrees": 0.0
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.6396610362789943e-06,
+        "hum_adult_shoe_R_game_v004": -1.6401020275225164e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 4.557468855637126e-06,
+        "hum_adult_shoe_R_game_v004": 4.896267000731314e-06
+      }
+    },
+    {
+      "frame": 5.0,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9991283416748047,
+          "step_degrees": 4.784893969918899
+        },
+        "forearm.R": {
+          "previous_dot": 1.0000001192092896,
+          "step_degrees": 0.0
+        },
+        "hand.R": {
+          "previous_dot": 1.0,
+          "step_degrees": 0.0
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": 1.6705169514352747e-07,
+        "hum_adult_shoe_R_game_v004": 1.4111880375367036e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 2.1718322784636257e-07,
+        "hum_adult_shoe_R_game_v004": 2.625384354359994e-07
+      }
+    },
+    {
+      "frame": 5.5,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9992725253105164,
+          "step_degrees": 4.371222383216789
+        },
+        "forearm.R": {
+          "previous_dot": 1.0,
+          "step_degrees": 0.0
+        },
+        "hand.R": {
+          "previous_dot": 1.0,
+          "step_degrees": 0.0
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.8985152792083682e-06,
+        "hum_adult_shoe_R_game_v004": -1.9173075997969136e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 3.984795057476731e-06,
+        "hum_adult_shoe_R_game_v004": 4.1595571929065045e-06
+      }
+    },
+    {
+      "frame": 6.0,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9992725253105164,
+          "step_degrees": 4.371222383216789
+        },
+        "forearm.R": {
+          "previous_dot": 1.0,
+          "step_degrees": 0.0
+        },
+        "hand.R": {
+          "previous_dot": 1.0,
+          "step_degrees": 0.0
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": 1.032402341394345e-08,
+        "hum_adult_shoe_R_game_v004": -4.96139307415433e-08
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.1195456295354234e-07,
+        "hum_adult_shoe_R_game_v004": 8.571971221726926e-08
+      }
+    },
+    {
+      "frame": 6.5,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9996194839477539,
+          "step_degrees": 3.1613158546052262
+        },
+        "forearm.R": {
+          "previous_dot": 1.0,
+          "step_degrees": 0.0
+        },
+        "hand.R": {
+          "previous_dot": 1.0,
+          "step_degrees": 0.0
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -2.180669753215625e-06,
+        "hum_adult_shoe_R_game_v004": -2.221273916802602e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 3.7781865103170276e-06,
+        "hum_adult_shoe_R_game_v004": 3.8794132706243545e-06
+      }
+    },
+    {
+      "frame": 7.0,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9996194839477539,
+          "step_degrees": 3.1613158546052262
+        },
+        "forearm.R": {
+          "previous_dot": 1.0,
+          "step_degrees": 0.0
+        },
+        "hand.R": {
+          "previous_dot": 1.0,
+          "step_degrees": 0.0
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -8.457454470089942e-08,
+        "hum_adult_shoe_R_game_v004": -6.600306079462825e-08
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.4888718169459025e-07,
+        "hum_adult_shoe_R_game_v004": 5.865772934043889e-08
+      }
+    },
+    {
+      "frame": 7.5,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9999496340751648,
+          "step_degrees": 1.150105963195093
+        },
+        "forearm.R": {
+          "previous_dot": 1.0,
+          "step_degrees": 0.0
+        },
+        "hand.R": {
+          "previous_dot": 1.0,
+          "step_degrees": 0.0
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -2.140371407222119e-06,
+        "hum_adult_shoe_R_game_v004": -2.032885959124542e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 2.1951482267468236e-06,
+        "hum_adult_shoe_R_game_v004": 2.042868800344877e-06
+      }
+    },
+    {
+      "frame": 8.0,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.99994957447052,
+          "step_degrees": 1.1507863037611286
+        },
+        "forearm.R": {
+          "previous_dot": 1.0000001192092896,
+          "step_degrees": 0.0
+        },
+        "hand.R": {
+          "previous_dot": 1.0,
+          "step_degrees": 0.0
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -6.825192855330897e-09,
+        "hum_adult_shoe_R_game_v004": -2.6718399936953574e-08
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 7.776203858611552e-08,
+        "hum_adult_shoe_R_game_v004": 1.2196153420518385e-07
+      }
+    },
+    {
+      "frame": 8.5,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9993256330490112,
+          "step_degrees": 4.2086244540809234
+        },
+        "forearm.R": {
+          "previous_dot": 0.9996849298477173,
+          "step_degrees": 2.8766210939510364
+        },
+        "hand.R": {
+          "previous_dot": 0.9999629259109497,
+          "step_degrees": 0.9867433587000686
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.6930265474002226e-06,
+        "hum_adult_shoe_R_game_v004": -1.6757487628638046e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 3.7632394196407404e-06,
+        "hum_adult_shoe_R_game_v004": 3.5625917007564567e-06
+      }
+    },
+    {
+      "frame": 9.0,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.999325692653656,
+          "step_degrees": 4.208438437173711
+        },
+        "forearm.R": {
+          "previous_dot": 0.9996849298477173,
+          "step_degrees": 2.8766210939510364
+        },
+        "hand.R": {
+          "previous_dot": 0.9999630451202393,
+          "step_degrees": 0.9851556675008015
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": 1.4034298168041914e-08,
+        "hum_adult_shoe_R_game_v004": -6.306351885143613e-09
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.0415684670306291e-07,
+        "hum_adult_shoe_R_game_v004": 1.4631253009156353e-07
+      }
+    },
+    {
+      "frame": 9.5,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9970508813858032,
+          "step_degrees": 8.802793943631732
+        },
+        "forearm.R": {
+          "previous_dot": 0.9986305236816406,
+          "step_degrees": 5.997834316228514
+        },
+        "hand.R": {
+          "previous_dot": 0.9998391270637512,
+          "step_degrees": 2.0554879852018884
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.4078661934036063e-06,
+        "hum_adult_shoe_R_game_v004": -1.4231783325158176e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 5.783824235550128e-06,
+        "hum_adult_shoe_R_game_v004": 5.1636025091283955e-06
+      }
+    },
+    {
+      "frame": 10.0,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9970508217811584,
+          "step_degrees": 8.802882943600823
+        },
+        "forearm.R": {
+          "previous_dot": 0.9986305236816406,
+          "step_degrees": 5.997834316228514
+        },
+        "hand.R": {
+          "previous_dot": 0.9998390674591064,
+          "step_degrees": 2.0558687471049106
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": 1.1445233383255982e-07,
+        "hum_adult_shoe_R_game_v004": -1.4498351674774312e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.7228350657205738e-07,
+        "hum_adult_shoe_R_game_v004": 6.778211769642439e-08
+      }
+    },
+    {
+      "frame": 10.5,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9970871806144714,
+          "step_degrees": 8.748425117867923
+        },
+        "forearm.R": {
+          "previous_dot": 0.9986594319343567,
+          "step_degrees": 5.9341782769498685
+        },
+        "hand.R": {
+          "previous_dot": 0.9998425245285034,
+          "step_degrees": 2.0336667307998817
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.1938294619540102e-06,
+        "hum_adult_shoe_R_game_v004": -1.0714882137108361e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 5.487495855049929e-06,
+        "hum_adult_shoe_R_game_v004": 4.55572671853588e-06
+      }
+    },
+    {
+      "frame": 11.0,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9970872402191162,
+          "step_degrees": 8.748335564966618
+        },
+        "forearm.R": {
+          "previous_dot": 0.9986594319343567,
+          "step_degrees": 5.9341782769498685
+        },
+        "hand.R": {
+          "previous_dot": 0.9998425245285034,
+          "step_degrees": 2.0336667307998817
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": 6.338153468732344e-08,
+        "hum_adult_shoe_R_game_v004": -8.024265696349175e-08
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.5163192301770323e-07,
+        "hum_adult_shoe_R_game_v004": 4.881690074398648e-08
+      }
+    },
+    {
+      "frame": 11.5,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9993992447853088,
+          "step_degrees": 3.9722643716336847
+        },
+        "forearm.R": {
+          "previous_dot": 0.999725341796875,
+          "step_degrees": 2.685801140177409
+        },
+        "hand.R": {
+          "previous_dot": 0.9999678134918213,
+          "step_degrees": 0.9194025897469468
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.6323684803865035e-06,
+        "hum_adult_shoe_R_game_v004": -1.4189029116096208e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 6.6488223637861665e-06,
+        "hum_adult_shoe_R_game_v004": 4.1582834455766715e-06
+      }
+    },
+    {
+      "frame": 12.0,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9993991851806641,
+          "step_degrees": 3.972461442954355
+        },
+        "forearm.R": {
+          "previous_dot": 0.9997255206108093,
+          "step_degrees": 2.684926673594332
+        },
+        "hand.R": {
+          "previous_dot": 0.9999676942825317,
+          "step_degrees": 0.9211036227194195
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": 1.599116394856992e-08,
+        "hum_adult_shoe_R_game_v004": -2.557508338441039e-08
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.505592166495262e-07,
+        "hum_adult_shoe_R_game_v004": 1.2550759720397764e-07
+      }
+    },
+    {
+      "frame": 12.5,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9998270869255066,
+          "step_degrees": 2.131021348433591
+        },
+        "forearm.R": {
+          "previous_dot": 1.000000238418579,
+          "step_degrees": 0.0
+        },
+        "hand.R": {
+          "previous_dot": 0.9999735951423645,
+          "step_degrees": 0.8327420526947558
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -2.5149518023681594e-07,
+        "hum_adult_shoe_R_game_v004": -2.3254592917965056e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.2093262284906814e-06,
+        "hum_adult_shoe_R_game_v004": 5.719367663914454e-07
+      }
+    },
+    {
+      "frame": 13.0,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9998271465301514,
+          "step_degrees": 2.130654015370443
+        },
+        "forearm.R": {
+          "previous_dot": 1.000000238418579,
+          "step_degrees": 0.0
+        },
+        "hand.R": {
+          "previous_dot": 0.9999735951423645,
+          "step_degrees": 0.8327420526947558
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": 8.043869570428797e-08,
+        "hum_adult_shoe_R_game_v004": -1.0763000091174035e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.6278775660794054e-07,
+        "hum_adult_shoe_R_game_v004": 5.4782038461098637e-08
+      }
+    },
+    {
+      "frame": 13.5,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9992868304252625,
+          "step_degrees": 4.3280258224757855
+        },
+        "forearm.R": {
+          "previous_dot": 1.000000238418579,
+          "step_degrees": 0.0
+        },
+        "hand.R": {
+          "previous_dot": 0.9998913407325745,
+          "step_degrees": 1.6892928537245766
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": 3.914525592563223e-08,
+        "hum_adult_shoe_R_game_v004": -1.9528258121681574e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 5.427091878118517e-07,
+        "hum_adult_shoe_R_game_v004": 9.313816917710938e-07
+      }
+    },
+    {
+      "frame": 14.0,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9992867708206177,
+          "step_degrees": 4.328206702124236
+        },
+        "forearm.R": {
+          "previous_dot": 1.000000238418579,
+          "step_degrees": 0.0
+        },
+        "hand.R": {
+          "previous_dot": 0.9998912811279297,
+          "step_degrees": 1.6897561263125853
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": 9.625617281017185e-08,
+        "hum_adult_shoe_R_game_v004": -3.0032598630214125e-08
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.9050399657771777e-07,
+        "hum_adult_shoe_R_game_v004": 9.477351170517068e-08
+      }
+    },
+    {
+      "frame": 14.5,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9995593428611755,
+          "step_degrees": 3.401997422514729
+        },
+        "forearm.R": {
+          "previous_dot": 1.000000238418579,
+          "step_degrees": 0.0
+        },
+        "hand.R": {
+          "previous_dot": 0.9999334216117859,
+          "step_degrees": 1.3223203270570687
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -2.3719977093605848e-07,
+        "hum_adult_shoe_R_game_v004": -2.615023788621329e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 9.795495543585275e-07,
+        "hum_adult_shoe_R_game_v004": 1.0713258689065697e-06
+      }
+    },
+    {
+      "frame": 15.0,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.999559223651886,
+          "step_degrees": 3.4024575898754605
+        },
+        "forearm.R": {
+          "previous_dot": 1.000000238418579,
+          "step_degrees": 0.0
+        },
+        "hand.R": {
+          "previous_dot": 0.9999334216117859,
+          "step_degrees": 1.3223203270570687
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": 7.604325702459391e-08,
+        "hum_adult_shoe_R_game_v004": 5.8813455439121753e-08
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.499660697845684e-07,
+        "hum_adult_shoe_R_game_v004": 1.7382144790190068e-07
+      }
+    },
+    {
+      "frame": 15.5,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9999974966049194,
+          "step_degrees": 0.2564084974560388
+        },
+        "forearm.R": {
+          "previous_dot": 0.9999896287918091,
+          "step_degrees": 0.5218944487725408
+        },
+        "hand.R": {
+          "previous_dot": 0.9999978542327881,
+          "step_degrees": 0.23738813362255598
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -7.506889687647345e-07,
+        "hum_adult_shoe_R_game_v004": -6.259801921260078e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.0416189297757228e-06,
+        "hum_adult_shoe_R_game_v004": 8.910410542739555e-07
+      }
+    },
+    {
+      "frame": 16.0,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9999975562095642,
+          "step_degrees": 0.2533376249713025
+        },
+        "forearm.R": {
+          "previous_dot": 0.9999896883964539,
+          "step_degrees": 0.5203925885451093
+        },
+        "hand.R": {
+          "previous_dot": 0.9999979734420776,
+          "step_degrees": 0.23069979563490706
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.0862620314355809e-07,
+        "hum_adult_shoe_R_game_v004": 5.0789054739652784e-08
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.371485609524825e-07,
+        "hum_adult_shoe_R_game_v004": 1.8198336704244866e-07
+      }
+    },
+    {
+      "frame": 16.5,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9997875690460205,
+          "step_degrees": 2.3620234995380764
+        },
+        "forearm.R": {
+          "previous_dot": 0.9997478723526001,
+          "step_degrees": 2.5732796578178063
+        },
+        "hand.R": {
+          "previous_dot": 0.9998582601547241,
+          "step_degrees": 1.9293842677233246
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.3596833241535933e-06,
+        "hum_adult_shoe_R_game_v004": -1.337265757683781e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 3.2319767342414707e-06,
+        "hum_adult_shoe_R_game_v004": 3.0059361506573623e-06
+      }
+    },
+    {
+      "frame": 17.0,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9997875690460205,
+          "step_degrees": 2.3620234995380764
+        },
+        "forearm.R": {
+          "previous_dot": 0.9997477531433105,
+          "step_degrees": 2.5738879518432403
+        },
+        "hand.R": {
+          "previous_dot": 0.9998581409454346,
+          "step_degrees": 1.9301954638395853
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": 7.542457325371288e-08,
+        "hum_adult_shoe_R_game_v004": -1.7309444899638038e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.6235063071690092e-07,
+        "hum_adult_shoe_R_game_v004": 1.0918441262219858e-07
+      }
+    },
+    {
+      "frame": 17.5,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.999622642993927,
+          "step_degrees": 3.1481650460058344
+        },
+        "forearm.R": {
+          "previous_dot": 0.9995579123497009,
+          "step_degrees": 3.4075153305981787
+        },
+        "hand.R": {
+          "previous_dot": 0.9997513890266418,
+          "step_degrees": 2.5552698506856157
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.5963614714564756e-06,
+        "hum_adult_shoe_R_game_v004": -1.7718634808261413e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 3.5690820823219838e-06,
+        "hum_adult_shoe_R_game_v004": 3.4882907584687928e-06
+      }
+    },
+    {
+      "frame": 18.0,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.999622642993927,
+          "step_degrees": 3.1481650460058344
+        },
+        "forearm.R": {
+          "previous_dot": 0.9995578527450562,
+          "step_degrees": 3.4077450495958295
+        },
+        "hand.R": {
+          "previous_dot": 0.9997513890266418,
+          "step_degrees": 2.5552698506856157
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": 3.1536760758399396e-08,
+        "hum_adult_shoe_R_game_v004": 8.051023847599481e-09
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.5503164263463987e-07,
+        "hum_adult_shoe_R_game_v004": 1.243448650711798e-07
+      }
+    },
+    {
+      "frame": 18.5,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9997503161430359,
+          "step_degrees": 2.560777792587681
+        },
+        "forearm.R": {
+          "previous_dot": 0.9997115731239319,
+          "step_degrees": 2.7523010008587776
+        },
+        "hand.R": {
+          "previous_dot": 0.9998377561569214,
+          "step_degrees": 2.0642277416716848
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -2.1708954136556713e-06,
+        "hum_adult_shoe_R_game_v004": -2.0802060589630855e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 3.902834578184411e-06,
+        "hum_adult_shoe_R_game_v004": 3.678204848256428e-06
+      }
+    },
+    {
+      "frame": 19.0,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9997503757476807,
+          "step_degrees": 2.5604721066006286
+        },
+        "forearm.R": {
+          "previous_dot": 0.9997116923332214,
+          "step_degrees": 2.7517321399908456
+        },
+        "hand.R": {
+          "previous_dot": 0.9998378157615662,
+          "step_degrees": 2.0638485217644433
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.2528082038443245e-07,
+        "hum_adult_shoe_R_game_v004": -1.7114832928655233e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.2776234825651045e-07,
+        "hum_adult_shoe_R_game_v004": 9.245172805094626e-08
+      }
+    },
+    {
+      "frame": 19.5,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9999787211418152,
+          "step_degrees": 0.7475539766913898
+        },
+        "forearm.R": {
+          "previous_dot": 0.9999756813049316,
+          "step_degrees": 0.7991690192754047
+        },
+        "hand.R": {
+          "previous_dot": 0.9999874234199524,
+          "step_degrees": 0.5747108029780105
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -2.2633748812950216e-06,
+        "hum_adult_shoe_R_game_v004": -2.2436606741393916e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 4.106482265342493e-06,
+        "hum_adult_shoe_R_game_v004": 3.898157501680544e-06
+      }
+    },
+    {
+      "frame": 20.0,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9999787211418152,
+          "step_degrees": 0.7475539766913898
+        },
+        "forearm.R": {
+          "previous_dot": 0.9999755620956421,
+          "step_degrees": 0.8011253802696624
+        },
+        "hand.R": {
+          "previous_dot": 0.9999874234199524,
+          "step_degrees": 0.5747108029780105
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -4.9539305990720095e-09,
+        "hum_adult_shoe_R_game_v004": -4.2338886174775325e-08
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 5.012081771837984e-08,
+        "hum_adult_shoe_R_game_v004": 8.665304562782694e-08
+      }
+    },
+    {
+      "frame": 20.5,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9999542236328125,
+          "step_degrees": 1.0964528093975157
+        },
+        "forearm.R": {
+          "previous_dot": 0.999958336353302,
+          "step_degrees": 1.04603875149554
+        },
+        "hand.R": {
+          "previous_dot": 0.9999954104423523,
+          "step_degrees": 0.34717880712400273
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.918568841574597e-06,
+        "hum_adult_shoe_R_game_v004": -1.9900755887647392e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 3.525857664499199e-06,
+        "hum_adult_shoe_R_game_v004": 3.4097429306712e-06
+      }
+    },
+    {
+      "frame": 21.0,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9999541640281677,
+          "step_degrees": 1.097166419094261
+        },
+        "forearm.R": {
+          "previous_dot": 0.9999581575393677,
+          "step_degrees": 1.0482810821257729
+        },
+        "hand.R": {
+          "previous_dot": 0.9999953508377075,
+          "step_degrees": 0.349425944339065
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -3.103955137362391e-08,
+        "hum_adult_shoe_R_game_v004": -1.1330784133178895e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 9.48899128161429e-08,
+        "hum_adult_shoe_R_game_v004": 6.277204533944314e-08
+      }
+    },
+    {
+      "frame": 21.5,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9998527765274048,
+          "step_degrees": 1.9663529900271557
+        },
+        "forearm.R": {
+          "previous_dot": 0.9998655319213867,
+          "step_degrees": 1.8792393265375127
+        },
+        "hand.R": {
+          "previous_dot": 0.9999851584434509,
+          "step_degrees": 0.6243209213352219
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.488241537117574e-06,
+        "hum_adult_shoe_R_game_v004": -1.6489935887875617e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 2.4916673737607198e-06,
+        "hum_adult_shoe_R_game_v004": 2.487634446879383e-06
+      }
+    },
+    {
+      "frame": 22.0,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9998528361320496,
+          "step_degrees": 1.9659548928013197
+        },
+        "forearm.R": {
+          "previous_dot": 0.9998655319213867,
+          "step_degrees": 1.8792393265375127
+        },
+        "hand.R": {
+          "previous_dot": 0.9999852180480957,
+          "step_degrees": 0.6230660005467702
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -2.3871576715350784e-08,
+        "hum_adult_shoe_R_game_v004": -2.877499412079487e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.217373153394874e-07,
+        "hum_adult_shoe_R_game_v004": 2.094236606353661e-07
+      }
+    },
+    {
+      "frame": 22.5,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9998170733451843,
+          "step_degrees": 2.1918596546450058
+        },
+        "forearm.R": {
+          "previous_dot": 0.9998323321342468,
+          "step_degrees": 2.0984499353532455
+        },
+        "hand.R": {
+          "previous_dot": 0.9999815225601196,
+          "step_degrees": 0.696609180372929
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -9.768571089807665e-07,
+        "hum_adult_shoe_R_game_v004": -1.1467434433143353e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.4901202121109236e-06,
+        "hum_adult_shoe_R_game_v004": 1.5181216213022708e-06
+      }
+    },
+    {
+      "frame": 23.0,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9998171925544739,
+          "step_degrees": 2.191145323046637
+        },
+        "forearm.R": {
+          "previous_dot": 0.9998323321342468,
+          "step_degrees": 2.0984499353532455
+        },
+        "hand.R": {
+          "previous_dot": 0.9999814033508301,
+          "step_degrees": 0.698852700951026
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": 5.0805489593130915e-08,
+        "hum_adult_shoe_R_game_v004": -3.2929325044506186e-08
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.3889201966321707e-07,
+        "hum_adult_shoe_R_game_v004": 9.289629332442928e-08
+      }
+    },
+    {
+      "frame": 23.5,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9998795986175537,
+          "step_degrees": 1.778229129509152
+        },
+        "forearm.R": {
+          "previous_dot": 0.9998890161514282,
+          "step_degrees": 1.7072673424412508
+        },
+        "hand.R": {
+          "previous_dot": 0.9999877214431763,
+          "step_degrees": 0.5678605941446659
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -3.295469355180103e-07,
+        "hum_adult_shoe_R_game_v004": -3.932117920157907e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 5.575373620558821e-07,
+        "hum_adult_shoe_R_game_v004": 5.452399136629538e-07
+      }
+    },
+    {
+      "frame": 24.0,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.9998795390129089,
+          "step_degrees": 1.7786692396081747
+        },
+        "forearm.R": {
+          "previous_dot": 0.9998888969421387,
+          "step_degrees": 1.7081840130839494
+        },
+        "hand.R": {
+          "previous_dot": 0.9999877214431763,
+          "step_degrees": 0.5678605941446659
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -7.2587241106703e-08,
+        "hum_adult_shoe_R_game_v004": -1.0593642230105615e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 6.318693124285346e-08,
+        "hum_adult_shoe_R_game_v004": 4.72114010108271e-08
+      }
+    },
+    {
+      "frame": 24.5,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.999979555606842,
+          "step_degrees": 0.7327494107529533
+        },
+        "forearm.R": {
+          "previous_dot": 0.9999811053276062,
+          "step_degrees": 0.7044302426696135
+        },
+        "hand.R": {
+          "previous_dot": 0.9999979734420776,
+          "step_degrees": 0.23069979563490706
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -6.998813262271142e-08,
+        "hum_adult_shoe_R_game_v004": 9.190011418525046e-09
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.0682696682806636e-07,
+        "hum_adult_shoe_R_game_v004": 1.4066984022065299e-07
+      }
+    },
+    {
+      "frame": 25.0,
+      "rotations": {
+        "upperarm.R": {
+          "previous_dot": 0.999979555606842,
+          "step_degrees": 0.7327494107529533
+        },
+        "forearm.R": {
+          "previous_dot": 0.9999811053276062,
+          "step_degrees": 0.7044302426696135
+        },
+        "hand.R": {
+          "previous_dot": 0.9999979734420776,
+          "step_degrees": 0.23069979563490706
+        }
+      },
+      "sword_intersections": {},
+      "top_intersections": {},
+      "foot_min_z": {
+        "hum_adult_shoe_L_game_v004": -4.10999696498493e-08,
+        "hum_adult_shoe_R_game_v004": -1.078932854170489e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 0.0,
+        "hum_adult_shoe_R_game_v004": 0.0
+      }
+    }
+  ],
+  "start_end_bone_matrix_error": 1.2824925854377361e-17
+}

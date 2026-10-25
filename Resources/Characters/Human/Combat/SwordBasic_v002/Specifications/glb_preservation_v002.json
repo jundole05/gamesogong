@@ -1,0 +1,17 @@
+{
+  "meshes": true,
+  "materials": true,
+  "textures": true,
+  "images": true,
+  "skins": true,
+  "nodes": true,
+  "three_previous_clips_unchanged": true,
+  "old_binary_prefix_unchanged": true,
+  "animations": [
+    "hum_idle_relaxed",
+    "hum_run_fwd",
+    "hum_walk_fwd",
+    "hum_attack_sword"
+  ],
+  "sword_reused_from": "SwordBasic_v001"
+}

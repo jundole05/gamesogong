@@ -1,0 +1,25 @@
+{
+  "three_original_actions_equal": {
+    "hum_idle_relaxed": true,
+    "hum_walk_fwd": true,
+    "hum_run_fwd": true
+  },
+  "bone_rest_hierarchy_equal": true,
+  "changed_attack_channels": [
+    "pose.bones[\"upperarm.R\"].rotation_quaternion:0",
+    "pose.bones[\"upperarm.R\"].rotation_quaternion:1",
+    "pose.bones[\"upperarm.R\"].rotation_quaternion:2",
+    "pose.bones[\"upperarm.R\"].rotation_quaternion:3",
+    "pose.bones[\"forearm.R\"].rotation_quaternion:0",
+    "pose.bones[\"forearm.R\"].rotation_quaternion:1",
+    "pose.bones[\"forearm.R\"].rotation_quaternion:2",
+    "pose.bones[\"forearm.R\"].rotation_quaternion:3",
+    "pose.bones[\"hand.R\"].rotation_quaternion:0",
+    "pose.bones[\"hand.R\"].rotation_quaternion:1",
+    "pose.bones[\"hand.R\"].rotation_quaternion:2",
+    "pose.bones[\"hand.R\"].rotation_quaternion:3"
+  ],
+  "changed_channels_right_arm_rotations_only": true,
+  "protected_old_resource_count": 710,
+  "changed_old_resources": []
+}
