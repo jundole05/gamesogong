@@ -1,0 +1,15 @@
+{
+  "status": "ready_for_user_animation_review",
+  "broken_document_links": [],
+  "validated_preview_images": 44,
+  "validated_videos": 5,
+  "reopened_examples": 4,
+  "new_actions": 3,
+  "glb_clips": 3,
+  "preserved_existing_resources": 1014,
+  "new_version_weight_vertices_changed": 266,
+  "game_code_changed": false,
+  "game_build_run_performance_test": false,
+  "remote_push": false,
+  "verified": true
+}

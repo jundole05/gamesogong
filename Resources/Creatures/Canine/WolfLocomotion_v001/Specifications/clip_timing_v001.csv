@@ -1,0 +1,4 @@
+﻿clip,fps,frame_start,frame_end,duration_s,speed_m_s,cycle_distance_m,root_motion,gait
+canine_idle_relaxed,60,1,181,3.0,0,0.0,False,relaxed_stand
+canine_walk,60,1,73,1.2,0.65,0.78,False,four_beat_lateral_sequence_walk
+canine_run,60,1,49,0.8,2.0,1.6,False,left_lead_three_beat_canter

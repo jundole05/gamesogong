@@ -1,0 +1,13 @@
+﻿clip,foot,contact_phase,release_phase_unwrapped,contact_seconds,release_seconds_unwrapped,release_phase_wrapped,release_seconds_wrapped,contact_blender_frame,release_blender_frame_unwrapped,mode
+canine_idle_relaxed,HR,0,1,0.0,3.0,0,0.0,1,181,continuous_support
+canine_idle_relaxed,FR,0,1,0.0,3.0,0,0.0,1,181,continuous_support
+canine_idle_relaxed,HL,0,1,0.0,3.0,0,0.0,1,181,continuous_support
+canine_idle_relaxed,FL,0,1,0.0,3.0,0,0.0,1,181,continuous_support
+canine_walk,HR,0.0,0.62,0.0,0.744,0.62,0.744,1.0,45.64,stance_interval
+canine_walk,FR,0.25,0.87,0.3,1.044,0.87,1.044,19.0,63.64,stance_interval
+canine_walk,HL,0.5,1.12,0.6,1.344,0.1200000000000001,0.14400000000000013,37.0,81.64000000000001,stance_interval
+canine_walk,FL,0.75,1.37,0.8999999999999999,1.6440000000000001,0.3700000000000001,0.4440000000000001,55.0,99.64000000000001,stance_interval
+canine_run,HR,0,0.25,0.0,0.2,0.25,0.2,1,13.0,stance_interval
+canine_run,HL,0.24,0.49,0.192,0.392,0.49,0.392,12.52,24.52,stance_interval
+canine_run,FR,0.24,0.5,0.192,0.4,0.5,0.4,12.52,25.0,stance_interval
+canine_run,FL,0.48,0.78,0.384,0.6240000000000001,0.78,0.6240000000000001,24.04,38.44,stance_interval

@@ -1,0 +1,338 @@
+{
+  "ANIMATION_SPEC.md": {
+    "bytes": 5672,
+    "sha256": "2c22f9543cf8669c321bc1bd768859808a1e592d660031e73d71ba864e31a520"
+  },
+  "Examples/canine_locomotion_phase_reference_v001.blend": {
+    "bytes": 2228761,
+    "sha256": "0ff8b54e2a0335d8e089d1c29e41420a6f321f42b9190f81978edd838f4743c7"
+  },
+  "Examples/canine_wolf_locomotion_review_v001.blend": {
+    "bytes": 2223168,
+    "sha256": "e3c04e8acefc265a4ed0f88d5a632c4cd57d76756a433a8dc33c758c48fbf8b5"
+  },
+  "Examples/canine_wolf_run_review_v001.blend": {
+    "bytes": 2224304,
+    "sha256": "b35f9028302075f3019be3eb9c34561d0300dff89079c056798a245090cd6db7"
+  },
+  "Examples/canine_wolf_walk_review_v001.blend": {
+    "bytes": 2223645,
+    "sha256": "194c45ad5bbb3f76e47f604b0ad088ba93131012c7b7e9a74952f70cef4b8afb"
+  },
+  "Exports/canine_wolf_locomotion_v001.glb": {
+    "bytes": 2298504,
+    "sha256": "3dc3c41e315ed64d41cd2904f375f9ab730e25a5f05aa22d7b0b57dd1bed00dd"
+  },
+  "HANDOFF.md": {
+    "bytes": 2653,
+    "sha256": "49c8fbfdf66926c13b1aa1a7a1ad2b320fbb98a97cefc1b07b0e161545eee76a"
+  },
+  "Parts/canine_wolf_locomotion_v001.blend": {
+    "bytes": 2214027,
+    "sha256": "335f8b9b98a9ae22a43cbeba577133fa227283e8da941f02832da9eb3a049ffe"
+  },
+  "Previews/canine_idle_relaxed_four_views_00_v001.png": {
+    "bytes": 379433,
+    "sha256": "5f05c2df553a2aa909d7571c8ab78f763735e6154e7372be3bdab9ecf1ef6f30"
+  },
+  "Previews/canine_idle_relaxed_four_views_01_v001.png": {
+    "bytes": 379879,
+    "sha256": "fbf23ee4b6433f5d3f38d7cdb7ba2ce4476aab64219e95be81f035c3b31cb669"
+  },
+  "Previews/canine_idle_relaxed_four_views_02_v001.png": {
+    "bytes": 380046,
+    "sha256": "f049c3bba5d3520cce1c9d3d1d05238cddae17a19364cabe396526821d0991a1"
+  },
+  "Previews/canine_idle_relaxed_four_views_03_v001.png": {
+    "bytes": 379736,
+    "sha256": "86de8ebd08dcee0fbe5929f53deb63b419b3c865a5707e492b5dbaa95eeab3c4"
+  },
+  "Previews/canine_idle_relaxed_sequence_v001.png": {
+    "bytes": 642441,
+    "sha256": "61b237279ff390c852f0242af9eca35fa769f967b5ccc57997cfa0a41dfccd13"
+  },
+  "Previews/canine_run_four_views_00_v001.png": {
+    "bytes": 375650,
+    "sha256": "c601878afd4e3f718c9a30382bbddfffbda3b81e010fad4832abf16dd415cba1"
+  },
+  "Previews/canine_run_four_views_01_v001.png": {
+    "bytes": 382322,
+    "sha256": "3460bb422eab1f3293f8a0d5adbd435aa73a2382aa07855624325c5a5d617dec"
+  },
+  "Previews/canine_run_four_views_02_v001.png": {
+    "bytes": 380186,
+    "sha256": "c12c59a497b9615f3b3d779ac2a454d2a5c10e0192ffc012090146ed4625d659"
+  },
+  "Previews/canine_run_four_views_03_v001.png": {
+    "bytes": 375104,
+    "sha256": "a17e09743354956918986f63ed6c9c69eabe50c794021482281c74bf2c22d24a"
+  },
+  "Previews/canine_run_joint_sequence_v001.png": {
+    "bytes": 1514132,
+    "sha256": "3124daa3b73abd6b6cc427988fe206aba226ce969f6ba79d22926a3d207dcc2f"
+  },
+  "Previews/canine_run_joints_00_v001.png": {
+    "bytes": 708182,
+    "sha256": "b3b9c5ca8773c4210038e5901ce8d1d1eb61033f9cbddfc25193e4b7f5faf864"
+  },
+  "Previews/canine_run_joints_01_v001.png": {
+    "bytes": 724907,
+    "sha256": "f769aac6585b4e539dd167355326e9b875f830373b5604e2d0bdfc584a893742"
+  },
+  "Previews/canine_run_joints_02_v001.png": {
+    "bytes": 726399,
+    "sha256": "320f96d0a816a7456f9bf981bab679450dfe347cda44e8a7d384297ae05e9da1"
+  },
+  "Previews/canine_run_joints_03_v001.png": {
+    "bytes": 724179,
+    "sha256": "9b83148edcb8d1a2a80903235ced77b6b6d33934cb0dc5630dfab43034168f90"
+  },
+  "Previews/canine_run_joints_04_v001.png": {
+    "bytes": 736938,
+    "sha256": "a9ae9361d85bf81e88efdf92be0fedb5b70e85d2b16e6e8c9ac0908eeff62295"
+  },
+  "Previews/canine_run_joints_05_v001.png": {
+    "bytes": 734858,
+    "sha256": "5468ceddfdd3813f0027cc0ac2b5bfd1013a313f58a9e2cdc672fbe0b9317e47"
+  },
+  "Previews/canine_run_joints_06_v001.png": {
+    "bytes": 721449,
+    "sha256": "5eb321a684d578c377dd27652175cb90a2f461673d0cca0b6fbdbe2f39a8a1af"
+  },
+  "Previews/canine_run_joints_07_v001.png": {
+    "bytes": 723558,
+    "sha256": "db509deb9d7d366f2942665fc431b73fc1172818a96aa354675e73114b6ef61a"
+  },
+  "Previews/canine_run_joints_08_v001.png": {
+    "bytes": 718302,
+    "sha256": "e2fadc710890a26122495de44659c762d6a81792eaf9f31e413c4bb0bb34e83e"
+  },
+  "Previews/canine_run_joints_09_v001.png": {
+    "bytes": 698522,
+    "sha256": "b1b2a9a613246e13522ab141201d6690e930872d12babb811bf9ba79a04e0450"
+  },
+  "Previews/canine_run_joints_10_v001.png": {
+    "bytes": 714162,
+    "sha256": "0913898662d6132e9c5bc4f0bb6d5ad9130b62778ffdedc09d8032eb87730419"
+  },
+  "Previews/canine_run_joints_11_v001.png": {
+    "bytes": 714291,
+    "sha256": "b1aee18e25cc98357269010729dfd714ede85d02078bf69a5a2e5428b642ef87"
+  },
+  "Previews/canine_run_joints_12_v001.png": {
+    "bytes": 707797,
+    "sha256": "eeb0a83b8e6adbb71a25588965430ba4c8a51b3bdd12d68f75301c98a8e79f7e"
+  },
+  "Previews/canine_run_sequence_v001.png": {
+    "bytes": 726857,
+    "sha256": "984f6e03b8ba8146083e010e9443cd6071e8ff534750321e0bc4b7557a01e395"
+  },
+  "Previews/canine_walk_four_views_00_v001.png": {
+    "bytes": 378397,
+    "sha256": "60d6a4c3083408fedb6c67386e651c05d4dc04c482aee5c4c975773540341bdb"
+  },
+  "Previews/canine_walk_four_views_01_v001.png": {
+    "bytes": 381470,
+    "sha256": "e8f24ac8529ef2b47eb994be1a002dbca82c0fa482dafb1254618f58d03c30d3"
+  },
+  "Previews/canine_walk_four_views_02_v001.png": {
+    "bytes": 378927,
+    "sha256": "00361f18fb78372c5e6ff8b8e12fe7cb1d7cbd2d9c5f1496cec036796fbe3f41"
+  },
+  "Previews/canine_walk_four_views_03_v001.png": {
+    "bytes": 382330,
+    "sha256": "d43a931de428f798d7e832d8d0c30d682ef460ed0fd4345134f6cd0042b4cf49"
+  },
+  "Previews/canine_walk_joint_sequence_v001.png": {
+    "bytes": 1531583,
+    "sha256": "988b95f80b9c8067507d989843f2004ca9e22bb8a5a7ef5607eee27015e86793"
+  },
+  "Previews/canine_walk_joints_00_v001.png": {
+    "bytes": 725209,
+    "sha256": "94a41302286e8e3612e4e220311d3818f7f21a440369e6bf8b2ab67f2c7ca49a"
+  },
+  "Previews/canine_walk_joints_01_v001.png": {
+    "bytes": 720819,
+    "sha256": "ff5edeb593a32c8d74f1ce29c0cb01838fa4306a03443c0bdfc61f1202e79d20"
+  },
+  "Previews/canine_walk_joints_02_v001.png": {
+    "bytes": 735065,
+    "sha256": "4a94d730876a53dae9be7e9b42ced91fa1cbfc8a0acf464c8955dfdb70b33dda"
+  },
+  "Previews/canine_walk_joints_03_v001.png": {
+    "bytes": 733315,
+    "sha256": "2ac6da6911f5318b9352789afc24b79f454efcb6af420828846ed1b1e86d77af"
+  },
+  "Previews/canine_walk_joints_04_v001.png": {
+    "bytes": 723762,
+    "sha256": "f126f1184201d7cfdf37ec80a4ffe1a776b981d42a980319e8cb25414c939963"
+  },
+  "Previews/canine_walk_joints_05_v001.png": {
+    "bytes": 727893,
+    "sha256": "a7299a03d5200f33e824cdfbc6b1ae50108faa15f6d1464360f606a2897b43b1"
+  },
+  "Previews/canine_walk_joints_06_v001.png": {
+    "bytes": 723045,
+    "sha256": "df0d55683b528815e10f53075f3a19f8f0c51c8231c740e118726b4ad6a4b2c8"
+  },
+  "Previews/canine_walk_joints_07_v001.png": {
+    "bytes": 715594,
+    "sha256": "fe97e2ca5c436cbf53b07c650e978242984612e0447e8b99c146c438f71aba4a"
+  },
+  "Previews/canine_walk_joints_08_v001.png": {
+    "bytes": 732876,
+    "sha256": "d0143b3f9b7d1a45609c4ea566678e5f3b93df56b1d2ea52f51bdc51460c4dda"
+  },
+  "Previews/canine_walk_joints_09_v001.png": {
+    "bytes": 737628,
+    "sha256": "bfa0435c933930000a880dc505f863d8b9cc9dbfabf0b8fa36737097feb54396"
+  },
+  "Previews/canine_walk_joints_10_v001.png": {
+    "bytes": 724310,
+    "sha256": "ba9a0ad2d7b6d60bf8a52744d7a827925c098fd6b7f315690bd5a84e0bae9b5b"
+  },
+  "Previews/canine_walk_joints_11_v001.png": {
+    "bytes": 728181,
+    "sha256": "f670975c3424a927ecdcd307b2cbd9fbe296326a6afbf7b8631237b708cca470"
+  },
+  "Previews/canine_walk_joints_12_v001.png": {
+    "bytes": 722348,
+    "sha256": "210694a8429631417aad9347aadedaa14d70d2f6445a3cd4d7e87fdc57636bda"
+  },
+  "Previews/canine_walk_sequence_v001.png": {
+    "bytes": 729912,
+    "sha256": "15209589bf1cf8c8c5d823e9bfe0aa18a0cc0f8bbd637416700b1c376b375201"
+  },
+  "Previews/transition_reference_poses_v001.png": {
+    "bytes": 431916,
+    "sha256": "33379093ec65a3de8dd5997f039d99bd237780c4811665951b60f7a008f9718d"
+  },
+  "QC_REPORT.md": {
+    "bytes": 5721,
+    "sha256": "0d838f01f016a3b4f0df47f1011b619190cba3ec721006717e0b207fb6b20e46"
+  },
+  "README.md": {
+    "bytes": 3776,
+    "sha256": "b2d7b8692867603f4fb79bf742a1871747e72d04ef5e0bf7253051ddc9deae42"
+  },
+  "REFERENCES.md": {
+    "bytes": 1111,
+    "sha256": "2afa281bc72c1542f7d316df68751803d60b4788464c55d4ac758b15f27ef2f1"
+  },
+  "Specifications/animation_audit_v001.json": {
+    "bytes": 13128,
+    "sha256": "4f2cc8e05fc46bcdb2bd9f77cdfe241839918b423b8c8c342e6a8b1be0be1a8d"
+  },
+  "Specifications/asset_counts_v001.csv": {
+    "bytes": 174,
+    "sha256": "4057714ec9972cd876a788129b3988ca87616918c6692d99d23658b1b2e55c4c"
+  },
+  "Specifications/canine_idle_relaxed_foot_samples_v001.csv": {
+    "bytes": 248047,
+    "sha256": "6a92d6014149281db4c87127df62ef7ff22784c6925ed42222e3d5fef5acd911"
+  },
+  "Specifications/canine_run_foot_samples_v001.csv": {
+    "bytes": 60121,
+    "sha256": "0e9d3aa2f0f00ba170aa232c12f92b3de9760cc5003ff1c86b8562613fea4784"
+  },
+  "Specifications/canine_walk_foot_samples_v001.csv": {
+    "bytes": 93691,
+    "sha256": "c7db4dd2713b952b3e1dc392aabea32778de50cef86d1b131906375c6752960f"
+  },
+  "Specifications/clip_plan_v001.json": {
+    "bytes": 1538,
+    "sha256": "d9044f8ae169f71b979cd641086efdfac1e2a3118fcaed54797cf07ce0fc3603"
+  },
+  "Specifications/clip_timing_v001.csv": {
+    "bytes": 289,
+    "sha256": "f8fe4a500334147d9e650506bc54b7db63515ca866569cb81d5d5134e177470d"
+  },
+  "Specifications/delivery_check_v001.json": {
+    "bytes": 421,
+    "sha256": "d4dd980d70050ca350cadafeb7e87c8e1c373237ae6d1397ef88e9bcab7a0877"
+  },
+  "Specifications/example_checks_v001.json": {
+    "bytes": 1910,
+    "sha256": "0bf6d1a8ddb74495085778a9400451bab816cb6baa4b87419929b4b75dd804e0"
+  },
+  "Specifications/foot_events_v001.csv": {
+    "bytes": 1176,
+    "sha256": "c1933ef669d11c16e643fe2616d8efad08e900f85ca4982ed95d1cc63ed7c1f7"
+  },
+  "Specifications/glb_audit_v001.json": {
+    "bytes": 1519,
+    "sha256": "799fb3e0fa9ed2541b4b3beb25e32c52afa768fc5c52106bc61f78e38a75c4b6"
+  },
+  "Specifications/glb_roundtrip_v001.json": {
+    "bytes": 878,
+    "sha256": "515c07a9e3d7ec1e1d906d2a2748b3c566b7eadef6e454fc2371380303d2dd9f"
+  },
+  "Specifications/joint_preview_frames_v001.json": {
+    "bytes": 332,
+    "sha256": "b91dbbc95e8d3862a31aad54a0ce4fa045eb6cdebdb64a7a32bb5143cdf09910"
+  },
+  "Specifications/preservation_check_v001.json": {
+    "bytes": 93,
+    "sha256": "809e73e7ef873c91d81d1eb62b350f5635607bbf823f18621272fba2eda2302f"
+  },
+  "Specifications/protected_resources.json": {
+    "bytes": 143905,
+    "sha256": "9aaf338e22c42f53fe8a3f211985af699fb8f2f188a2223895d2eef128322fc2"
+  },
+  "Specifications/transition_reference_v001.json": {
+    "bytes": 198,
+    "sha256": "88804045fff2155b13fb1daf4f1b8a64bf627cb2bb21adab117aa1a597ceab71"
+  },
+  "Specifications/video_checks_v001.json": {
+    "bytes": 896,
+    "sha256": "06b8294cea274abfa28697a01e8a58d0f991afcf235a47781749da688a39e8c3"
+  },
+  "Specifications/video_manifest_v001.json": {
+    "bytes": 1120,
+    "sha256": "17cf9783c8036aa5c1724cd93dd1359c835be823a12da9dcca7fc65e29691074"
+  },
+  "Specifications/weight_changes_v001.json": {
+    "bytes": 125815,
+    "sha256": "a29fc896b4ff62b895e2174139ac318ae9980ae8c4da68a320acd1449f65cacf"
+  },
+  "Textures/wolf_graybrown_basecolor_v001.png": {
+    "bytes": 367253,
+    "sha256": "a02e8d6783e0a1f6fb5d0f9b4347a1e441fe7f7494793ba5f8a99cb61bb91f38"
+  },
+  "Textures/wolf_graybrown_metallicroughness_v001.png": {
+    "bytes": 68120,
+    "sha256": "eb7cb4e994a647bda52f6d78a1d7bcece18df8257aae1c94ad7b30773d402b6d"
+  },
+  "Textures/wolf_graybrown_normal_v001.png": {
+    "bytes": 1117161,
+    "sha256": "397e67c059539cdd2b596912d89a77c5796402d5f574daa4231d8f3d417cc136"
+  },
+  "TRANSITIONS.md": {
+    "bytes": 3194,
+    "sha256": "6f5b19b93db03b0af5cab4c5099029c9b35ca3c45f3fdf207b18f93a3ca6510d"
+  },
+  "Videos/canine_idle_relaxed_loop_v001.mp4": {
+    "bytes": 296932,
+    "sha256": "33c875943fc0509bdc575e89b33927f33a057925b7649928b1a095a3e81d9e2e"
+  },
+  "Videos/canine_locomotion_overview_v001.mp4": {
+    "bytes": 510822,
+    "sha256": "e2809a1f52f281ea11782d6735653735192088b0c285dd2edceb0908d16a02a4"
+  },
+  "Videos/canine_run_loop_v001.mp4": {
+    "bytes": 642463,
+    "sha256": "f4307a877091fa261803430e39ab03f119e3e144711e5efe9e65b3f3e4d8c1e2"
+  },
+  "Videos/canine_run_slow_motion_v001.mp4": {
+    "bytes": 721779,
+    "sha256": "3ccc8cfc88fab74771b8f1fe31d88de73ec9c2790468eafbcc2af8a7f9731674"
+  },
+  "Videos/canine_walk_loop_v001.mp4": {
+    "bytes": 481548,
+    "sha256": "ad530bc4aa5ca987dc34386ed526a3caa158ad3ffe0d4b2e0e05b0e1da6ee86b"
+  },
+  "WORK_PLAN.md": {
+    "bytes": 2231,
+    "sha256": "9bb057108f8037ddce7534cda803a589fec51d5bcbe4a0613485b4511ef2fcd4"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "canine_idle_relaxed_loop_v001": {
+    "decoded_frames": 270,
+    "fps": 30.0,
+    "size": [
+      1280,
+      720
+    ],
+    "duration_s": 9.0,
+    "codec": "h264"
+  },
+  "canine_walk_loop_v001": {
+    "decoded_frames": 180,
+    "fps": 30.0,
+    "size": [
+      1280,
+      720
+    ],
+    "duration_s": 6.0,
+    "codec": "h264"
+  },
+  "canine_run_loop_v001": {
+    "decoded_frames": 192,
+    "fps": 30.0,
+    "size": [
+      1280,
+      720
+    ],
+    "duration_s": 6.4,
+    "codec": "h264"
+  },
+  "canine_run_slow_motion_v001": {
+    "decoded_frames": 288,
+    "fps": 30.0,
+    "size": [
+      1280,
+      720
+    ],
+    "duration_s": 9.6,
+    "codec": "h264"
+  },
+  "canine_locomotion_overview_v001": {
+    "decoded_frames": 234,
+    "fps": 30.0,
+    "size": [
+      1280,
+      720
+    ],
+    "duration_s": 7.8,
+    "codec": "h264"
+  }
+}

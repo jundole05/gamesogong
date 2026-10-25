@@ -1,0 +1,57 @@
+{
+  "canine_idle_relaxed_loop_v001": {
+    "path": "canine_idle_relaxed_loop_v001.mp4",
+    "duration_s": 9.0,
+    "output_fps": 30,
+    "size": [
+      1280,
+      720
+    ],
+    "source_frames": 90,
+    "loops": 3
+  },
+  "canine_walk_loop_v001": {
+    "path": "canine_walk_loop_v001.mp4",
+    "duration_s": 6.0,
+    "output_fps": 30,
+    "size": [
+      1280,
+      720
+    ],
+    "source_frames": 36,
+    "loops": 5
+  },
+  "canine_run_loop_v001": {
+    "path": "canine_run_loop_v001.mp4",
+    "duration_s": 6.4,
+    "output_fps": 30,
+    "size": [
+      1280,
+      720
+    ],
+    "source_frames": 24,
+    "loops": 8
+  },
+  "canine_run_slow_motion_v001": {
+    "path": "canine_run_slow_motion_v001.mp4",
+    "duration_s": 9.6,
+    "output_fps": 30,
+    "size": [
+      1280,
+      720
+    ],
+    "source_frames": 24,
+    "loops": 6
+  },
+  "canine_locomotion_overview_v001": {
+    "path": "canine_locomotion_overview_v001.mp4",
+    "duration_s": 7.8,
+    "output_fps": 30,
+    "size": [
+      1280,
+      720
+    ],
+    "source_frames": 234,
+    "loops": 1
+  }
+}

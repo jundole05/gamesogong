@@ -1,0 +1,100 @@
+{
+  "canine_wolf_locomotion_review_v001.blend": {
+    "rigs": 4,
+    "skinned_meshes": 4,
+    "action_bank": [
+      "canine_idle_relaxed",
+      "canine_run",
+      "canine_walk"
+    ],
+    "active_actions": [
+      "canine_idle_relaxed",
+      "canine_idle_relaxed",
+      "canine_idle_relaxed",
+      "canine_idle_relaxed"
+    ],
+    "frame_end": 181,
+    "fps": 60,
+    "images_packed": true,
+    "external_libraries": 0,
+    "bone_counts": [
+      33,
+      33,
+      33,
+      33
+    ]
+  },
+  "canine_wolf_walk_review_v001.blend": {
+    "rigs": 4,
+    "skinned_meshes": 4,
+    "action_bank": [
+      "canine_idle_relaxed",
+      "canine_run",
+      "canine_walk"
+    ],
+    "active_actions": [
+      "canine_walk",
+      "canine_walk",
+      "canine_walk",
+      "canine_walk"
+    ],
+    "frame_end": 73,
+    "fps": 60,
+    "images_packed": true,
+    "external_libraries": 0,
+    "bone_counts": [
+      33,
+      33,
+      33,
+      33
+    ]
+  },
+  "canine_wolf_run_review_v001.blend": {
+    "rigs": 4,
+    "skinned_meshes": 4,
+    "action_bank": [
+      "canine_idle_relaxed",
+      "canine_run",
+      "canine_walk"
+    ],
+    "active_actions": [
+      "canine_run",
+      "canine_run",
+      "canine_run",
+      "canine_run"
+    ],
+    "frame_end": 49,
+    "fps": 60,
+    "images_packed": true,
+    "external_libraries": 0,
+    "bone_counts": [
+      33,
+      33,
+      33,
+      33
+    ]
+  },
+  "canine_locomotion_phase_reference_v001.blend": {
+    "rigs": 3,
+    "skinned_meshes": 3,
+    "action_bank": [
+      "canine_idle_relaxed",
+      "canine_run",
+      "canine_walk"
+    ],
+    "active_actions": [
+      null,
+      null,
+      null
+    ],
+    "frame_end": 1,
+    "fps": 60,
+    "images_packed": true,
+    "external_libraries": 0,
+    "bone_counts": [
+      33,
+      33,
+      33
+    ]
+  }
+}

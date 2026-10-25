@@ -1,0 +1,14 @@
+{
+  "canine_idle_relaxed": {
+    "phase": 0,
+    "frame": 1
+  },
+  "canine_walk": {
+    "phase": 0.31,
+    "frame": 23.32
+  },
+  "canine_run": {
+    "phase": 0.125,
+    "frame": 7
+  }
+}
