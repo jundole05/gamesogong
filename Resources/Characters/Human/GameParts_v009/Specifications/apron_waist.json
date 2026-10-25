@@ -1,0 +1,41 @@
+{
+  "asset_id": "hum_adult_apron_waist_game_v009",
+  "slot": "apron.waist",
+  "counts": {
+    "vertices": 29368,
+    "triangles": 58720,
+    "polygons": 29360
+  },
+  "section_ids": {
+    "panel": 0,
+    "pocket": 1,
+    "waist_band": 2,
+    "tie_R": 3,
+    "tie_L": 4
+  },
+  "hem_rest_z_m": 0.72,
+  "waist_rest_z_m": [
+    0.985,
+    1.012
+  ],
+  "pocket_count": 1,
+  "palette": "apron",
+  "texture_policy": "Shares the exact three fabric images with work top.",
+  "budget": "Already lighter than 50000 vertices; no extra subdivision solely to fill target.",
+  "sha256": "4fbf9f2e9c9dd3e6887aba67e70cc9e37036b208c8a94493c6df2f2e47f1b2a3",
+  "glb_counts": {
+    "meshes": [
+      {
+        "name": "hum_adult_apron_waist_game_v009",
+        "vertices": 31486,
+        "triangles": 58720,
+        "primitives": 1
+      }
+    ],
+    "vertices": 31486,
+    "triangles": 58720,
+    "materials": 1,
+    "images": 3,
+    "animations": []
+  }
+}

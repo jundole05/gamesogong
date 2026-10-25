@@ -1,0 +1,40 @@
+{
+  "base_color_factors_linear": {
+    "sand": [
+      0.68,
+      0.57,
+      0.4,
+      1
+    ],
+    "slate": [
+      0.26,
+      0.35,
+      0.4,
+      1
+    ],
+    "moss": [
+      0.33,
+      0.39,
+      0.27,
+      1
+    ],
+    "apron": [
+      0.24,
+      0.135,
+      0.07,
+      1
+    ]
+  },
+  "shared_images": [
+    "hum_workcloth_basecolor_v009.png",
+    "hum_workcloth_normal_v009.png",
+    "hum_workcloth_metallic_roughness_v009.png"
+  ],
+  "resolution": [
+    2048,
+    2048
+  ],
+  "normal": "OpenGL +Y",
+  "metallic_roughness_channels": "R=1 (not AO), G=roughness, B=0 metallic",
+  "creation": "Direct game-use UV fabric weave; no high-density source or high-to-low bake."
+}
