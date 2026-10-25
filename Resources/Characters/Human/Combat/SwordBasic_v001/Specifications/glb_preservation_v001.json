@@ -1,0 +1,74 @@
+{
+  "test_glb": {
+    "vertices": 452878,
+    "triangles": 781463,
+    "meshes": 14,
+    "materials": 10,
+    "images": 27,
+    "skins": 1,
+    "animations": [
+      "hum_idle_relaxed",
+      "hum_run_fwd",
+      "hum_walk_fwd",
+      "hum_attack_sword"
+    ]
+  },
+  "independent_sword": {
+    "vertices": 2901,
+    "triangles": 1384,
+    "meshes": 1,
+    "materials": 1,
+    "images": 3,
+    "skins": 0,
+    "animations": []
+  },
+  "old_meshes_unchanged": true,
+  "old_materials_unchanged": true,
+  "old_skins_unchanged": true,
+  "old_animations_unchanged": true,
+  "original_buffer_bytes_unchanged": true,
+  "old_node_transforms_unchanged": true,
+  "new_rig_rest_vs_original_node_max_error": 0.0,
+  "sword_parent": "hand.R",
+  "sword_local_node": {
+    "extras": {
+      "asset_id": "prop_sword_common_v001",
+      "blade_root_local": [
+        0.0,
+        0.0,
+        0.083
+      ],
+      "blade_tip_local": [
+        0.0,
+        0.0,
+        0.84
+      ],
+      "grip_centre_local": [
+        0,
+        0,
+        0
+      ],
+      "unit": "m"
+    },
+    "mesh": 13,
+    "name": "prop_sword_common_v001",
+    "rotation": [
+      -0.7071067690849304,
+      -0.7071067690849304,
+      2.634178652982655e-09,
+      2.3707601215505747e-08
+    ],
+    "scale": [
+      1,
+      0.9999999403953552,
+      0.9999998807907104
+    ],
+    "translation": [
+      2.7273481251199883e-08,
+      0.08400002121925354,
+      0.03000001609325409
+    ]
+  },
+  "contact_seconds": 0.36666666666666664,
+  "duration": 0.8
+}

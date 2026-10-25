@@ -1,0 +1,32 @@
+{
+  "objects": [
+    [
+      "prop_sword_common_v001",
+      "MESH"
+    ]
+  ],
+  "meshes": 1,
+  "materials": 1,
+  "images": 3,
+  "packed_images": 3,
+  "libraries": 0,
+  "armatures": 0,
+  "actions": 0,
+  "edit_vertices": 704,
+  "triangles": 1384,
+  "origin": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "scale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "signed_volume_m3": 0.0002932197878955506,
+  "degenerate_faces": 0,
+  "external_image_dependencies": []
+}

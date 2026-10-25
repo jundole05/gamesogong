@@ -1,0 +1,900 @@
+{
+  "bone_count": 49,
+  "actions": {
+    "hum_idle_relaxed": {
+      "range": [
+        0.0,
+        90.0
+      ],
+      "samples": [
+        {
+          "frame": 1,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.172325134277344e-07
+        },
+        {
+          "frame": 2,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.3353065848350525e-07
+        },
+        {
+          "frame": 3,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.172325134277344e-07
+        },
+        {
+          "frame": 4,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.76837158203125e-07
+        },
+        {
+          "frame": 5,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.6938657760620117e-07
+        },
+        {
+          "frame": 6,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.172325134277344e-07
+        },
+        {
+          "frame": 7,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.5762786865234375e-07
+        },
+        {
+          "frame": 8,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.544854164123535e-07
+        },
+        {
+          "frame": 9,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 5.364418029785156e-07
+        },
+        {
+          "frame": 10,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.650784492492676e-07
+        },
+        {
+          "frame": 11,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 2.384185791015625e-07
+        },
+        {
+          "frame": 12,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 2.980232238769531e-07
+        },
+        {
+          "frame": 13,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.4750049710273743e-07
+        },
+        {
+          "frame": 14,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 2.384185791015625e-07
+        },
+        {
+          "frame": 15,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 2.682209014892578e-07
+        },
+        {
+          "frame": 16,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.023313522338867e-07
+        },
+        {
+          "frame": 17,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 2.980232238769531e-07
+        },
+        {
+          "frame": 18,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 2.8312206268310547e-07
+        },
+        {
+          "frame": 19,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.5762786865234375e-07
+        },
+        {
+          "frame": 20,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 5.066394805908203e-07
+        },
+        {
+          "frame": 21,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 2.980232238769531e-07
+        },
+        {
+          "frame": 22,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.5762786865234375e-07
+        },
+        {
+          "frame": 23,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.450550138950348e-07
+        },
+        {
+          "frame": 24,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.172325134277344e-07
+        },
+        {
+          "frame": 25,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.129243850708008e-07
+        },
+        {
+          "frame": 26,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.8743019104003906e-07
+        },
+        {
+          "frame": 27,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 2.980232238769531e-07
+        },
+        {
+          "frame": 28,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 2.980232238769531e-07
+        },
+        {
+          "frame": 29,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.5762786865234375e-07
+        },
+        {
+          "frame": 30,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.172325134277344e-07
+        },
+        {
+          "frame": 31,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.5762786865234375e-07
+        },
+        {
+          "frame": 32,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 2.980232238769531e-07
+        },
+        {
+          "frame": 33,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.172325134277344e-07
+        },
+        {
+          "frame": 34,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.725290298461914e-07
+        },
+        {
+          "frame": 35,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.2782554626464844e-07
+        },
+        {
+          "frame": 36,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.129243850708008e-07
+        },
+        {
+          "frame": 37,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.5762786865234375e-07
+        },
+        {
+          "frame": 38,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.76837158203125e-07
+        },
+        {
+          "frame": 39,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.5762786865234375e-07
+        },
+        {
+          "frame": 40,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.7997961044311523e-07
+        },
+        {
+          "frame": 41,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.5762786865234375e-07
+        },
+        {
+          "frame": 42,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 5.140900611877441e-07
+        },
+        {
+          "frame": 43,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 2.980232238769531e-07
+        },
+        {
+          "frame": 44,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 6.002373993396759e-07
+        },
+        {
+          "frame": 45,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 2.384185791015625e-07
+        },
+        {
+          "frame": 46,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 2.384185791015625e-07
+        },
+        {
+          "frame": 47,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 2.384185791015625e-07
+        },
+        {
+          "frame": 48,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 6.002373993396759e-07
+        },
+        {
+          "frame": 49,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 2.980232238769531e-07
+        },
+        {
+          "frame": 50,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 5.140900611877441e-07
+        },
+        {
+          "frame": 51,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.5762786865234375e-07
+        },
+        {
+          "frame": 52,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.7997961044311523e-07
+        },
+        {
+          "frame": 53,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.5762786865234375e-07
+        },
+        {
+          "frame": 54,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.76837158203125e-07
+        },
+        {
+          "frame": 55,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.5762786865234375e-07
+        },
+        {
+          "frame": 56,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.129243850708008e-07
+        },
+        {
+          "frame": 57,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.2782554626464844e-07
+        },
+        {
+          "frame": 58,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.725290298461914e-07
+        },
+        {
+          "frame": 59,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.172325134277344e-07
+        },
+        {
+          "frame": 60,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 2.980232238769531e-07
+        },
+        {
+          "frame": 61,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.5762786865234375e-07
+        },
+        {
+          "frame": 62,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.172325134277344e-07
+        },
+        {
+          "frame": 63,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.5762786865234375e-07
+        },
+        {
+          "frame": 64,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 2.980232238769531e-07
+        },
+        {
+          "frame": 65,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 2.980232238769531e-07
+        },
+        {
+          "frame": 66,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.8743019104003906e-07
+        },
+        {
+          "frame": 67,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.129243850708008e-07
+        },
+        {
+          "frame": 68,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.172325134277344e-07
+        },
+        {
+          "frame": 69,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.450550138950348e-07
+        },
+        {
+          "frame": 70,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.5762786865234375e-07
+        },
+        {
+          "frame": 71,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 2.980232238769531e-07
+        },
+        {
+          "frame": 72,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 5.066394805908203e-07
+        },
+        {
+          "frame": 73,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.5762786865234375e-07
+        },
+        {
+          "frame": 74,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 2.8312206268310547e-07
+        },
+        {
+          "frame": 75,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 2.980232238769531e-07
+        },
+        {
+          "frame": 76,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.023313522338867e-07
+        },
+        {
+          "frame": 77,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 2.682209014892578e-07
+        },
+        {
+          "frame": 78,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 2.384185791015625e-07
+        },
+        {
+          "frame": 79,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.4750049710273743e-07
+        },
+        {
+          "frame": 80,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 2.980232238769531e-07
+        },
+        {
+          "frame": 81,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 2.384185791015625e-07
+        },
+        {
+          "frame": 82,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.650784492492676e-07
+        },
+        {
+          "frame": 83,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 5.364418029785156e-07
+        },
+        {
+          "frame": 84,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.544854164123535e-07
+        },
+        {
+          "frame": 85,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.5762786865234375e-07
+        },
+        {
+          "frame": 86,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.172325134277344e-07
+        },
+        {
+          "frame": 87,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.6938657760620117e-07
+        },
+        {
+          "frame": 88,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.76837158203125e-07
+        },
+        {
+          "frame": 89,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.172325134277344e-07
+        },
+        {
+          "frame": 90,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.3353065848350525e-07
+        },
+        {
+          "frame": 91,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.172325134277344e-07
+        }
+      ],
+      "max_bone_error": 1.1920928955078125e-06,
+      "max_sword_error": 6.002373993396759e-07
+    },
+    "hum_walk_fwd": {
+      "range": [
+        0.0,
+        30.0
+      ],
+      "samples": [
+        {
+          "frame": 1,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.172325134277344e-07
+        },
+        {
+          "frame": 2,
+          "bone_matrix_max_error": 1.2516975402832031e-06,
+          "sword_world_matrix_max_error": 4.172325134277344e-07
+        },
+        {
+          "frame": 3,
+          "bone_matrix_max_error": 1.5795230865478516e-06,
+          "sword_world_matrix_max_error": 5.587935447692871e-07
+        },
+        {
+          "frame": 4,
+          "bone_matrix_max_error": 1.341104507446289e-06,
+          "sword_world_matrix_max_error": 3.5762786865234375e-07
+        },
+        {
+          "frame": 5,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.172325134277344e-07
+        },
+        {
+          "frame": 6,
+          "bone_matrix_max_error": 1.2218952178955078e-06,
+          "sword_world_matrix_max_error": 5.364418029785156e-07
+        },
+        {
+          "frame": 7,
+          "bone_matrix_max_error": 1.1324882507324219e-06,
+          "sword_world_matrix_max_error": 4.842877388000488e-07
+        },
+        {
+          "frame": 8,
+          "bone_matrix_max_error": 1.1324882507324219e-06,
+          "sword_world_matrix_max_error": 3.241002559661865e-07
+        },
+        {
+          "frame": 9,
+          "bone_matrix_max_error": 1.2218952178955078e-06,
+          "sword_world_matrix_max_error": 4.719061905689159e-07
+        },
+        {
+          "frame": 10,
+          "bone_matrix_max_error": 1.2218952178955078e-06,
+          "sword_world_matrix_max_error": 5.960464477539062e-07
+        },
+        {
+          "frame": 11,
+          "bone_matrix_max_error": 1.3113021850585938e-06,
+          "sword_world_matrix_max_error": 4.76837158203125e-07
+        },
+        {
+          "frame": 12,
+          "bone_matrix_max_error": 1.3113021850585938e-06,
+          "sword_world_matrix_max_error": 4.3120235204696655e-07
+        },
+        {
+          "frame": 13,
+          "bone_matrix_max_error": 1.430511474609375e-06,
+          "sword_world_matrix_max_error": 2.766028046607971e-07
+        },
+        {
+          "frame": 14,
+          "bone_matrix_max_error": 1.2516975402832031e-06,
+          "sword_world_matrix_max_error": 3.0919909477233887e-07
+        },
+        {
+          "frame": 15,
+          "bone_matrix_max_error": 1.0728836059570312e-06,
+          "sword_world_matrix_max_error": 4.76837158203125e-07
+        },
+        {
+          "frame": 16,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.0823866836726665e-07
+        },
+        {
+          "frame": 17,
+          "bone_matrix_max_error": 1.341104507446289e-06,
+          "sword_world_matrix_max_error": 4.76837158203125e-07
+        },
+        {
+          "frame": 18,
+          "bone_matrix_max_error": 1.3113021850585938e-06,
+          "sword_world_matrix_max_error": 5.364418029785156e-07
+        },
+        {
+          "frame": 19,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 5.608890205621719e-07
+        },
+        {
+          "frame": 20,
+          "bone_matrix_max_error": 1.0728836059570312e-06,
+          "sword_world_matrix_max_error": 4.4796615839004517e-07
+        },
+        {
+          "frame": 21,
+          "bone_matrix_max_error": 1.1324882507324219e-06,
+          "sword_world_matrix_max_error": 2.4586915969848633e-07
+        },
+        {
+          "frame": 22,
+          "bone_matrix_max_error": 1.0728836059570312e-06,
+          "sword_world_matrix_max_error": 4.9639493227005e-07
+        },
+        {
+          "frame": 23,
+          "bone_matrix_max_error": 1.1026859283447266e-06,
+          "sword_world_matrix_max_error": 4.76837158203125e-07
+        },
+        {
+          "frame": 24,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.76837158203125e-07
+        },
+        {
+          "frame": 25,
+          "bone_matrix_max_error": 1.519918441772461e-06,
+          "sword_world_matrix_max_error": 4.898756742477417e-07
+        },
+        {
+          "frame": 26,
+          "bone_matrix_max_error": 1.5497207641601562e-06,
+          "sword_world_matrix_max_error": 3.1842424164096883e-07
+        },
+        {
+          "frame": 27,
+          "bone_matrix_max_error": 1.430511474609375e-06,
+          "sword_world_matrix_max_error": 4.3213367462158203e-07
+        },
+        {
+          "frame": 28,
+          "bone_matrix_max_error": 1.2218952178955078e-06,
+          "sword_world_matrix_max_error": 4.76837158203125e-07
+        },
+        {
+          "frame": 29,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.762543201446533e-07
+        },
+        {
+          "frame": 30,
+          "bone_matrix_max_error": 1.1622905731201172e-06,
+          "sword_world_matrix_max_error": 5.364418029785156e-07
+        },
+        {
+          "frame": 31,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.172325134277344e-07
+        }
+      ],
+      "max_bone_error": 1.5795230865478516e-06,
+      "max_sword_error": 5.960464477539062e-07
+    },
+    "hum_run_fwd": {
+      "range": [
+        0.0,
+        20.0
+      ],
+      "samples": [
+        {
+          "frame": 1,
+          "bone_matrix_max_error": 1.2516975402832031e-06,
+          "sword_world_matrix_max_error": 7.152557373046875e-07
+        },
+        {
+          "frame": 2,
+          "bone_matrix_max_error": 1.3709068298339844e-06,
+          "sword_world_matrix_max_error": 6.705522537231445e-07
+        },
+        {
+          "frame": 3,
+          "bone_matrix_max_error": 1.421663910150528e-06,
+          "sword_world_matrix_max_error": 3.2675515626579e-07
+        },
+        {
+          "frame": 4,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.246830940246582e-07
+        },
+        {
+          "frame": 5,
+          "bone_matrix_max_error": 1.341104507446289e-06,
+          "sword_world_matrix_max_error": 4.0017374658418703e-07
+        },
+        {
+          "frame": 6,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 3.5762786865234375e-07
+        },
+        {
+          "frame": 7,
+          "bone_matrix_max_error": 1.1324882507324219e-06,
+          "sword_world_matrix_max_error": 3.5762786865234375e-07
+        },
+        {
+          "frame": 8,
+          "bone_matrix_max_error": 1.4901161193847656e-06,
+          "sword_world_matrix_max_error": 6.407499313354492e-07
+        },
+        {
+          "frame": 9,
+          "bone_matrix_max_error": 1.2693926692008972e-06,
+          "sword_world_matrix_max_error": 6.780028343200684e-07
+        },
+        {
+          "frame": 10,
+          "bone_matrix_max_error": 1.4193356037139893e-06,
+          "sword_world_matrix_max_error": 3.5762786865234375e-07
+        },
+        {
+          "frame": 11,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 4.172325134277344e-07
+        },
+        {
+          "frame": 12,
+          "bone_matrix_max_error": 1.1106021702289581e-06,
+          "sword_world_matrix_max_error": 3.501772880554199e-07
+        },
+        {
+          "frame": 13,
+          "bone_matrix_max_error": 1.2093223631381989e-06,
+          "sword_world_matrix_max_error": 6.556510925292969e-07
+        },
+        {
+          "frame": 14,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 5.066394805908203e-07
+        },
+        {
+          "frame": 15,
+          "bone_matrix_max_error": 1.1622905731201172e-06,
+          "sword_world_matrix_max_error": 2.473278186698735e-07
+        },
+        {
+          "frame": 16,
+          "bone_matrix_max_error": 1.3709068298339844e-06,
+          "sword_world_matrix_max_error": 4.76837158203125e-07
+        },
+        {
+          "frame": 17,
+          "bone_matrix_max_error": 1.1771917343139648e-06,
+          "sword_world_matrix_max_error": 4.3958425521850586e-07
+        },
+        {
+          "frame": 18,
+          "bone_matrix_max_error": 1.430511474609375e-06,
+          "sword_world_matrix_max_error": 2.905726432800293e-07
+        },
+        {
+          "frame": 19,
+          "bone_matrix_max_error": 1.2898817658424377e-06,
+          "sword_world_matrix_max_error": 4.307366907596588e-07
+        },
+        {
+          "frame": 20,
+          "bone_matrix_max_error": 1.6689300537109375e-06,
+          "sword_world_matrix_max_error": 4.2654573917388916e-07
+        },
+        {
+          "frame": 21,
+          "bone_matrix_max_error": 1.2516975402832031e-06,
+          "sword_world_matrix_max_error": 7.152557373046875e-07
+        }
+      ],
+      "max_bone_error": 1.6689300537109375e-06,
+      "max_sword_error": 7.152557373046875e-07
+    },
+    "hum_attack_sword": {
+      "range": [
+        0.0,
+        23.999998092651367
+      ],
+      "samples": [
+        {
+          "frame": 1,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 1.0132789611816406e-06
+        },
+        {
+          "frame": 2,
+          "bone_matrix_max_error": 1.1026859283447266e-06,
+          "sword_world_matrix_max_error": 9.5367431640625e-07
+        },
+        {
+          "frame": 3,
+          "bone_matrix_max_error": 1.0728836059570312e-06,
+          "sword_world_matrix_max_error": 7.748603820800781e-07
+        },
+        {
+          "frame": 4,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 9.238719940185547e-07
+        },
+        {
+          "frame": 5,
+          "bone_matrix_max_error": 1.2516975402832031e-06,
+          "sword_world_matrix_max_error": 4.172325134277344e-07
+        },
+        {
+          "frame": 6,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 8.791685104370117e-07
+        },
+        {
+          "frame": 7,
+          "bone_matrix_max_error": 1.1324882507324219e-06,
+          "sword_world_matrix_max_error": 5.960464477539062e-07
+        },
+        {
+          "frame": 8,
+          "bone_matrix_max_error": 1.0728836059570312e-06,
+          "sword_world_matrix_max_error": 7.525086402893066e-07
+        },
+        {
+          "frame": 9,
+          "bone_matrix_max_error": 1.2516975402832031e-06,
+          "sword_world_matrix_max_error": 3.5762786865234375e-07
+        },
+        {
+          "frame": 10,
+          "bone_matrix_max_error": 1.1622905731201172e-06,
+          "sword_world_matrix_max_error": 4.76837158203125e-07
+        },
+        {
+          "frame": 11,
+          "bone_matrix_max_error": 1.1026859283447266e-06,
+          "sword_world_matrix_max_error": 7.152557373046875e-07
+        },
+        {
+          "frame": 12,
+          "bone_matrix_max_error": 1.3485550880432129e-06,
+          "sword_world_matrix_max_error": 3.2782554626464844e-07
+        },
+        {
+          "frame": 13,
+          "bone_matrix_max_error": 1.5497207641601562e-06,
+          "sword_world_matrix_max_error": 4.76837158203125e-07
+        },
+        {
+          "frame": 14,
+          "bone_matrix_max_error": 1.2218952178955078e-06,
+          "sword_world_matrix_max_error": 3.5762786865234375e-07
+        },
+        {
+          "frame": 15,
+          "bone_matrix_max_error": 1.2516975402832031e-06,
+          "sword_world_matrix_max_error": 5.364418029785156e-07
+        },
+        {
+          "frame": 16,
+          "bone_matrix_max_error": 1.3709068298339844e-06,
+          "sword_world_matrix_max_error": 5.960464477539062e-07
+        },
+        {
+          "frame": 17,
+          "bone_matrix_max_error": 1.2516975402832031e-06,
+          "sword_world_matrix_max_error": 4.76837158203125e-07
+        },
+        {
+          "frame": 18,
+          "bone_matrix_max_error": 1.1622905731201172e-06,
+          "sword_world_matrix_max_error": 4.76837158203125e-07
+        },
+        {
+          "frame": 19,
+          "bone_matrix_max_error": 1.2218952178955078e-06,
+          "sword_world_matrix_max_error": 8.344650268554688e-07
+        },
+        {
+          "frame": 20,
+          "bone_matrix_max_error": 1.0281801223754883e-06,
+          "sword_world_matrix_max_error": 7.152557373046875e-07
+        },
+        {
+          "frame": 21,
+          "bone_matrix_max_error": 1.2516975402832031e-06,
+          "sword_world_matrix_max_error": 3.5762786865234375e-07
+        },
+        {
+          "frame": 22,
+          "bone_matrix_max_error": 1.0728836059570312e-06,
+          "sword_world_matrix_max_error": 5.960464477539062e-07
+        },
+        {
+          "frame": 23,
+          "bone_matrix_max_error": 1.1324882507324219e-06,
+          "sword_world_matrix_max_error": 8.940696716308594e-07
+        },
+        {
+          "frame": 24,
+          "bone_matrix_max_error": 1.0728836059570312e-06,
+          "sword_world_matrix_max_error": 6.556510925292969e-07
+        },
+        {
+          "frame": 25,
+          "bone_matrix_max_error": 1.1920928955078125e-06,
+          "sword_world_matrix_max_error": 1.0132789611816406e-06
+        }
+      ],
+      "max_bone_error": 1.5497207641601562e-06,
+      "max_sword_error": 1.0132789611816406e-06
+    }
+  },
+  "libraries": [],
+  "legacy_baseline_control": {
+    "hum_idle_relaxed": {
+      "original_v009_source_vs_original_glb_max_error": 1.1920928955078125e-06,
+      "new_glb_vs_original_glb_error_delta": 0.0
+    },
+    "hum_walk_fwd": {
+      "original_v009_source_vs_original_glb_max_error": 1.5795230865478516e-06,
+      "new_glb_vs_original_glb_error_delta": 0.0
+    },
+    "hum_run_fwd": {
+      "original_v009_source_vs_original_glb_max_error": 1.6689300537109375e-06,
+      "new_glb_vs_original_glb_error_delta": 0.0
+    }
+  }
+}

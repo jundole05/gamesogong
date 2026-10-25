@@ -1,0 +1,93 @@
+{
+  "samples": [
+    {
+      "frame": 1,
+      "sword_vs_character": {},
+      "top_vs_body": {}
+    },
+    {
+      "frame": 6,
+      "sword_vs_character": {},
+      "top_vs_body": {}
+    },
+    {
+      "frame": 8,
+      "sword_vs_character": {
+        "hum_adult_hand_R_game_v006": 329
+      },
+      "top_vs_body": {}
+    },
+    {
+      "frame": 10,
+      "sword_vs_character": {
+        "hum_adult_hand_R_game_v006": 631
+      },
+      "top_vs_body": {}
+    },
+    {
+      "frame": 12,
+      "sword_vs_character": {
+        "hum_adult_hand_R_game_v006": 339
+      },
+      "top_vs_body": {}
+    },
+    {
+      "frame": 14,
+      "sword_vs_character": {},
+      "top_vs_body": {}
+    },
+    {
+      "frame": 16,
+      "sword_vs_character": {},
+      "top_vs_body": {}
+    },
+    {
+      "frame": 27,
+      "sword_vs_character": {},
+      "top_vs_body": {}
+    },
+    {
+      "frame": 40,
+      "sword_vs_character": {},
+      "top_vs_body": {}
+    },
+    {
+      "frame": 42,
+      "sword_vs_character": {
+        "hum_adult_hand_R_game_v006": 133
+      },
+      "top_vs_body": {}
+    },
+    {
+      "frame": 44,
+      "sword_vs_character": {
+        "hum_adult_hand_R_game_v006": 507
+      },
+      "top_vs_body": {}
+    },
+    {
+      "frame": 46,
+      "sword_vs_character": {
+        "hum_adult_hand_R_game_v006": 471
+      },
+      "top_vs_body": {}
+    },
+    {
+      "frame": 48,
+      "sword_vs_character": {
+        "hum_adult_hand_R_game_v006": 633
+      },
+      "top_vs_body": {}
+    },
+    {
+      "frame": 50,
+      "sword_vs_character": {},
+      "top_vs_body": {}
+    },
+    {
+      "frame": 57,
+      "sword_vs_character": {},
+      "top_vs_body": {}
+    }
+  ]
+}
