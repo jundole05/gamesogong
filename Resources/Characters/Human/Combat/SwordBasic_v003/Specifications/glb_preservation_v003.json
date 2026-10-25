@@ -1,0 +1,53 @@
+{
+  "changed_mesh": "hum_adult_hand_R_game_v006",
+  "all_other_meshes_equal": true,
+  "materials_images_skins_unchanged": true,
+  "other_nodes_unchanged": true,
+  "three_original_clips_unchanged": true,
+  "old_binary_prefix_unchanged": true,
+  "joint_names_equal": true,
+  "vertices": 452878,
+  "triangles": 781463,
+  "materials": 10,
+  "images": 27,
+  "attachment_node": {
+    "extras": {
+      "asset_id": "prop_sword_common_v001",
+      "blade_root_local": [
+        0.0,
+        0.0,
+        0.083
+      ],
+      "blade_tip_local": [
+        0.0,
+        0.0,
+        0.84
+      ],
+      "grip_centre_local": [
+        0,
+        0,
+        0
+      ],
+      "unit": "m"
+    },
+    "mesh": 13,
+    "name": "prop_sword_common_v001",
+    "rotation": [
+      0.6087614297866821,
+      0.7933533787727356,
+      4.1747050261164986e-08,
+      2.9347096974774445e-10
+    ],
+    "scale": [
+      0.9999997019767761,
+      0.9999998211860657,
+      1
+    ],
+    "translation": [
+      2.7817264047769186e-09,
+      0.07799991965293884,
+      -0.033000025898218155
+    ]
+  },
+  "hand_glb_vertices": 49606
+}

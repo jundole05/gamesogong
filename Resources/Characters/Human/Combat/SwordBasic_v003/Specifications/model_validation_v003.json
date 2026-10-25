@@ -1,0 +1,1867 @@
+{
+  "samples": [
+    {
+      "frame": 1.0,
+      "palm_inward_x": 0.9937348365783691,
+      "wrist_height": 0.8925532102584839,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -4.10999696498493e-08,
+        "hum_adult_shoe_R_game_v004": -1.078932854170489e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 0.0,
+        "hum_adult_shoe_R_game_v004": 0.0
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1,
+        "upperarm.R": 1,
+        "forearm.R": 1,
+        "hand.R": 1,
+        "index_01.R": 1,
+        "index_02.R": 1,
+        "middle_01.R": 1,
+        "middle_02.R": 1,
+        "ring_01.R": 1,
+        "ring_02.R": 1,
+        "little_01.R": 1,
+        "little_02.R": 1,
+        "thumb_01.R": 1,
+        "thumb_02.R": 1,
+        "socket_hand.R": 1,
+        "thigh.R": 1,
+        "shin.R": 1,
+        "foot.R": 1,
+        "toe.R": 1,
+        "socket_waist.R": 1
+      },
+      "sword_min_z": 0.45961079001426697
+    },
+    {
+      "frame": 1.5,
+      "palm_inward_x": 0.9919658899307251,
+      "wrist_height": 0.8952029347419739,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -4.2497962482457297e-08,
+        "hum_adult_shoe_R_game_v004": -1.5401437281070685e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 2.9805269718963245e-07,
+        "hum_adult_shoe_R_game_v004": 3.214905461845774e-07
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9999109506607056,
+        "forearm.R": 0.9998651146888733,
+        "hand.R": 0.9999881386756897,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999995827674866,
+        "shin.R": 1.0000001192092896,
+        "foot.R": 1.0000001192092896,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.5154517889022827
+    },
+    {
+      "frame": 2.0,
+      "palm_inward_x": 0.9898756742477417,
+      "wrist_height": 0.8989454507827759,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": 8.90883189441638e-09,
+        "hum_adult_shoe_R_game_v004": -1.0279138251689801e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 9.532559630542892e-08,
+        "hum_adult_shoe_R_game_v004": 3.0695037622763266e-08
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9999109506607056,
+        "forearm.R": 0.9998651146888733,
+        "hand.R": 0.9999881982803345,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999995827674866,
+        "shin.R": 1.0,
+        "foot.R": 1.0,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.5739980340003967
+    },
+    {
+      "frame": 2.5,
+      "palm_inward_x": 0.982887327671051,
+      "wrist_height": 0.9123187065124512,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -3.6149376114735787e-07,
+        "hum_adult_shoe_R_game_v004": -5.956426321063191e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.9016471242139232e-06,
+        "hum_adult_shoe_R_game_v004": 2.2770332179788966e-06
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9994083642959595,
+        "forearm.R": 0.9991049766540527,
+        "hand.R": 0.9999208450317383,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999969005584717,
+        "shin.R": 0.9999995231628418,
+        "foot.R": 1.0,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.7237700819969177
+    },
+    {
+      "frame": 3.0,
+      "palm_inward_x": 0.9733257293701172,
+      "wrist_height": 0.9314814209938049,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -2.6755454740623463e-08,
+        "hum_adult_shoe_R_game_v004": -1.5753811055674305e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 6.82352663261554e-08,
+        "hum_adult_shoe_R_game_v004": 7.616409902766463e-08
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9994083046913147,
+        "forearm.R": 0.9991050362586975,
+        "hand.R": 0.9999207854270935,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999969005584717,
+        "shin.R": 0.9999996423721313,
+        "foot.R": 1.0,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.7701652646064758
+    },
+    {
+      "frame": 3.5,
+      "palm_inward_x": 0.9556252956390381,
+      "wrist_height": 0.9656191468238831,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.14346141799615e-06,
+        "hum_adult_shoe_R_game_v004": -1.2755822353938129e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 3.824729901680257e-06,
+        "hum_adult_shoe_R_game_v004": 4.332812750362791e-06
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9988977909088135,
+        "forearm.R": 0.9983322024345398,
+        "hand.R": 0.9998523592948914,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.999995231628418,
+        "shin.R": 0.9999988675117493,
+        "foot.R": 0.9999999403953552,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.8291198015213013
+    },
+    {
+      "frame": 4.0,
+      "palm_inward_x": 0.9320828318595886,
+      "wrist_height": 1.0080028772354126,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.956010322601287e-07,
+        "hum_adult_shoe_R_game_v004": -1.3938698373294756e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.6727067020383402e-07,
+        "hum_adult_shoe_R_game_v004": 9.894898056472812e-08
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9988978505134583,
+        "forearm.R": 0.9983322620391846,
+        "hand.R": 0.9998523592948914,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999951124191284,
+        "shin.R": 0.9999988675117493,
+        "foot.R": 1.0,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.8870688080787659
+    },
+    {
+      "frame": 4.5,
+      "palm_inward_x": 0.8996962308883667,
+      "wrist_height": 1.0611684322357178,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.6396610362789943e-06,
+        "hum_adult_shoe_R_game_v004": -1.6401020275225164e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 4.557468855637126e-06,
+        "hum_adult_shoe_R_game_v004": 4.896267000731314e-06
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.998698353767395,
+        "forearm.R": 0.9980305433273315,
+        "hand.R": 0.9998255372047424,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999958276748657,
+        "shin.R": 0.9999982118606567,
+        "foot.R": 0.9999998807907104,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.9405648112297058
+    },
+    {
+      "frame": 5.0,
+      "palm_inward_x": 0.8602004647254944,
+      "wrist_height": 1.1195532083511353,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": 1.6705169514352747e-07,
+        "hum_adult_shoe_R_game_v004": 1.4111880375367036e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 2.1718322784636257e-07,
+        "hum_adult_shoe_R_game_v004": 2.625384354359994e-07
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.998698353767395,
+        "forearm.R": 0.9980306625366211,
+        "hand.R": 0.9998255968093872,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999958872795105,
+        "shin.R": 0.9999982118606567,
+        "foot.R": 0.9999997615814209,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 1.0059962272644043
+    },
+    {
+      "frame": 5.5,
+      "palm_inward_x": 0.8186703324317932,
+      "wrist_height": 1.1752450466156006,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.8985152792083682e-06,
+        "hum_adult_shoe_R_game_v004": -1.9173075997969136e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 3.984795057476731e-06,
+        "hum_adult_shoe_R_game_v004": 4.1595571929065045e-06
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9989137053489685,
+        "forearm.R": 0.9983563423156738,
+        "hand.R": 0.999854564666748,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999975562095642,
+        "shin.R": 0.9999975562095642,
+        "foot.R": 0.9999997019767761,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 1.0727741718292236
+    },
+    {
+      "frame": 6.0,
+      "palm_inward_x": 0.7723702788352966,
+      "wrist_height": 1.231101393699646,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": 1.032402341394345e-08,
+        "hum_adult_shoe_R_game_v004": -4.96139307415433e-08
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.1195456295354234e-07,
+        "hum_adult_shoe_R_game_v004": 8.571971221726926e-08
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9989136457443237,
+        "forearm.R": 0.9983563423156738,
+        "hand.R": 0.9998546242713928,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999974966049194,
+        "shin.R": 0.9999975562095642,
+        "foot.R": 0.9999996423721313,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 1.1428035497665405
+    },
+    {
+      "frame": 6.5,
+      "palm_inward_x": 0.7358501553535461,
+      "wrist_height": 1.270745038986206,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -2.180669753215625e-06,
+        "hum_adult_shoe_R_game_v004": -2.221273916802602e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 3.7781865103170276e-06,
+        "hum_adult_shoe_R_game_v004": 3.8794132706243545e-06
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9994316101074219,
+        "forearm.R": 0.9991400241851807,
+        "hand.R": 0.9999240040779114,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999980330467224,
+        "shin.R": 0.9999973177909851,
+        "foot.R": 0.9999995231628418,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 1.1938247680664062
+    },
+    {
+      "frame": 7.0,
+      "palm_inward_x": 0.6974139213562012,
+      "wrist_height": 1.3087354898452759,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -8.457454470089942e-08,
+        "hum_adult_shoe_R_game_v004": -6.600306079462825e-08
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.4888718169459025e-07,
+        "hum_adult_shoe_R_game_v004": 5.865772934043889e-08
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9994316101074219,
+        "forearm.R": 0.9991400241851807,
+        "hand.R": 0.9999240040779114,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999980926513672,
+        "shin.R": 0.9999973773956299,
+        "foot.R": 0.9999995827674866,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 1.2439777851104736
+    },
+    {
+      "frame": 7.5,
+      "palm_inward_x": 0.6832425594329834,
+      "wrist_height": 1.322798490524292,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -2.140371407222119e-06,
+        "hum_adult_shoe_R_game_v004": -2.032885959124542e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 2.1951482267468236e-06,
+        "hum_adult_shoe_R_game_v004": 2.042868800344877e-06
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9999244809150696,
+        "forearm.R": 0.9998852014541626,
+        "hand.R": 0.9999900460243225,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999992847442627,
+        "shin.R": 0.9999973177909851,
+        "foot.R": 0.9999994039535522,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 1.262770652770996
+    },
+    {
+      "frame": 8.0,
+      "palm_inward_x": 0.6689469218254089,
+      "wrist_height": 1.3365076780319214,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -6.825192855330897e-09,
+        "hum_adult_shoe_R_game_v004": -2.6718399936953574e-08
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 7.776203858611552e-08,
+        "hum_adult_shoe_R_game_v004": 1.2196153420518385e-07
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9999244809150696,
+        "forearm.R": 0.9998852610588074,
+        "hand.R": 0.999989926815033,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999994039535522,
+        "shin.R": 0.9999973773956299,
+        "foot.R": 0.9999995231628418,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 1.2813420295715332
+    },
+    {
+      "frame": 8.5,
+      "palm_inward_x": 0.6848915219306946,
+      "wrist_height": 1.3033862113952637,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.6930265474002226e-06,
+        "hum_adult_shoe_R_game_v004": -1.6757487628638046e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 3.7632394196407404e-06,
+        "hum_adult_shoe_R_game_v004": 3.5625917007564567e-06
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9993200302124023,
+        "forearm.R": 0.9996849298477173,
+        "hand.R": 0.9999744296073914,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999982714653015,
+        "shin.R": 0.9999977350234985,
+        "foot.R": 0.9999993443489075,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 1.2384339570999146
+    },
+    {
+      "frame": 9.0,
+      "palm_inward_x": 0.7012568712234497,
+      "wrist_height": 1.269458532333374,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": 1.4034298168041914e-08,
+        "hum_adult_shoe_R_game_v004": -6.306351885143613e-09
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.0415684670306291e-07,
+        "hum_adult_shoe_R_game_v004": 1.4631253009156353e-07
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9993200302124023,
+        "forearm.R": 0.9996849298477173,
+        "hand.R": 0.9999744296073914,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999982118606567,
+        "shin.R": 0.9999977946281433,
+        "foot.R": 0.9999993443489075,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 1.195008397102356
+    },
+    {
+      "frame": 9.5,
+      "palm_inward_x": 0.7365099191665649,
+      "wrist_height": 1.1963698863983154,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.4078661934036063e-06,
+        "hum_adult_shoe_R_game_v004": -1.4231783325158176e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 5.783824235550128e-06,
+        "hum_adult_shoe_R_game_v004": 5.1636025091283955e-06
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9970455169677734,
+        "forearm.R": 0.9986305236816406,
+        "hand.R": 0.9998883008956909,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.999994158744812,
+        "shin.R": 0.9999985098838806,
+        "foot.R": 0.9999992251396179,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 1.103576421737671
+    },
+    {
+      "frame": 10.0,
+      "palm_inward_x": 0.772285521030426,
+      "wrist_height": 1.1250052452087402,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": 1.1445233383255982e-07,
+        "hum_adult_shoe_R_game_v004": -1.4498351674774312e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.7228350657205738e-07,
+        "hum_adult_shoe_R_game_v004": 6.778211769642439e-08
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.997045636177063,
+        "forearm.R": 0.9986305236816406,
+        "hand.R": 0.9998883008956909,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999940991401672,
+        "shin.R": 0.9999984502792358,
+        "foot.R": 0.9999991059303284,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 1.0176618099212646
+    },
+    {
+      "frame": 10.5,
+      "palm_inward_x": 0.8063181042671204,
+      "wrist_height": 1.0596339702606201,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.1938294619540102e-06,
+        "hum_adult_shoe_R_game_v004": -1.0714882137108361e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 5.487495855049929e-06,
+        "hum_adult_shoe_R_game_v004": 4.55572671853588e-06
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.997107982635498,
+        "forearm.R": 0.9986594319343567,
+        "hand.R": 0.9998906850814819,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999911785125732,
+        "shin.R": 0.9999992251396179,
+        "foot.R": 0.9999994039535522,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.9434649348258972
+    },
+    {
+      "frame": 11.0,
+      "palm_inward_x": 0.837592363357544,
+      "wrist_height": 1.00308096408844,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": 6.338153468732344e-08,
+        "hum_adult_shoe_R_game_v004": -8.024265696349175e-08
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.5163192301770323e-07,
+        "hum_adult_shoe_R_game_v004": 4.881690074398648e-08
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9971078634262085,
+        "forearm.R": 0.9986594915390015,
+        "hand.R": 0.9998906254768372,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.999991238117218,
+        "shin.R": 0.9999992251396179,
+        "foot.R": 0.9999993443489075,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.885205090045929
+    },
+    {
+      "frame": 11.5,
+      "palm_inward_x": 0.8380840420722961,
+      "wrist_height": 0.9818735718727112,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.6323684803865035e-06,
+        "hum_adult_shoe_R_game_v004": -1.4189029116096208e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 6.6488223637861665e-06,
+        "hum_adult_shoe_R_game_v004": 4.1582834455766715e-06
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9994072914123535,
+        "forearm.R": 0.9997254014015198,
+        "hand.R": 0.999977707862854,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999750852584839,
+        "shin.R": 0.9999997019767761,
+        "foot.R": 0.9999992847442627,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.8586854338645935
+    },
+    {
+      "frame": 12.0,
+      "palm_inward_x": 0.8322542309761047,
+      "wrist_height": 0.963366687297821,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": 1.599116394856992e-08,
+        "hum_adult_shoe_R_game_v004": -2.557508338441039e-08
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.505592166495262e-07,
+        "hum_adult_shoe_R_game_v004": 1.2550759720397764e-07
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9994072318077087,
+        "forearm.R": 0.9997255206108093,
+        "hand.R": 0.999977707862854,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999750852584839,
+        "shin.R": 0.9999997615814209,
+        "foot.R": 0.9999992847442627,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.8249335289001465
+    },
+    {
+      "frame": 12.5,
+      "palm_inward_x": 0.8252729773521423,
+      "wrist_height": 0.9606882929801941,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -2.5149518023681594e-07,
+        "hum_adult_shoe_R_game_v004": -2.3254592917965056e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.2093262284906814e-06,
+        "hum_adult_shoe_R_game_v004": 5.719367663914454e-07
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9998258352279663,
+        "forearm.R": 1.000000238418579,
+        "hand.R": 0.9999797940254211,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999936819076538,
+        "shin.R": 1.0000001192092896,
+        "foot.R": 0.9999999403953552,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.8178414702415466
+    },
+    {
+      "frame": 13.0,
+      "palm_inward_x": 0.8176699280738831,
+      "wrist_height": 0.9583877325057983,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": 8.043869570428797e-08,
+        "hum_adult_shoe_R_game_v004": -1.0763000091174035e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.6278775660794054e-07,
+        "hum_adult_shoe_R_game_v004": 5.4782038461098637e-08
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9998258948326111,
+        "forearm.R": 1.000000238418579,
+        "hand.R": 0.9999798536300659,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999937415122986,
+        "shin.R": 1.0000001192092896,
+        "foot.R": 1.0,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.8113313317298889
+    },
+    {
+      "frame": 13.5,
+      "palm_inward_x": 0.8188484907150269,
+      "wrist_height": 0.954325795173645,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": 3.914525592563223e-08,
+        "hum_adult_shoe_R_game_v004": -1.9528258121681574e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 5.427091878118517e-07,
+        "hum_adult_shoe_R_game_v004": 9.313816917710938e-07
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9992859959602356,
+        "forearm.R": 1.000000238418579,
+        "hand.R": 0.9999169111251831,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999960660934448,
+        "shin.R": 1.0000001192092896,
+        "foot.R": 1.0000001192092896,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.7992671728134155
+    },
+    {
+      "frame": 14.0,
+      "palm_inward_x": 0.8193916082382202,
+      "wrist_height": 0.9518704414367676,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": 9.625617281017185e-08,
+        "hum_adult_shoe_R_game_v004": -3.0032598630214125e-08
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.9050399657771777e-07,
+        "hum_adult_shoe_R_game_v004": 9.477351170517068e-08
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9992859363555908,
+        "forearm.R": 1.000000238418579,
+        "hand.R": 0.9999169707298279,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999960660934448,
+        "shin.R": 1.0000001192092896,
+        "foot.R": 1.0000001192092896,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.7897588610649109
+    },
+    {
+      "frame": 14.5,
+      "palm_inward_x": 0.8223325610160828,
+      "wrist_height": 0.9510279297828674,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -2.3719977093605848e-07,
+        "hum_adult_shoe_R_game_v004": -2.615023788621329e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 9.795495543585275e-07,
+        "hum_adult_shoe_R_game_v004": 1.0713258689065697e-06
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9995620250701904,
+        "forearm.R": 1.000000238418579,
+        "hand.R": 0.9999491572380066,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.999998927116394,
+        "shin.R": 0.9999997019767761,
+        "foot.R": 0.9999999403953552,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.7839462161064148
+    },
+    {
+      "frame": 15.0,
+      "palm_inward_x": 0.8247694373130798,
+      "wrist_height": 0.95122230052948,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": 7.604325702459391e-08,
+        "hum_adult_shoe_R_game_v004": 5.8813455439121753e-08
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.499660697845684e-07,
+        "hum_adult_shoe_R_game_v004": 1.7382144790190068e-07
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9995620846748352,
+        "forearm.R": 1.000000238418579,
+        "hand.R": 0.9999491572380066,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999989867210388,
+        "shin.R": 0.9999997019767761,
+        "foot.R": 0.9999999403953552,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.7618428468704224
+    },
+    {
+      "frame": 15.5,
+      "palm_inward_x": 0.8326500058174133,
+      "wrist_height": 0.9495773315429688,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -7.506889687647345e-07,
+        "hum_adult_shoe_R_game_v004": -6.259801921260078e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.0416189297757228e-06,
+        "hum_adult_shoe_R_game_v004": 8.910410542739555e-07
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9999946355819702,
+        "forearm.R": 0.9999916553497314,
+        "hand.R": 0.9999984502792358,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999997019767761,
+        "shin.R": 0.9999992847442627,
+        "foot.R": 0.9999998211860657,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.7543651461601257
+    },
+    {
+      "frame": 16.0,
+      "palm_inward_x": 0.8403502702713013,
+      "wrist_height": 0.9479578733444214,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.0862620314355809e-07,
+        "hum_adult_shoe_R_game_v004": 5.0789054739652784e-08
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.371485609524825e-07,
+        "hum_adult_shoe_R_game_v004": 1.8198336704244866e-07
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9999945759773254,
+        "forearm.R": 0.9999915957450867,
+        "hand.R": 0.9999983310699463,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999997615814209,
+        "shin.R": 0.9999992251396179,
+        "foot.R": 0.9999997615814209,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.7466822266578674
+    },
+    {
+      "frame": 16.5,
+      "palm_inward_x": 0.8685896396636963,
+      "wrist_height": 0.9396896958351135,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.3596833241535933e-06,
+        "hum_adult_shoe_R_game_v004": -1.337265757683781e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 3.2319767342414707e-06,
+        "hum_adult_shoe_R_game_v004": 3.0059361506573623e-06
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9996575117111206,
+        "forearm.R": 0.9997953772544861,
+        "hand.R": 0.9999943375587463,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999982118606567,
+        "shin.R": 0.9999986290931702,
+        "foot.R": 0.9999994039535522,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.741200864315033
+    },
+    {
+      "frame": 17.0,
+      "palm_inward_x": 0.8940709233283997,
+      "wrist_height": 0.9321873784065247,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": 7.542457325371288e-08,
+        "hum_adult_shoe_R_game_v004": -1.7309444899638038e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.6235063071690092e-07,
+        "hum_adult_shoe_R_game_v004": 1.0918441262219858e-07
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9996575713157654,
+        "forearm.R": 0.9997953176498413,
+        "hand.R": 0.9999943971633911,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.999998152256012,
+        "shin.R": 0.9999985694885254,
+        "foot.R": 0.9999994039535522,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.7352048754692078
+    },
+    {
+      "frame": 17.5,
+      "palm_inward_x": 0.921596884727478,
+      "wrist_height": 0.9235148429870605,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.5963614714564756e-06,
+        "hum_adult_shoe_R_game_v004": -1.7718634808261413e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 3.5690820823219838e-06,
+        "hum_adult_shoe_R_game_v004": 3.4882907584687928e-06
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9993999004364014,
+        "forearm.R": 0.9996414184570312,
+        "hand.R": 0.9999901652336121,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999982714653015,
+        "shin.R": 0.9999979138374329,
+        "foot.R": 0.9999992251396179,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.7268345952033997
+    },
+    {
+      "frame": 18.0,
+      "palm_inward_x": 0.9446070194244385,
+      "wrist_height": 0.9163190126419067,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": 3.1536760758399396e-08,
+        "hum_adult_shoe_R_game_v004": 8.051023847599481e-09
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.5503164263463987e-07,
+        "hum_adult_shoe_R_game_v004": 1.243448650711798e-07
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9993999600410461,
+        "forearm.R": 0.999641478061676,
+        "hand.R": 0.9999901652336121,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999983906745911,
+        "shin.R": 0.9999979138374329,
+        "foot.R": 0.9999992847442627,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.7182895541191101
+    },
+    {
+      "frame": 18.5,
+      "palm_inward_x": 0.960262656211853,
+      "wrist_height": 0.911596953868866,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -2.1708954136556713e-06,
+        "hum_adult_shoe_R_game_v004": -2.0802060589630855e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 3.902834578184411e-06,
+        "hum_adult_shoe_R_game_v004": 3.678204848256428e-06
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9996083378791809,
+        "forearm.R": 0.999765932559967,
+        "hand.R": 0.9999936819076538,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999985098838806,
+        "shin.R": 0.9999975562095642,
+        "foot.R": 0.9999991059303284,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.7102984189987183
+    },
+    {
+      "frame": 19.0,
+      "palm_inward_x": 0.9728670716285706,
+      "wrist_height": 0.9079041481018066,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.2528082038443245e-07,
+        "hum_adult_shoe_R_game_v004": -1.7114832928655233e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.2776234825651045e-07,
+        "hum_adult_shoe_R_game_v004": 9.245172805094626e-08
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9996082186698914,
+        "forearm.R": 0.9997659921646118,
+        "hand.R": 0.9999935626983643,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999984502792358,
+        "shin.R": 0.9999974370002747,
+        "foot.R": 0.9999990463256836,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.7023851275444031
+    },
+    {
+      "frame": 19.5,
+      "palm_inward_x": 0.9779587984085083,
+      "wrist_height": 0.9068834781646729,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -2.2633748812950216e-06,
+        "hum_adult_shoe_R_game_v004": -2.2436606741393916e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 4.106482265342493e-06,
+        "hum_adult_shoe_R_game_v004": 3.898157501680544e-06
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9999706745147705,
+        "forearm.R": 0.9999797940254211,
+        "hand.R": 0.9999996423721313,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999982714653015,
+        "shin.R": 0.9999972581863403,
+        "foot.R": 0.9999991059303284,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.6961260437965393
+    },
+    {
+      "frame": 20.0,
+      "palm_inward_x": 0.9825176000595093,
+      "wrist_height": 0.905951738357544,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -4.9539305990720095e-09,
+        "hum_adult_shoe_R_game_v004": -4.2338886174775325e-08
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 5.012081771837984e-08,
+        "hum_adult_shoe_R_game_v004": 8.665304562782694e-08
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9999706149101257,
+        "forearm.R": 0.9999796748161316,
+        "hand.R": 0.9999996423721313,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999982118606567,
+        "shin.R": 0.9999972581863403,
+        "foot.R": 0.9999990463256836,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.689899742603302
+    },
+    {
+      "frame": 20.5,
+      "palm_inward_x": 0.9853420853614807,
+      "wrist_height": 0.9045144319534302,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.918568841574597e-06,
+        "hum_adult_shoe_R_game_v004": -1.9900755887647392e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 3.525857664499199e-06,
+        "hum_adult_shoe_R_game_v004": 3.4097429306712e-06
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9999963641166687,
+        "forearm.R": 0.9999464154243469,
+        "hand.R": 1.0,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999985694885254,
+        "shin.R": 0.9999975562095642,
+        "foot.R": 0.9999992251396179,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.6716300845146179
+    },
+    {
+      "frame": 21.0,
+      "palm_inward_x": 0.9877411723136902,
+      "wrist_height": 0.9031839370727539,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -3.103955137362391e-08,
+        "hum_adult_shoe_R_game_v004": -1.1330784133178895e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 9.48899128161429e-08,
+        "hum_adult_shoe_R_game_v004": 6.277204533944314e-08
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.999996542930603,
+        "forearm.R": 0.9999464154243469,
+        "hand.R": 1.0,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999985098838806,
+        "shin.R": 0.9999975562095642,
+        "foot.R": 0.9999992847442627,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.6535266041755676
+    },
+    {
+      "frame": 21.5,
+      "palm_inward_x": 0.9897911548614502,
+      "wrist_height": 0.90102618932724,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -1.488241537117574e-06,
+        "hum_adult_shoe_R_game_v004": -1.6489935887875617e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 2.4916673737607198e-06,
+        "hum_adult_shoe_R_game_v004": 2.487634446879383e-06
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9999882578849792,
+        "forearm.R": 0.9998274445533752,
+        "hand.R": 1.0,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999990463256836,
+        "shin.R": 0.9999980926513672,
+        "foot.R": 0.9999995231628418,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.6247875094413757
+    },
+    {
+      "frame": 22.0,
+      "palm_inward_x": 0.9914023280143738,
+      "wrist_height": 0.8991163372993469,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -2.3871576715350784e-08,
+        "hum_adult_shoe_R_game_v004": -2.877499412079487e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.217373153394874e-07,
+        "hum_adult_shoe_R_game_v004": 2.094236606353661e-07
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9999881982803345,
+        "forearm.R": 0.99982750415802,
+        "hand.R": 1.0,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999989867210388,
+        "shin.R": 0.9999980926513672,
+        "foot.R": 0.9999994039535522,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.5965139269828796
+    },
+    {
+      "frame": 22.5,
+      "palm_inward_x": 0.9924934506416321,
+      "wrist_height": 0.8971927165985107,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -9.768571089807665e-07,
+        "hum_adult_shoe_R_game_v004": -1.1467434433143353e-06
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.4901202121109236e-06,
+        "hum_adult_shoe_R_game_v004": 1.5181216213022708e-06
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9999853372573853,
+        "forearm.R": 0.9997846484184265,
+        "hand.R": 1.0,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999995231628418,
+        "shin.R": 0.999998927116394,
+        "foot.R": 0.9999996423721313,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.5657426118850708
+    },
+    {
+      "frame": 23.0,
+      "palm_inward_x": 0.9932381510734558,
+      "wrist_height": 0.8955745697021484,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": 5.0805489593130915e-08,
+        "hum_adult_shoe_R_game_v004": -3.2929325044506186e-08
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.3889201966321707e-07,
+        "hum_adult_shoe_R_game_v004": 9.289629332442928e-08
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.99998539686203,
+        "forearm.R": 0.9997846484184265,
+        "hand.R": 1.0,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.999999463558197,
+        "shin.R": 0.9999988675117493,
+        "foot.R": 0.9999996423721313,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.5356382131576538
+    },
+    {
+      "frame": 23.5,
+      "palm_inward_x": 0.9935724139213562,
+      "wrist_height": 0.8943831324577332,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -3.295469355180103e-07,
+        "hum_adult_shoe_R_game_v004": -3.932117920157907e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 5.575373620558821e-07,
+        "hum_adult_shoe_R_game_v004": 5.452399136629538e-07
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9999904632568359,
+        "forearm.R": 0.999857485294342,
+        "hand.R": 1.0,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999997615814209,
+        "shin.R": 0.9999995231628418,
+        "foot.R": 0.9999999403953552,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.5104548931121826
+    },
+    {
+      "frame": 24.0,
+      "palm_inward_x": 0.993729293346405,
+      "wrist_height": 0.8934142589569092,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -7.2587241106703e-08,
+        "hum_adult_shoe_R_game_v004": -1.0593642230105615e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 6.318693124285346e-08,
+        "hum_adult_shoe_R_game_v004": 4.72114010108271e-08
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9999903440475464,
+        "forearm.R": 0.9998574256896973,
+        "hand.R": 1.0,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999997615814209,
+        "shin.R": 0.9999995231628418,
+        "foot.R": 0.9999998211860657,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.4858258068561554
+    },
+    {
+      "frame": 24.5,
+      "palm_inward_x": 0.9937441349029541,
+      "wrist_height": 0.8929513096809387,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -6.998813262271142e-08,
+        "hum_adult_shoe_R_game_v004": 9.190011418525046e-09
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 1.0682696682806636e-07,
+        "hum_adult_shoe_R_game_v004": 1.4066984022065299e-07
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9999983906745911,
+        "forearm.R": 0.9999756813049316,
+        "hand.R": 1.0,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 0.9999999403953552,
+        "shin.R": 1.0000001192092896,
+        "foot.R": 1.0,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.47262847423553467
+    },
+    {
+      "frame": 25.0,
+      "palm_inward_x": 0.9937348365783691,
+      "wrist_height": 0.8925532102584839,
+      "sword_intersections": {},
+      "top_intersections": {},
+      "shoe_min_z": {
+        "hum_adult_shoe_L_game_v004": -4.10999696498493e-08,
+        "hum_adult_shoe_R_game_v004": -1.078932854170489e-07
+      },
+      "sole_displacement": {
+        "hum_adult_shoe_L_game_v004": 0.0,
+        "hum_adult_shoe_R_game_v004": 0.0
+      },
+      "quaternion_dots": {
+        "clavicle.R": 1.0,
+        "upperarm.R": 0.9999984502792358,
+        "forearm.R": 0.9999757409095764,
+        "hand.R": 1.0,
+        "index_01.R": 1.0,
+        "index_02.R": 1.000000238418579,
+        "middle_01.R": 1.000000238418579,
+        "middle_02.R": 1.0,
+        "ring_01.R": 1.0,
+        "ring_02.R": 1.0,
+        "little_01.R": 1.0,
+        "little_02.R": 1.0,
+        "thumb_01.R": 1.000000238418579,
+        "thumb_02.R": 1.0000001192092896,
+        "socket_hand.R": 1.0,
+        "thigh.R": 1.0,
+        "shin.R": 1.0,
+        "foot.R": 1.0,
+        "toe.R": 1.0,
+        "socket_waist.R": 1.0
+      },
+      "sword_min_z": 0.45961079001426697
+    }
+  ],
+  "start_end_bone_matrix_error": 1.2824925854377361e-17
+}
