@@ -1,0 +1,482 @@
+{
+  "version": "world_set_v001",
+  "units": "1 m = 1 tile",
+  "axes": "GLB: Y-up, model front -Z, origin on the ground. Blender bounds below are Z-up with front +Y.",
+  "resources": {
+    "player_adult_sword": {
+      "glb": "Resources/Characters/Human/GameLODW_v010/Exports/hum_adult_lodw_worn_sword_v010.glb",
+      "file_mb": 7.96,
+      "primitives": 7,
+      "triangles": 31634,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "prop_sword_iron_leather_pbr_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_hair_low_tied_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_skin_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_top_work_sand_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 21,
+      "bounds_m": {
+        "width_x": 0.577,
+        "depth_front_back": 0.973,
+        "height": 1.741,
+        "min_xyz_blender": [
+          -0.299,
+          -0.145,
+          0.0
+        ],
+        "max_xyz_blender": [
+          0.279,
+          0.828,
+          1.742
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "player (CODE-001)",
+      "notes": "Sword-hand fingers: override index_01.R..thumb_02.R with hum_attack_sword frame 0 in locomotion clips."
+    },
+    "wolf": {
+      "glb": "Resources/Creatures/Canine/WolfCombat_v001/Exports/canine_wolf_combat_v001.glb",
+      "file_mb": 2.63,
+      "primitives": 1,
+      "triangles": 5808,
+      "skinned": true,
+      "joints": 33,
+      "materials": [
+        {
+          "name": "mat_wolf_graybrown_game_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        }
+      ],
+      "images": 3,
+      "bounds_m": {
+        "width_x": 0.41,
+        "depth_front_back": 2.297,
+        "height": 1.144,
+        "min_xyz_blender": [
+          -0.205,
+          -1.173,
+          -0.0
+        ],
+        "max_xyz_blender": [
+          0.205,
+          1.124,
+          1.144
+        ]
+      },
+      "clips": [
+        {
+          "name": "canine_attack_bite",
+          "seconds": 0.9
+        },
+        {
+          "name": "canine_death",
+          "seconds": 1.8
+        },
+        {
+          "name": "canine_hit_react",
+          "seconds": 0.6
+        },
+        {
+          "name": "canine_idle_relaxed",
+          "seconds": 3
+        },
+        {
+          "name": "canine_run",
+          "seconds": 0.8
+        },
+        {
+          "name": "canine_walk",
+          "seconds": 1.2
+        }
+      ],
+      "replaces": "enemy kind 0 (slime), 1 (shadow), 2 (big shadow)",
+      "enemy_kinds": {
+        "0": {
+          "scale": 0.85,
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "note": "slime -> canine (user decision 2026-10-27)"
+        },
+        "1": {
+          "scale": 1.0,
+          "tint": [
+            0.55,
+            0.52,
+            0.62
+          ],
+          "note": "shadow: temporary dark tint until a corruption variant exists"
+        },
+        "2": {
+          "scale": 1.22,
+          "tint": [
+            0.42,
+            0.38,
+            0.52
+          ],
+          "note": "big shadow: game already draws it 1.22x"
+        }
+      },
+      "clip_map": {
+        "idle": "canine_idle_relaxed",
+        "walk": {
+          "clip": "canine_walk",
+          "speed_mps": 0.65
+        },
+        "run": {
+          "clip": "canine_run",
+          "speed_mps": 2.0
+        },
+        "attack": {
+          "clip": "canine_attack_bite",
+          "contact_seconds": 0.4333,
+          "note": "game windup 0.72 s: start the bite 0.287 s after windup starts so the mouth reaches forward when damage applies"
+        },
+        "hit": "canine_hit_react",
+        "death": {
+          "clip": "canine_death",
+          "hold_from_seconds": 1.4
+        }
+      },
+      "game_speed_mps": "1.5 + kind * 0.23 (blend walk<->run on the same normalised phase)",
+      "collision_radius_m": 0.45
+    },
+    "tree_broadleaf": {
+      "glb": "Resources/Environment/Nature/StarterVegetation_v001/Exports/veg_tree_broadleaf_medium_v001.glb",
+      "file_mb": 2.65,
+      "primitives": 2,
+      "triangles": 5932,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "veg_bark_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        },
+        {
+          "name": "veg_foliage_atlas_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 6,
+      "bounds_m": {
+        "width_x": 5.343,
+        "depth_front_back": 4.748,
+        "height": 5.6,
+        "min_xyz_blender": [
+          -2.522,
+          -1.911,
+          0.0
+        ],
+        "max_xyz_blender": [
+          2.821,
+          2.837,
+          5.6
+        ]
+      },
+      "clips": [],
+      "replaces": "Ground::Tree tiles and ModelKind::Tree",
+      "scale_range": [
+        0.65,
+        0.9
+      ],
+      "random_yaw": true,
+      "foliage_material": "veg_foliage_atlas_v001",
+      "notes": "Fade only the foliage material near the player (existing 2.8-tile rule). The tile stays the obstacle; trunk radius is about 0.25 m at scale 1."
+    },
+    "rock_fieldstone": {
+      "glb": "Resources/Environment/Nature/RockSoil_v001/Exports/nat_rock_fieldstone_medium_v001.glb",
+      "file_mb": 2.49,
+      "primitives": 1,
+      "triangles": 524,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "nat_rock_pbr_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        }
+      ],
+      "images": 3,
+      "bounds_m": {
+        "width_x": 1.08,
+        "depth_front_back": 0.86,
+        "height": 0.68,
+        "min_xyz_blender": [
+          -0.561,
+          -0.436,
+          0.0
+        ],
+        "max_xyz_blender": [
+          0.519,
+          0.424,
+          0.68
+        ]
+      },
+      "clips": [],
+      "replaces": "Ground::Rock tiles and ModelKind::Rock (also the herb marker and relic stand-ins until their own models exist)",
+      "scale_range": [
+        0.8,
+        1.3
+      ],
+      "random_yaw": true
+    },
+    "grass_clump": {
+      "glb": "Resources/Environment/Nature/StarterVegetation_v001/Exports/veg_grass_clump_v001.glb",
+      "file_mb": 0.87,
+      "primitives": 1,
+      "triangles": 120,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "veg_foliage_atlas_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 3,
+      "bounds_m": {
+        "width_x": 0.513,
+        "depth_front_back": 0.592,
+        "height": 0.383,
+        "min_xyz_blender": [
+          -0.266,
+          -0.313,
+          0.0
+        ],
+        "max_xyz_blender": [
+          0.247,
+          0.279,
+          0.383
+        ]
+      },
+      "clips": [],
+      "replaces": "new decoration on Ground::Grass tiles (none today)",
+      "scale_range": [
+        0.8,
+        1.4
+      ],
+      "random_yaw": true,
+      "density_per_tile": 0.35,
+      "foliage_material": "veg_foliage_atlas_v001",
+      "notes": "Shares the tree foliage material: batch with trees. Skip on paths, water, bridges and house plots."
+    },
+    "soil_tile_2m": {
+      "glb": "Resources/Environment/Nature/RockSoil_v001/Exports/nat_soil_tile_2m_v001.glb",
+      "file_mb": 2.78,
+      "primitives": 1,
+      "triangles": 2,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "nat_soil_pbr_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        }
+      ],
+      "images": 3,
+      "bounds_m": {
+        "width_x": 2.0,
+        "depth_front_back": 2.0,
+        "height": 0.0,
+        "min_xyz_blender": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_xyz_blender": [
+          2.0,
+          2.0,
+          0.0
+        ]
+      },
+      "clips": [],
+      "replaces": "Ground::Path ground material (texture repeats every 2 m)",
+      "notes": "Use the material on the terrain mesh with world-space UV = position / 2 m. No grass ground material exists yet: keep the current grass terrain until one is made."
+    },
+    "cottage_4x4": {
+      "glb": "Resources/Game/WorldSet_v001/Exports/cottage_4x4m_game_v001.glb",
+      "file_mb": 8.11,
+      "primitives": 5,
+      "triangles": 20052,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "cottage_wood_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        },
+        {
+          "name": "cottage_iron_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        },
+        {
+          "name": "cottage_stone_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        },
+        {
+          "name": "cottage_plaster_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        },
+        {
+          "name": "cottage_roof_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        }
+      ],
+      "images": 9,
+      "bounds_m": {
+        "width_x": 4.547,
+        "depth_front_back": 4.8,
+        "height": 4.27,
+        "min_xyz_blender": [
+          -2.274,
+          -2.4,
+          -0.25
+        ],
+        "max_xyz_blender": [
+          2.274,
+          2.4,
+          4.02
+        ]
+      },
+      "clips": [],
+      "replaces": "village buildings (ModelKind::Shelter scaled 1.5) - workshops, clinic, survey lodge",
+      "tint_material": "cottage_plaster_v001",
+      "notes": "Village colour: multiply the plaster base colour by the village tint. Exterior only; no interior or door opening. Keep 3-wide roads clear."
+    },
+    "cottage_4x6": {
+      "glb": "Resources/Game/WorldSet_v001/Exports/cottage_4x6m_game_v001.glb",
+      "file_mb": 8.68,
+      "primitives": 5,
+      "triangles": 26168,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "cottage_wood_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        },
+        {
+          "name": "cottage_iron_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        },
+        {
+          "name": "cottage_stone_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        },
+        {
+          "name": "cottage_plaster_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        },
+        {
+          "name": "cottage_roof_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        }
+      ],
+      "images": 9,
+      "bounds_m": {
+        "width_x": 4.547,
+        "depth_front_back": 6.8,
+        "height": 4.27,
+        "min_xyz_blender": [
+          -2.274,
+          -3.4,
+          -0.25
+        ],
+        "max_xyz_blender": [
+          2.274,
+          3.4,
+          4.02
+        ]
+      },
+      "clips": [],
+      "replaces": "larger village buildings - bakery, traveller's inn",
+      "tint_material": "cottage_plaster_v001",
+      "notes": "6 m side: in Riverford some buildings are 5 m apart - orient the long side along the free axis or use 4x4."
+    }
+  }
+}

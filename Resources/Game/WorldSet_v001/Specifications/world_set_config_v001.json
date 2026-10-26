@@ -1,0 +1,75 @@
+{
+  "version": "world_set_v001",
+  "manifest": "Resources/Game/WorldSet_v001/world_set_manifest_v001.json",
+  "axes": "GLB: Y-up, model front -Z, origin on the ground. Blender bounds below are Z-up with front +Y.",
+  "merge_houses": [
+    {"src": "Resources/Environment/Architecture/CottageKit_v001/Exports/cottage_4x4m_v001.glb", "dst": "Resources/Game/WorldSet_v001/Exports/cottage_4x4m_game_v001.glb"},
+    {"src": "Resources/Environment/Architecture/CottageKit_v001/Exports/cottage_4x6m_v001.glb", "dst": "Resources/Game/WorldSet_v001/Exports/cottage_4x6m_game_v001.glb"}
+  ],
+  "resources": {
+    "player_adult_sword": {
+      "glb": "Resources/Characters/Human/GameLODW_v010/Exports/hum_adult_lodw_worn_sword_v010.glb",
+      "replaces": "player (CODE-001)",
+      "notes": "Sword-hand fingers: override index_01.R..thumb_02.R with hum_attack_sword frame 0 in locomotion clips."
+    },
+    "wolf": {
+      "glb": "Resources/Creatures/Canine/WolfCombat_v001/Exports/canine_wolf_combat_v001.glb",
+      "replaces": "enemy kind 0 (slime), 1 (shadow), 2 (big shadow)",
+      "enemy_kinds": {
+        "0": {"scale": 0.85, "tint": [1.0, 1.0, 1.0], "note": "slime -> canine (user decision 2026-10-27)"},
+        "1": {"scale": 1.0, "tint": [0.55, 0.52, 0.62], "note": "shadow: temporary dark tint until a corruption variant exists"},
+        "2": {"scale": 1.22, "tint": [0.42, 0.38, 0.52], "note": "big shadow: game already draws it 1.22x"}
+      },
+      "clip_map": {
+        "idle": "canine_idle_relaxed",
+        "walk": {"clip": "canine_walk", "speed_mps": 0.65},
+        "run": {"clip": "canine_run", "speed_mps": 2.0},
+        "attack": {"clip": "canine_attack_bite", "contact_seconds": 0.4333, "note": "game windup 0.72 s: start the bite 0.287 s after windup starts so the mouth reaches forward when damage applies"},
+        "hit": "canine_hit_react",
+        "death": {"clip": "canine_death", "hold_from_seconds": 1.4}
+      },
+      "game_speed_mps": "1.5 + kind * 0.23 (blend walk<->run on the same normalised phase)",
+      "collision_radius_m": 0.45
+    },
+    "tree_broadleaf": {
+      "glb": "Resources/Environment/Nature/StarterVegetation_v001/Exports/veg_tree_broadleaf_medium_v001.glb",
+      "replaces": "Ground::Tree tiles and ModelKind::Tree",
+      "scale_range": [0.65, 0.9],
+      "random_yaw": true,
+      "foliage_material": "veg_foliage_atlas_v001",
+      "notes": "Fade only the foliage material near the player (existing 2.8-tile rule). The tile stays the obstacle; trunk radius is about 0.25 m at scale 1."
+    },
+    "rock_fieldstone": {
+      "glb": "Resources/Environment/Nature/RockSoil_v001/Exports/nat_rock_fieldstone_medium_v001.glb",
+      "replaces": "Ground::Rock tiles and ModelKind::Rock (also the herb marker and relic stand-ins until their own models exist)",
+      "scale_range": [0.8, 1.3],
+      "random_yaw": true
+    },
+    "grass_clump": {
+      "glb": "Resources/Environment/Nature/StarterVegetation_v001/Exports/veg_grass_clump_v001.glb",
+      "replaces": "new decoration on Ground::Grass tiles (none today)",
+      "scale_range": [0.8, 1.4],
+      "random_yaw": true,
+      "density_per_tile": 0.35,
+      "foliage_material": "veg_foliage_atlas_v001",
+      "notes": "Shares the tree foliage material: batch with trees. Skip on paths, water, bridges and house plots."
+    },
+    "soil_tile_2m": {
+      "glb": "Resources/Environment/Nature/RockSoil_v001/Exports/nat_soil_tile_2m_v001.glb",
+      "replaces": "Ground::Path ground material (texture repeats every 2 m)",
+      "notes": "Use the material on the terrain mesh with world-space UV = position / 2 m. No grass ground material exists yet: keep the current grass terrain until one is made."
+    },
+    "cottage_4x4": {
+      "glb": "Resources/Game/WorldSet_v001/Exports/cottage_4x4m_game_v001.glb",
+      "replaces": "village buildings (ModelKind::Shelter scaled 1.5) - workshops, clinic, survey lodge",
+      "tint_material": "cottage_plaster_v001",
+      "notes": "Village colour: multiply the plaster base colour by the village tint. Exterior only; no interior or door opening. Keep 3-wide roads clear."
+    },
+    "cottage_4x6": {
+      "glb": "Resources/Game/WorldSet_v001/Exports/cottage_4x6m_game_v001.glb",
+      "replaces": "larger village buildings - bakery, traveller's inn",
+      "tint_material": "cottage_plaster_v001",
+      "notes": "6 m side: in Riverford some buildings are 5 m apart - orient the long side along the free axis or use 4x4."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "cottage_4x4m_game_v001.glb": {
+    "mean_abs_pixel_diff": 0.00041
+  },
+  "cottage_4x6m_game_v001.glb": {
+    "mean_abs_pixel_diff": 0.00044
+  }
+}
