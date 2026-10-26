@@ -1,0 +1,35 @@
+{
+  "meaning": "Visual bite reference only, not a hitbox or gameplay range. Coordinates are relative to the unchanged model origin.",
+  "bind_model_m": [
+    0,
+    1.075,
+    0.825
+  ],
+  "head_bone_local_m": [
+    1.8113031075017716e-09,
+    0.44218388199806213,
+    -0.03038853406906128
+  ],
+  "maximum_forward": {
+    "y_m": 1.154738187789917,
+    "time_s": 0.43333333333333335,
+    "position_m": [
+      -9.998761818508228e-09,
+      1.154738187789917,
+      0.5599938035011292
+    ]
+  },
+  "maximum_forward_glTF_m": [
+    -9.998761818508228e-09,
+    0.5599938035011292,
+    -1.154738187789917
+  ],
+  "maximum_nose_reference": {
+    "time_s": 0.43333333333333335,
+    "position_m": [
+      -1.0944952499869487e-08,
+      1.2255170345306396,
+      0.576120138168335
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "status": "ready_for_user_combat_animation_review",
+  "new_actions": 3,
+  "total_actions_and_glb_clips": 6,
+  "preview_images_checked": 49,
+  "videos_fully_decoded": 7,
+  "examples_reopened": 5,
+  "broken_links": [],
+  "previous_resources_preserved": 1099,
+  "new_weight_changes": 0,
+  "game_code_changed": false,
+  "game_build_run_performance_test": false,
+  "remote_push": false,
+  "verified": true
+}

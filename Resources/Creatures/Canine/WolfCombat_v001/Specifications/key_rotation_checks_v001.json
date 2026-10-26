@@ -1,0 +1,17 @@
+{
+  "canine_attack_bite": {
+    "maximum_consecutive_key_angle_degrees": 6.338141025640791,
+    "bone": "jaw",
+    "from_frame": 25
+  },
+  "canine_hit_react": {
+    "maximum_consecutive_key_angle_degrees": 4.699655744367838,
+    "bone": "forearm.R",
+    "from_frame": 1
+  },
+  "canine_death": {
+    "maximum_consecutive_key_angle_degrees": 4.415962270747145,
+    "bone": "shin.L",
+    "from_frame": 63
+  }
+}

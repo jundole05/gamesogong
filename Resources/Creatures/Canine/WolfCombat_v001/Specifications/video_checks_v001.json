@@ -1,0 +1,72 @@
+{
+  "canine_attack_bite_full_v001": {
+    "decoded_frames": 57,
+    "fps": 30.0,
+    "size": [
+      1280,
+      720
+    ],
+    "duration_s": 1.9,
+    "codec": "h264"
+  },
+  "canine_attack_bite_slow_v001": {
+    "decoded_frames": 84,
+    "fps": 30.0,
+    "size": [
+      1280,
+      720
+    ],
+    "duration_s": 2.8,
+    "codec": "h264"
+  },
+  "canine_hit_react_full_v001": {
+    "decoded_frames": 48,
+    "fps": 30.0,
+    "size": [
+      1280,
+      720
+    ],
+    "duration_s": 1.6,
+    "codec": "h264"
+  },
+  "canine_hit_react_slow_v001": {
+    "decoded_frames": 66,
+    "fps": 30.0,
+    "size": [
+      1280,
+      720
+    ],
+    "duration_s": 2.2,
+    "codec": "h264"
+  },
+  "canine_death_full_v001": {
+    "decoded_frames": 99,
+    "fps": 30.0,
+    "size": [
+      1280,
+      720
+    ],
+    "duration_s": 3.3,
+    "codec": "h264"
+  },
+  "canine_death_slow_v001": {
+    "decoded_frames": 138,
+    "fps": 30.0,
+    "size": [
+      1280,
+      720
+    ],
+    "duration_s": 4.6,
+    "codec": "h264"
+  },
+  "canine_combat_overview_v001": {
+    "decoded_frames": 204,
+    "fps": 30.0,
+    "size": [
+      1280,
+      720
+    ],
+    "duration_s": 6.8,
+    "codec": "h264"
+  }
+}

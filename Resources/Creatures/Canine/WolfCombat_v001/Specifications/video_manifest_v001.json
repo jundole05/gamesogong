@@ -1,0 +1,79 @@
+{
+  "canine_attack_bite_full_v001": {
+    "path": "canine_attack_bite_full_v001.mp4",
+    "duration_s": 1.9,
+    "fps": 30,
+    "size": [
+      1280,
+      720
+    ],
+    "frames": 57,
+    "single_play": true
+  },
+  "canine_attack_bite_slow_v001": {
+    "path": "canine_attack_bite_slow_v001.mp4",
+    "duration_s": 2.8,
+    "fps": 30,
+    "size": [
+      1280,
+      720
+    ],
+    "frames": 84,
+    "single_play": true
+  },
+  "canine_hit_react_full_v001": {
+    "path": "canine_hit_react_full_v001.mp4",
+    "duration_s": 1.6,
+    "fps": 30,
+    "size": [
+      1280,
+      720
+    ],
+    "frames": 48,
+    "single_play": true
+  },
+  "canine_hit_react_slow_v001": {
+    "path": "canine_hit_react_slow_v001.mp4",
+    "duration_s": 2.2,
+    "fps": 30,
+    "size": [
+      1280,
+      720
+    ],
+    "frames": 66,
+    "single_play": true
+  },
+  "canine_death_full_v001": {
+    "path": "canine_death_full_v001.mp4",
+    "duration_s": 3.3,
+    "fps": 30,
+    "size": [
+      1280,
+      720
+    ],
+    "frames": 99,
+    "single_play": true
+  },
+  "canine_death_slow_v001": {
+    "path": "canine_death_slow_v001.mp4",
+    "duration_s": 4.6,
+    "fps": 30,
+    "size": [
+      1280,
+      720
+    ],
+    "frames": 138,
+    "single_play": true
+  },
+  "canine_combat_overview_v001": {
+    "path": "canine_combat_overview_v001.mp4",
+    "duration_s": 6.8,
+    "fps": 30,
+    "size": [
+      1280,
+      720
+    ],
+    "frames": 204,
+    "single_play": true
+  }
+}

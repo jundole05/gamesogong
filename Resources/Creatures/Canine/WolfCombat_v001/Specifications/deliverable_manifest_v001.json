@@ -1,0 +1,362 @@
+{
+  "ANIMATION_SPEC.md": {
+    "bytes": 6471,
+    "sha256": "aa447078f576cdec3d2c3bd88d8f7f7c775ce2e0edf27f98ea5b2c5840abe7a9"
+  },
+  "Examples/canine_attack_bite_review_v001.blend": {
+    "bytes": 2480950,
+    "sha256": "1d4558082670be22d1ba5ff1e5c8e37628d0e3c4742229b7364afeb5aef77282"
+  },
+  "Examples/canine_bite_reference_points_v001.blend": {
+    "bytes": 2479542,
+    "sha256": "8881daa01833cfcffe7be44d502e67d8a2fbcb47269a962d43002e3fcbd258a7"
+  },
+  "Examples/canine_death_final_pose_v001.blend": {
+    "bytes": 2482472,
+    "sha256": "a04a100f1fc730fc23bf5de30d8fd4caf39a90825b3dc5ada7e4c625edf38408"
+  },
+  "Examples/canine_death_review_v001.blend": {
+    "bytes": 2481203,
+    "sha256": "4288ed688fc87deba89ea5cb91bc2bb9272f5b39ecac7e3d47b3e5185fb9bc37"
+  },
+  "Examples/canine_hit_react_review_v001.blend": {
+    "bytes": 2481202,
+    "sha256": "673dc28f5bbfa391ef81eb21866242e8c590067bded1911d091f15a4fad668cd"
+  },
+  "Exports/canine_wolf_combat_v001.glb": {
+    "bytes": 2628548,
+    "sha256": "4fed54ac6355b8b690f4ed73a02571b8f602708d2bb4087806d1b81c83e1bea9"
+  },
+  "HANDOFF.md": {
+    "bytes": 4945,
+    "sha256": "5463e463f9dc1992cfedab2d026ca785df1395a40d379f49b339ed4588dc1dbb"
+  },
+  "Parts/canine_wolf_combat_v001.blend": {
+    "bytes": 2472050,
+    "sha256": "737cf603e2faafdaa2e7e5382de09e41054222832b82941a3643a95874703d58"
+  },
+  "Previews/bite_mouth_00_v001.png": {
+    "bytes": 846496,
+    "sha256": "b359825559eb1769ad8f0abf3e2c6f98a53e5b7cb3d2b319795d5d65568b20f6"
+  },
+  "Previews/bite_mouth_01_v001.png": {
+    "bytes": 829209,
+    "sha256": "0e2f5200f325e71bb67f621379791dae4a53fb8bc530a417c86106e4f578f5fc"
+  },
+  "Previews/bite_mouth_02_v001.png": {
+    "bytes": 867747,
+    "sha256": "1ae58b4ba39cae01ee926941b6bade554c57a6fdcecd9023eb29ab99113aacd3"
+  },
+  "Previews/bite_mouth_03_v001.png": {
+    "bytes": 768288,
+    "sha256": "4897808f8505a872849ce03d32fbbd11a0819b358f7344cdfc5e8ce8f9ce6531"
+  },
+  "Previews/bite_mouth_04_v001.png": {
+    "bytes": 748581,
+    "sha256": "f9ceedc43690c8f091eb70b68f34a1c0167ddbb7d46478cbb463c55318921372"
+  },
+  "Previews/bite_mouth_05_v001.png": {
+    "bytes": 842193,
+    "sha256": "6f866bb9f8e2116f49dae15d2d6b21628256d5202ec1b3657554f752370adfa1"
+  },
+  "Previews/bite_mouth_06_v001.png": {
+    "bytes": 846496,
+    "sha256": "30be219f1626b4165ad61d8bb3a71f8ea22f80b78e4aeafec8506c175873220f"
+  },
+  "Previews/bite_mouth_sequence_v001.png": {
+    "bytes": 493591,
+    "sha256": "65f21a24cd705c097df8848970d2c18af157f1c062771e6b8b386a61eb8eb303"
+  },
+  "Previews/canine_attack_bite_four_views_00_v001.png": {
+    "bytes": 376813,
+    "sha256": "32037c7f75cc476da8514737f35ef98cd0e5749e93612a55794939bc9c2a3d78"
+  },
+  "Previews/canine_attack_bite_four_views_01_v001.png": {
+    "bytes": 379588,
+    "sha256": "f612252a2a38585870c232f69c724f81db69cfed04e9d879169a4e789367f439"
+  },
+  "Previews/canine_attack_bite_four_views_02_v001.png": {
+    "bytes": 377977,
+    "sha256": "cdc6a3986e92128b26630b23f92c713202b2f33e2c34142f1dd0756bdcf52904"
+  },
+  "Previews/canine_attack_bite_four_views_03_v001.png": {
+    "bytes": 377727,
+    "sha256": "0d7f0bac333accd3991d73b484fbe7822ecca5573d7279b75beaf194395c14e6"
+  },
+  "Previews/canine_attack_bite_joint_sequence_v001.png": {
+    "bytes": 178086,
+    "sha256": "7b011795840928fa40f8b4ea3db4f1e3863429ac21d5191946ed9d53b07b25c9"
+  },
+  "Previews/canine_attack_bite_joints_00_v001.png": {
+    "bytes": 817676,
+    "sha256": "4037b2f387f5598b8f43298f6ce8f2db621df8b3d4eeb5d801d214faad3d2f62"
+  },
+  "Previews/canine_attack_bite_joints_01_v001.png": {
+    "bytes": 814495,
+    "sha256": "37208a48d27e97a227f555f12a7de33cd07af8ce07aabc435f94d241d0919910"
+  },
+  "Previews/canine_attack_bite_joints_02_v001.png": {
+    "bytes": 819372,
+    "sha256": "5b44cf1a4a33fd26b2ffb1efb19e2fd1202d345bd593d691a86612887547b484"
+  },
+  "Previews/canine_attack_bite_sequence_v001.png": {
+    "bytes": 624425,
+    "sha256": "99913e201c739605e740f117e23081172f79618b8673a388aa31571eea688c41"
+  },
+  "Previews/canine_death_four_views_00_v001.png": {
+    "bytes": 378719,
+    "sha256": "e3205b8159b993b3b0f7042e12484b7d0b13ec02c6acb3f9078a69ee5306b6ee"
+  },
+  "Previews/canine_death_four_views_01_v001.png": {
+    "bytes": 363757,
+    "sha256": "4641a60991dc0435cbfb9ff8f5c5cf47764c25f5355b1c44bc1d826cef254cd5"
+  },
+  "Previews/canine_death_four_views_02_v001.png": {
+    "bytes": 349971,
+    "sha256": "52d21c4afe4b6318ff18b082bd1c7a5f4f8418b4865178d835379c86063e6b0f"
+  },
+  "Previews/canine_death_four_views_03_v001.png": {
+    "bytes": 352310,
+    "sha256": "4cbbe13698287e6931af07724c1cda147e8096a385dfcd1088339954d8671fd8"
+  },
+  "Previews/canine_death_joint_sequence_v001.png": {
+    "bytes": 311751,
+    "sha256": "66d8f2d48ac79f430e25e7279ad8c29a1ea1c9f76c5ad5b1fda76d378a34ded3"
+  },
+  "Previews/canine_death_joints_00_v001.png": {
+    "bytes": 823713,
+    "sha256": "9381200f1044712d62119e2fcd892890d00c55840d2a3f5e89243cbe5474a981"
+  },
+  "Previews/canine_death_joints_01_v001.png": {
+    "bytes": 791154,
+    "sha256": "daa86ddf73324b05a010724748941b0a39e774f50a66589e6a5f343c8949afc2"
+  },
+  "Previews/canine_death_joints_02_v001.png": {
+    "bytes": 707329,
+    "sha256": "348c3c8f8ed84682a92b0309f353a7775d35d82fb32f73739205cbf08f56d836"
+  },
+  "Previews/canine_death_joints_03_v001.png": {
+    "bytes": 697260,
+    "sha256": "0a37dc2d3ad4f8d743bb3c4623f6750990f97183e297c05b4a026f4c862cd66b"
+  },
+  "Previews/canine_death_joints_04_v001.png": {
+    "bytes": 697631,
+    "sha256": "4cb566018c943ead3903ae64e5972f0a41fc21038cb8facb239dce1fa34ef11a"
+  },
+  "Previews/canine_death_joints_05_v001.png": {
+    "bytes": 697631,
+    "sha256": "49c23d9bf0a5267a610eeb7e40ea29ef4357cc2916ffc2f2237ea843ff4dc59b"
+  },
+  "Previews/canine_death_joints_06_v001.png": {
+    "bytes": 707329,
+    "sha256": "728ffe4a63d04235af12119610b514016e61dc1fed72dd2cb7dac2015008abaa"
+  },
+  "Previews/canine_death_sequence_v001.png": {
+    "bytes": 528061,
+    "sha256": "6ce515ca4af189767db486535aa80a68ce184cf5c4097532a34d179c92b4b233"
+  },
+  "Previews/canine_hit_react_four_views_00_v001.png": {
+    "bytes": 378101,
+    "sha256": "9d6f330e1483a814d173be2cdca7801816244edca662429d8d05d01c760be0cb"
+  },
+  "Previews/canine_hit_react_four_views_01_v001.png": {
+    "bytes": 380349,
+    "sha256": "a62c61b32f9320f3cd46cb74fe7a1d4cb4b373ac32ec3751330d4d34477c6bf6"
+  },
+  "Previews/canine_hit_react_four_views_02_v001.png": {
+    "bytes": 378069,
+    "sha256": "e06880a6a789a2531d35a8b849fa9aeee30514739dc14891637afadbf05a6c4b"
+  },
+  "Previews/canine_hit_react_four_views_03_v001.png": {
+    "bytes": 377490,
+    "sha256": "86838ef3de274b75e34d14f6df90fc81c6dfa01d0cb1216d2555f6a9febe6b16"
+  },
+  "Previews/canine_hit_react_joint_sequence_v001.png": {
+    "bytes": 295409,
+    "sha256": "c60a9843b3f26b50126e2bc26faaca6b66ff506fe5b2b822374b9192b6179455"
+  },
+  "Previews/canine_hit_react_joints_00_v001.png": {
+    "bytes": 819575,
+    "sha256": "dcd3445456bdd135c89f10c7e840bf7f8955e34d9473ca87ec083e9603e68d10"
+  },
+  "Previews/canine_hit_react_joints_01_v001.png": {
+    "bytes": 807167,
+    "sha256": "4dacf9918c7b812bd8b31be2260ea3106a0149b226e70bbd07ed92967a8a35f1"
+  },
+  "Previews/canine_hit_react_joints_02_v001.png": {
+    "bytes": 810354,
+    "sha256": "c02cc38be04d8b12ea5e09d4bbc3e51a3e81956483b6f3ce4262119ec95946ba"
+  },
+  "Previews/canine_hit_react_joints_03_v001.png": {
+    "bytes": 821368,
+    "sha256": "7df704d45d5daf8eabf43366288399a7fd9d74716a0f516231e2835721f3c94d"
+  },
+  "Previews/canine_hit_react_joints_04_v001.png": {
+    "bytes": 819575,
+    "sha256": "5cbe74fd3cd5b15fdea2c01cd9e19cd2160ef2b2b43cfcd86ad375e28486e253"
+  },
+  "Previews/canine_hit_react_sequence_v001.png": {
+    "bytes": 679490,
+    "sha256": "cf9fc6737839383e05e1c07b37ace326eef93b603256bc2a1ef5254b8390901b"
+  },
+  "Previews/death_final_ground_low_v001.png": {
+    "bytes": 766761,
+    "sha256": "87c983aae65339d43b11ae1a70817e47e7eb277a3943b2cba38387239afd6ca7"
+  },
+  "Previews/death_final_quarter_v001.png": {
+    "bytes": 718036,
+    "sha256": "43bf3db5bf44e9fbd93fdbdb7953a15adb9e6c03189f00a0d9810aee73b6937c"
+  },
+  "Previews/death_final_top_v001.png": {
+    "bytes": 750852,
+    "sha256": "1118d3786a41c1f71376f1e3774da0f5aed32154725c9e3c0ad96088908d9e69"
+  },
+  "Previews/death_ground_contactsheet_v001.png": {
+    "bytes": 794965,
+    "sha256": "1a7af35f4c11a94af429d57df12ff4e6e20495b7f35f59fcaddd9860b233e33b"
+  },
+  "Previews/death_head_ground_v001.png": {
+    "bytes": 778501,
+    "sha256": "2ce5311560348153462d0d4f7c1a61884268687ba80134c14e5765494abb5f49"
+  },
+  "Previews/death_paws_ground_v001.png": {
+    "bytes": 803773,
+    "sha256": "9d395930494a8f03961b5a856546a8e7be549b88187d76d5e68122473f80a051"
+  },
+  "Previews/death_tail_ground_v001.png": {
+    "bytes": 740834,
+    "sha256": "00ce8460246f3fc088f0992f3cf1d1b03b16755bc82b5efa328ff7663bae46c2"
+  },
+  "Previews/death_worst_joint_belly_v001.png": {
+    "bytes": 842484,
+    "sha256": "ccd5e8950cc8d4435fbf705798b5677154489b5b7116dae8f33beab87a0c6187"
+  },
+  "QC_REPORT.md": {
+    "bytes": 6587,
+    "sha256": "915b68fd44be03775acae2662ae8a2b968644476fb2112a6be555c1888da8809"
+  },
+  "README.md": {
+    "bytes": 3878,
+    "sha256": "88d6bf61b687aeceb87f2acc97d8a69a0620bf5a93734cbc7e61a4e699e50835"
+  },
+  "REFERENCES.md": {
+    "bytes": 1075,
+    "sha256": "7747f5a43595ac347b265d67238455204997f09b35f8a4b44cee32794a87cfdd"
+  },
+  "Specifications/animation_audit_v001.json": {
+    "bytes": 6678,
+    "sha256": "a87dda9e444f2f1d9ec2febc9d2e6bc747b3a0f774542e01e69c29e5fbc58ba3"
+  },
+  "Specifications/asset_counts_v001.csv": {
+    "bytes": 162,
+    "sha256": "e233c2d0c52087f0e14f2b0f8a30ed69db33e3b67e6cff3aca2600649a40e643"
+  },
+  "Specifications/bite_reference_v001.json": {
+    "bytes": 815,
+    "sha256": "153e06638ee4d65b9baa9dbf1cb45b78488e895038ab4a2d5cc5c238c6e882d0"
+  },
+  "Specifications/canine_attack_bite_samples_v001.csv": {
+    "bytes": 24326,
+    "sha256": "2c08039052a98f0966e36b108a4d518b1ca479c5fb803b21f857f00abebcb323"
+  },
+  "Specifications/canine_death_samples_v001.csv": {
+    "bytes": 48139,
+    "sha256": "7f572e6fb793d7ab2e9096199420262a3c3be987dc6d6abf95bfae8a3b416d9a"
+  },
+  "Specifications/canine_hit_react_samples_v001.csv": {
+    "bytes": 16322,
+    "sha256": "bf5182f354f7090a21a6ac87b4b58e103bb4470f83ee3516fd3b8a147cf61e09"
+  },
+  "Specifications/clip_events_v001.csv": {
+    "bytes": 1518,
+    "sha256": "86a5c2603b690edcba22adf85d767c4befc753cc0d08370965a3e3213b8e5d52"
+  },
+  "Specifications/clip_plan_v001.json": {
+    "bytes": 876,
+    "sha256": "846d13f076af9095c415947b791316924f951d74636ac7ccea5b838cedabb491"
+  },
+  "Specifications/delivery_check_v001.json": {
+    "bytes": 420,
+    "sha256": "55a612fa059fc4401bb5065a6aec387a722b48b190f3960b4f89ccc54b23f3fe"
+  },
+  "Specifications/example_checks_v001.json": {
+    "bytes": 2905,
+    "sha256": "23c9d5e338248d9107a6fb6194adc77e79b8ce7622667b4ebc854e31223f81ab"
+  },
+  "Specifications/final_contact_regions_v001.json": {
+    "bytes": 223,
+    "sha256": "3c1407de841a720ea3a2045b73c9c423a32ae78cb52aa89b25e809aa6bb5c95c"
+  },
+  "Specifications/glb_audit_v001.json": {
+    "bytes": 2200,
+    "sha256": "5ea09af49d9ed3bc846eb1b5a987517e13e75aacd3f55af95db995d515e4f6e3"
+  },
+  "Specifications/glb_roundtrip_v001.json": {
+    "bytes": 1475,
+    "sha256": "9c99c6920eb6382ffc8ed9bcc6f7330540670e659f4adb0d84cfdf9b9b43bc6a"
+  },
+  "Specifications/key_rotation_checks_v001.json": {
+    "bytes": 423,
+    "sha256": "ef40e53e95fbfa467ccd6516c1bb14257538db29b71e195f7d50c0e100973989"
+  },
+  "Specifications/preservation_check_v001.json": {
+    "bytes": 93,
+    "sha256": "a8478358c976a2cfa2fe459342c4a33926b9974c03ce19d59e62ba36dd55e85c"
+  },
+  "Specifications/protected_resources.json": {
+    "bytes": 156701,
+    "sha256": "651e46fd083bc15c843b29a8993fe455cc66e4daa66140a3fbb54033d6df6aa3"
+  },
+  "Specifications/video_checks_v001.json": {
+    "bytes": 1248,
+    "sha256": "483c6aeb28c0a493547832da3532e084316c4d249c9d6bba99e59eaeed2fc7da"
+  },
+  "Specifications/video_manifest_v001.json": {
+    "bytes": 1532,
+    "sha256": "9f08e0aea9fdc35a5b97094bccf115337922b1919528eae39fb2564496948503"
+  },
+  "Textures/wolf_graybrown_basecolor_v001.png": {
+    "bytes": 367253,
+    "sha256": "a02e8d6783e0a1f6fb5d0f9b4347a1e441fe7f7494793ba5f8a99cb61bb91f38"
+  },
+  "Textures/wolf_graybrown_metallicroughness_v001.png": {
+    "bytes": 68120,
+    "sha256": "eb7cb4e994a647bda52f6d78a1d7bcece18df8257aae1c94ad7b30773d402b6d"
+  },
+  "Textures/wolf_graybrown_normal_v001.png": {
+    "bytes": 1117161,
+    "sha256": "397e67c059539cdd2b596912d89a77c5796402d5f574daa4231d8f3d417cc136"
+  },
+  "Videos/canine_attack_bite_full_v001.mp4": {
+    "bytes": 116770,
+    "sha256": "6d7be6bf460e21e1372782b3fb388c31435a07c4f29b9492122160adec5d1b80"
+  },
+  "Videos/canine_attack_bite_slow_v001.mp4": {
+    "bytes": 137120,
+    "sha256": "e9ef0b2a262daa3277268ba794ff81b15854dd8999a705f994f3aae167c766be"
+  },
+  "Videos/canine_combat_overview_v001.mp4": {
+    "bytes": 323795,
+    "sha256": "81d3883cea733ccde37abc6061b3feb1857b06f56765d05b3f0e67eb65b61388"
+  },
+  "Videos/canine_death_full_v001.mp4": {
+    "bytes": 198264,
+    "sha256": "d5a1f968f5f1aca2af56c8c86a9653e63aa3d5c80c022b004f07746bc8bb8984"
+  },
+  "Videos/canine_death_slow_v001.mp4": {
+    "bytes": 227877,
+    "sha256": "f9e32e6f4714732ffe886d2f13b448b34161a5060faacc6bd9a82d708022092b"
+  },
+  "Videos/canine_hit_react_full_v001.mp4": {
+    "bytes": 103367,
+    "sha256": "ce6393e40ce7eed373491de51e9ddaa249526a5addc4397ee31083fd343611c6"
+  },
+  "Videos/canine_hit_react_slow_v001.mp4": {
+    "bytes": 115900,
+    "sha256": "44824944977eb857d723f339ae282bc87a0c393931d43a268d475a9c710d5a09"
+  },
+  "WORK_PLAN.md": {
+    "bytes": 2457,
+    "sha256": "4632dc0fc56b36c29569a87f2b0bad6830f599043674602bdaa638b3cc444b01"
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "canine_attack_bite_review_v001.blend": {
+    "active_actions": [
+      "canine_attack_bite",
+      "canine_attack_bite",
+      "canine_attack_bite",
+      "canine_attack_bite"
+    ],
+    "rigs": 4,
+    "skinned_meshes": 4,
+    "frame_range": [
+      1,
+      55
+    ],
+    "fps": 60,
+    "bones_per_rig": [
+      33,
+      33,
+      33,
+      33
+    ],
+    "action_bank": [
+      "canine_attack_bite",
+      "canine_death",
+      "canine_hit_react",
+      "canine_idle_relaxed",
+      "canine_run",
+      "canine_walk"
+    ],
+    "packed_file_images": true,
+    "libraries": 0
+  },
+  "canine_hit_react_review_v001.blend": {
+    "active_actions": [
+      "canine_hit_react",
+      "canine_hit_react",
+      "canine_hit_react",
+      "canine_hit_react"
+    ],
+    "rigs": 4,
+    "skinned_meshes": 4,
+    "frame_range": [
+      1,
+      37
+    ],
+    "fps": 60,
+    "bones_per_rig": [
+      33,
+      33,
+      33,
+      33
+    ],
+    "action_bank": [
+      "canine_attack_bite",
+      "canine_death",
+      "canine_hit_react",
+      "canine_idle_relaxed",
+      "canine_run",
+      "canine_walk"
+    ],
+    "packed_file_images": true,
+    "libraries": 0
+  },
+  "canine_death_review_v001.blend": {
+    "active_actions": [
+      "canine_death",
+      "canine_death",
+      "canine_death",
+      "canine_death"
+    ],
+    "rigs": 4,
+    "skinned_meshes": 4,
+    "frame_range": [
+      1,
+      109
+    ],
+    "fps": 60,
+    "bones_per_rig": [
+      33,
+      33,
+      33,
+      33
+    ],
+    "action_bank": [
+      "canine_attack_bite",
+      "canine_death",
+      "canine_hit_react",
+      "canine_idle_relaxed",
+      "canine_run",
+      "canine_walk"
+    ],
+    "packed_file_images": true,
+    "libraries": 0
+  },
+  "canine_death_final_pose_v001.blend": {
+    "active_actions": [
+      "canine_death",
+      "canine_death",
+      "canine_death",
+      "canine_death"
+    ],
+    "rigs": 4,
+    "skinned_meshes": 4,
+    "frame_range": [
+      109,
+      109
+    ],
+    "fps": 60,
+    "bones_per_rig": [
+      33,
+      33,
+      33,
+      33
+    ],
+    "action_bank": [
+      "canine_attack_bite",
+      "canine_death",
+      "canine_hit_react",
+      "canine_idle_relaxed",
+      "canine_run",
+      "canine_walk"
+    ],
+    "packed_file_images": true,
+    "libraries": 0
+  },
+  "canine_bite_reference_points_v001.blend": {
+    "active_actions": [
+      "canine_attack_bite"
+    ],
+    "rigs": 1,
+    "skinned_meshes": 1,
+    "frame_range": [
+      25,
+      25
+    ],
+    "fps": 60,
+    "bones_per_rig": [
+      33
+    ],
+    "action_bank": [
+      "canine_attack_bite",
+      "canine_death",
+      "canine_hit_react",
+      "canine_idle_relaxed",
+      "canine_run",
+      "canine_walk"
+    ],
+    "packed_file_images": true,
+    "libraries": 0
+  }
+}
