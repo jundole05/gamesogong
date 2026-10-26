@@ -1,0 +1,96 @@
+{
+  "ground_grass_tile_2m_v001": {
+    "triangles": 2,
+    "materials": [
+      "game_grass_ground_v001"
+    ],
+    "size_m": [
+      2.0,
+      2.0,
+      0.0
+    ]
+  },
+  "bridge_deck_1m_v001": {
+    "triangles": 72,
+    "materials": [
+      "game_wood_planks_v001"
+    ],
+    "size_m": [
+      1.0,
+      1.01,
+      0.191
+    ]
+  },
+  "bridge_rail_1m_v001": {
+    "triangles": 36,
+    "materials": [
+      "game_wood_planks_v001"
+    ],
+    "size_m": [
+      0.1,
+      1.0,
+      1.4
+    ]
+  },
+  "camp_tent_v001": {
+    "triangles": 295,
+    "materials": [
+      "game_canvas_v001",
+      "game_wood_planks_v001",
+      "game_rope_v001"
+    ],
+    "size_m": [
+      2.135,
+      4.04,
+      1.57
+    ]
+  },
+  "campfire_v001": {
+    "triangles": 754,
+    "materials": [
+      "game_stone_v001",
+      "game_ash_v001",
+      "game_wood_planks_v001"
+    ],
+    "size_m": [
+      1.102,
+      1.115,
+      0.456
+    ]
+  },
+  "loot_coin_pile_v001": {
+    "triangles": 360,
+    "materials": [
+      "game_gold_v001"
+    ],
+    "size_m": [
+      0.308,
+      0.289,
+      0.057
+    ]
+  },
+  "loot_potion_v001": {
+    "triangles": 188,
+    "materials": [
+      "game_potion_glass_v001",
+      "game_cork_v001"
+    ],
+    "size_m": [
+      0.16,
+      0.152,
+      0.24
+    ]
+  },
+  "loot_armour_leather_v001": {
+    "triangles": 396,
+    "materials": [
+      "game_leather_v001",
+      "game_iron_v001"
+    ],
+    "size_m": [
+      0.36,
+      0.24,
+      0.485
+    ]
+  }
+}

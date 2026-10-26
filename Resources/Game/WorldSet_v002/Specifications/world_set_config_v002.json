@@ -1,0 +1,171 @@
+{
+  "version": "world_set_v002",
+  "manifest": "Resources/Game/WorldSet_v002/world_set_manifest_v002.json",
+  "axes": "GLB: Y-up, model front -Z, origin on the ground. Blender bounds below are Z-up with front +Y.",
+  "merge_houses": [],
+  "resources": {
+    "player_adult_sword": {
+      "glb": "Resources/Characters/Human/GameLODW_v010/Exports/hum_adult_lodw_worn_sword_v010.glb",
+      "replaces": "player (CODE-001)",
+      "notes": "Sword-hand fingers: override index_01.R..thumb_02.R with hum_attack_sword frame 0 in locomotion clips."
+    },
+    "wolf": {
+      "glb": "Resources/Creatures/Canine/WolfCombat_v001/Exports/canine_wolf_combat_v001.glb",
+      "replaces": "enemy kind 0 (slime), 1 (shadow), 2 (big shadow)",
+      "enemy_kinds": {
+        "0": {
+          "scale": 0.85,
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "note": "slime -> canine (user decision 2026-10-27)"
+        },
+        "1": {
+          "scale": 1.0,
+          "tint": [
+            0.55,
+            0.52,
+            0.62
+          ],
+          "note": "shadow: temporary dark tint until a corruption variant exists"
+        },
+        "2": {
+          "scale": 1.22,
+          "tint": [
+            0.42,
+            0.38,
+            0.52
+          ],
+          "note": "big shadow: game already draws it 1.22x"
+        }
+      },
+      "clip_map": {
+        "idle": "canine_idle_relaxed",
+        "walk": {
+          "clip": "canine_walk",
+          "speed_mps": 0.65
+        },
+        "run": {
+          "clip": "canine_run",
+          "speed_mps": 2.0
+        },
+        "attack": {
+          "clip": "canine_attack_bite",
+          "contact_seconds": 0.4333,
+          "note": "game windup 0.72 s: start the bite 0.287 s after windup starts so the mouth reaches forward when damage applies"
+        },
+        "hit": "canine_hit_react",
+        "death": {
+          "clip": "canine_death",
+          "hold_from_seconds": 1.4
+        }
+      },
+      "game_speed_mps": "1.5 + kind * 0.23 (blend walk<->run on the same normalised phase)",
+      "collision_radius_m": 0.45
+    },
+    "tree_broadleaf": {
+      "glb": "Resources/Environment/Nature/StarterVegetation_v001/Exports/veg_tree_broadleaf_medium_v001.glb",
+      "replaces": "Ground::Tree tiles and ModelKind::Tree",
+      "scale_range": [
+        0.65,
+        0.9
+      ],
+      "random_yaw": true,
+      "foliage_material": "veg_foliage_atlas_v001",
+      "notes": "Fade only the foliage material near the player (existing 2.8-tile rule). The tile stays the obstacle; trunk radius is about 0.25 m at scale 1."
+    },
+    "rock_fieldstone": {
+      "glb": "Resources/Environment/Nature/RockSoil_v001/Exports/nat_rock_fieldstone_medium_v001.glb",
+      "replaces": "Ground::Rock tiles and ModelKind::Rock (also the herb marker and relic stand-ins until their own models exist)",
+      "scale_range": [
+        0.8,
+        1.3
+      ],
+      "random_yaw": true
+    },
+    "grass_clump": {
+      "glb": "Resources/Environment/Nature/StarterVegetation_v001/Exports/veg_grass_clump_v001.glb",
+      "replaces": "new decoration on Ground::Grass tiles (none today)",
+      "scale_range": [
+        0.8,
+        1.4
+      ],
+      "random_yaw": true,
+      "density_per_tile": 0.35,
+      "foliage_material": "veg_foliage_atlas_v001",
+      "notes": "Shares the tree foliage material: batch with trees. Skip on paths, water, bridges and house plots."
+    },
+    "soil_tile_2m": {
+      "glb": "Resources/Environment/Nature/RockSoil_v001/Exports/nat_soil_tile_2m_v001.glb",
+      "replaces": "Ground::Path ground material (texture repeats every 2 m)",
+      "notes": "Use the material on the terrain mesh with world-space UV = position / 2 m. Blend with grass_ground_2m at path edges."
+    },
+    "cottage_4x4": {
+      "glb": "Resources/Game/WorldSet_v001/Exports/cottage_4x4m_game_v001.glb",
+      "replaces": "village buildings (ModelKind::Shelter scaled 1.5) - workshops, clinic, survey lodge",
+      "tint_material": "cottage_plaster_v001",
+      "notes": "Village colour: multiply the plaster base colour by the village tint. Exterior only; no interior or door opening. Keep 3-wide roads clear."
+    },
+    "cottage_4x6": {
+      "glb": "Resources/Game/WorldSet_v001/Exports/cottage_4x6m_game_v001.glb",
+      "replaces": "larger village buildings - bakery, traveller's inn",
+      "tint_material": "cottage_plaster_v001",
+      "notes": "6 m side: in Riverford some buildings are 5 m apart - orient the long side along the free axis or use 4x4."
+    },
+    "grass_ground_2m": {
+      "glb": "Resources/Environment/GameProps_v001/Exports/ground_grass_tile_2m_v001.glb",
+      "replaces": "Ground::Grass, Ground::Tree and Ground::Rock ground material (texture repeats every 2 m)",
+      "notes": "Same tile layout as soil_tile_2m (origin at a corner, 2 x 2 m). Use world-space UV = position / 2 m; soften the grass/soil border by blending, as the 2.5D terrain does today."
+    },
+    "bridge_deck_1m": {
+      "glb": "Resources/Environment/GameProps_v001/Exports/bridge_deck_1m_v001.glb",
+      "replaces": "Ground::Bridge tiles",
+      "notes": "One per bridge tile, origin at the tile centre. Travel runs along the model's front-back axis: rotate so it follows the road (the run of bridge tiles). Deck top at +0.06 m; stringers reach 0.13 m below ground for the water to show under the edge. Water surface suggestion: -0.05 m."
+    },
+    "bridge_rail_1m": {
+      "glb": "Resources/Environment/GameProps_v001/Exports/bridge_rail_1m_v001.glb",
+      "replaces": "edge of bridge tiles that border water",
+      "notes": "One per bridge tile side that touches water, rotated like the deck and moved 0.45 m from the tile centre to that side. The post sits at one end so repeated rails give a post every metre. Rail top 0.9 m; the post goes 0.5 m into the water."
+    },
+    "camp_tent": {
+      "glb": "Resources/Environment/GameProps_v001/Exports/camp_tent_v001.glb",
+      "replaces": "camp shelter (ModelKind::Shelter at the camp, Actor 'shelter')",
+      "notes": "Opening on the model front. Footprint 2.1 x 2.4 m plus guy ropes (4.0 m deep overall). Decorative, keep it non-blocking like today."
+    },
+    "campfire": {
+      "glb": "Resources/Environment/GameProps_v001/Exports/campfire_v001.glb",
+      "replaces": "campfire wood (ModelKind::Firewood); keep the existing flame shader",
+      "flame_anchor_m": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "notes": "flame_anchor_m is in glTF axes (Y up). Draw the existing flame effect at that point; glow may light the ground."
+    },
+    "loot_coin_pile": {
+      "glb": "Resources/Environment/GameProps_v001/Exports/loot_coin_pile_v001.glb",
+      "replaces": "ItemKind::Coin drop (ModelKind::Coin)",
+      "display_scale": 1.4,
+      "notes": "Real size 0.3 m is only ~17 px at zoom 1; draw at display_scale and keep the existing bob/glow so drops stay readable."
+    },
+    "loot_potion": {
+      "glb": "Resources/Environment/GameProps_v001/Exports/loot_potion_v001.glb",
+      "replaces": "ItemKind::Potion drop (ModelKind::Potion)",
+      "display_scale": 1.4
+    },
+    "loot_armour": {
+      "glb": "Resources/Environment/GameProps_v001/Exports/loot_armour_leather_v001.glb",
+      "replaces": "ItemKind::Armor drop (ModelKind::Armor)",
+      "display_scale": 1.2,
+      "notes": "Stands upright (a cuirass), front on the model front: face it toward the camera. Grade colour: tint the leather by the existing equipment grade colour."
+    },
+    "loot_weapon": {
+      "glb": "Resources/Characters/Human/Combat/SwordBasic_v001/Exports/prop_sword_common_v001.glb",
+      "replaces": "ItemKind::Weapon drop (ModelKind::Weapon)",
+      "display_scale": 1.0,
+      "notes": "Same sword the player holds. Lay it flat on the ground (rotate 90 degrees so the blade lies along the ground) and tint by the grade colour."
+    }
+  }
+}
