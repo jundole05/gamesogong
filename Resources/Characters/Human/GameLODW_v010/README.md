@@ -1,66 +1,85 @@
-# 성인 월드 표시용 메시(LODW) v010 — 진행 중
+# 성인 월드 표시용 메시(LODW) v010
 
-요청: [REQ-001](../../../../docs/modeling-requests/REQ-001_player_lodw_sprint_dodge.md). 기준: [MODELING_GUIDE 4.5절](../../../MODELING_GUIDE.md), [3D 전환 계획](../../../../docs/3D_TRANSITION_PLAN.md).
+요청: [REQ-001 작업 A](../../../../docs/modeling-requests/REQ-001_player_lodw_sprint_dodge.md). 기준: [MODELING_GUIDE 4.5절](../../../MODELING_GUIDE.md), [3D 전환 계획](../../../../docs/3D_TRANSITION_PLAN.md).
 
-**현재 상태: 머리 1개 시범 제작.** 방식과 품질을 사용자가 확인한 뒤 나머지 파츠로 확장한다. 기준 조립 `Combat/HitDeath_v001/Parts/hum_adult_hit_death_v001.blend`와 이전 Resources 파일은 수정하지 않았다.
+**상태: 작업 A 완료, 사용자 QC 대기.** 기준 조립 `Combat/HitDeath_v001/Parts/hum_adult_hit_death_v001.blend`(검을 든 착용 성인, 표시 781,463삼각형)의 13개 파츠를 게임 월드용으로 줄이고, 피부 공유 텍스처와 게임용 조립 GLB를 만들었다. 작업 B(고속 달리기·회피 클립)는 아직 하지 않았다. 기준 조립과 이전 Resources 파일은 수정하지 않았다.
+
+## 결과 요약
+
+| 항목 | LOD0(기준 조립) | LODW v010 |
+|---|---:|---:|
+| 표시 삼각형(검 포함) | 781,463 | **33,018** (상한 35,000) |
+| 게임 GLB primitive | 14 | **7** |
+| 텍스처 | 2048² × 24, 512² × 3 | 1024² × 15, 512² × 6 |
+| 게임 클립 | 6 (+QC 1) | 6 (QC 클립 제외) |
+| 접합부 틈(6클립 전 프레임) | — | **7곳·144정점 모두 0mm** |
+| 정점당 뼈 영향 | 최대 4 | 최대 4, 합 오차 1e-7 |
+
+### 파츠별 삼각형
+
+"보이는"은 착용 상태에서 가림(MASK)을 적용한 뒤의 수치다. 노출 신체는 다른 옷을 입힐 수 있도록 가려진 부분까지 전신 메시를 유지하며, "전체"는 그 수치다.
+
+| 파츠 | LOD0 보이는 | LODW 보이는 | LODW 전체 | 제거한 안감 면 |
+|---|---:|---:|---:|---:|
+| 머리 | 83,320 | 5,344 | 5,344 | — |
+| 헤어 | 87,232 | 3,498 | 3,498 | — |
+| 작업 상의 | 83,656 | 5,999 | 5,999 | 41,499 |
+| 기본 하의 | 88,024 | 4,500 | 4,500 | 43,296 |
+| 손 L / R | 91,209 / 91,209 | 1,528 / 1,528 | 1,528 / 1,528 | — |
+| 신발 L / R | 76,313 / 76,312 | 1,200 / 1,200 | 1,200 / 1,200 | 4,263 / 4,191 |
+| 몸통 | 13,815 | 1,304 | 5,262 | — |
+| 팔 L / R | 38,045 / 38,160 | 1,250 / 954 | 3,314 / 3,112 | — |
+| 다리 L / R | 6,380 / 6,404 | 1,060 / 885 | 5,518 / 4,962 | — |
+| 한손검(변경 없음) | 1,384 | 1,384 | 1,384 | — |
+
+다리의 보이는 수치가 목표(250)보다 큰 것은 가림 경계에 걸친 면을 줄이지 않고 남긴 결과다. 경계가 움직이면 옷 밑단과 신발 사이로 구멍이 보이기 때문이다.
+
+### 텍스처 세트
+
+| 세트 | 크기 | 파츠 |
+|---|---|---|
+| 피부(공유) | 1024² | 머리, 몸통, 팔 L·R, 다리 L·R, 손 L·R — UV `UV_skin_lodw_v010` 한 장에 배치, 머리 1.7배·손 1.4배 텍셀 비중 |
+| 헤어 | 1024² | 헤어 |
+| 작업 상의 | 1024² | 상의(모래색) |
+| 기본 하의 | 1024² | 하의 |
+| 신발 L / R | 512² 각 | 신발 |
+
+각 세트는 기본색(sRGB), 노멀(선형, OpenGL +Y), MR(선형, G 거칠기 / B 금속도) 3장이다. 금속도는 원본 전체가 0이라 0이다.
+
+## 파일
+
+- 조립 Blender: [Examples/hum_adult_lodw_worn_sword_v010.blend](Examples/hum_adult_lodw_worn_sword_v010.blend) — 공용 리그, LODW 13개 파츠(교체 가능한 분리 상태, 가림 모디파이어 유지), 검, 클립 7개
+- **게임 GLB**: [Exports/hum_adult_lodw_worn_sword_v010.glb](Exports/hum_adult_lodw_worn_sword_v010.glb) — 가림 적용, 피부 파츠 8개를 한 메시로 합침, 게임 클립 6개
+- 파츠 Blender 13개: `Parts/*_lodw_v010.blend` — 리그와 파츠 하나(전신, 가림 그룹 유지)
+- 파츠 GLB 13개: `Exports/Parts/*_lodw_v010.glb` — 애니메이션 없음, 가림 미적용
+- 텍스처: `Textures/`
+- 수치·검사: [제작 수치](Specifications/lodw_assembly_v010.json), [접합 틈](Specifications/lodw_seams_v010.json), [GLB 재입력 검사](Specifications/lodw_glb_check_v010.json), [제작 설정](Specifications/lodw_assembly_config_v010.json), [렌더 설정](Specifications/lodw_render_config_v010.json)
+
+## 미리보기
+
+Blender 5.2.2 LTS / Cycles CPU / AgX로 실제 메시를 렌더했다. 게임 화면이나 성능 측정 결과는 아니다.
+
+- [전신 4방향](Previews/lodw_body_views_v010.png): 위에서부터 정면, 게임 각도(yaw 135°, pitch 30°), 측면, 후면. 열은 LOD0, LODW, LODW 와이어프레임.
+- [게임 카메라](Previews/lodw_game_camera_v010.png): 직교, pitch 30°, 55.15px/m. 위 줄 줌 1.0, 아래 줄 1.5. 각 줄 왼쪽 LOD0, 오른쪽 LODW. 화면 픽셀을 4배 확대했다.
+- [동작](Previews/lodw_motion_v010.png): 행은 대기·걷기·달리기·검 공격·피격·사망, 열은 위상 0 / 0.25 / 0.5 / 0.9의 LOD0·LODW 쌍. 사망 마지막 위상은 캐릭터가 누워 화면 아래로 일부 잘린다(렌더 구도 문제).
+- [세부](Previews/lodw_details_v010.png): 행은 대기 첫 프레임, 공격 타격 위상, 달리기 0.25. 열은 목·빈손·검 쥔 손·발의 LOD0/LODW 쌍.
 
 ## 제작 방식
 
-공정은 저장소의 [tools/blender/make_lodw_part.py](../../../../tools/blender/make_lodw_part.py)로 재현한다. 파츠별 설정은 `Specifications/*_lodw_config_v010.json`에 있다.
+`tools/blender/build_lodw_v010.sh`로 전체를 다시 만든다(약 25분).
 
-1. 기준 조립을 열고 원본(LOD0) 파츠를 복제한다. 원본 파일은 저장하지 않는다.
-2. 접합 경계 정점(머리는 `join_head_torso` 32개)에 닿는 면은 고정하고, 나머지를 좌우 대칭 축소한다.
-3. 접합 정점 위치를 원본과 대조하고 표식 그룹을 다시 지정한다.
-4. 매끈한 음영으로 바꾼 뒤, 접합 정점만 원본 커스텀 노멀을 전달해 짝 파츠와의 음영 경계를 맞춘다.
-5. 변형 뼈 웨이트를 정점당 최대 4개로 제한하고 합 1로 정규화한다.
-6. 원본과 LODW를 **연결된 섬 단위로 짝지어** 굽는다. 기본색(DIFFUSE 색), 탄젠트 공간 노멀(OpenGL +Y), 거칠기를 1024²로 굽는다. 눈꺼풀·귀처럼 1~2mm 간격으로 겹친 섬이 서로의 표면을 잘못 맞히지 않게 하기 위해서다. 가장자리는 8텍셀 확장한다.
-7. MR 이미지는 glTF 규약(G 거칠기, B 금속도)으로 묶는다. 원본에서 일정한 R과 금속도는 원본 값을 그대로 쓴다.
-8. 리그와 LODW만 남긴 파츠 Blender와 파츠 GLB를 저장한다.
+1. **파츠 복제와 정리:** 원본을 복제한다. 신발은 바느질 같은 작은 섬(정점 50개 미만, 각 256개)을 지우고 그 모습은 텍스처로 굽는다. 두께 있는 옷(상의·하의·신발)은 **안감을 지운다**. 몸 쪽을 향하는 면 중 1,000개 이상 이어진 판만 안감으로 보고, 주름의 작은 아랫면은 남긴다. 게임 재질은 양면 렌더링이라 소매·목 트임 안쪽은 바깥 면의 뒷면이 보인다.
+2. **축소:** 접합 정점(`join_*`)에 닿는 면은 고정한다. 가림이 있는 파츠는 보이는 면과 완전히 가려진 면을 따로 줄이고(가려진 쪽은 3%), 경계에 걸친 면은 남긴다. 좌우에 걸친 파츠만 대칭 축소한다. 보이는 삼각형이 목표 ±10%에 들 때까지 최대 6회 비율을 보정한다.
+3. **표식·웨이트:** 접합 정점 그룹을 위치로 다시 지정하고, 가림 그룹을 이진화한다. 변형 뼈 영향은 4개 이하로 줄이고 정규화한다.
+4. **노멀:** 매끈한 음영으로 바꾸고 `sharp_edge`를 지운다. 원본의 **기본 자세** 노멀을 피부 파츠는 모든 정점, 나머지는 접합 정점에 옮긴다(머리는 눈꺼풀처럼 겹친 섬 때문에 접합 정점만).
+5. **피부 아틀라스:** 피부 파츠 8개의 UV를 한 장에 다시 배치한다.
+6. **굽기:** 원본과 LODW를 연결된 섬 단위로 짝지어 기본색·노멀·거칠기를 굽는다(케이지 12mm, 최대 거리 30mm). 비어 있는 텍셀은 가장 가까운 굽힌 값으로 모두 채운다. 노멀은 기울기를 약 45°(z ≥ 0.7)로 제한한다. 원본 옷의 깊은 주름에 비스듬히 맞은 광선이 검은 줄을 만들기 때문이다.
+7. **저장:** 조립 Blender, 파츠 Blender·GLB, 게임 GLB(피부 결합)를 저장하고 접합 틈·GLB 재입력·렌더 검사를 한다.
 
-## 머리 시범 결과
+## 남은 QC
 
-대상: 차분한 주민 머리 `hum_adult_head_resident_calm_game_v008` → `hum_adult_head_resident_calm_lodw_v010`
-
-| 항목 | LOD0 | LODW |
-|---|---:|---:|
-| 삼각형 | 83,320 | **4,802** (목표 5,000) |
-| 편집 정점 / GLB 정점 | 42,014 / 46,355 | 2,508 / 3,710 |
-| 연결된 섬 | 22 | 22 (모두 유지) |
-| 텍스처 | 2048² × 3 | **1024² × 3** |
-| 정점당 뼈 영향 | 최대 3 | 최대 3, 합 오차 7e-8 |
-| 목 접합 정점 | 32 | 32, 위치 오차 0 |
-
-- 섬 짝짓기: 22쌍, 짝 섬 표면까지의 평균 거리 최대 0.59mm.
-- 얇은 삼각형(최소 내각 5° 미만): 842개. 그중 729개는 목 링을 지키려고 원본 면을 그대로 고정한 목 접합 띠(높이 1.48~1.50m)에 있다. 원본의 얼굴 본체 섬에도 762개가 있다. 축소가 만든 것은 눈·입 주변 약 110개이며 면적 중앙값 0.6mm²다. 목 띠는 몸통 LODW 제작 때 함께 검토한다.
-- GLB 재입력: 메시 1개, 관절 49개, 재질 1개, 내장 이미지 3장. 속성 POSITION·NORMAL·TEXCOORD_0·TANGENT·JOINTS_0·WEIGHTS_0. 애니메이션 없음(파츠 파일).
-- 금속도는 원본 전체가 0이라 0으로 둔다. MR의 R 채널은 원본과 같은 1.0이다.
-
-### 미리보기
-
-- [확대 비교](Previews/head_lodw_closeup_v010.png): 위에서부터 정면, 게임 각도(yaw 135°, pitch 30°), 측면. 열은 왼쪽부터 LOD0, LODW, LODW 와이어프레임.
-- [게임 카메라 비교](Previews/head_lodw_game_camera_v010.png): 대기 첫 프레임, 직교, pitch 30°, 55.15px/m. 위 줄은 줌 1.0, 아래 줄은 1.5. 각 줄 왼쪽이 LOD0 머리, 오른쪽이 LODW 머리이며, 나머지 파츠는 원본이다. 화면 픽셀을 4배로 확대해 보였다.
-
-Blender 5.2.2 LTS / Cycles CPU 48샘플 / AgX로 렌더했다. 게임 화면이나 성능 측정 결과는 아니다.
-
-### 파일
-
-- [파츠 Blender](Parts/hum_adult_head_resident_calm_lodw_v010.blend): 공용 리그 + LODW 머리, 텍스처 패킹
-- [파츠 GLB](Exports/Parts/hum_adult_head_resident_calm_lodw_v010.glb)
-- [텍스처](Textures/): `hum_head_lodw_v010_basecolor`(sRGB), `_normal`(선형, OpenGL +Y), `_metallic_roughness`(선형, G 거칠기 / B 금속도)
-- [제작 설정](Specifications/head_lodw_config_v010.json), [제작 수치](Specifications/head_lodw_v010.json), [GLB 재입력 검사](Specifications/head_lodw_glb_check_v010.json), [렌더 설정](Specifications/head_render_config_v010.json)
-
-### 아직 하지 않은 것
-
-- **피부 공유 텍스처 세트:** 요청서는 머리·노출 신체·양손이 재질 1개를 공유하도록 정했다. 이번 시범은 머리 전용 1024² 세트다. 신체·손 LODW를 만들 때 세 파츠의 UV를 한 세트로 다시 배치하고, 같은 공정으로 원본에서 다시 굽는다.
-- 몸통과 맞춘 목 접합 확인(음영 경계 포함), 애니메이션 중 변형 확대 검수.
-- 게임 내 표시와 성능 측정은 코드 작업과 사용자 확인 대상이다.
-
-## 다시 만들기
-
-```
-blender -b Resources/Characters/Human/Combat/HitDeath_v001/Parts/hum_adult_hit_death_v001.blend --python tools/blender/make_lodw_part.py -- Resources/Characters/Human/GameLODW_v010/Specifications/head_lodw_config_v010.json
-blender -b Resources/Characters/Human/Combat/HitDeath_v001/Parts/hum_adult_hit_death_v001.blend --python tools/blender/render_lodw_compare.py -- Resources/Characters/Human/GameLODW_v010/Specifications/head_render_config_v010.json
-blender -b --factory-startup --python tools/blender/check_glb_part.py -- Resources/Characters/Human/GameLODW_v010/Exports/Parts/hum_adult_head_resident_calm_lodw_v010.glb Resources/Characters/Human/GameLODW_v010/Specifications/head_lodw_glb_check_v010.json
-```
-
-설정 파일의 출력 경로는 `C:/GitGit/gamesogong` 기준 절대 경로다.
+- **셔츠 옆구리의 옅은 줄:** 확대 렌더에서 상의 옆·뒤에 흐린 어두운 줄이 남는다. 게임 카메라 크기에서는 보이지 않는다. 원본 주름 굽기에서 오는 것으로, 노멀 기울기 제한으로 많이 줄였다.
+- **피부 텍셀 배분:** 다른 옷 착용을 위해 가려진 다리·몸통도 아틀라스 면적을 차지한다. 얼굴 해상도는 게임 크기에서 충분하지만 대화 클로즈업용으로는 LOD0를 쓴다.
+- **검사 수치 해석:** `visible_faces_flipped_against_lod0`는 헤어(747)·신발(약 120)에서 이웃 가닥·겹을 가장 가까운 원본 면으로 잡는 오탐을 포함한다. 화면 판단은 렌더로 한다.
+- 이동 중 검 파지(기존 걷기·달리기는 비무장 손가락 자세)는 원본과 같은 상태로 유지했다.
+- 게임 빌드·실행, `--test-3d` 연결, 실제 성능 측정은 코드 작업과 사용자 확인 대상이다.

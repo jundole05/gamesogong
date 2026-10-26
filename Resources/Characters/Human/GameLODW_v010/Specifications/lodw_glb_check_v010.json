@@ -1,0 +1,314 @@
+{
+  "file": "Resources/Characters/Human/GameLODW_v010/Exports/hum_adult_lodw_worn_sword_v010.glb",
+  "primitives": 7,
+  "meshes": [
+    {
+      "name": "hum_adult_bottom_lodw_v010",
+      "triangles": 4500,
+      "vertices": 3018,
+      "materials": [
+        "game_bottom_lodw_pbr_v010"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "max_influences": 3,
+      "max_weight_sum_error": 6.891787052154541e-08,
+      "skin_groups": 49,
+      "armature_modifier": true
+    },
+    {
+      "name": "hum_adult_hair_low_tied_lodw_v010",
+      "triangles": 3498,
+      "vertices": 2671,
+      "materials": [
+        "game_hair_low_tied_lodw_pbr_v010"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "max_influences": 1,
+      "max_weight_sum_error": 0.0,
+      "skin_groups": 49,
+      "armature_modifier": true
+    },
+    {
+      "name": "hum_adult_shoe_L_lodw_v010",
+      "triangles": 1200,
+      "vertices": 1620,
+      "materials": [
+        "game_shoe_L_lodw_pbr_v010"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "max_influences": 3,
+      "max_weight_sum_error": 2.9802322387695312e-08,
+      "skin_groups": 49,
+      "armature_modifier": true
+    },
+    {
+      "name": "hum_adult_shoe_R_lodw_v010",
+      "triangles": 1200,
+      "vertices": 1661,
+      "materials": [
+        "game_shoe_R_lodw_pbr_v010"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "max_influences": 3,
+      "max_weight_sum_error": 4.9476511776447296e-08,
+      "skin_groups": 49,
+      "armature_modifier": true
+    },
+    {
+      "name": "hum_adult_skin_combined_lodw_v010",
+      "triangles": 13853,
+      "vertices": 11780,
+      "materials": [
+        "game_skin_lodw_pbr_v010"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "max_influences": 4,
+      "max_weight_sum_error": 8.795177564024925e-08,
+      "skin_groups": 49,
+      "armature_modifier": true
+    },
+    {
+      "name": "hum_adult_top_work_lodw_v010",
+      "triangles": 5999,
+      "vertices": 4174,
+      "materials": [
+        "game_top_work_sand_lodw_pbr_v010"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "max_influences": 4,
+      "max_weight_sum_error": 1.2200325727462769e-07,
+      "skin_groups": 49,
+      "armature_modifier": true
+    },
+    {
+      "name": "prop_sword_common_v001",
+      "triangles": 1384,
+      "vertices": 2901,
+      "materials": [
+        "prop_sword_iron_leather_pbr_v001"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "max_influences": 0,
+      "max_weight_sum_error": 0.0,
+      "skin_groups": 0,
+      "armature_modifier": false
+    }
+  ],
+  "armatures": [
+    {
+      "name": "rig_hum_adult_common_v001",
+      "bones": 49
+    }
+  ],
+  "images": [
+    {
+      "name": "hum_bottom_lodw_v010_basecolor",
+      "size": [
+        1024,
+        1024
+      ],
+      "colorspace": "sRGB"
+    },
+    {
+      "name": "hum_bottom_lodw_v010_metallic_roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color"
+    },
+    {
+      "name": "hum_bottom_lodw_v010_normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color"
+    },
+    {
+      "name": "hum_hair_low_tied_lodw_v010_basecolor",
+      "size": [
+        1024,
+        1024
+      ],
+      "colorspace": "sRGB"
+    },
+    {
+      "name": "hum_hair_low_tied_lodw_v010_metallic_roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color"
+    },
+    {
+      "name": "hum_hair_low_tied_lodw_v010_normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color"
+    },
+    {
+      "name": "hum_shoe_L_lodw_v010_basecolor",
+      "size": [
+        512,
+        512
+      ],
+      "colorspace": "sRGB"
+    },
+    {
+      "name": "hum_shoe_L_lodw_v010_metallic_roughness",
+      "size": [
+        512,
+        512
+      ],
+      "colorspace": "Non-Color"
+    },
+    {
+      "name": "hum_shoe_L_lodw_v010_normal",
+      "size": [
+        512,
+        512
+      ],
+      "colorspace": "Non-Color"
+    },
+    {
+      "name": "hum_shoe_R_lodw_v010_basecolor",
+      "size": [
+        512,
+        512
+      ],
+      "colorspace": "sRGB"
+    },
+    {
+      "name": "hum_shoe_R_lodw_v010_metallic_roughness",
+      "size": [
+        512,
+        512
+      ],
+      "colorspace": "Non-Color"
+    },
+    {
+      "name": "hum_shoe_R_lodw_v010_normal",
+      "size": [
+        512,
+        512
+      ],
+      "colorspace": "Non-Color"
+    },
+    {
+      "name": "hum_skin_lodw_v010_basecolor",
+      "size": [
+        1024,
+        1024
+      ],
+      "colorspace": "sRGB"
+    },
+    {
+      "name": "hum_skin_lodw_v010_metallic_roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color"
+    },
+    {
+      "name": "hum_skin_lodw_v010_normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color"
+    },
+    {
+      "name": "hum_top_work_lodw_v010_basecolor",
+      "size": [
+        1024,
+        1024
+      ],
+      "colorspace": "sRGB"
+    },
+    {
+      "name": "hum_top_work_lodw_v010_metallic_roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color"
+    },
+    {
+      "name": "hum_top_work_lodw_v010_normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color"
+    },
+    {
+      "name": "prop_sword_common_basecolor_v001",
+      "size": [
+        512,
+        512
+      ],
+      "colorspace": "sRGB"
+    },
+    {
+      "name": "prop_sword_common_metallic_roughness_v001",
+      "size": [
+        512,
+        512
+      ],
+      "colorspace": "Non-Color"
+    },
+    {
+      "name": "prop_sword_common_normal_v001",
+      "size": [
+        512,
+        512
+      ],
+      "colorspace": "Non-Color"
+    }
+  ],
+  "actions": [
+    [
+      "hum_attack_sword",
+      0.8
+    ],
+    [
+      "hum_death",
+      2.0
+    ],
+    [
+      "hum_hit_react",
+      0.6
+    ],
+    [
+      "hum_idle_relaxed",
+      3.0
+    ],
+    [
+      "hum_run_fwd",
+      0.6667
+    ],
+    [
+      "hum_walk_fwd",
+      1.0
+    ]
+  ],
+  "total_triangles": 31634
+}

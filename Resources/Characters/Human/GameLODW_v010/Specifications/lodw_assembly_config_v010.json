@@ -1,0 +1,195 @@
+{
+  "rig_object": "rig_hum_adult_common_v001",
+  "keep_objects": [
+    "prop_sword_common_v001"
+  ],
+  "exclude_actions": [
+    "qc_idle_free_arm_relaxed_v004"
+  ],
+  "bake": {
+    "samples": 16,
+    "cage_extrusion": 0.012,
+    "max_ray_distance": 0.03,
+    "normal_min_z": 0.7
+  },
+  "output": {
+    "textures_dir": "C:/GitGit/gamesogong/Resources/Characters/Human/GameLODW_v010/Textures",
+    "assembly_blend": "C:/GitGit/gamesogong/Resources/Characters/Human/GameLODW_v010/Examples/hum_adult_lodw_worn_sword_v010.blend",
+    "assembly_glb": "C:/GitGit/gamesogong/Resources/Characters/Human/GameLODW_v010/Exports/hum_adult_lodw_worn_sword_v010.glb",
+    "stats": "C:/GitGit/gamesogong/Resources/Characters/Human/GameLODW_v010/Specifications/lodw_assembly_v010.json",
+    "parts_dir": "C:/GitGit/gamesogong/Resources/Characters/Human/GameLODW_v010/Parts",
+    "part_exports_dir": "C:/GitGit/gamesogong/Resources/Characters/Human/GameLODW_v010/Exports/Parts"
+  },
+  "texture_sets": {
+    "skin": {
+      "size": 1024,
+      "prefix": "hum_skin_lodw_v010",
+      "material": "game_skin_lodw_pbr_v010",
+      "atlas_uv": "UV_skin_lodw_v010",
+      "pack_margin": 0.006,
+      "island_scale": {
+        "head": 1.7,
+        "hand_L": 1.4,
+        "hand_R": 1.4
+      }
+    },
+    "hair": {
+      "size": 1024,
+      "prefix": "hum_hair_low_tied_lodw_v010",
+      "material": "game_hair_low_tied_lodw_pbr_v010"
+    },
+    "top": {
+      "size": 1024,
+      "prefix": "hum_top_work_lodw_v010",
+      "material": "game_top_work_sand_lodw_pbr_v010"
+    },
+    "bottom": {
+      "size": 1024,
+      "prefix": "hum_bottom_lodw_v010",
+      "material": "game_bottom_lodw_pbr_v010"
+    },
+    "shoe_L": {
+      "size": 512,
+      "prefix": "hum_shoe_L_lodw_v010",
+      "material": "game_shoe_L_lodw_pbr_v010"
+    },
+    "shoe_R": {
+      "size": 512,
+      "prefix": "hum_shoe_R_lodw_v010",
+      "material": "game_shoe_R_lodw_pbr_v010"
+    }
+  },
+  "parts": [
+    {
+      "key": "head",
+      "symmetric": true,
+      "source": "hum_adult_head_resident_calm_game_v008",
+      "lod": "hum_adult_head_resident_calm_lodw_v010",
+      "target_visible": 5000,
+      "set": "skin"
+    },
+    {
+      "key": "torso",
+      "symmetric": true,
+      "source": "hum_adult_torso_game_v007",
+      "lod": "hum_adult_torso_lodw_v010",
+      "target_visible": 1200,
+      "set": "skin",
+      "transfer_all_normals": true
+    },
+    {
+      "key": "arm_L",
+      "source": "hum_adult_arm_L_game_v007",
+      "lod": "hum_adult_arm_L_lodw_v010",
+      "target_visible": 1000,
+      "set": "skin",
+      "transfer_all_normals": true
+    },
+    {
+      "key": "arm_R",
+      "source": "hum_adult_arm_R_game_v007",
+      "lod": "hum_adult_arm_R_lodw_v010",
+      "target_visible": 1000,
+      "set": "skin",
+      "transfer_all_normals": true
+    },
+    {
+      "key": "leg_L",
+      "source": "hum_adult_leg_L_game_v007",
+      "lod": "hum_adult_leg_L_lodw_v010",
+      "target_visible": 250,
+      "set": "skin",
+      "transfer_all_normals": true
+    },
+    {
+      "key": "leg_R",
+      "source": "hum_adult_leg_R_game_v007",
+      "lod": "hum_adult_leg_R_lodw_v010",
+      "target_visible": 250,
+      "set": "skin",
+      "transfer_all_normals": true
+    },
+    {
+      "key": "hand_L",
+      "source": "hum_adult_hand_L_game_v006",
+      "lod": "hum_adult_hand_L_lodw_v010",
+      "target_visible": 1500,
+      "set": "skin",
+      "transfer_all_normals": true
+    },
+    {
+      "key": "hand_R",
+      "source": "hum_adult_hand_R_game_v006",
+      "lod": "hum_adult_hand_R_lodw_v010",
+      "target_visible": 1500,
+      "set": "skin",
+      "transfer_all_normals": true
+    },
+    {
+      "key": "hair",
+      "symmetric": true,
+      "source": "hum_adult_hair_low_tied_game_v008",
+      "lod": "hum_adult_hair_low_tied_lodw_v010",
+      "target_visible": 3500,
+      "set": "hair"
+    },
+    {
+      "key": "top",
+      "symmetric": true,
+      "source": "hum_adult_top_work_game_v009",
+      "lod": "hum_adult_top_work_lodw_v010",
+      "target_visible": 6000,
+      "set": "top",
+      "drop_inner_shell": true,
+      "inner_shell_reference": [
+        "hum_adult_torso_game_v007",
+        "hum_adult_arm_L_game_v007",
+        "hum_adult_arm_R_game_v007"
+      ]
+    },
+    {
+      "key": "bottom",
+      "symmetric": true,
+      "source": "hum_adult_bottom_game_v007",
+      "lod": "hum_adult_bottom_lodw_v010",
+      "target_visible": 4500,
+      "set": "bottom",
+      "drop_inner_shell": true,
+      "inner_shell_reference": [
+        "hum_adult_torso_game_v007",
+        "hum_adult_leg_L_game_v007",
+        "hum_adult_leg_R_game_v007"
+      ]
+    },
+    {
+      "key": "shoe_L",
+      "source": "hum_adult_shoe_L_game_v004",
+      "lod": "hum_adult_shoe_L_lodw_v010",
+      "target_visible": 1200,
+      "set": "shoe_L",
+      "remove_islands_below_verts": 50,
+      "bake_mode": "whole",
+      "drop_inner_shell": true
+    },
+    {
+      "key": "shoe_R",
+      "source": "hum_adult_shoe_R_game_v004",
+      "lod": "hum_adult_shoe_R_lodw_v010",
+      "target_visible": 1200,
+      "set": "shoe_R",
+      "remove_islands_below_verts": 50,
+      "bake_mode": "whole",
+      "drop_inner_shell": true
+    }
+  ],
+  "game_glb": {
+    "mesh_names": {
+      "skin": "hum_adult_skin_combined_lodw_v010",
+      "hair": "hum_adult_hair_low_tied_lodw_v010",
+      "top": "hum_adult_top_work_lodw_v010",
+      "bottom": "hum_adult_bottom_lodw_v010",
+      "shoe_L": "hum_adult_shoe_L_lodw_v010",
+      "shoe_R": "hum_adult_shoe_R_lodw_v010"
+    }
+  }
+}
