@@ -1,0 +1,146 @@
+{
+  "parts": [
+    {
+      "object": "hum_adult_shoe_L_game_v004",
+      "label": "\uc2e0\ubc1c: \uc2e4\uc81c \uc624\ub978\ucabd(.L)",
+      "blender_edit_vertices": 38935,
+      "blender_display_vertices": 38935,
+      "glb_vertices": 52696,
+      "display_triangles": 76313,
+      "material_slots": 1
+    },
+    {
+      "object": "hum_adult_shoe_R_game_v004",
+      "label": "\uc2e0\ubc1c: \uc2e4\uc81c \uc67c\ucabd(.R)",
+      "blender_edit_vertices": 38932,
+      "blender_display_vertices": 38932,
+      "glb_vertices": 52993,
+      "display_triangles": 76312,
+      "material_slots": 1
+    },
+    {
+      "object": "hum_adult_hand_L_game_v006",
+      "label": "\ube48\uc190: \uc2e4\uc81c \uc624\ub978\ucabd(.L)",
+      "blender_edit_vertices": 45784,
+      "blender_display_vertices": 45784,
+      "glb_vertices": 49362,
+      "display_triangles": 91209,
+      "material_slots": 1
+    },
+    {
+      "object": "hum_adult_hand_R_game_v006",
+      "label": "\uac80 \uc190: \uc2e4\uc81c \uc67c\ucabd(.R)",
+      "blender_edit_vertices": 45787,
+      "blender_display_vertices": 45787,
+      "glb_vertices": 49606,
+      "display_triangles": 91209,
+      "material_slots": 1
+    },
+    {
+      "object": "hum_adult_torso_game_v007",
+      "label": "\ubab8\ud1b5",
+      "blender_edit_vertices": 48047,
+      "blender_display_vertices": 7544,
+      "glb_vertices": 7510,
+      "display_triangles": 13815,
+      "material_slots": 1
+    },
+    {
+      "object": "hum_adult_arm_L_game_v007",
+      "label": "\ud314: \uc2e4\uc81c \uc624\ub978\ucabd(.L)",
+      "blender_edit_vertices": 48015,
+      "blender_display_vertices": 19256,
+      "glb_vertices": 19256,
+      "display_triangles": 38045,
+      "material_slots": 1
+    },
+    {
+      "object": "hum_adult_arm_R_game_v007",
+      "label": "\ud314: \uc2e4\uc81c \uc67c\ucabd(.R)",
+      "blender_edit_vertices": 48014,
+      "blender_display_vertices": 19306,
+      "glb_vertices": 19306,
+      "display_triangles": 38160,
+      "material_slots": 1
+    },
+    {
+      "object": "hum_adult_leg_L_game_v007",
+      "label": "\ub2e4\ub9ac: \uc2e4\uc81c \uc624\ub978\ucabd(.L)",
+      "blender_edit_vertices": 48020,
+      "blender_display_vertices": 3958,
+      "glb_vertices": 3958,
+      "display_triangles": 6380,
+      "material_slots": 1
+    },
+    {
+      "object": "hum_adult_leg_R_game_v007",
+      "label": "\ub2e4\ub9ac: \uc2e4\uc81c \uc67c\ucabd(.R)",
+      "blender_edit_vertices": 48020,
+      "blender_display_vertices": 3970,
+      "glb_vertices": 3970,
+      "display_triangles": 6404,
+      "material_slots": 1
+    },
+    {
+      "object": "hum_adult_bottom_game_v007",
+      "label": "\uae30\ubcf8 \ud558\uc758",
+      "blender_edit_vertices": 44014,
+      "blender_display_vertices": 44014,
+      "glb_vertices": 48880,
+      "display_triangles": 88024,
+      "material_slots": 1
+    },
+    {
+      "object": "hum_adult_head_resident_calm_game_v008",
+      "label": "\ucc28\ubd84\ud55c \uc8fc\ubbfc \uba38\ub9ac",
+      "blender_edit_vertices": 42014,
+      "blender_display_vertices": 42014,
+      "glb_vertices": 46355,
+      "display_triangles": 83320,
+      "material_slots": 1
+    },
+    {
+      "object": "hum_adult_hair_low_tied_game_v008",
+      "label": "\ub0ae\uac8c \ubb36\uc740 \ud5e4\uc5b4",
+      "blender_edit_vertices": 43750,
+      "blender_display_vertices": 43750,
+      "glb_vertices": 48749,
+      "display_triangles": 87232,
+      "material_slots": 1
+    },
+    {
+      "object": "hum_adult_top_work_game_v009",
+      "label": "\uc791\uc5c5 \uc0c1\uc758",
+      "blender_edit_vertices": 41824,
+      "blender_display_vertices": 41824,
+      "glb_vertices": 47336,
+      "display_triangles": 83656,
+      "material_slots": 1
+    },
+    {
+      "object": "prop_sword_common_v001",
+      "label": "\ud55c\uc190\uac80",
+      "blender_edit_vertices": 704,
+      "blender_display_vertices": 704,
+      "glb_vertices": 2901,
+      "display_triangles": 1384,
+      "material_slots": 1
+    }
+  ],
+  "totals": {
+    "edit_vertices": 581860,
+    "display_vertices": 395778,
+    "glb_vertices": 452878,
+    "triangles": 781463,
+    "bones": 49,
+    "materials": 10,
+    "images": 27,
+    "textures": 27,
+    "render_mesh_objects": 14,
+    "game_clips": 6,
+    "legacy_qc_clips": 1
+  },
+  "vertex_count_change_from_previous_game_glb": 0,
+  "triangle_count_change_from_previous_game_glb": 0,
+  "new_textures": 0
+}

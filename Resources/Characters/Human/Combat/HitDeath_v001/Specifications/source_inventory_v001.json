@@ -1,0 +1,1015 @@
+{
+  "source_actions": {
+    "hum_attack_sword": [
+      1.0,
+      25.0
+    ],
+    "hum_idle_relaxed": [
+      1.0,
+      91.0
+    ],
+    "hum_run_fwd": [
+      1.0,
+      21.0
+    ],
+    "hum_walk_fwd": [
+      1.0,
+      31.0
+    ],
+    "qc_idle_free_arm_relaxed_v004": [
+      1.0,
+      57.0
+    ]
+  },
+  "fps": 30,
+  "parts": [
+    {
+      "name": "hum_adult_shoe_L_game_v004",
+      "offset": 0,
+      "vertices": 38935,
+      "triangles": 76313,
+      "skinned": true
+    },
+    {
+      "name": "hum_adult_shoe_R_game_v004",
+      "offset": 38935,
+      "vertices": 38932,
+      "triangles": 76312,
+      "skinned": true
+    },
+    {
+      "name": "hum_adult_hand_L_game_v006",
+      "offset": 77867,
+      "vertices": 45784,
+      "triangles": 91209,
+      "skinned": true
+    },
+    {
+      "name": "hum_adult_hand_R_game_v006",
+      "offset": 123651,
+      "vertices": 45787,
+      "triangles": 91209,
+      "skinned": true
+    },
+    {
+      "name": "hum_adult_torso_game_v007",
+      "offset": 169438,
+      "vertices": 7544,
+      "triangles": 13815,
+      "skinned": true
+    },
+    {
+      "name": "hum_adult_arm_L_game_v007",
+      "offset": 176982,
+      "vertices": 19256,
+      "triangles": 38045,
+      "skinned": true
+    },
+    {
+      "name": "hum_adult_arm_R_game_v007",
+      "offset": 196238,
+      "vertices": 19306,
+      "triangles": 38160,
+      "skinned": true
+    },
+    {
+      "name": "hum_adult_leg_L_game_v007",
+      "offset": 215544,
+      "vertices": 3958,
+      "triangles": 6380,
+      "skinned": true
+    },
+    {
+      "name": "hum_adult_leg_R_game_v007",
+      "offset": 219502,
+      "vertices": 3970,
+      "triangles": 6404,
+      "skinned": true
+    },
+    {
+      "name": "hum_adult_bottom_game_v007",
+      "offset": 223472,
+      "vertices": 44014,
+      "triangles": 88024,
+      "skinned": true
+    },
+    {
+      "name": "hum_adult_head_resident_calm_game_v008",
+      "offset": 267486,
+      "vertices": 42014,
+      "triangles": 83320,
+      "skinned": true
+    },
+    {
+      "name": "hum_adult_hair_low_tied_game_v008",
+      "offset": 309500,
+      "vertices": 43750,
+      "triangles": 87232,
+      "skinned": true
+    },
+    {
+      "name": "hum_adult_top_work_game_v009",
+      "offset": 353250,
+      "vertices": 41824,
+      "triangles": 83656,
+      "skinned": true
+    },
+    {
+      "name": "prop_sword_common_v001",
+      "offset": 395074,
+      "vertices": 704,
+      "triangles": 1384,
+      "skinned": false
+    }
+  ],
+  "raw_mesh_stats": {
+    "hum_adult_shoe_L_game_v004": {
+      "edit_vertices": 38935,
+      "faces": 76313,
+      "materials": [
+        "game_shoe_L_baked_pbr_v004"
+      ],
+      "parent": "rig_hum_adult_common_v001",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "matrix_basis": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "parent_inverse": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "hum_adult_shoe_R_game_v004": {
+      "edit_vertices": 38932,
+      "faces": 76312,
+      "materials": [
+        "game_shoe_R_baked_pbr_v004"
+      ],
+      "parent": "rig_hum_adult_common_v001",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "matrix_basis": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "parent_inverse": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "hum_adult_hand_L_game_v006": {
+      "edit_vertices": 45784,
+      "faces": 91209,
+      "materials": [
+        "game_hand_L_baked_pbr_v006"
+      ],
+      "parent": "rig_hum_adult_common_v001",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "matrix_basis": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "parent_inverse": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "hum_adult_hand_R_game_v006": {
+      "edit_vertices": 45787,
+      "faces": 91209,
+      "materials": [
+        "game_hand_R_baked_pbr_v006"
+      ],
+      "parent": "rig_hum_adult_common_v001",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "matrix_basis": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "parent_inverse": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "hum_adult_torso_game_v007": {
+      "edit_vertices": 48047,
+      "faces": 95988,
+      "materials": [
+        "game_skin_common_v007.001"
+      ],
+      "parent": "rig_hum_adult_common_v001",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "matrix_basis": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "parent_inverse": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "hum_adult_arm_L_game_v007": {
+      "edit_vertices": 48015,
+      "faces": 95998,
+      "materials": [
+        "game_skin_common_v007.007"
+      ],
+      "parent": "rig_hum_adult_common_v001",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "matrix_basis": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "parent_inverse": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "hum_adult_arm_R_game_v007": {
+      "edit_vertices": 48014,
+      "faces": 95996,
+      "materials": [
+        "game_skin_common_v007.006"
+      ],
+      "parent": "rig_hum_adult_common_v001",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "matrix_basis": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "parent_inverse": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "hum_adult_leg_L_game_v007": {
+      "edit_vertices": 48020,
+      "faces": 95992,
+      "materials": [
+        "game_skin_common_v007.003"
+      ],
+      "parent": "rig_hum_adult_common_v001",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "matrix_basis": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "parent_inverse": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "hum_adult_leg_R_game_v007": {
+      "edit_vertices": 48020,
+      "faces": 95992,
+      "materials": [
+        "game_skin_common_v007.002"
+      ],
+      "parent": "rig_hum_adult_common_v001",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "matrix_basis": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "parent_inverse": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "hum_adult_bottom_game_v007": {
+      "edit_vertices": 44014,
+      "faces": 88024,
+      "materials": [
+        "game_bottom_baked_pbr_v007"
+      ],
+      "parent": "rig_hum_adult_common_v001",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "matrix_basis": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "parent_inverse": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "hum_adult_head_resident_calm_game_v008": {
+      "edit_vertices": 42014,
+      "faces": 83320,
+      "materials": [
+        "game_head_baked_pbr_v005"
+      ],
+      "parent": "rig_hum_adult_common_v001",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "matrix_basis": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "parent_inverse": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "hum_adult_hair_low_tied_game_v008": {
+      "edit_vertices": 43750,
+      "faces": 44704,
+      "materials": [
+        "game_hair_flow_dark_brown_v008"
+      ],
+      "parent": "rig_hum_adult_common_v001",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "matrix_basis": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "parent_inverse": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "hum_adult_top_work_game_v009": {
+      "edit_vertices": 41824,
+      "faces": 83656,
+      "materials": [
+        "game_work_top_sand_v009"
+      ],
+      "parent": "rig_hum_adult_common_v001",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "matrix_basis": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "parent_inverse": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "prop_sword_common_v001": {
+      "edit_vertices": 704,
+      "faces": 1384,
+      "materials": [
+        "prop_sword_iron_leather_pbr_v001"
+      ],
+      "parent": "rig_hum_adult_common_v001",
+      "parent_type": "BONE",
+      "parent_bone": "hand.R",
+      "matrix_basis": [
+        [
+          -0.25881901383399963,
+          -5.964413674064417e-08,
+          0.9659257531166077,
+          0.0
+        ],
+        [
+          0.9659257531166077,
+          -6.910654093417179e-08,
+          0.25881901383399963,
+          0.07800000160932541
+        ],
+        [
+          5.1314749782704894e-08,
+          1.0,
+          7.549789415861596e-08,
+          -0.032999999821186066
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "parent_inverse": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.08999998867511749
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "physical_sides": {
+    "sword_actual_left_minusX": "hand.R",
+    "free_actual_right_plusX": "hand.L"
+  },
+  "equipped_reference_override_bones": [
+    "upperarm.R",
+    "forearm.R",
+    "hand.R",
+    "index_01.R",
+    "index_02.R",
+    "middle_01.R",
+    "middle_02.R",
+    "ring_01.R",
+    "ring_02.R",
+    "little_01.R",
+    "little_02.R",
+    "thumb_01.R",
+    "thumb_02.R",
+    "socket_hand.R"
+  ]
+}

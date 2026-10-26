@@ -1,0 +1,156 @@
+{
+  "method": "Reimport final GLB at30FPS, match imported frame f-1 to source f. Bidirectional nearest vertex distance on face-referenced world-space asset surfaces; ignore importer-generated Icosphere bone custom shape. UV/normal duplicates may differ in indexing.",
+  "samples": [
+    {
+      "clip": "hum_hit_react",
+      "frame": 1,
+      "time": 0.0,
+      "source_surface_vertices": 395744,
+      "glb_vertices": 452878,
+      "max_source_to_glb_m": 9.430092461181162e-06,
+      "max_glb_to_source_m": 9.430092461181162e-06,
+      "rms_m": 2.4091820220043855e-07
+    },
+    {
+      "clip": "hum_hit_react",
+      "frame": 4,
+      "time": 0.1,
+      "source_surface_vertices": 395744,
+      "glb_vertices": 452878,
+      "max_source_to_glb_m": 1.0730028603589733e-05,
+      "max_glb_to_source_m": 1.0730028603589733e-05,
+      "rms_m": 3.496388032673621e-07
+    },
+    {
+      "clip": "hum_hit_react",
+      "frame": 8,
+      "time": 0.23333333333333334,
+      "source_surface_vertices": 395744,
+      "glb_vertices": 452878,
+      "max_source_to_glb_m": 9.539368695751895e-06,
+      "max_glb_to_source_m": 9.539368695751895e-06,
+      "rms_m": 2.522551682298386e-07
+    },
+    {
+      "clip": "hum_hit_react",
+      "frame": 13,
+      "time": 0.4,
+      "source_surface_vertices": 395744,
+      "glb_vertices": 452878,
+      "max_source_to_glb_m": 9.344076675945958e-06,
+      "max_glb_to_source_m": 9.344076675945958e-06,
+      "rms_m": 2.6665977686722644e-07
+    },
+    {
+      "clip": "hum_hit_react",
+      "frame": 19,
+      "time": 0.6,
+      "source_surface_vertices": 395744,
+      "glb_vertices": 452878,
+      "max_source_to_glb_m": 9.430092461181162e-06,
+      "max_glb_to_source_m": 9.430092461181162e-06,
+      "rms_m": 2.4091820220043855e-07
+    },
+    {
+      "clip": "hum_death",
+      "frame": 1,
+      "time": 0.0,
+      "source_surface_vertices": 395744,
+      "glb_vertices": 452878,
+      "max_source_to_glb_m": 9.430092461181162e-06,
+      "max_glb_to_source_m": 9.430092461181162e-06,
+      "rms_m": 2.4091820220043855e-07
+    },
+    {
+      "clip": "hum_death",
+      "frame": 13,
+      "time": 0.4,
+      "source_surface_vertices": 395744,
+      "glb_vertices": 452878,
+      "max_source_to_glb_m": 2.154518801917076e-05,
+      "max_glb_to_source_m": 2.154518801917076e-05,
+      "rms_m": 5.146799211096692e-07
+    },
+    {
+      "clip": "hum_death",
+      "frame": 22,
+      "time": 0.7,
+      "source_surface_vertices": 395744,
+      "glb_vertices": 452878,
+      "max_source_to_glb_m": 3.212443452710677e-05,
+      "max_glb_to_source_m": 3.212443452710677e-05,
+      "rms_m": 5.069308973919536e-07
+    },
+    {
+      "clip": "hum_death",
+      "frame": 28,
+      "time": 0.9,
+      "source_surface_vertices": 395744,
+      "glb_vertices": 452878,
+      "max_source_to_glb_m": 3.538238051860614e-05,
+      "max_glb_to_source_m": 3.538238051860614e-05,
+      "rms_m": 6.023651124984506e-07
+    },
+    {
+      "clip": "hum_death",
+      "frame": 34,
+      "time": 1.1,
+      "source_surface_vertices": 395744,
+      "glb_vertices": 452878,
+      "max_source_to_glb_m": 3.089161664225342e-05,
+      "max_glb_to_source_m": 3.089161664225342e-05,
+      "rms_m": 5.112486701974211e-07
+    },
+    {
+      "clip": "hum_death",
+      "frame": 38,
+      "time": 1.2333333333333334,
+      "source_surface_vertices": 395744,
+      "glb_vertices": 452878,
+      "max_source_to_glb_m": 2.9697128251339362e-05,
+      "max_glb_to_source_m": 2.9697128251339362e-05,
+      "rms_m": 5.777722510965061e-07
+    },
+    {
+      "clip": "hum_death",
+      "frame": 43,
+      "time": 1.4,
+      "source_surface_vertices": 395744,
+      "glb_vertices": 452878,
+      "max_source_to_glb_m": 2.942731475653639e-05,
+      "max_glb_to_source_m": 2.942731475653639e-05,
+      "rms_m": 5.076515218208441e-07
+    },
+    {
+      "clip": "hum_death",
+      "frame": 46,
+      "time": 1.5,
+      "source_surface_vertices": 395744,
+      "glb_vertices": 452878,
+      "max_source_to_glb_m": 2.9589564128642577e-05,
+      "max_glb_to_source_m": 2.9589564128642577e-05,
+      "rms_m": 5.038804276684196e-07
+    },
+    {
+      "clip": "hum_death",
+      "frame": 53,
+      "time": 1.7333333333333334,
+      "source_surface_vertices": 395744,
+      "glb_vertices": 452878,
+      "max_source_to_glb_m": 2.9589564128642577e-05,
+      "max_glb_to_source_m": 2.9589564128642577e-05,
+      "rms_m": 5.038804276684196e-07
+    },
+    {
+      "clip": "hum_death",
+      "frame": 61,
+      "time": 2.0,
+      "source_surface_vertices": 395744,
+      "glb_vertices": 452878,
+      "max_source_to_glb_m": 2.9589564128642577e-05,
+      "max_glb_to_source_m": 2.9589564128642577e-05,
+      "rms_m": 5.038804276684196e-07
+    }
+  ],
+  "max_distance_m": 3.538238051860614e-05
+}

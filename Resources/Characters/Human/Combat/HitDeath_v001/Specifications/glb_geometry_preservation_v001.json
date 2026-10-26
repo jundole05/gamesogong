@@ -1,0 +1,23 @@
+{
+  "method": "Original equipped masked game geometry, materials, textures, bind data and four game animations retained byte-for-byte; append only two new animations and the existing source QC action. This avoids changed UV/normal splits when reapplying source MASK modifiers.",
+  "source": "C:\\GitGit\\gamesogong\\Resources\\Characters\\Human\\Combat\\SwordBasic_v004\\Exports\\hum_adult_sword_free_arm_test_v004.glb",
+  "source_sha256": "bd65a81ccabaa6eb75e049439461abe44cf3d6a8288e1529723938d1898938b4",
+  "checks": {
+    "nodes": true,
+    "meshes": true,
+    "materials": true,
+    "skins": true,
+    "images": true,
+    "textures": true,
+    "samplers": true,
+    "scenes": true,
+    "scene": true,
+    "prior_animation_json_exact": true,
+    "original_binary_prefix_exact": true
+  },
+  "appended_animations": [
+    "hum_hit_react",
+    "hum_death",
+    "qc_idle_free_arm_relaxed_v004"
+  ]
+}

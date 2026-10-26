@@ -1,0 +1,51 @@
+{
+  "renamed": [
+    [
+      "hum_workcloth_basecolor_v009.png.png",
+      "hum_workcloth_basecolor_v009.png"
+    ],
+    [
+      "hum_workcloth_metallic_roughness_v009.png.png",
+      "hum_workcloth_metallic_roughness_v009.png"
+    ],
+    [
+      "hum_workcloth_normal_v009.png.png",
+      "hum_workcloth_normal_v009.png"
+    ],
+    [
+      "prop_sword_common_basecolor_v001.png.png",
+      "prop_sword_common_basecolor_v001.png"
+    ],
+    [
+      "prop_sword_common_metallic_roughness_v001.png.png",
+      "prop_sword_common_metallic_roughness_v001.png"
+    ],
+    [
+      "prop_sword_common_normal_v001.png.png",
+      "prop_sword_common_normal_v001.png"
+    ]
+  ],
+  "blender_files": [
+    {
+      "file": "Parts/hum_adult_hit_death_v001.blend",
+      "updated_paths": 27,
+      "missing_texture_paths": []
+    },
+    {
+      "file": "Examples/hum_hit_react_playback_v001.blend",
+      "updated_paths": 27,
+      "missing_texture_paths": []
+    },
+    {
+      "file": "Examples/hum_death_playback_v001.blend",
+      "updated_paths": 27,
+      "missing_texture_paths": []
+    },
+    {
+      "file": "Examples/hum_death_final_pose_v001.blend",
+      "updated_paths": 27,
+      "missing_texture_paths": []
+    }
+  ],
+  "content_changed": false
+}

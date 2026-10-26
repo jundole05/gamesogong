@@ -1,0 +1,167 @@
+{
+  "contacts": [
+    {
+      "clip": "hum_hit_react",
+      "frame": 1,
+      "hand_vs_cloth_body_head_surface_crossings": {}
+    },
+    {
+      "clip": "hum_hit_react",
+      "frame": 4,
+      "hand_vs_cloth_body_head_surface_crossings": {}
+    },
+    {
+      "clip": "hum_hit_react",
+      "frame": 10,
+      "hand_vs_cloth_body_head_surface_crossings": {}
+    },
+    {
+      "clip": "hum_hit_react",
+      "frame": 19,
+      "hand_vs_cloth_body_head_surface_crossings": {}
+    },
+    {
+      "clip": "hum_death",
+      "frame": 1,
+      "hand_vs_cloth_body_head_surface_crossings": {}
+    },
+    {
+      "clip": "hum_death",
+      "frame": 13,
+      "hand_vs_cloth_body_head_surface_crossings": {}
+    },
+    {
+      "clip": "hum_death",
+      "frame": 22,
+      "hand_vs_cloth_body_head_surface_crossings": {
+        "hum_adult_hand_R_game_v006 / hum_adult_bottom_game_v007": 3900
+      }
+    },
+    {
+      "clip": "hum_death",
+      "frame": 28,
+      "hand_vs_cloth_body_head_surface_crossings": {}
+    },
+    {
+      "clip": "hum_death",
+      "frame": 34,
+      "hand_vs_cloth_body_head_surface_crossings": {}
+    },
+    {
+      "clip": "hum_death",
+      "frame": 38,
+      "hand_vs_cloth_body_head_surface_crossings": {}
+    },
+    {
+      "clip": "hum_death",
+      "frame": 43,
+      "hand_vs_cloth_body_head_surface_crossings": {}
+    },
+    {
+      "clip": "hum_death",
+      "frame": 46,
+      "hand_vs_cloth_body_head_surface_crossings": {}
+    },
+    {
+      "clip": "hum_death",
+      "frame": 61,
+      "hand_vs_cloth_body_head_surface_crossings": {}
+    }
+  ],
+  "contact_scope": "Discrete visible surface crossing test. Excludes own wrist joining arm and intentional sword-grip contacts; not a collision/physics system.",
+  "final_sword_bounds": [
+    [
+      0.06849041880664564,
+      0.4766660388479673,
+      0.0018901693771107009
+    ],
+    [
+      0.8539132849947504,
+      0.9997110272776144,
+      0.10706765751994152
+    ]
+  ],
+  "equipment": {
+    "actual_side": "left_minus_X",
+    "parent_bone": "hand.R",
+    "hand_head_relative_sword_matrix": [
+      [
+        -0.258819043636322,
+        -5.9138983488082886e-08,
+        0.9659258127212524,
+        1.30385160446167e-08
+      ],
+      [
+        0.9659258127212524,
+        -6.065238267183304e-08,
+        0.25881901383399963,
+        0.0780000388622284
+      ],
+      [
+        5.9371814131736755e-08,
+        1.0,
+        7.729977369308472e-08,
+        -0.03299998864531517
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "original_object_basis": [
+      [
+        -0.25881901383399963,
+        -5.964413674064417e-08,
+        0.9659257531166077,
+        0.0
+      ],
+      [
+        0.9659257531166077,
+        -6.910654093417179e-08,
+        0.25881901383399963,
+        0.07800000160932541
+      ],
+      [
+        5.1314749782704894e-08,
+        1.0,
+        7.549789415861596e-08,
+        -0.032999999821186066
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "original_parent_inverse": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -0.08999998867511749
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "changed": false
+  }
+}

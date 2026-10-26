@@ -1,0 +1,272 @@
+[
+  {
+    "image": "hum_bottom_basecolor_v007",
+    "file": "Textures/hum_bottom_basecolor_v007.png",
+    "size": [
+      2048,
+      2048
+    ],
+    "colorspace": "sRGB",
+    "sha256": "0798f44576182743016e19b687ee207279711bc9dcefc9117e4adc31c5dc73fc"
+  },
+  {
+    "image": "hum_bottom_metallic_roughness_v007",
+    "file": "Textures/hum_bottom_metallic_roughness_v007.png",
+    "size": [
+      2048,
+      2048
+    ],
+    "colorspace": "Non-Color",
+    "sha256": "c0a0d535218287401e80c313ed798b1346324d4519c5effdb9a5c4ce737e089e"
+  },
+  {
+    "image": "hum_bottom_normal_v007",
+    "file": "Textures/hum_bottom_normal_v007.png",
+    "size": [
+      2048,
+      2048
+    ],
+    "colorspace": "Non-Color",
+    "sha256": "619f4dc332ead9ed9da6e916de6f66ebbd5eba13acfb4ed7f34ec0696b9b0bbc"
+  },
+  {
+    "image": "hum_hair_low_tied_basecolor_v008",
+    "file": "Textures/hum_hair_low_tied_basecolor_v008.png",
+    "size": [
+      2048,
+      2048
+    ],
+    "colorspace": "sRGB",
+    "sha256": "3a77864339ddd39d00755211d210a16ad93279c30e805755f7cb29dc1842c06a"
+  },
+  {
+    "image": "hum_hair_low_tied_metallic_roughness_v008",
+    "file": "Textures/hum_hair_low_tied_metallic_roughness_v008.png",
+    "size": [
+      2048,
+      2048
+    ],
+    "colorspace": "Non-Color",
+    "sha256": "148cbbabf9bddf7371bfb9257784e535c7a1b07613e453e90712230c2f6bcef3"
+  },
+  {
+    "image": "hum_hair_low_tied_normal_v008",
+    "file": "Textures/hum_hair_low_tied_normal_v008.png",
+    "size": [
+      2048,
+      2048
+    ],
+    "colorspace": "Non-Color",
+    "sha256": "62e176db00471af26f159ce91152fd7d5567ab9a9d2d7dd117f0ba8ddb14bb8f"
+  },
+  {
+    "image": "hum_hand_L_basecolor_v006",
+    "file": "Textures/hum_hand_L_basecolor_v006.png",
+    "size": [
+      2048,
+      2048
+    ],
+    "colorspace": "sRGB",
+    "sha256": "bb2a3de71bd6f39dfbf575a82c1e46036a28892247d0c7dbe2a63ac1568c7b76"
+  },
+  {
+    "image": "hum_hand_L_metallic_roughness_v006",
+    "file": "Textures/hum_hand_L_metallic_roughness_v006.png",
+    "size": [
+      2048,
+      2048
+    ],
+    "colorspace": "Non-Color",
+    "sha256": "f09c144ce5949ad18a55ba56f8b504d663322837bd52f2440e0fe715f673d4ac"
+  },
+  {
+    "image": "hum_hand_L_normal_v006",
+    "file": "Textures/hum_hand_L_normal_v006.png",
+    "size": [
+      2048,
+      2048
+    ],
+    "colorspace": "Non-Color",
+    "sha256": "ac67146258338ba7c4f41468dff2b999f94a9dd38cb27bbc47992e349a029435"
+  },
+  {
+    "image": "hum_hand_R_basecolor_v006",
+    "file": "Textures/hum_hand_R_basecolor_v006.png",
+    "size": [
+      2048,
+      2048
+    ],
+    "colorspace": "sRGB",
+    "sha256": "34e1ad8bc946cfde2679246f308a3ea21cceb75cddc0ce42db0f906f0aad2af7"
+  },
+  {
+    "image": "hum_hand_R_metallic_roughness_v006",
+    "file": "Textures/hum_hand_R_metallic_roughness_v006.png",
+    "size": [
+      2048,
+      2048
+    ],
+    "colorspace": "Non-Color",
+    "sha256": "dbee49a83de4b9779b67a0444011b29ac4275673c523ff65e7f04517761d4041"
+  },
+  {
+    "image": "hum_hand_R_normal_v006",
+    "file": "Textures/hum_hand_R_normal_v006.png",
+    "size": [
+      2048,
+      2048
+    ],
+    "colorspace": "Non-Color",
+    "sha256": "7fde204bd4b168a2fb7f27d181ee4e66c040dbfdfdc4c85d946b6b17837b502a"
+  },
+  {
+    "image": "hum_head_basecolor_v005",
+    "file": "Textures/hum_head_basecolor_v005.png",
+    "size": [
+      2048,
+      2048
+    ],
+    "colorspace": "sRGB",
+    "sha256": "b6a93e1e4061967bcd8f1f8045b76c3c7f7af031c652c80cd3122cde0380323c"
+  },
+  {
+    "image": "hum_head_metallic_roughness_v005",
+    "file": "Textures/hum_head_metallic_roughness_v005.png",
+    "size": [
+      2048,
+      2048
+    ],
+    "colorspace": "Non-Color",
+    "sha256": "b17f0e13f54b0bd252a1a5cc39214554168fa3258888ed2d2397b9800e48b674"
+  },
+  {
+    "image": "hum_head_normal_v005",
+    "file": "Textures/hum_head_normal_v005.png",
+    "size": [
+      2048,
+      2048
+    ],
+    "colorspace": "Non-Color",
+    "sha256": "7a7d20f73eaf43d6ddc778a378f2009e41eb2db6a4b868b67f65fc58edeb59e5"
+  },
+  {
+    "image": "hum_shoe_L_basecolor_v004",
+    "file": "Textures/hum_shoe_L_basecolor_v004.png",
+    "size": [
+      2048,
+      2048
+    ],
+    "colorspace": "sRGB",
+    "sha256": "3849965ead2a7b0b7a76fca0bfdaac909d0f54c416dfc6df949c5d6ac83323eb"
+  },
+  {
+    "image": "hum_shoe_L_metallic_roughness_v004",
+    "file": "Textures/hum_shoe_L_metallic_roughness_v004.png",
+    "size": [
+      2048,
+      2048
+    ],
+    "colorspace": "Non-Color",
+    "sha256": "78165b55e12851b14b5eedbce9484ecda7e6e59068674d80ba3dcd975cd8b025"
+  },
+  {
+    "image": "hum_shoe_L_normal_v004",
+    "file": "Textures/hum_shoe_L_normal_v004.png",
+    "size": [
+      2048,
+      2048
+    ],
+    "colorspace": "Non-Color",
+    "sha256": "625a9ab3dcdcef6fdb55a472ba0ef03525d9b3d064701bf81cafed2cb0f6b899"
+  },
+  {
+    "image": "hum_shoe_R_basecolor_v004",
+    "file": "Textures/hum_shoe_R_basecolor_v004.png",
+    "size": [
+      2048,
+      2048
+    ],
+    "colorspace": "sRGB",
+    "sha256": "4606046e1ff6b5358ab20586dea89ce3d275c3b59db263fc1ff412fff9189700"
+  },
+  {
+    "image": "hum_shoe_R_metallic_roughness_v004",
+    "file": "Textures/hum_shoe_R_metallic_roughness_v004.png",
+    "size": [
+      2048,
+      2048
+    ],
+    "colorspace": "Non-Color",
+    "sha256": "d1a90a97da90b5711353ca15c8769e94c84ed2c652c11134e5c062b08fbd9168"
+  },
+  {
+    "image": "hum_shoe_R_normal_v004",
+    "file": "Textures/hum_shoe_R_normal_v004.png",
+    "size": [
+      2048,
+      2048
+    ],
+    "colorspace": "Non-Color",
+    "sha256": "875bb6ac5cc891956f65cfa98b182fd1b28daa0aec07559dd4d59cd1da9fe447"
+  },
+  {
+    "image": "hum_workcloth_basecolor_v009.png",
+    "file": "Textures/hum_workcloth_basecolor_v009.png",
+    "size": [
+      2048,
+      2048
+    ],
+    "colorspace": "sRGB",
+    "sha256": "5c822c5726b92f695d04a639eee072078a7d3e89846ee1924057fe4349243e53"
+  },
+  {
+    "image": "hum_workcloth_metallic_roughness_v009.png",
+    "file": "Textures/hum_workcloth_metallic_roughness_v009.png",
+    "size": [
+      2048,
+      2048
+    ],
+    "colorspace": "Non-Color",
+    "sha256": "1db3b3b331ac4ae279a95f30d3592afe7d548ed6db2b773cfa4299d7fa983a0b"
+  },
+  {
+    "image": "hum_workcloth_normal_v009.png",
+    "file": "Textures/hum_workcloth_normal_v009.png",
+    "size": [
+      2048,
+      2048
+    ],
+    "colorspace": "Non-Color",
+    "sha256": "95e2a677fe866b77272c3765219a8db193e88add14e3eeb8ba1f220a693feb2e"
+  },
+  {
+    "image": "prop_sword_common_basecolor_v001.png",
+    "file": "Textures/prop_sword_common_basecolor_v001.png",
+    "size": [
+      512,
+      512
+    ],
+    "colorspace": "sRGB",
+    "sha256": "b8d3a2483775d31247d34f871b73347e91050be93a7bbf50b10d8f9ea6f8fac5"
+  },
+  {
+    "image": "prop_sword_common_metallic_roughness_v001.png",
+    "file": "Textures/prop_sword_common_metallic_roughness_v001.png",
+    "size": [
+      512,
+      512
+    ],
+    "colorspace": "Non-Color",
+    "sha256": "3ce3f820e22fa4b79ad9a4d0fb672bc341dd1c5257ca80bbe9cdea1a3f5709af"
+  },
+  {
+    "image": "prop_sword_common_normal_v001.png",
+    "file": "Textures/prop_sword_common_normal_v001.png",
+    "size": [
+      512,
+      512
+    ],
+    "colorspace": "Non-Color",
+    "sha256": "a7c155a2b92a883d94032a3bec041e0360ee930cbe2cd446822146b50e7896e4"
+  }
+]
