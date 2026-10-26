@@ -281,6 +281,7 @@
 |---|---|---|
 | 1 | `hum_idle_neutral`, `hum_idle_alert` | 평상시·경계 대기, 반복 |
 | 1 | `hum_walk_fwd`, `hum_run_fwd` | 앞으로 걷기·달리기, 반복, 왼발 접지부터 같은 주기 기준 |
+| 1 | `hum_sprint_fwd` | 고속 달리기, 기준 6.0m/s, 반복. 게임 이동 속도 3.0~7.5m/s를 달리기와 블렌드해 표현한다(2026-10-26 결정, [3D 전환 계획](../docs/3D_TRANSITION_PLAN.md) 4.2절) |
 | 1 | `hum_start_walk`, `hum_stop_walk`, `hum_start_run`, `hum_stop_run` | 출발·정지, 비반복 |
 | 1 | `hum_turn_l_45`, `hum_turn_r_45`, `hum_turn_l_90`, `hum_turn_r_90`, `hum_turn_180` | 제자리 회전. 180도 클립은 회전 방향도 기록 |
 | 1 | `hum_jump_start`, `hum_jump_air`, `hum_jump_land` | 도약·공중·착지 분리. 공중 구간만 반복 가능 |
