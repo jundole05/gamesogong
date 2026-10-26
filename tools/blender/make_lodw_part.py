@@ -356,6 +356,7 @@ def main():
             bpy.data.objects.remove(obj, do_unlink=True)
     bpy.ops.outliner.orphans_purge(do_recursive=True)
     os.makedirs(os.path.dirname(cfg["blend_out"]), exist_ok=True)
+    bpy.context.preferences.filepaths.save_version = 0  # no .blend1 backup on rebuild
     bpy.ops.wm.save_as_mainfile(filepath=cfg["blend_out"], copy=True, compress=True)
 
     activate(lod)
