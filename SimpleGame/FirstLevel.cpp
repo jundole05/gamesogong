@@ -1,3 +1,4 @@
+#include "WorldCamera.h"
 #include "stdafx.h"
 #include "FirstLevel.h"
 #include "PerformanceProfiler.h"
@@ -59,6 +60,7 @@ namespace tutorial
         player.ResetState(LevelMap::Camp());
         CreateActors();
         camera = player.GetPosition();
+        deathTime = -1;
         health = progress.MaxHealth();
         enemies.clear();
         loot.clear();
@@ -66,6 +68,7 @@ namespace tutorial
         attackCooldown = slash = dash = dashCooldown = invulnerable = flowTimer = 0;
         playerAttack = AttackAnimation();
         facing = {1, 0};
+        player3D.ResetPose(facing);
         ClearInput();
 
         const auto& cells = map.SpawnCells();
@@ -307,7 +310,7 @@ namespace tutorial
 
     void FirstLevel::Attack()
     {
-        if (!player.IsActive() || screen != Screen::Play || attackCooldown > 0 || dash > 0 ||
+        if (health <= 0 || !player.IsActive() || screen != Screen::Play || attackCooldown > 0 || dash > 0 ||
             playerAttack.active)
         {
             return;
@@ -500,6 +503,31 @@ namespace tutorial
             return;
         }
         keys[key] = true;
+        if (key == 'v')
+        {
+            player3D.visible = !player3D.visible;
+            PerformanceProfiler::Get().WorldEvent(
+                player3D.visible && player3D.ready && !legacyRendering
+                    ? "{\"event\":\"world_player_render\",\"mesh_enabled\":true}"
+                    : "{\"event\":\"world_player_render\",\"mesh_enabled\":false}");
+            Notify(player3D.visible ? L"플레이어 3D 표시" : L"플레이어 빌보드 표시");
+            return;
+        }
+        if (key == 'g')
+        {
+            player3D.grip = !player3D.grip;
+            Notify(player3D.grip ? L"검 손가락 보정 켜짐" : L"검 손가락 보정 꺼짐");
+            return;
+        }
+        if (key == 'y')
+        {
+            player3D.debugProjection = !player3D.debugProjection;
+            return;
+        }
+        if (health <= 0)
+        {
+            return;
+        }
         if (screen == Screen::Play)
         {
             if (key == 'p')
@@ -616,7 +644,7 @@ namespace tutorial
                 enemy.windup -= dt;
                 if (enemy.windup <= 0)
                 {
-                    if (player.IsActive() && VillageAt(player.GetPosition()) < 0 &&
+                    if (health > 0 && player.IsActive() && VillageAt(player.GetPosition()) < 0 &&
                         Length(player.GetPosition() - enemy.aim) < 1.25f && invulnerable <= 0 &&
                         ClearLine(enemy.GetPosition(), player.GetPosition()))
                     {
@@ -634,7 +662,7 @@ namespace tutorial
 
             float distance = Length(player.GetPosition() - enemy.GetPosition());
             // Safe camp: enemies neither pursue nor begin attacks inside its boundary.
-            if (!player.IsActive() || VillageAt(player.GetPosition()) >= 0 || distance > 9)
+            if (health <= 0 || !player.IsActive() || VillageAt(player.GetPosition()) >= 0 || distance > 9)
             {
                 continue;
             }
@@ -701,6 +729,9 @@ namespace tutorial
         {
             return;
         }
+        int healthBefore = health;
+        Vec2 positionBefore = player.GetPosition();
+        bool dashBefore = dash > 0;
         UpdateWorld(dt);
         SyncStoryVillage(true);
         if (!talkingTo.empty())
@@ -733,9 +764,9 @@ namespace tutorial
         float sx = screen == Screen::Play ? float(keys['d']) - float(keys['a']) : 0;
         float sy = screen == Screen::Play ? float(keys['s']) - float(keys['w']) : 0;
         Vec2 direction = Unit({sx + sy * 2, sy * 2 - sx});
-        moving = player.IsActive() && Length(direction) > .1f;
+        moving = health > 0 && player.IsActive() && Length(direction) > .1f;
 
-        if (player.IsActive() && dash > 0)
+        if (health > 0 && player.IsActive() && dash > 0)
         {
             player.SetPosition(map.Move(player.GetPosition(), dashDirection * (12 * dt)));
             dash = (std::max)(0.f, dash - dt);
@@ -766,6 +797,28 @@ namespace tutorial
         UpdateEnemies(dt);
         if (player.IsActive() && health <= 0)
         {
+            moving = false;
+            dash = slash = 0;
+            playerAttack = AttackAnimation();
+            ClearInput();
+            deathTime = deathTime < 0 ? 0 : deathTime + dt;
+        }
+        else
+        {
+            deathTime = -1;
+        }
+        float actualSpeed = dt > 0 ? Length(player.GetPosition() - positionBefore) / dt : 0;
+        player3D.Update(dt,
+                        facing,
+                        actualSpeed,
+                        playerAttack.Phase(),
+                        dashBefore || dash > 0,
+                        health < healthBefore,
+                        health <= 0);
+        if (player.IsActive() && health <= 0 && deathTime >= PlayerDeathSeconds)
+        {
+            deathTime = -1;
+            player3D.ResetPose(facing);
             health = progress.MaxHealth();
             player.SetPosition(LevelMap::Camp());
             camera = player.GetPosition();
@@ -822,6 +875,10 @@ namespace tutorial
                           {
                               renderer.Rect(0, 0, 1280, 720, Color(0x162e35));
                           });
+        if (!legacyRendering)
+        {
+            renderer.BeginWorld();
+        }
         renderer.DrawStaticTerrain(terrain,
                                    map.Seed(),
                                    Project({0, 0}),
@@ -865,6 +922,7 @@ namespace tutorial
                                            }
                                        }
                                    });
+        renderer.GroundEffects(true);
         int minX = (std::max)(0, int(camera.x) - 42),
             maxX = (std::min)(LevelMap::Width - 1, int(camera.x) + 42);
         int minY = (std::max)(0, int(camera.y) - 42),
@@ -946,6 +1004,7 @@ namespace tutorial
 
     void FirstLevel::Actors(TutorialRenderer& renderer)
     {
+        renderer.GroundEffects(false);
         ProfileScope profileScope(PerfStage::World);
 
         struct DrawItem
@@ -1026,12 +1085,15 @@ namespace tutorial
         }
         {
             ProfileScope sortScope(PerfStage::Sort);
-            std::stable_sort(drawItems.begin(),
-                             drawItems.end(),
-                             [](const DrawItem& a, const DrawItem& b)
-                             {
-                                 return a.actor->GetDepth() < b.actor->GetDepth();
-                             });
+            if (legacyRendering)
+            {
+                std::stable_sort(drawItems.begin(),
+                                 drawItems.end(),
+                                 [](const DrawItem& a, const DrawItem& b)
+                                 {
+                                     return a.actor->GetDepth() < b.actor->GetDepth();
+                                 });
+            }
         }
 
         for (const auto& item : drawItems)
@@ -1074,6 +1136,19 @@ namespace tutorial
                     else if (item.kind == 4)
                     {
                         float angle = std::atan2((facing.x + facing.y) * .5f, facing.x - facing.y);
+                        if (!legacyRendering && player3D.ready && player3D.visible)
+                        {
+                            if (slash > 0)
+                            {
+                                EffectQuad(renderer,
+                                           p + Vec2(0, -24),
+                                           {86, 55},
+                                           8,
+                                           Color(0xffd99a, slash / .14f),
+                                           angle);
+                            }
+                            return;
+                        }
                         int direction = (int(std::floor(angle * 4 / Pi + .5f)) + 8) % 8;
                         int frame = moving ? int(time * 12) % 8 : 0;
                         if (dash > 0)
@@ -1126,12 +1201,15 @@ namespace tutorial
                                        p,
                                        {elite + pulse, elite - pulse},
                                        Color(enemy.flash > 0 ? 0xffddcc : 0xffffff));
-                        renderer.Rect(p.x - 22, p.y - 67, 44, 4, Color(0x253c43));
-                        renderer.Rect(p.x - 22,
-                                      p.y - 67,
-                                      44.f * enemy.health / enemy.maxHealth,
-                                      4,
-                                      Color(0xd28b9b));
+                        if (legacyRendering)
+                        {
+                            renderer.Rect(p.x - 22, p.y - 67, 44, 4, Color(0x253c43));
+                            renderer.Rect(p.x - 22,
+                                          p.y - 67,
+                                          44.f * enemy.health / enemy.maxHealth,
+                                          4,
+                                          Color(0xd28b9b));
+                        }
                     }
                     else
                     {
@@ -1470,13 +1548,101 @@ namespace tutorial
         }
     }
 
+    void FirstLevel::InitializeRendering(bool legacy)
+    {
+        legacyRendering = legacy;
+        if (!legacy)
+        {
+            std::wstring error;
+            if (!player3D.Initialize(error))
+            {
+                PerformanceProfiler::Get().WorldEvent("{\"event\":\"world_player_load_failed\"}");
+                Notify(L"3D 로딩 실패: 기존 캐릭터로 표시합니다. " + error);
+            }
+        }
+        PerformanceProfiler::Get().WorldEvent(
+            legacy ? "{\"event\":\"world_render_configuration\",\"mode\":\"legacy_2d\"}"
+                   : "{\"event\":\"world_render_configuration\",\"mode\":\"depth_world\"}");
+    }
+
+    void FirstLevel::ShutdownRendering()
+    {
+        player3D.Shutdown();
+    }
+
     void FirstLevel::Draw(TutorialRenderer& renderer)
     {
         renderer.Begin(time);
         Terrain(renderer);
         Actors(renderer);
+        if (!legacyRendering)
+        {
+            std::vector<skeletal::MeshDraw> meshes;
+            if (player3D.ready && player3D.visible && player.IsVisible() &&
+                renderer.IsVisible(Project(player.GetPosition()),
+                                   player.GetRenderHalfExtent(),
+                                   player.GetScale(),
+                                   player.GetRotation(),
+                                   {}))
+            {
+                meshes.push_back(player3D.DrawItem(player.GetPosition()));
+            }
+            renderer.FinishWorld(meshes,
+                                 skeletal::WorldCamera(camera.x, camera.y),
+                                 {camera.x + 100, 81.64966f, camera.y + 100},
+                                 Player3DBrightness);
+        }
         renderer.Composite();
+        if (player3D.debugProjection)
+        {
+            auto m = skeletal::WorldCamera(camera.x, camera.y);
+            auto point = player.GetPosition();
+            Vec2 projected((m.m[0] * point.x + m.m[8] * point.y + m.m[12] + 1) * 640,
+                           (1 - m.m[1] * point.x - m.m[9] * point.y - m.m[13]) * 360);
+            Vec2 expected = Project(point);
+            renderer.Line(expected - Vec2(6, 0), expected + Vec2(6, 0), 2, Color(0xffcc55));
+            renderer.Line(projected - Vec2(0, 6), projected + Vec2(0, 6), 2, Color(0x55ffff));
+            renderer.Text(20,
+                          145,
+                          L"발 투영 오차: " + std::to_wstring(Length(projected - expected)) + L" px",
+                          16);
+        }
         WorldLabels(renderer);
+        if (!legacyRendering)
+        {
+            for (const auto& enemy : enemies)
+            {
+                if (enemy.health > 0)
+                {
+                    enemy.Render(renderer,
+                                 Project(enemy.GetPosition()),
+                                 [&]()
+                                 {
+                                     Vec2 p = Project(enemy.GetPosition());
+                                     renderer.Rect(p.x - 22, p.y - 67, 44, 4, Color(0x253c43));
+                                     renderer.Rect(p.x - 22,
+                                                   p.y - 67,
+                                                   44.f * enemy.health / enemy.maxHealth,
+                                                   4,
+                                                   Color(0xd28b9b));
+                                 });
+                }
+            }
+            for (const auto& npc : residents)
+            {
+                if (npc.health > 0)
+                {
+                    npc.Render(
+                        renderer,
+                        Project(npc.GetPosition()),
+                        [&]()
+                        {
+                            Vec2 p = Project(npc.GetPosition());
+                            renderer.Rect(p.x - 20, p.y - 80, 40.f * npc.health / 100, 3, Color(0x91c994));
+                        });
+                }
+            }
+        }
         hud.Render(renderer,
                    {},
                    [&]()
@@ -1485,6 +1651,6 @@ namespace tutorial
                        WorldInterface(renderer);
                        DrawActionBar(renderer);
                    });
-        renderer.End();
+        renderer.End(player3D.renderer.BufferBytes(), player3D.renderer.TextureBytes());
     }
 } // namespace tutorial

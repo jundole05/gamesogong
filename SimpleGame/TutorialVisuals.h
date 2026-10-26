@@ -11,176 +11,183 @@ namespace tutorial
     // (buildings), so the grain and ripples do not slide when the camera moves.
     static const char* MaterialFragment = R"GLSL(
 #version 330 core
-        in vec2 texcoord;
-        in vec4 tint;
-        flat in float surface;
-        uniform sampler2D tex;
-        uniform float time;
-        out vec4 result;
+                                                 in vec2 canvasPosition;
+                                                 uniform int depthMode;
+                                                 in vec2 texcoord;
+                                                 in vec4 tint;
+                                                 flat in float surface;
+                                                 uniform sampler2D tex;
+                                                 uniform float time;
+                                                 uniform bool alphaCutout;
+                                                 out vec4 result;
 
-        float hash(vec2 p)
-        {
-            return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
-        }
+                                                 float hash(vec2 p)
+                                                 {
+                                                     return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+                                                 }
 
-        float noise(vec2 p)
-        {
-            vec2 i = floor(p), f = fract(p);
-            f = f * f * (3. - 2. * f);
-            return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y);
-        }
+                                                 float noise(vec2 p)
+                                                 {
+                                                     vec2 i = floor(p), f = fract(p);
+                                                     f = f * f * (3. - 2. * f);
+                                                     return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y);
+                                                 }
 
-        void main()
-        {
-            if (surface < -.5)
-            {
-                result = tint;
-                return;
-            }
-            if (surface < .5)
-            {
-                result = texture(tex, texcoord) * tint;
-                return;
-            }
-            vec2 p = texcoord;
-            vec3 c = tint.rgb;
-            float n = noise(p * 21.);
+                                                 void main()
+                                                 {
+                                                     if (surface < -.5)
+                                                     {
+                                                         result = tint;
+                                                         return;
+                                                     }
+                                                     if (surface < .5)
+                                                     {
+                                                         result = texture(tex, texcoord) * tint;
+                                                         if (alphaCutout && result.a < .01)
+                                                         {
+                                                             discard;
+                                                         }
+                                                         return;
+                                                     }
+                                                     vec2 p = texcoord;
+                                                     vec3 c = tint.rgb;
+                                                     float n = noise(p * 21.);
 
-            if (surface > 6.5 && surface < 7.5)
-            {
-                // Advected flame silhouette. White-hot core feeds the existing bloom pass.
-                float height = 1. - p.y;
-                float turbulence = noise(vec2(p.x * 6., p.y * 8. + time * 3.));
-                float sway = sin(height * 7. - time * 5.) * .08 * height;
-                float body = (1. - height) * .38 + turbulence * .13;
-                float flame = 1. - smoothstep(body - .04, body + .05, abs(p.x - .5 + sway));
-                flame *= smoothstep(0., .12, p.y) * (1. - smoothstep(.88, 1., p.y));
-                vec3 fire = mix(vec3(1.5, .20, .025), vec3(1.7, 1.1, .35), pow(flame, 3.));
-                result = vec4(fire, flame * tint.a);
-                return;
-            }
+                                                     if (surface > 6.5 && surface < 7.5)
+                                                     {
+                                                         // Advected flame silhouette. White-hot core feeds the existing bloom pass.
+                                                         float height = 1. - p.y;
+                                                         float turbulence = noise(vec2(p.x * 6., p.y * 8. + time * 3.));
+                                                         float sway = sin(height * 7. - time * 5.) * .08 * height;
+                                                         float body = (1. - height) * .38 + turbulence * .13;
+                                                         float flame = 1. - smoothstep(body - .04, body + .05, abs(p.x - .5 + sway));
+                                                         flame *= smoothstep(0., .12, p.y) * (1. - smoothstep(.88, 1., p.y));
+                                                         vec3 fire = mix(vec3(1.5, .20, .025), vec3(1.7, 1.1, .35), pow(flame, 3.));
+                                                         result = vec4(fire, flame * tint.a);
+                                                         return;
+                                                     }
 
-            if (surface > 7.5 && surface < 8.5)
-            {
-                // Crescent in a rotated local quad: no screen-space, camera-dependent streak.
-                vec2 q = (p - .5) * 2.;
-                float ring = 1. - smoothstep(.035, .13, abs(length(q) - .72));
-                float arc = smoothstep(-.2, .5, q.x);
-                float streak = ring * arc;
-                result = vec4(tint.rgb * (1.3 + streak), streak * tint.a);
-                return;
-            }
+                                                     if (surface > 7.5 && surface < 8.5)
+                                                     {
+                                                         // Crescent in a rotated local quad: no screen-space, camera-dependent streak.
+                                                         vec2 q = (p - .5) * 2.;
+                                                         float ring = 1. - smoothstep(.035, .13, abs(length(q) - .72));
+                                                         float arc = smoothstep(-.2, .5, q.x);
+                                                         float streak = ring * arc;
+                                                         result = vec4(tint.rgb * (1.3 + streak), streak * tint.a);
+                                                         return;
+                                                     }
 
-            if (surface > 8.5)
-            {
-                vec2 q = (p - .5) * 2.;
-                float radius = length(q);
-                float rays = pow(abs(sin(atan(q.y, q.x) * 5. + time * 3.)), 12.);
-                float spark = (1. - smoothstep(.1, .95, radius)) * (.35 + rays);
-                result = vec4(tint.rgb * 1.6, spark * tint.a);
-                return;
-            }
-            if (surface < 1.5)
-            { // grass: fine blades and broad patches
-                c *= .85 + .21 * noise(p * 1.8) + .13 * n;
-                c += vec3(.015, .035, .008) * pow(noise(p * vec2(80, 13)), 7.);
-            }
-            else if (surface < 2.5)
-            { // irregular cobbles with recessed mortar
-                vec2 q = p * 3.2;
-                q.x += mod(floor(q.y), 2.) * .5;
-                vec2 f = fract(q);
-                float edge = min(min(f.x, 1. - f.x), min(f.y, 1. - f.y));
-                c *= mix(.65, .88 + .23 * hash(floor(q)), smoothstep(.025, .12, edge));
-                c += n * .035;
-            }
-            else if (surface < 3.5)
-            { // lake: intersecting waves, moving caustics and glints
-                float wave = sin(p.x * 6. + p.y * 4. + time * 1.1) + sin(p.x * 3. - p.y * 7. - time * .8);
-                float caustic = pow(.5 + .5 * sin(p.x * 15. + p.y * 11. + wave + time), 16.);
-                c *= .82 + .13 * wave;
-                c += vec3(.12, .30, .28) * caustic;
-                c += vec3(.7, .8, .65) * pow(max(0., sin(p.x * 21. + wave) * sin(p.y * 17. - time * .7)), 38.);
-            }
-            else if (surface < 4.5)
-            { // stucco / stone wall
-                vec2 q = p * vec2(7, 6);
-                q.x += mod(floor(q.y), 2.) * .5;
-                vec2 f = fract(q);
-                float seam = smoothstep(.015, .06, min(f.x, f.y));
-                c *= .78 + .17 * n + .14 * seam;
-            }
-            else if (surface < 5.5)
-            { // overlapping roof shingles
-                vec2 q = p * vec2(12, 8);
-                q.x += mod(floor(q.y), 2.) * .5;
-                vec2 f = fract(q);
-                float seam = smoothstep(.02, .10, min(f.x, f.y));
-                c *= .62 + .30 * seam + .17 * f.y + .12 * hash(floor(q));
-            }
-            else
-            { // timber grain and plank seams
-                float grain = noise(p * vec2(9, 110));
-                c *= .73 + .23 * grain + .12 * sin(p.y * 200. + noise(p * 8.) * 7.);
-                c *= mix(.65, 1., smoothstep(.015, .06, fract(p.x * 5.)));
-            }
-            result = vec4(c, tint.a);
-        })GLSL";
+                                                     if (surface > 8.5)
+                                                     {
+                                                         vec2 q = (p - .5) * 2.;
+                                                         float radius = length(q);
+                                                         float rays = pow(abs(sin(atan(q.y, q.x) * 5. + time * 3.)), 12.);
+                                                         float spark = (1. - smoothstep(.1, .95, radius)) * (.35 + rays);
+                                                         result = vec4(tint.rgb * 1.6, spark * tint.a);
+                                                         return;
+                                                     }
+                                                     if (surface < 1.5)
+                                                     { // grass: fine blades and broad patches
+                                                         c *= .85 + .21 * noise(p * 1.8) + .13 * n;
+                                                         c += vec3(.015, .035, .008) * pow(noise(p * vec2(80, 13)), 7.);
+                                                     }
+                                                     else if (surface < 2.5)
+                                                     { // irregular cobbles with recessed mortar
+                                                         vec2 q = p * 3.2;
+                                                         q.x += mod(floor(q.y), 2.) * .5;
+                                                         vec2 f = fract(q);
+                                                         float edge = min(min(f.x, 1. - f.x), min(f.y, 1. - f.y));
+                                                         c *= mix(.65, .88 + .23 * hash(floor(q)), smoothstep(.025, .12, edge));
+                                                         c += n * .035;
+                                                     }
+                                                     else if (surface < 3.5)
+                                                     { // lake: intersecting waves, moving caustics and glints
+                                                         float wave = sin(p.x * 6. + p.y * 4. + time * 1.1) + sin(p.x * 3. - p.y * 7. - time * .8);
+                                                         float caustic = pow(.5 + .5 * sin(p.x * 15. + p.y * 11. + wave + time), 16.);
+                                                         c *= .82 + .13 * wave;
+                                                         c += vec3(.12, .30, .28) * caustic;
+                                                         c += vec3(.7, .8, .65) * pow(max(0., sin(p.x * 21. + wave) * sin(p.y * 17. - time * .7)), 38.);
+                                                     }
+                                                     else if (surface < 4.5)
+                                                     { // stucco / stone wall
+                                                         vec2 q = p * vec2(7, 6);
+                                                         q.x += mod(floor(q.y), 2.) * .5;
+                                                         vec2 f = fract(q);
+                                                         float seam = smoothstep(.015, .06, min(f.x, f.y));
+                                                         c *= .78 + .17 * n + .14 * seam;
+                                                     }
+                                                     else if (surface < 5.5)
+                                                     { // overlapping roof shingles
+                                                         vec2 q = p * vec2(12, 8);
+                                                         q.x += mod(floor(q.y), 2.) * .5;
+                                                         vec2 f = fract(q);
+                                                         float seam = smoothstep(.02, .10, min(f.x, f.y));
+                                                         c *= .62 + .30 * seam + .17 * f.y + .12 * hash(floor(q));
+                                                     }
+                                                     else
+                                                     { // timber grain and plank seams
+                                                         float grain = noise(p * vec2(9, 110));
+                                                         c *= .73 + .23 * grain + .12 * sin(p.y * 200. + noise(p * 8.) * 7.);
+                                                         c *= mix(.65, 1., smoothstep(.015, .06, fract(p.x * 5.)));
+                                                     }
+                                                     result = vec4(c, tint.a);
+                                                 })GLSL";
 
     static const char* PostVertex = R"GLSL(
 #version 330 core
-        out vec2 uv;
+                                           out vec2 uv;
 
-        void main()
-        {
-            vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
-            uv = p;
-            gl_Position = vec4(p * 2. - 1., 0, 1);
-        }
+                                           void main()
+                                           {
+                                               vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
+                                               uv = p;
+                                               gl_Position = vec4(p * 2. - 1., 0, 1);
+                                           }
     )GLSL";
     static const char* PostFragment = R"GLSL(
 #version 330 core
-        in vec2 uv;
-        out vec4 result;
-        uniform sampler2D source;
-        uniform sampler2D bloom;
-        uniform int mode;
-        uniform vec2 stepSize;
-        uniform float bloomStrength;
+                                             in vec2 uv;
+                                             out vec4 result;
+                                             uniform sampler2D source;
+                                             uniform sampler2D bloom;
+                                             uniform int mode;
+                                             uniform vec2 stepSize;
+                                             uniform float bloomStrength;
 
-        void main()
-        {
-            vec3 c = texture(source, uv).rgb;
-            if (mode == 0)
-            {
-                float l = max(c.r, max(c.g, c.b));
-                result = vec4(c * smoothstep(.62, 1.05, l), 1);
-                return;
-            }
-            if (mode == 1)
-            {
-                c *= .227027;
-                c += (texture(source, uv + stepSize * 1.384615).rgb +
-                      texture(source, uv - stepSize * 1.384615).rgb) *
-                     .316216;
-                c += (texture(source, uv + stepSize * 3.230769).rgb +
-                      texture(source, uv - stepSize * 3.230769).rgb) *
-                     .070270;
-                result = vec4(c, 1);
-                return;
-            }
-            // Edge-sensitive five-tap smoothing; HUD is composited afterwards.
-            vec3 n = texture(source, uv + vec2(0, stepSize.y)).rgb, s = texture(source, uv - vec2(0, stepSize.y)).rgb;
-            vec3 e = texture(source, uv + vec2(stepSize.x, 0)).rgb, w = texture(source, uv - vec2(stepSize.x, 0)).rgb;
-            float edge = length(n - s) + length(e - w);
-            c = mix(c, (c * 4. + n + s + e + w) / 8., smoothstep(.18, .65, edge) * .6);
-            c += texture(bloom, uv).rgb * bloomStrength;
-            c = mix(vec3(dot(c, vec3(.2126, .7152, .0722))), c, 1.06);
-            c = c * vec3(1.035, 1.015, .975);
-            c = (c - .5) * 1.045 + .5;
-            float vignette = 1. - .17 * smoothstep(.15, .76, length((uv - .5) * vec2(1.1, 1.)));
-            result = vec4(clamp(c * vignette, 0., 1.), 1);
-        })GLSL";
+                                             void main()
+                                             {
+                                                 vec3 c = texture(source, uv).rgb;
+                                                 if (mode == 0)
+                                                 {
+                                                     float l = max(c.r, max(c.g, c.b));
+                                                     result = vec4(c * smoothstep(.62, 1.05, l), 1);
+                                                     return;
+                                                 }
+                                                 if (mode == 1)
+                                                 {
+                                                     c *= .227027;
+                                                     c += (texture(source, uv + stepSize * 1.384615).rgb +
+                                                           texture(source, uv - stepSize * 1.384615).rgb) *
+                                                          .316216;
+                                                     c += (texture(source, uv + stepSize * 3.230769).rgb +
+                                                           texture(source, uv - stepSize * 3.230769).rgb) *
+                                                          .070270;
+                                                     result = vec4(c, 1);
+                                                     return;
+                                                 }
+                                                 // Edge-sensitive five-tap smoothing; HUD is composited afterwards.
+                                                 vec3 n = texture(source, uv + vec2(0, stepSize.y)).rgb, s = texture(source, uv - vec2(0, stepSize.y)).rgb;
+                                                 vec3 e = texture(source, uv + vec2(stepSize.x, 0)).rgb, w = texture(source, uv - vec2(stepSize.x, 0)).rgb;
+                                                 float edge = length(n - s) + length(e - w);
+                                                 c = mix(c, (c * 4. + n + s + e + w) / 8., smoothstep(.18, .65, edge) * .6);
+                                                 c += texture(bloom, uv).rgb * bloomStrength;
+                                                 c = mix(vec3(dot(c, vec3(.2126, .7152, .0722))), c, 1.06);
+                                                 c = c * vec3(1.035, 1.015, .975);
+                                                 c = (c - .5) * 1.045 + .5;
+                                                 float vignette = 1. - .17 * smoothstep(.15, .76, length((uv - .5) * vec2(1.1, 1.)));
+                                                 result = vec4(clamp(c * vignette, 0., 1.), 1);
+                                             })GLSL";
 
     // Runtime-generated RGBA sprite sheet: 8 walking frames x 8 facing directions.
     // 96x120 cells rendered at 64x80 logical pixels; four sheets fit a 2048 atlas page.

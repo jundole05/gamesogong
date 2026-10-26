@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <iostream>
 #include <cstdlib>
+#include <sstream>
 
 namespace tutorial
 {
@@ -38,8 +39,10 @@ namespace tutorial
             "#version 330 core\n"
             "layout(location=0) in vec2 p; layout(location=1) in vec2 uv;"
             "layout(location=2) in vec4 color; layout(location=3) in float material;"
-            "out vec2 texcoord; out vec4 tint; flat out float surface; uniform vec2 drawOffset;"
-            "void main(){gl_Position=vec4((p.x+drawOffset.x)/640.-1.,1.-(p.y+drawOffset.y)/360.,0.,1.);texcoord=uv;tint=color;surface=material;}";
+            "layout(location=4) in float vertexDepth; uniform int depthMode;"
+            "out vec2 canvasPosition; out vec2 texcoord; out vec4 tint; flat out float surface; uniform vec2 drawOffset;"
+            "void main(){vec2 screen=p+drawOffset; canvasPosition=screen; float d=depthMode==1?-(screen.y-365.)*.612372436/(19.5*256.):vertexDepth;"
+            "gl_Position=vec4(screen.x/640.-1.,1.-screen.y/360.,depthMode==0?0.:d,1.);texcoord=uv;tint=color;surface=material;}";
         const char* fs = MaterialFragment;
         GLuint v = Compile(GL_VERTEX_SHADER, vs), f = Compile(GL_FRAGMENT_SHADER, fs);
         if (!v || !f)
@@ -117,7 +120,7 @@ namespace tutorial
             {
                 for (auto& frame : gpuFrames)
                 {
-                    glGenQueries(4, frame.queries);
+                    glGenQueries(9, frame.queries);
                 }
             }
         }
@@ -196,6 +199,11 @@ namespace tutorial
             return glCheckFramebufferStatus(GL_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE;
         };
         bool complete = target(sceneFbo, sceneTexture, 1280, 720);
+        glGenRenderbuffers(1, &sceneDepth);
+        glBindRenderbuffer(GL_RENDERBUFFER, sceneDepth);
+        glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT24, 1280, 720);
+        glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, sceneDepth);
+        complete = complete && glCheckFramebufferStatus(GL_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE;
         complete = target(bloomFbo[0], bloomTexture[0], 640, 360) && complete;
         complete = target(bloomFbo[1], bloomTexture[1], 640, 360) && complete;
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
@@ -217,7 +225,7 @@ namespace tutorial
         {
             if (frame.queries[0])
             {
-                glDeleteQueries(4, frame.queries);
+                glDeleteQueries(9, frame.queries);
             }
             frame = {};
         }
@@ -227,6 +235,8 @@ namespace tutorial
         terrainValid = false;
         terrainRanges.clear();
         streamCapacity = 0;
+        glDeleteRenderbuffers(1, &sceneDepth);
+        sceneDepth = 0;
         glDeleteFramebuffers(1, &sceneFbo);
         glDeleteTextures(1, &sceneTexture);
         glDeleteFramebuffers(2, bloomFbo);
@@ -279,6 +289,7 @@ namespace tutorial
 
     void TutorialRenderer::Begin(float time)
     {
+        worldDepth = false;
         DrainGPUQueries();
         gpuSlot = -1;
         if (PerformanceProfiler::Get().Enabled())
@@ -289,6 +300,7 @@ namespace tutorial
                 {
                     gpuSlot = i;
                     gpuFrames[i].frame = PerformanceProfiler::Get().FrameId();
+                    gpuFrames[i].worldDepth = false;
                     glQueryCounter(gpuFrames[i].queries[0], GL_TIMESTAMP);
                     break;
                 }
@@ -305,11 +317,15 @@ namespace tutorial
         glBindFramebuffer(GL_FRAMEBUFFER, sceneFbo);
         glViewport(0, 0, 1280, 720);
         glClear(GL_COLOR_BUFFER_BIT);
+        glDepthMask(GL_TRUE);
+        glClear(GL_DEPTH_BUFFER_BIT);
         composited = false;
         glDisable(GL_DEPTH_TEST);
         glEnable(GL_BLEND);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
         glUseProgram(program);
+        glUniform1i(glGetUniformLocation(program, "depthMode"), 0);
+        glUniform1i(glGetUniformLocation(program, "alphaCutout"), 0);
         glUniform1i(glGetUniformLocation(program, "tex"), 0);
         glUniform2f(glGetUniformLocation(program, "drawOffset"), 0, 0);
         glUniform1f(glGetUniformLocation(program, "time"), time);
@@ -317,6 +333,117 @@ namespace tutorial
         glBindVertexArray(vao);
         activeRegion = whiteRegion;
         active = whiteRegion.texture;
+    }
+
+    void TutorialRenderer::BeginWorld()
+    {
+        Flush(); // Background remains a screen-space clear, outside the world depth pass.
+        worldDepth = true;
+        glEnable(GL_DEPTH_TEST);
+        glDepthFunc(GL_LEQUAL);
+        glDepthMask(GL_TRUE);
+        glUniform1i(glGetUniformLocation(program, "depthMode"), 2);
+        if (gpuSlot >= 0)
+        {
+            gpuFrames[gpuSlot].worldDepth = true;
+            glQueryCounter(gpuFrames[gpuSlot].queries[4], GL_TIMESTAMP);
+        }
+    }
+
+    void TutorialRenderer::RestoreGeometryState()
+    {
+        glUseProgram(program);
+        glActiveTexture(GL_TEXTURE0);
+        glBindSampler(0, 0);
+        glDisable(GL_CULL_FACE);
+        glEnable(GL_BLEND);
+        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        glUniform2f(glGetUniformLocation(program, "drawOffset"), 0, 0);
+        glUniform1i(glGetUniformLocation(program, "depthMode"), 2);
+        BindGeometry(vbo);
+    }
+
+    void TutorialRenderer::FinishWorld(std::vector<skeletal::MeshDraw>& meshes,
+                                       const skeletal::Mat4& camera,
+                                       skeletal::Vec3 eye,
+                                       float brightness)
+    {
+        struct TriangleItem
+        {
+            Vertex points[3];
+            GLuint texture;
+            float depth;
+        };
+
+        std::vector<TriangleItem> opaque, transparent;
+        for (const auto& batch : renderQueue)
+        {
+            for (int i = batch.first; i + 2 < batch.first + batch.count; i += 3)
+            {
+                const auto& a = vertices[i];
+                const auto& b = vertices[i + 1];
+                const auto& c = vertices[i + 2];
+                bool alpha = a.a < .999f || b.a < .999f || c.a < .999f || a.material >= 7 || a.effect;
+                (alpha ? transparent : opaque)
+                    .push_back({{a, b, c}, batch.texture, (a.depth + b.depth + c.depth) / 3});
+            }
+        }
+        vertices.clear();
+        renderQueue.clear();
+
+        skeletal::DrawMeshes(meshes, camera, eye, brightness);
+        if (gpuSlot >= 0)
+        {
+            glQueryCounter(gpuFrames[gpuSlot].queries[6], GL_TIMESTAMP);
+        }
+        RestoreGeometryState();
+        // Opaque ordering depends solely on depth. Group by atlas, never by Actor depth.
+        std::stable_sort(opaque.begin(),
+                         opaque.end(),
+                         [](const TriangleItem& a, const TriangleItem& b)
+                         {
+                             return a.texture < b.texture;
+                         });
+        std::stable_sort(transparent.begin(),
+                         transparent.end(),
+                         [](const TriangleItem& a, const TriangleItem& b)
+                         {
+                             return a.depth > b.depth;
+                         });
+        auto submit = [&](const std::vector<TriangleItem>& items)
+        {
+            for (const auto& triangle : items)
+            {
+                if (renderQueue.empty() || renderQueue.back().texture != triangle.texture)
+                {
+                    renderQueue.push_back({triangle.texture, GLint(vertices.size()), 0});
+                }
+                for (const auto& point : triangle.points)
+                {
+                    vertices.push_back(point);
+                }
+                renderQueue.back().count += 3;
+            }
+            Flush();
+        };
+        glEnable(GL_DEPTH_TEST);
+        glDepthFunc(GL_LEQUAL);
+        glDepthMask(GL_TRUE);
+        glUniform1i(glGetUniformLocation(program, "alphaCutout"), 1);
+        PerformanceProfiler::Get().Count(PerfCounter::BillboardTriangles, opaque.size());
+        submit(opaque);
+        if (gpuSlot >= 0)
+        {
+            glQueryCounter(gpuFrames[gpuSlot].queries[7], GL_TIMESTAMP);
+        }
+        glDepthMask(GL_FALSE);
+        glUniform1i(glGetUniformLocation(program, "alphaCutout"), 0);
+        submit(transparent);
+        glDepthMask(GL_TRUE);
+        if (gpuSlot >= 0)
+        {
+            glQueryCounter(gpuFrames[gpuSlot].queries[8], GL_TIMESTAMP);
+        }
     }
 
     void TutorialRenderer::BeginOverlay()
@@ -333,6 +460,8 @@ namespace tutorial
         glEnable(GL_BLEND);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
         glUseProgram(program);
+        glUniform1i(glGetUniformLocation(program, "depthMode"), 0);
+        glUniform1i(glGetUniformLocation(program, "alphaCutout"), 0);
         glUniform1i(glGetUniformLocation(program, "tex"), 0);
         glUniform2f(glGetUniformLocation(program, "drawOffset"), 0, 0);
         glUniform1f(glGetUniformLocation(program, "time"), 0);
@@ -349,6 +478,11 @@ namespace tutorial
             return;
         }
         Flush();
+        worldDepth = false;
+        glDisable(GL_DEPTH_TEST);
+        glDepthMask(GL_TRUE);
+        glUniform1i(glGetUniformLocation(program, "depthMode"), 0);
+        glUniform1i(glGetUniformLocation(program, "alphaCutout"), 0);
         ProfileScope postScope(PerfStage::Postprocess);
         if (gpuSlot >= 0)
         {
@@ -414,7 +548,7 @@ namespace tutorial
         }
         PerformanceProfiler::Get().SetResources(
             spriteAtlas.Bytes() + textAtlas.Bytes() +
-                (overlayOnlyMode ? 0 : 1280ULL * 720 * 8 + 2ULL * 640 * 360 * 8) + 4 + externalTextureBytes,
+                (overlayOnlyMode ? 0 : 1280ULL * 720 * 12 + 2ULL * 640 * 360 * 8) + 4 + externalTextureBytes,
             streamCapacity + std::uint64_t(terrainVertexCount) * sizeof(Vertex) + externalBufferBytes,
             labels.size());
     }
@@ -423,6 +557,13 @@ namespace tutorial
     {
         glBindVertexArray(vao);
         glBindBuffer(GL_ARRAY_BUFFER, buffer);
+        glEnableVertexAttribArray(4);
+        glVertexAttribPointer(4,
+                              1,
+                              GL_FLOAT,
+                              GL_FALSE,
+                              sizeof(Vertex),
+                              reinterpret_cast<void*>(9 * sizeof(float)));
         glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), nullptr);
         glVertexAttribPointer(1,
                               2,
@@ -453,6 +594,10 @@ namespace tutorial
                        : composited ? PerfCounter::UIDrawCalls
                                     : PerfCounter::WorldDrawCalls);
         profiler.Count(PerfCounter::SubmittedVertices, vertexCount);
+        if (worldDepth)
+        {
+            profiler.Count(PerfCounter::WorldTriangles, vertexCount / 3);
+        }
     }
 
     void TutorialRenderer::Flush()
@@ -595,6 +740,11 @@ namespace tutorial
             visibleTerrainCounts.push_back(range.count);
             visibleVertices += range.count;
         }
+        if (worldDepth)
+        {
+            glUniform1i(glGetUniformLocation(program, "depthMode"), 1);
+            glEnable(GL_DEPTH_TEST);
+        }
         if (!visibleTerrainFirst.empty())
         {
             BindGeometry(terrainVbo);
@@ -609,6 +759,14 @@ namespace tutorial
             glUniform2f(glGetUniformLocation(program, "drawOffset"), 0, 0);
         }
         BindGeometry(vbo);
+        if (worldDepth)
+        {
+            glUniform1i(glGetUniformLocation(program, "depthMode"), 2);
+            if (gpuSlot >= 0)
+            {
+                glQueryCounter(gpuFrames[gpuSlot].queries[5], GL_TIMESTAMP);
+            }
+        }
     }
 
     void TutorialRenderer::DrainGPUQueries()
@@ -639,6 +797,33 @@ namespace tutorial
                                                  (stamps[1] - stamps[0]) / 1000000.0,
                                                  (stamps[2] - stamps[1]) / 1000000.0,
                                                  (stamps[3] - stamps[2]) / 1000000.0);
+            if (frame.worldDepth)
+            {
+                GLuint64 stamps[5] = {};
+                for (int i = 0; i < 5; ++i)
+                {
+                    glGetQueryObjectui64v(frame.queries[4 + i], GL_QUERY_RESULT, &stamps[i]);
+                }
+                for (int i = 0; i < 4; ++i)
+                {
+                    passSums[i] += (stamps[i + 1] - stamps[i]) / 1000000.0;
+                }
+                if (++passSamples >= 60)
+                {
+                    std::ostringstream out;
+                    out << "{\"event\":\"world_pass_gpu_window\",\"samples\":" << passSamples
+                        << ",\"last_frame\":" << frame.frame;
+                    const char* names[] = {"ground_ms", "opaque_mesh_ms", "billboard_ms", "transparent_ms"};
+                    for (int i = 0; i < 4; ++i)
+                    {
+                        out << ",\"" << names[i] << "\":" << passSums[i] / passSamples;
+                        passSums[i] = 0;
+                    }
+                    out << "}";
+                    PerformanceProfiler::Get().WorldEvent(out.str());
+                    passSamples = 0;
+                }
+            }
             frame.pending = false;
         }
     }
@@ -678,7 +863,18 @@ namespace tutorial
             renderQueue.push_back({active, static_cast<GLint>(vertices.size()), 0});
         }
         ++renderQueue.back().count;
-        vertices.push_back({p.x, p.y, uv.x, uv.y, c.r, c.g, c.b, c.a, material});
+        float depth = 0;
+        if (worldDepth && !capturingTerrain)
+        {
+            float feet = actorTransforms.empty() ? p.y : actorTransforms.front().pivot.y;
+            depth = -(feet - 365) * .612372436f / (19.5f * 256) + (p.y - feet) * .5f / (47.76505f * 256);
+            // Ground effects are reconstructed on the plane and lifted slightly to avoid z-fighting.
+            if (groundEffects)
+            {
+                depth = -(p.y - 365) * .612372436f / (19.5f * 256) - .00001f;
+            }
+        }
+        vertices.push_back({p.x, p.y, uv.x, uv.y, c.r, c.g, c.b, c.a, material, depth, transparentEffect});
     }
 
     void TutorialRenderer::MaterialQuad(Vec2 a,
@@ -702,6 +898,8 @@ namespace tutorial
 
     void TutorialRenderer::SoftEllipse(Vec2 p, float rx, float ry, Color color)
     {
+        bool previousGround = groundEffects;
+        groundEffects = true;
         Color edge = color;
         edge.a = 0;
         const auto& points = Circle(40);
@@ -711,6 +909,7 @@ namespace tutorial
             Push(p + Vec2(points[i].x * rx, points[i].y * ry), {}, edge, -1);
             Push(p + Vec2(points[i + 1].x * rx, points[i + 1].y * ry), {}, edge, -1);
         }
+        groundEffects = previousGround;
     }
 
     AtlasRegion TutorialRenderer::LoadCharacter(unsigned color,
@@ -752,6 +951,10 @@ namespace tutorial
                                      CharacterAppearance appearance,
                                      float attackPhase)
     {
+        if (worldDepth)
+        {
+            PerformanceProfiler::Get().Count(PerfCounter::Billboards);
+        }
         bool attacking = attackPhase >= 0;
         Texture(LoadCharacter(color, appearance, attacking));
         if (attacking)
@@ -909,6 +1112,10 @@ namespace tutorial
 
     void TutorialRenderer::Model(ModelKind kind, Vec2 feet, Vec2 scale, Color tint)
     {
+        if (worldDepth)
+        {
+            PerformanceProfiler::Get().Count(PerfCounter::Billboards);
+        }
         Texture(LoadModel(kind));
         Vec2 a = feet + Vec2(-80 * scale.x, -180 * scale.y);
         Vec2 b = a + Vec2(160 * scale.x, 0);

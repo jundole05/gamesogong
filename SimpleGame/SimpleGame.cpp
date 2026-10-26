@@ -26,6 +26,7 @@ namespace
     tutorial::TutorialRenderer renderer;
 
     tutorial::FirstLevel firstLevel;
+    bool legacyRendering = false;
     tutorial::WorldMonitor monitor;
     std::unique_ptr<test3d::Scene> skeletalTest;
     bool testMode = false;
@@ -167,6 +168,7 @@ namespace
             else
             {
                 monitor.Publish(firstLevel, false, true, false);
+                firstLevel.ShutdownRendering();
             }
             renderer.Shutdown();
             tutorial::PerformanceProfiler::Get().Shutdown();
@@ -226,11 +228,16 @@ int main(int argc, char** argv)
 {
     for (int i = 1; i < argc; ++i)
     {
-        if (std::string(argv[i]) == "--tutorial" || std::string(argv[i]) == "--test-3d")
+        if (std::string(argv[i]) == "--tutorial" || std::string(argv[i]) == "--test-3d" ||
+            std::string(argv[i]) == "--render-2d")
         {
             if (std::string(argv[i]) == "--test-3d")
             {
                 testMode = true;
+            }
+            if (std::string(argv[i]) == "--render-2d")
+            {
+                legacyRendering = true;
             }
             // Legacy option now enters the same connected world.
             for (int j = i; j < argc - 1; ++j)
@@ -294,6 +301,7 @@ int main(int argc, char** argv)
     {
         renderer.PrepareLevelAssets();
         firstLevel.Reset();
+        firstLevel.InitializeRendering(legacyRendering);
         monitor.Publish(firstLevel, true, true);
     }
     ready = true;

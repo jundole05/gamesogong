@@ -1,6 +1,7 @@
 #pragma once
 
 #include "LevelMap.h"
+#include "WorldPlayer.h"
 #include "Actor.h"
 #include "RpgProgress.h"
 #include "OpenWorldState.h"
@@ -13,6 +14,8 @@ namespace tutorial
     {
     public:
         void Reset();
+        void InitializeRendering(bool legacy);
+        void ShutdownRendering();
         void Update(float dt);
         void Draw(TutorialRenderer& renderer);
         void KeyDown(unsigned char key);
@@ -145,6 +148,9 @@ namespace tutorial
         void DrawStats(TutorialRenderer& renderer);
         void DrawActionIcon(TutorialRenderer& renderer, UIAction action, float size);
 
+        bool legacyRendering = false;
+        WorldPlayer player3D;
+        float deathTime = -1;
         LevelMap map;
         RpgProgress progress;
         OpenWorldState world;

@@ -77,6 +77,10 @@ namespace tutorial
         NavigationExpandedNodes,
         NewsDeliveries,
         ResidentDecisions,
+        WorldTriangles,
+        MeshDrawCalls,
+        BillboardTriangles,
+        Billboards,
         Count
     };
 

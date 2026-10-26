@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="소스 파일">
@@ -45,6 +45,13 @@
     <ClInclude Include="TutorialRenderer.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+    <ClInclude Include="SkinnedMath.h" />
+    <ClInclude Include="SkinnedAsset.h" />
+    <ClInclude Include="SkinnedTextures.h" />
+    <ClInclude Include="SkinnedShaders.h" />
+    <ClInclude Include="SkinnedRenderer.h" />
+    <ClInclude Include="WorldPlayer.h" />
+    <ClInclude Include="WorldCamera.h" />
     <ClInclude Include="Test3DAsset.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
@@ -119,13 +126,15 @@
     <ClCompile Include="TutorialRenderer.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
-    <ClCompile Include="Test3DAsset.cpp">
+    <ClCompile Include="SkinnedAsset.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
+    <ClCompile Include="SkinnedRenderer.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="WorldPlayer.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="Test3DScene.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
-    <ClCompile Include="Test3DTextures.cpp">
+    <ClCompile Include="SkinnedTextures.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="TutorialGame.cpp">

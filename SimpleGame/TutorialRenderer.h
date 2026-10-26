@@ -1,6 +1,7 @@
 #pragma once
 #include "Dependencies/glew.h"
 #include "GameMath.h"
+#include "SkinnedRenderer.h"
 #include "Actor.h"
 #include "CharacterAppearance.h"
 #include "TextureAtlas.h"
@@ -35,6 +36,27 @@ namespace tutorial
         void Resize(int width, int height);
         bool PointerToCanvas(int x, int y, Vec2& position) const;
         void Begin(float time = 0);
+        void BeginWorld();
+        void FinishWorld(std::vector<skeletal::MeshDraw>& meshes,
+                         const skeletal::Mat4& camera,
+                         skeletal::Vec3 eye,
+                         float brightness);
+
+        void GroundEffects(bool value)
+        {
+            groundEffects = value;
+        }
+
+        void TransparentEffect(bool value)
+        {
+            transparentEffect = value;
+        }
+
+        bool WorldDepth() const
+        {
+            return worldDepth;
+        }
+
         void BeginOverlay(); // Draw UI over an existing 3D default-framebuffer image without clearing it.
         void Composite();    // Finish world post-processing before drawing sharp UI.
         void End(std::uint64_t externalBufferBytes = 0, std::uint64_t externalTextureBytes = 0);
@@ -79,6 +101,13 @@ namespace tutorial
 
     private:
         bool overlayOnlyMode = false;
+        bool transparentEffect = false;
+        bool groundEffects = false;
+        bool worldDepth = false;
+        GLuint sceneDepth = 0;
+        double passSums[4] = {};
+        unsigned passSamples = 0;
+        void RestoreGeometryState();
 
         struct ActorTransform
         {
@@ -93,7 +122,8 @@ namespace tutorial
 
         struct Vertex
         {
-            float x, y, u, v, r, g, b, a, material;
+            float x, y, u, v, r, g, b, a, material, depth = 0;
+            bool effect = false;
         };
 
         struct Label
@@ -111,7 +141,8 @@ namespace tutorial
 
         struct GPUFrame
         {
-            GLuint queries[4] = {};
+            GLuint queries[9] = {};
+            bool worldDepth = false;
             std::uint64_t frame = 0;
             bool pending = false;
         };

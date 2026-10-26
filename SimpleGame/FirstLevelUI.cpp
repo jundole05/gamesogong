@@ -28,6 +28,10 @@ namespace tutorial
 
     void FirstLevel::Dodge()
     {
+        if (health <= 0)
+        {
+            return;
+        }
         if (!player.IsActive() || screen != Screen::Play || dashCooldown > 0 || playerAttack.active)
         {
             return;
@@ -78,6 +82,10 @@ namespace tutorial
 
     void FirstLevel::ActivateAction(UIAction action)
     {
+        if (health <= 0)
+        {
+            return;
+        }
         if (!ActionEnabled(action))
         {
             return;
@@ -145,6 +153,10 @@ namespace tutorial
 
     void FirstLevel::PointerDown(Vec2 position)
     {
+        if (health <= 0)
+        {
+            return;
+        }
         PointerMove(position);
         pressedAction = -1;
         pressedStat = -1;
@@ -199,6 +211,10 @@ namespace tutorial
 
     void FirstLevel::PointerUp()
     {
+        if (health <= 0)
+        {
+            return;
+        }
         int inventory = pressedInventory;
         pressedInventory = -1;
         if (pointerValid && screen == Screen::Inventory && inventory >= 0)

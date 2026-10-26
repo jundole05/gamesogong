@@ -70,7 +70,11 @@ namespace tutorial
                                       "navigation_requests",
                                       "navigation_expanded_nodes",
                                       "news_deliveries",
-                                      "resident_decisions"};
+                                      "resident_decisions",
+                                      "world_submitted_triangles",
+                                      "world_mesh_draw_calls",
+                                      "world_billboard_triangles",
+                                      "world_billboard_sprites"};
 
         double Percentile(std::vector<double> samples, double percentile)
         {

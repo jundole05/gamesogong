@@ -250,7 +250,7 @@ namespace test3d
         {
             return false;
         }
-        if (asset.idle < 0)
+        if (asset.idle < 0 || asset.walk < 0 || asset.run < 0)
         {
             error = L"비교용 GLB에 대기 애니메이션이 없습니다.";
             return false;
@@ -388,7 +388,8 @@ namespace test3d
         // Load once per switch, never once per character. Keep the current model on failure.
         Asset replacement;
         std::wstring path = FindModel(version, body);
-        if (!replacement.Load(path, error) || replacement.idle < 0)
+        if (!replacement.Load(path, error) || replacement.idle < 0 || replacement.walk < 0 ||
+            replacement.run < 0)
         {
             if (error.empty())
             {

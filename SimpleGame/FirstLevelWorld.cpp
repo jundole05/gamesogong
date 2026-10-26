@@ -320,7 +320,8 @@ namespace tutorial
                 look = npc.GetPosition() - previous;
                 npc.walkCycle = std::fmod(npc.walkCycle + moved * (10.f / 2.2f), 8.f);
             }
-            else if (player.IsActive() && Distance(player.GetPosition(), npc.GetPosition()) < 6 &&
+            else if (health > 0 && player.IsActive() &&
+                     Distance(player.GetPosition(), npc.GetPosition()) < 6 &&
                      Distance(player.GetPosition(), npc.GetPosition()) > .2f)
             {
                 look = player.GetPosition() - npc.GetPosition();
@@ -481,7 +482,7 @@ namespace tutorial
                         break;
                     }
                 }
-                if (!npc.attack.active && player.IsActive() &&
+                if (!npc.attack.active && health > 0 && player.IsActive() &&
                     Distance(npc.GetPosition(), player.GetPosition()) < 1.6f && invulnerable <= 0 &&
                     ClearLine(npc.GetPosition(), player.GetPosition()))
                 {
@@ -1013,6 +1014,7 @@ namespace tutorial
                                1,
                                appearance,
                                npc.attack.Phase());
+            renderer.TransparentEffect(true);
             float phase = npc.attack.Phase();
             if (npc.attack.weapon == AttackWeapon::Bow && phase >= .5f && phase < .65f)
             {
@@ -1041,7 +1043,11 @@ namespace tutorial
                            Color(0xdabed0, .7f),
                            angle);
             }
-            renderer.Rect(p.x - 20, p.y - 80, 40.f * npc.health / 100, 3, Color(0x91c994));
+            renderer.TransparentEffect(false);
+            if (legacyRendering)
+            {
+                renderer.Rect(p.x - 20, p.y - 80, 40.f * npc.health / 100, 3, Color(0x91c994));
+            }
         }
         else if (kind == 8)
         {
