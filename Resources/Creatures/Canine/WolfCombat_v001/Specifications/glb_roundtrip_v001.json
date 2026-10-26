@@ -1,0 +1,61 @@
+{
+  "actions": 6,
+  "bones": 33,
+  "skinned_vertices": 3470,
+  "clips": {
+    "canine_attack_bite": {
+      "imported_name": "canine_attack_bite",
+      "frame_range": [
+        0.0,
+        54.0
+      ],
+      "poses_compared": 14,
+      "maximum_evaluated_vertex_error_m": 8.862120353114733e-07
+    },
+    "canine_death": {
+      "imported_name": "canine_death",
+      "frame_range": [
+        0.0,
+        108.0
+      ],
+      "poses_compared": 13,
+      "maximum_evaluated_vertex_error_m": 8.281882628580206e-07
+    },
+    "canine_hit_react": {
+      "imported_name": "canine_hit_react",
+      "frame_range": [
+        0.0,
+        36.0
+      ],
+      "poses_compared": 13,
+      "maximum_evaluated_vertex_error_m": 9.830690714807133e-07
+    },
+    "canine_idle_relaxed": {
+      "imported_name": "canine_idle_relaxed",
+      "frame_range": [
+        0.0,
+        180.0
+      ],
+      "poses_compared": 13,
+      "maximum_evaluated_vertex_error_m": 7.285204901563702e-07
+    },
+    "canine_run": {
+      "imported_name": "canine_run",
+      "frame_range": [
+        0.0,
+        48.0
+      ],
+      "poses_compared": 13,
+      "maximum_evaluated_vertex_error_m": 6.447228315664688e-07
+    },
+    "canine_walk": {
+      "imported_name": "canine_walk",
+      "frame_range": [
+        0.0,
+        72.0
+      ],
+      "poses_compared": 13,
+      "maximum_evaluated_vertex_error_m": 7.17773616543127e-07
+    }
+  }
+}

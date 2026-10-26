@@ -1,0 +1,42 @@
+{
+  "canine_attack_bite": {
+    "duration": 0.9,
+    "frames": 54,
+    "fps": 60,
+    "loop": false,
+    "events": {
+      "preparation_end": 0.24,
+      "reach_begin": 0.24,
+      "bite_reference": 0.4,
+      "jaw_closed": 0.43,
+      "recovery_begin": 0.44,
+      "recovery_end": 0.9
+    }
+  },
+  "canine_hit_react": {
+    "duration": 0.6,
+    "frames": 36,
+    "fps": 60,
+    "loop": false,
+    "events": {
+      "reaction_begin": 0,
+      "maximum_recoil": 0.09,
+      "recovery_begin": 0.16,
+      "recovery_end": 0.6
+    }
+  },
+  "canine_death": {
+    "duration": 1.8,
+    "frames": 108,
+    "fps": 60,
+    "loop": false,
+    "events": {
+      "support_loss_begin": 0.18,
+      "main_fall": 0.4,
+      "body_contact_reference": 1.1,
+      "settled": 1.4,
+      "hold_end": 1.8
+    },
+    "fall_side": "actual right +X / .R"
+  }
+}

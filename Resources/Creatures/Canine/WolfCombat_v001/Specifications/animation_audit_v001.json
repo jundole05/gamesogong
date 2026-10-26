@@ -1,0 +1,244 @@
+{
+  "preserved": {
+    "vertices": true,
+    "faces": true,
+    "uv": true,
+    "weights": true,
+    "bind": true,
+    "parents": true,
+    "materials": true,
+    "existing_actions": {
+      "canine_idle_relaxed": true,
+      "canine_run": true,
+      "canine_walk": true
+    }
+  },
+  "existing_action_fingerprints": {
+    "canine_idle_relaxed": {
+      "before_sha256": "0917b2136f85db53ba9eb23fe002f067a765cdb594bf478d9fe92aefbce55961",
+      "after_sha256": "0917b2136f85db53ba9eb23fe002f067a765cdb594bf478d9fe92aefbce55961"
+    },
+    "canine_run": {
+      "before_sha256": "5541b18f090d2b9dd1251957d8b27d33b50073aad15dd8e735e3543781b6b468",
+      "after_sha256": "5541b18f090d2b9dd1251957d8b27d33b50073aad15dd8e735e3543781b6b468"
+    },
+    "canine_walk": {
+      "before_sha256": "373872014c86c3ef2598ce91365e4521c433a8c9d778e9baf6bb94a12b4695b8",
+      "after_sha256": "373872014c86c3ef2598ce91365e4521c433a8c9d778e9baf6bb94a12b4695b8"
+    }
+  },
+  "edit_vertices": 2980,
+  "triangles": 5808,
+  "bones": 33,
+  "constraints": 0,
+  "max_influences": 4,
+  "actions": [
+    "canine_attack_bite",
+    "canine_death",
+    "canine_hit_react",
+    "canine_idle_relaxed",
+    "canine_run",
+    "canine_walk"
+  ],
+  "bite_reference_bind_model_m": [
+    0,
+    1.075,
+    0.825
+  ],
+  "bite_reference_head_local": [
+    1.8113031075017716e-09,
+    0.44218388199806213,
+    -0.03038853406906128
+  ],
+  "clips": {
+    "canine_attack_bite": {
+      "frame_range": [
+        1,
+        55
+      ],
+      "duration_s": 0.9,
+      "sample_rate_hz": 120,
+      "samples": 109,
+      "root_motion_max": 0,
+      "minimum_mesh_z_m": -7.545373955508694e-05,
+      "minimum_triangle_area_ratio": 0.508912461470827,
+      "worst_area": {
+        "frame": 24.0,
+        "seconds": 0.38333333333333336,
+        "triangle": 1311,
+        "ids": [
+          683,
+          684,
+          662
+        ],
+        "regions": [
+          "body",
+          "body",
+          "body"
+        ]
+      },
+      "start_to_idle_mesh_error_m": 1.1920928955078125e-07,
+      "end_to_idle_mesh_error_m": 1.1920928955078125e-07,
+      "stationary_foot_max_error_m": {
+        "FR": 7.540151282370289e-05,
+        "FL": 7.53410526215248e-05,
+        "HR": 4.5452833013825966e-05,
+        "HL": 4.5440115183481566e-05
+      },
+      "maximum_bite_reference_forward": {
+        "y_m": 1.154738187789917,
+        "time_s": 0.43333333333333335,
+        "position_m": [
+          -9.998761818508228e-09,
+          1.154738187789917,
+          0.5599938035011292
+        ]
+      },
+      "body_first_below_3mm_s": null,
+      "head_first_below_3mm_s": null,
+      "tail_first_below_3mm_s": null,
+      "hold_from_1_4s_max_mesh_change_m": 0,
+      "final_bounds_min_m": [
+        -0.20499999821186066,
+        -1.169743537902832,
+        -5.7059331481923437e-08
+      ],
+      "final_bounds_max_m": [
+        0.20500001311302185,
+        1.1423847675323486,
+        1.1254795789718628
+      ],
+      "final_ground_min_m": {
+        "core": 0.3601692020893097,
+        "head": 0.7880000472068787,
+        "tail": 0.2269999384880066
+      }
+    },
+    "canine_hit_react": {
+      "frame_range": [
+        1,
+        37
+      ],
+      "duration_s": 0.6,
+      "sample_rate_hz": 120,
+      "samples": 73,
+      "root_motion_max": 0,
+      "minimum_mesh_z_m": -0.00013601360842585564,
+      "minimum_triangle_area_ratio": 0.8177377090585347,
+      "worst_area": {
+        "frame": 7.0,
+        "seconds": 0.1,
+        "triangle": 3264,
+        "ids": [
+          345,
+          372,
+          1655
+        ],
+        "regions": [
+          "body",
+          "body",
+          "hind_leg.R"
+        ]
+      },
+      "start_to_idle_mesh_error_m": 1.1920928955078125e-07,
+      "end_to_idle_mesh_error_m": 1.1920928955078125e-07,
+      "stationary_foot_max_error_m": {
+        "FR": 0.00013596221842959721,
+        "FL": 0.00013596732188148053,
+        "HR": 6.769804023321058e-05,
+        "HL": 6.769841369447249e-05
+      },
+      "maximum_bite_reference_forward": {
+        "y_m": 1.0764001607894897,
+        "time_s": 0.5333333333333333,
+        "position_m": [
+          8.45657294190616e-11,
+          1.0764001607894897,
+          0.8074825406074524
+        ]
+      },
+      "body_first_below_3mm_s": null,
+      "head_first_below_3mm_s": null,
+      "tail_first_below_3mm_s": null,
+      "hold_from_1_4s_max_mesh_change_m": 0,
+      "final_bounds_min_m": [
+        -0.20499999821186066,
+        -1.169743537902832,
+        -5.7059331481923437e-08
+      ],
+      "final_bounds_max_m": [
+        0.20500001311302185,
+        1.1423847675323486,
+        1.1254795789718628
+      ],
+      "final_ground_min_m": {
+        "core": 0.3601692020893097,
+        "head": 0.7880000472068787,
+        "tail": 0.2269999384880066
+      }
+    },
+    "canine_death": {
+      "frame_range": [
+        1,
+        109
+      ],
+      "duration_s": 1.8,
+      "sample_rate_hz": 120,
+      "samples": 217,
+      "root_motion_max": 0,
+      "minimum_mesh_z_m": -4.132182220928371e-05,
+      "minimum_triangle_area_ratio": 0.011602437470929618,
+      "worst_area": {
+        "frame": 55.0,
+        "seconds": 0.9,
+        "triangle": 3264,
+        "ids": [
+          345,
+          372,
+          1655
+        ],
+        "regions": [
+          "body",
+          "body",
+          "hind_leg.R"
+        ]
+      },
+      "start_to_idle_mesh_error_m": 1.1920928955078125e-07,
+      "end_to_idle_mesh_error_m": 1.1019670963287354,
+      "stationary_foot_max_error_m": {
+        "FR": 0,
+        "FL": 0,
+        "HR": 0,
+        "HL": 0
+      },
+      "maximum_bite_reference_forward": {
+        "y_m": 1.0912483930587769,
+        "time_s": 0.7416666666666667,
+        "position_m": [
+          0.14761117100715637,
+          1.0912483930587769,
+          0.3135029077529907
+        ]
+      },
+      "body_first_below_3mm_s": 1.0333333333333334,
+      "head_first_below_3mm_s": 1.1333333333333333,
+      "tail_first_below_3mm_s": 1.2166666666666666,
+      "hold_from_1_4s_max_mesh_change_m": 0,
+      "final_bounds_min_m": [
+        -0.3499999940395355,
+        -1.15155827999115,
+        0.0004902184009552002
+      ],
+      "final_bounds_max_m": [
+        0.6497213840484619,
+        1.1564698219299316,
+        0.34236234426498413
+      ],
+      "final_ground_min_m": {
+        "core": 0.0005028843879699707,
+        "head": 0.0004981160163879395,
+        "tail": 0.0004902184009552002
+      }
+    }
+  }
+}

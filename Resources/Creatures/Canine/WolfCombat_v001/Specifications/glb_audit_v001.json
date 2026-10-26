@@ -1,0 +1,91 @@
+{
+  "vertices": 3470,
+  "triangles": 5808,
+  "bones": 33,
+  "materials": 1,
+  "textures": 3,
+  "images": [
+    {
+      "name": "wolf_graybrown_normal_v001",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    {
+      "name": "wolf_graybrown_basecolor_v001",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    {
+      "name": "wolf_graybrown_metallicroughness_v001",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    }
+  ],
+  "animations": {
+    "canine_attack_bite": {
+      "start_s": 0.0,
+      "end_s": 0.8999999761581421,
+      "duration_s": 0.8999999761581421,
+      "channels": 99,
+      "first_last_channel_max_difference": 0.0,
+      "root_max_change": 0.0
+    },
+    "canine_death": {
+      "start_s": 0.0,
+      "end_s": 1.7999999523162842,
+      "duration_s": 1.7999999523162842,
+      "channels": 99,
+      "first_last_channel_max_difference": 0.532708466053009,
+      "root_max_change": 0.0
+    },
+    "canine_hit_react": {
+      "start_s": 0.0,
+      "end_s": 0.6000000238418579,
+      "duration_s": 0.6000000238418579,
+      "channels": 99,
+      "first_last_channel_max_difference": 0.0,
+      "root_max_change": 0.0
+    },
+    "canine_idle_relaxed": {
+      "start_s": 0.0,
+      "end_s": 3.0,
+      "duration_s": 3.0,
+      "channels": 99,
+      "first_last_channel_max_difference": 0.0,
+      "root_max_change": 0.0
+    },
+    "canine_run": {
+      "start_s": 0.0,
+      "end_s": 0.800000011920929,
+      "duration_s": 0.800000011920929,
+      "channels": 99,
+      "first_last_channel_max_difference": 0.0,
+      "root_max_change": 0.0
+    },
+    "canine_walk": {
+      "start_s": 0.0,
+      "end_s": 1.2000000476837158,
+      "duration_s": 1.2000000476837158,
+      "channels": 99,
+      "first_last_channel_max_difference": 0.0,
+      "root_max_change": 0.0
+    }
+  },
+  "old_glb_animation_samples_identical": {
+    "canine_idle_relaxed": true,
+    "canine_run": true,
+    "canine_walk": true
+  },
+  "max_influences": 4,
+  "weight_sum_error": 1.1920928955078125e-07,
+  "self_contained": true
+}
