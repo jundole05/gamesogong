@@ -294,6 +294,10 @@
       2.0
     ],
     [
+      "hum_dodge",
+      0.4667
+    ],
+    [
       "hum_hit_react",
       0.6
     ],
@@ -304,6 +308,10 @@
     [
       "hum_run_fwd",
       0.6667
+    ],
+    [
+      "hum_sprint_fwd",
+      0.4667
     ],
     [
       "hum_walk_fwd",

@@ -2,7 +2,7 @@
 
 요청: [REQ-001 작업 A](../../../../docs/modeling-requests/REQ-001_player_lodw_sprint_dodge.md). 기준: [MODELING_GUIDE 4.5절](../../../MODELING_GUIDE.md), [3D 전환 계획](../../../../docs/3D_TRANSITION_PLAN.md).
 
-**상태: 작업 A 완료, 사용자 QC 대기.** 기준 조립 `Combat/HitDeath_v001/Parts/hum_adult_hit_death_v001.blend`(검을 든 착용 성인, 표시 781,463삼각형)의 13개 파츠를 게임 월드용으로 줄이고, 피부 공유 텍스처와 게임용 조립 GLB를 만들었다. 작업 B(고속 달리기·회피 클립)는 아직 하지 않았다. 기준 조립과 이전 Resources 파일은 수정하지 않았다.
+**상태: 작업 A·B 완료, 사용자 QC 대기.** 기준 조립 `Combat/HitDeath_v001/Parts/hum_adult_hit_death_v001.blend`(검을 든 착용 성인, 표시 781,463삼각형)의 13개 파츠를 게임 월드용으로 줄이고, 피부 공유 텍스처와 게임용 조립 GLB를 만들었다. 작업 B의 고속 달리기·회피 클립은 [SprintDodge_v001](../Animations/SprintDodge_v001/README.md)에서 만들어 이 조립과 게임 GLB에 넣었다. 기준 조립과 이전 Resources 파일은 수정하지 않았다.
 
 ## 결과 요약
 
@@ -11,8 +11,8 @@
 | 표시 삼각형(검 포함) | 781,463 | **33,018** (상한 35,000) |
 | 게임 GLB primitive | 14 | **7** |
 | 텍스처 | 2048² × 24, 512² × 3 | 1024² × 15, 512² × 6 |
-| 게임 클립 | 6 (+QC 1) | 6 (QC 클립 제외) |
-| 접합부 틈(6클립 전 프레임) | — | **7곳·144정점 모두 0mm** |
+| 게임 클립 | 6 (+QC 1) | **8** (고속 달리기·회피 추가, QC 클립 제외) |
+| 접합부 틈(8클립 전 프레임) | — | **7곳·144정점 모두 0mm** |
 | 정점당 뼈 영향 | 최대 4 | 최대 4, 합 오차 1e-7 |
 
 ### 파츠별 삼각형
@@ -48,8 +48,8 @@
 
 ## 파일
 
-- 조립 Blender: [Examples/hum_adult_lodw_worn_sword_v010.blend](Examples/hum_adult_lodw_worn_sword_v010.blend) — 공용 리그, LODW 13개 파츠(교체 가능한 분리 상태, 가림 모디파이어 유지), 검, 클립 7개
-- **게임 GLB**: [Exports/hum_adult_lodw_worn_sword_v010.glb](Exports/hum_adult_lodw_worn_sword_v010.glb) — 가림 적용, 피부 파츠 8개를 한 메시로 합침, 게임 클립 6개
+- 조립 Blender: [Examples/hum_adult_lodw_worn_sword_v010.blend](Examples/hum_adult_lodw_worn_sword_v010.blend) — 공용 리그, LODW 13개 파츠(교체 가능한 분리 상태, 가림 모디파이어 유지), 검, 클립 9개(게임 8 + QC 1)
+- **게임 GLB**: [Exports/hum_adult_lodw_worn_sword_v010.glb](Exports/hum_adult_lodw_worn_sword_v010.glb) — 가림 적용, 피부 파츠 8개를 한 메시로 합침, 게임 클립 8개
 - 파츠 Blender 13개: `Parts/*_lodw_v010.blend` — 리그와 파츠 하나(전신, 가림 그룹 유지)
 - 파츠 GLB 13개: `Exports/Parts/*_lodw_v010.glb` — 애니메이션 없음, 가림 미적용
 - 텍스처: `Textures/`
@@ -61,12 +61,12 @@ Blender 5.2.2 LTS / Cycles CPU / AgX로 실제 메시를 렌더했다. 게임 �
 
 - [전신 4방향](Previews/lodw_body_views_v010.png): 위에서부터 정면, 게임 각도(yaw 135°, pitch 30°), 측면, 후면. 열은 LOD0, LODW, LODW 와이어프레임.
 - [게임 카메라](Previews/lodw_game_camera_v010.png): 직교, pitch 30°, 55.15px/m. 위 줄 줌 1.0, 아래 줄 1.5. 각 줄 왼쪽 LOD0, 오른쪽 LODW. 화면 픽셀을 4배 확대했다.
-- [동작](Previews/lodw_motion_v010.png): 행은 대기·걷기·달리기·검 공격·피격·사망, 열은 위상 0 / 0.25 / 0.5 / 0.9의 LOD0·LODW 쌍. 사망 마지막 위상은 캐릭터가 누워 화면 아래로 일부 잘린다(렌더 구도 문제).
+- [동작](Previews/lodw_motion_v010.png): 행은 대기·걷기·달리기·고속 달리기·회피·검 공격·피격·사망, 열은 위상 0 / 0.25 / 0.5 / 0.9의 LOD0·LODW 쌍. 사망 마지막 위상은 캐릭터가 누워 화면 아래로 일부 잘린다(렌더 구도 문제).
 - [세부](Previews/lodw_details_v010.png): 행은 대기 첫 프레임, 공격 타격 위상, 달리기 0.25. 열은 목·빈손·검 쥔 손·발의 LOD0/LODW 쌍.
 
 ## 제작 방식
 
-`tools/blender/build_lodw_v010.sh`로 전체를 다시 만든다(약 25분).
+`tools/blender/build_lodw_v010.sh`로 전체를 다시 만든다(약 30분). 고속 달리기·회피 생성과 걸음 측정도 이 안에서 한다. `START_AT=<단계>`로 실패한 단계부터 재개할 수 있다.
 
 1. **파츠 복제와 정리:** 원본을 복제한다. 신발은 바느질 같은 작은 섬(정점 50개 미만, 각 256개)을 지우고 그 모습은 텍스처로 굽는다. 두께 있는 옷(상의·하의·신발)은 **안감을 지운다**. 몸 쪽을 향하는 면 중 1,000개 이상 이어진 판만 안감으로 보고, 주름의 작은 아랫면은 남긴다. 게임 재질은 양면 렌더링이라 소매·목 트임 안쪽은 바깥 면의 뒷면이 보인다.
 2. **축소:** 접합 정점(`join_*`)에 닿는 면은 고정한다. 가림이 있는 파츠는 보이는 면과 완전히 가려진 면을 따로 줄이고(가려진 쪽은 3%), 경계에 걸친 면은 남긴다. 좌우에 걸친 파츠만 대칭 축소한다. 보이는 삼각형이 목표 ±10%에 들 때까지 최대 6회 비율을 보정한다.

@@ -4,7 +4,7 @@
 - 목적: [3D 전환 계획](../3D_TRANSITION_PLAN.md)의 우선 경로인 **플레이어 한 명의 완전한 3D 교체**에 필요한 리소스를 만든다. 결과물은 코드 작업에서 게임에 처음 들어가는 3D 캐릭터가 된다.
 - 기준 문서: [MODELING_GUIDE](../../Resources/MODELING_GUIDE.md)(특히 2.1·4.5·7.2절), [3D 전환 계획](../3D_TRANSITION_PLAN.md) 2·3·4.2절
 - 작업 범위: `Resources/` 안의 리소스와 문서만. 게임 코드·빌드 설정은 수정하지 않는다.
-- 진행 상태(2026-10-27): 작업 A 완료, 사용자 QC 대기 — [GameLODW_v010](../../Resources/Characters/Human/GameLODW_v010/README.md). 작업 B(고속 달리기·회피)는 미진행.
+- 진행 상태(2026-10-27): 작업 A·B 완료, 사용자 QC 대기 — [GameLODW_v010](../../Resources/Characters/Human/GameLODW_v010/README.md), [SprintDodge_v001](../../Resources/Characters/Human/Animations/SprintDodge_v001/README.md). 회피는 30fps 정수 프레임에 맞춰 0.45초 대신 0.4667초로 했다.
 
 ## 1. 기준 조립
 

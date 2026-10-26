@@ -1,20 +1,91 @@
 {
   "rig_object": "rig_hum_adult_common_v001",
   "assembly_blend": "C:/GitGit/gamesogong/Resources/Characters/Human/GameLODW_v010/Examples/hum_adult_lodw_worn_sword_v010.blend",
-  "shared_objects": ["prop_sword_common_v001"],
+  "shared_objects": [
+    "prop_sword_common_v001"
+  ],
   "preview_dir": "C:/GitGit/gamesogong/Resources/Characters/Human/GameLODW_v010/Previews",
   "samples": 32,
   "motion_samples": 16,
-  "actions": ["hum_idle_relaxed", "hum_walk_fwd", "hum_run_fwd", "hum_attack_sword", "hum_hit_react", "hum_death"],
-  "phases": [0.0, 0.25, 0.5, 0.9],
-  "body_views": [[180, 0], [135, 30], [90, 0], [0, 0]],
-  "body_centre": [0.0, 0.0, 0.92],
+  "actions": [
+    "hum_idle_relaxed",
+    "hum_walk_fwd",
+    "hum_run_fwd",
+    "hum_sprint_fwd",
+    "hum_dodge",
+    "hum_attack_sword",
+    "hum_hit_react",
+    "hum_death"
+  ],
+  "phases": [
+    0.0,
+    0.25,
+    0.5,
+    0.9
+  ],
+  "body_views": [
+    [
+      180,
+      0
+    ],
+    [
+      135,
+      30
+    ],
+    [
+      90,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "body_centre": [
+    0.0,
+    0.0,
+    0.92
+  ],
   "body_ortho": 2.1,
-  "game_centre": [0.0, 0.0, 0.9],
+  "game_centre": [
+    0.0,
+    0.0,
+    0.9
+  ],
   "game_crop_m": 2.2,
   "game_yaw": 135,
-  "detail_poses": [["hum_idle_relaxed", 0.0], ["hum_attack_sword", 0.46], ["hum_run_fwd", 0.25]],
-  "detail_bones": [["neck", 0.32], ["hand.L", 0.26], ["hand.R", 0.3], ["foot.L", 0.36]],
+  "detail_poses": [
+    [
+      "hum_idle_relaxed",
+      0.0
+    ],
+    [
+      "hum_attack_sword",
+      0.46
+    ],
+    [
+      "hum_run_fwd",
+      0.25
+    ]
+  ],
+  "detail_bones": [
+    [
+      "neck",
+      0.32
+    ],
+    [
+      "hand.L",
+      0.26
+    ],
+    [
+      "hand.R",
+      0.3
+    ],
+    [
+      "foot.L",
+      0.36
+    ]
+  ],
   "sheets": {
     "body": "lodw_body_views_v010.png",
     "game": "lodw_game_camera_v010.png",

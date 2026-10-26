@@ -12,9 +12,11 @@
       "animated_max_gap_m": {
         "hum_attack_sword": 0.0,
         "hum_death": 0.0,
+        "hum_dodge": 0.0,
         "hum_hit_react": 0.0,
         "hum_idle_relaxed": 0.0,
         "hum_run_fwd": 0.0,
+        "hum_sprint_fwd": 0.0,
         "hum_walk_fwd": 0.0
       }
     },
@@ -29,9 +31,11 @@
       "animated_max_gap_m": {
         "hum_attack_sword": 0.0,
         "hum_death": 0.0,
+        "hum_dodge": 0.0,
         "hum_hit_react": 0.0,
         "hum_idle_relaxed": 0.0,
         "hum_run_fwd": 0.0,
+        "hum_sprint_fwd": 0.0,
         "hum_walk_fwd": 0.0
       }
     },
@@ -46,9 +50,11 @@
       "animated_max_gap_m": {
         "hum_attack_sword": 0.0,
         "hum_death": 0.0,
+        "hum_dodge": 0.0,
         "hum_hit_react": 0.0,
         "hum_idle_relaxed": 0.0,
         "hum_run_fwd": 0.0,
+        "hum_sprint_fwd": 0.0,
         "hum_walk_fwd": 0.0
       }
     },
@@ -63,9 +69,11 @@
       "animated_max_gap_m": {
         "hum_attack_sword": 0.0,
         "hum_death": 0.0,
+        "hum_dodge": 0.0,
         "hum_hit_react": 0.0,
         "hum_idle_relaxed": 0.0,
         "hum_run_fwd": 0.0,
+        "hum_sprint_fwd": 0.0,
         "hum_walk_fwd": 0.0
       }
     },
@@ -80,9 +88,11 @@
       "animated_max_gap_m": {
         "hum_attack_sword": 0.0,
         "hum_death": 0.0,
+        "hum_dodge": 0.0,
         "hum_hit_react": 0.0,
         "hum_idle_relaxed": 0.0,
         "hum_run_fwd": 0.0,
+        "hum_sprint_fwd": 0.0,
         "hum_walk_fwd": 0.0
       }
     },
@@ -97,9 +107,11 @@
       "animated_max_gap_m": {
         "hum_attack_sword": 0.0,
         "hum_death": 0.0,
+        "hum_dodge": 0.0,
         "hum_hit_react": 0.0,
         "hum_idle_relaxed": 0.0,
         "hum_run_fwd": 0.0,
+        "hum_sprint_fwd": 0.0,
         "hum_walk_fwd": 0.0
       }
     },
@@ -114,9 +126,11 @@
       "animated_max_gap_m": {
         "hum_attack_sword": 0.0,
         "hum_death": 0.0,
+        "hum_dodge": 0.0,
         "hum_hit_react": 0.0,
         "hum_idle_relaxed": 0.0,
         "hum_run_fwd": 0.0,
+        "hum_sprint_fwd": 0.0,
         "hum_walk_fwd": 0.0
       }
     }

@@ -1,0 +1,59 @@
+{
+  "hum_walk_fwd": {
+    "seconds": 1.0,
+    "ground_z": -0.0008058398962020874,
+    "speed_median_mps": 1.144704893231392,
+    "speed_p10_p90_mps": [
+      -0.2732599739517494,
+      1.1538627147674574
+    ],
+    "contact_L_changes_at_phase": [
+      0.642,
+      0.958
+    ],
+    "contact_R_changes_at_phase": [
+      0.142,
+      0.467
+    ],
+    "flight_fraction": 0.0,
+    "step_length_m": 0.572352446615696
+  },
+  "hum_run_fwd": {
+    "seconds": 0.6666666666666666,
+    "ground_z": -0.006219981238245964,
+    "speed_median_mps": 2.991580590605736,
+    "speed_p10_p90_mps": [
+      2.0107834339141846,
+      3.123965719767979
+    ],
+    "contact_L_changes_at_phase": [
+      0.412,
+      0.963
+    ],
+    "contact_R_changes_at_phase": [
+      0.463,
+      0.912
+    ],
+    "flight_fraction": 0.1,
+    "step_length_m": 0.9971935302019119
+  },
+  "hum_sprint_fwd": {
+    "seconds": 0.4666666666666667,
+    "ground_z": -0.015114576555788517,
+    "speed_median_mps": 6.106182239949703,
+    "speed_p10_p90_mps": [
+      1.64764667275761,
+      7.199580601106089
+    ],
+    "contact_L_changes_at_phase": [
+      0.0,
+      0.375
+    ],
+    "contact_R_changes_at_phase": [
+      0.5,
+      0.875
+    ],
+    "flight_fraction": 0.25,
+    "step_length_m": 1.4247758559882642
+  }
+}

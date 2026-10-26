@@ -1,0 +1,78 @@
+{
+  "sprint": {
+    "tuning": [
+      {
+        "leg_gain": 1.6,
+        "speed_mps": 6.106179177761079
+      }
+    ],
+    "gait": {
+      "seconds": 0.4666666666666667,
+      "ground_z": -0.015114572830498219,
+      "speed_median_mps": 6.106179177761079,
+      "speed_p10_p90_mps": [
+        1.647631832797614,
+        7.1995756950761605
+      ],
+      "contact_L_changes_at_phase": [
+        0.0,
+        0.375
+      ],
+      "contact_R_changes_at_phase": [
+        0.5,
+        0.875
+      ],
+      "flight_fraction": 0.25,
+      "step_length_m": 1.424775141477585
+    },
+    "pelvis_shift_m": [
+      -0.07211858779191971,
+      0.038040805608034134
+    ],
+    "pelvis_shift_per_frame_m": [
+      -0.0715,
+      -0.0287,
+      0.038,
+      0.0376,
+      0.0032,
+      -0.0655,
+      -0.0688,
+      -0.0721,
+      -0.0299,
+      0.0364,
+      0.0376,
+      0.0032,
+      -0.0655,
+      -0.0685,
+      -0.0715
+    ]
+  },
+  "dodge": {
+    "seconds": 0.4666666666666667,
+    "dash_end_phase": 0.4286,
+    "start_vs_reference_max_deg": 0.0,
+    "end_vs_reference_max_deg": 0.0,
+    "end_to_clip_start_max_bone_deg": {
+      "hum_idle_relaxed": {
+        "all_bones": 80.04,
+        "without_sword_arm": 0.0
+      },
+      "hum_run_fwd": {
+        "all_bones": 82.35,
+        "without_sword_arm": 65.23
+      },
+      "hum_attack_sword": {
+        "all_bones": 7.19,
+        "without_sword_arm": 7.19
+      },
+      "hum_hit_react": {
+        "all_bones": 0.0,
+        "without_sword_arm": 0.0
+      }
+    },
+    "pelvis_shift_m": [
+      0.0,
+      0.07975979259936139
+    ]
+  }
+}
