@@ -1,0 +1,18 @@
+{
+  "source_object": "hum_adult_head_resident_calm_game_v008",
+  "rig_object": "rig_hum_adult_common_v001",
+  "lod_name": "hum_adult_head_resident_calm_lodw_v010",
+  "blend_out": "C:/GitGit/gamesogong/Resources/Characters/Human/GameLODW_v010/Parts/hum_adult_head_resident_calm_lodw_v010.blend",
+  "preview_dir": "C:/GitGit/gamesogong/Resources/Characters/Human/GameLODW_v010/Previews",
+  "render_samples": 48,
+  "closeup_centre": [0.0, 0.0, 1.615],
+  "closeup_spacing": 0.3,
+  "closeup_ortho_scale": 0.9,
+  "closeup_views": [[180, 0], [135, 30], [90, 0]],
+  "closeup_sheet": "head_lodw_closeup_v010.png",
+  "game_centre": [0.0, 0.0, 0.9],
+  "game_crop_m": 2.2,
+  "game_yaw": 135,
+  "game_upscale": 4,
+  "game_sheet": "head_lodw_game_camera_v010.png"
+}
