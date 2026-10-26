@@ -5,6 +5,7 @@ Run headless:
 """
 
 import json
+import struct
 import sys
 
 import bpy
@@ -12,15 +13,22 @@ import bpy
 args = sys.argv[sys.argv.index("--") + 1 :]
 glb_path, report_path = args[0], args[1]
 
+# Mesh names as written in the file; the importer adds an Icosphere bone shape.
+with open(glb_path, "rb") as f:
+    data = f.read()
+chunk = struct.unpack("<I", data[12:16])[0]
+gltf = json.loads(data[20 : 20 + chunk])
+file_meshes = {m["name"] for m in gltf["meshes"]}
+primitives = sum(len(m["primitives"]) for m in gltf["meshes"])
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=glb_path)
 
-report = {"file": glb_path, "meshes": [], "armatures": [], "images": []}
-# Only scene objects: the importer also creates an unlinked Icosphere as a bone display shape.
+report = {"file": glb_path, "primitives": primitives, "meshes": [], "armatures": [], "images": []}
 for obj in bpy.context.scene.objects:
     if obj.type == "ARMATURE":
         report["armatures"].append({"name": obj.name, "bones": len(obj.data.bones)})
-    if obj.type != "MESH":
+    if obj.type != "MESH" or obj.data.name not in file_meshes:
         continue
     mesh = obj.data
     names = {g.index: g.name for g in obj.vertex_groups}
@@ -44,6 +52,11 @@ for obj in bpy.context.scene.objects:
             "armature_modifier": any(m.type == "ARMATURE" for m in obj.modifiers),
         }
     )
+fps = bpy.context.scene.render.fps
+report["actions"] = sorted(
+    [a.name, round((a.frame_range[1] - a.frame_range[0]) / fps, 4)] for a in bpy.data.actions
+)
+report["total_triangles"] = sum(m["triangles"] for m in report["meshes"])
 for img in bpy.data.images:
     if img.size[0]:
         report["images"].append({"name": img.name, "size": list(img.size), "colorspace": img.colorspace_settings.name})
