@@ -27,8 +27,11 @@ def load_config():
 
 
 def append_lods(path, rig):
+    # Clips authored on the LODW assembly (sprint, dodge) come along too; both
+    # sets share the common rig, so LOD0 plays them as well.
     with bpy.data.libraries.load(path, link=False) as (src, dst):
         dst.objects = [n for n in src.objects if n.endswith("_lodw_v010")]
+        dst.actions = [n for n in src.actions if n not in bpy.data.actions]
     lods = []
     for obj in dst.objects:
         bpy.context.scene.collection.objects.link(obj)
