@@ -1,0 +1,364 @@
+{
+  "files": [
+    {
+      "path": "ANIMATION_SPEC.md",
+      "bytes": 5045,
+      "sha256": "ee318116cf38ba737e2a7428f9ba9f847dd875da671d8edb9880d751c760ca14"
+    },
+    {
+      "path": "ASSET_STATS.md",
+      "bytes": 2395,
+      "sha256": "f0c63ad6532d31d0e688110884db2f9b5d33c923105ea15979b587f121cb2605"
+    },
+    {
+      "path": "EQUIPMENT_SPEC.md",
+      "bytes": 2262,
+      "sha256": "6bbd870064900a3cc7b68de43bc6f8caea2919176cda431ca9f856037e4d23a6"
+    },
+    {
+      "path": "Examples/hum_death_final_pose_v001.blend",
+      "bytes": 71583558,
+      "sha256": "6770107fa18cd780d19cacd46244a5d50ef858e9cd8cd244065b1347c630b94a"
+    },
+    {
+      "path": "Examples/hum_death_playback_v001.blend",
+      "bytes": 71583223,
+      "sha256": "b48d98deb379c685cdd929dae274d84b74887c98eaa0cf72550f3c528b44ba62"
+    },
+    {
+      "path": "Examples/hum_hit_react_playback_v001.blend",
+      "bytes": 71583243,
+      "sha256": "43ed46b89ad7ab25c574f81daa6c94c7f8b5b21e45dc87fce776fc54f99716a0"
+    },
+    {
+      "path": "Exports/hum_adult_hit_death_test_v001.glb",
+      "bytes": 57750004,
+      "sha256": "f3fb746b74a33303861f2092a6fca9d94ca74456789b3f1e74d7745d9d4705b4"
+    },
+    {
+      "path": "Parts/hum_adult_hit_death_v001.blend",
+      "bytes": 71578291,
+      "sha256": "7afb53249affdeb0e101f0551064e8f9adf819f1b07075a7d9f2aa99a8091f7a"
+    },
+    {
+      "path": "Previews/death_cloth_v001.png",
+      "bytes": 1138075,
+      "sha256": "05cdf63846387026f82277c729c0b14d5e22121163970a3236726aa4d72a0f22"
+    },
+    {
+      "path": "Previews/death_fall_v001.png",
+      "bytes": 889918,
+      "sha256": "1636cd90f2abc1f7894d172dce1fc415743911896e89ea4609c41cb54f072465"
+    },
+    {
+      "path": "Previews/death_final_quarter_v001.png",
+      "bytes": 886839,
+      "sha256": "8b57c9ae24aea64f5eced09508f88590e449b6792a9dd230439fe4186cb2f8c3"
+    },
+    {
+      "path": "Previews/death_final_top_v001.png",
+      "bytes": 871531,
+      "sha256": "3e7e8ac8b140ed04aa93465ab2fbc094a121392b4ef8a1456d4d5d63d5af61c6"
+    },
+    {
+      "path": "Previews/death_grip_v001.png",
+      "bytes": 1118447,
+      "sha256": "6d5fef5c6c1840b7145b918e8741722ce10c6bd6b62ecb12bdb02a653e950c93"
+    },
+    {
+      "path": "Previews/death_ground_v001.png",
+      "bytes": 1006848,
+      "sha256": "9d8d16861c756bfd276c546b8d00b4a42b731aeab91155b6968b5f7654bd73d6"
+    },
+    {
+      "path": "Previews/death_joints_v001.png",
+      "bytes": 1072798,
+      "sha256": "e8d9aea464052c0fff340cc26d26a17cea98db2d92465be3076090b36c4c63c2"
+    },
+    {
+      "path": "Previews/death_support_loss_v001.png",
+      "bytes": 864210,
+      "sha256": "e0da9fd1daf362353ac3e575f8986946c0d3cecf6c666e478a7087c475a1d074"
+    },
+    {
+      "path": "Previews/equipped_reference_v001.png",
+      "bytes": 901406,
+      "sha256": "9800350da52af288a796df08e26210406e0abe2ddc54faf9e9e4c9e0881ba70d"
+    },
+    {
+      "path": "Previews/hit_grip_v001.png",
+      "bytes": 1108605,
+      "sha256": "21a47440a803e6e4b6afa44c381935d864ced9a6f253744c6c6db93d7252b629"
+    },
+    {
+      "path": "Previews/hit_legs_v001.png",
+      "bytes": 960695,
+      "sha256": "33ab9cdf0bdd152223c2c30f3e197064d8c457fd5f17e504a04f4962c74740e5"
+    },
+    {
+      "path": "Previews/hit_peak_front_v001.png",
+      "bytes": 1013477,
+      "sha256": "113eed7fcbc77eb9c7f090851c1fdd251474321c3acd1aa7002d4661d6047890"
+    },
+    {
+      "path": "Previews/hum_death_sequence_v001.png",
+      "bytes": 938577,
+      "sha256": "f39a086637df8a310881bf65331f644c42e0366dd3e2ffb5b9f342a8936d0313"
+    },
+    {
+      "path": "Previews/hum_hit_react_sequence_v001.png",
+      "bytes": 773563,
+      "sha256": "ff16d9314d0a7faf0b59fb55ad378f81041db6e64039b5e43e8474cc10a9a370"
+    },
+    {
+      "path": "QC_REPORT.md",
+      "bytes": 7396,
+      "sha256": "cb53663491f90012f7e224b634e24cd9b8c96f7e9915a242b9688a68cfd1ece2"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3210,
+      "sha256": "f88291d8b0c6aacd6b0ce803a024fa8f779c1df1cbf0729c9180ccca8648d508"
+    },
+    {
+      "path": "Specifications/actual_mesh_qc_v001.json",
+      "bytes": 216235,
+      "sha256": "4af0d20593ab7dbca7359411e199bd889407db28b223d88b1efa403e64015b34"
+    },
+    {
+      "path": "Specifications/asset_stats_v001.json",
+      "bytes": 4536,
+      "sha256": "92da80fcf4327d55508e5b9d2c55be6b224de49839d3eb8b25b6925a3fb095be"
+    },
+    {
+      "path": "Specifications/contact_equipment_v001.json",
+      "bytes": 3547,
+      "sha256": "5b96db258237ee647494a204d851267316d096b8157d7778bacf417ddf4c5df6"
+    },
+    {
+      "path": "Specifications/examples_validation_v001.json",
+      "bytes": 1470,
+      "sha256": "33c8e44ae7cbbc1f7c2bad0d24aaf8a13962f3f5b74d6bf6e7ca778c3a6c346a"
+    },
+    {
+      "path": "Specifications/glb_geometry_preservation_v001.json",
+      "bytes": 920,
+      "sha256": "14a1b6dfb194e450939e6bbabec6f087f78fe8716941f61c9699ba4a21c61a80"
+    },
+    {
+      "path": "Specifications/glb_validation_v001.json",
+      "bytes": 6908,
+      "sha256": "192ee0df349e88bd026de00a572f1456ca8b74ba661cd65886d6aeaf537e9d35"
+    },
+    {
+      "path": "Specifications/protected_resources.json",
+      "bytes": 170077,
+      "sha256": "f902757bbe8806b1b363029cbef65e836c2741ed5c7808561fc27d641ba37c1b"
+    },
+    {
+      "path": "Specifications/roundtrip_v001.json",
+      "bytes": 4911,
+      "sha256": "4fa8520d27fa5b4a6432d9f3b2bf85ec6acde1d3f4ec4c41df564856c44ab445"
+    },
+    {
+      "path": "Specifications/source_file_audit_v001.json",
+      "bytes": 67,
+      "sha256": "94e64c27dc00867bbca17268182c1d7da9e60a40e2bca51ad7b6352b79974bc0"
+    },
+    {
+      "path": "Specifications/source_inventory_v001.json",
+      "bytes": 17691,
+      "sha256": "dd190d38c9006d6029fb52803ac3b7087d54c15cbf8ffa87d9d2d203fd9da9e3"
+    },
+    {
+      "path": "Specifications/texture_paths_validation_v001.json",
+      "bytes": 1296,
+      "sha256": "591aed2de8c1e25473ad24ad1b63d87dc5b792d45b65f4bca23ca028adee7cd2"
+    },
+    {
+      "path": "Specifications/textures_v001.json",
+      "bytes": 7491,
+      "sha256": "7265d047f2178ca0240f87ae0b2baf5a5cc1481e40c6f238d00a1baae6a675a4"
+    },
+    {
+      "path": "Specifications/video_validation_v001.json",
+      "bytes": 920,
+      "sha256": "e1fdbb6aa48a197ce68ce51377583db472324bfaafd7af0f53de915e3c21fd2e"
+    },
+    {
+      "path": "Textures/hum_bottom_basecolor_v007.png",
+      "bytes": 247861,
+      "sha256": "0798f44576182743016e19b687ee207279711bc9dcefc9117e4adc31c5dc73fc"
+    },
+    {
+      "path": "Textures/hum_bottom_metallic_roughness_v007.png",
+      "bytes": 213820,
+      "sha256": "c0a0d535218287401e80c313ed798b1346324d4519c5effdb9a5c4ce737e089e"
+    },
+    {
+      "path": "Textures/hum_bottom_normal_v007.png",
+      "bytes": 966485,
+      "sha256": "619f4dc332ead9ed9da6e916de6f66ebbd5eba13acfb4ed7f34ec0696b9b0bbc"
+    },
+    {
+      "path": "Textures/hum_hair_low_tied_basecolor_v008.png",
+      "bytes": 1334661,
+      "sha256": "3a77864339ddd39d00755211d210a16ad93279c30e805755f7cb29dc1842c06a"
+    },
+    {
+      "path": "Textures/hum_hair_low_tied_metallic_roughness_v008.png",
+      "bytes": 211709,
+      "sha256": "148cbbabf9bddf7371bfb9257784e535c7a1b07613e453e90712230c2f6bcef3"
+    },
+    {
+      "path": "Textures/hum_hair_low_tied_normal_v008.png",
+      "bytes": 299536,
+      "sha256": "62e176db00471af26f159ce91152fd7d5567ab9a9d2d7dd117f0ba8ddb14bb8f"
+    },
+    {
+      "path": "Textures/hum_hand_L_basecolor_v006.png",
+      "bytes": 252778,
+      "sha256": "bb2a3de71bd6f39dfbf575a82c1e46036a28892247d0c7dbe2a63ac1568c7b76"
+    },
+    {
+      "path": "Textures/hum_hand_L_metallic_roughness_v006.png",
+      "bytes": 215346,
+      "sha256": "f09c144ce5949ad18a55ba56f8b504d663322837bd52f2440e0fe715f673d4ac"
+    },
+    {
+      "path": "Textures/hum_hand_L_normal_v006.png",
+      "bytes": 228596,
+      "sha256": "ac67146258338ba7c4f41468dff2b999f94a9dd38cb27bbc47992e349a029435"
+    },
+    {
+      "path": "Textures/hum_hand_R_basecolor_v006.png",
+      "bytes": 268156,
+      "sha256": "34e1ad8bc946cfde2679246f308a3ea21cceb75cddc0ce42db0f906f0aad2af7"
+    },
+    {
+      "path": "Textures/hum_hand_R_metallic_roughness_v006.png",
+      "bytes": 233018,
+      "sha256": "dbee49a83de4b9779b67a0444011b29ac4275673c523ff65e7f04517761d4041"
+    },
+    {
+      "path": "Textures/hum_hand_R_normal_v006.png",
+      "bytes": 217800,
+      "sha256": "7fde204bd4b168a2fb7f27d181ee4e66c040dbfdfdc4c85d946b6b17837b502a"
+    },
+    {
+      "path": "Textures/hum_head_basecolor_v005.png",
+      "bytes": 303175,
+      "sha256": "b6a93e1e4061967bcd8f1f8045b76c3c7f7af031c652c80cd3122cde0380323c"
+    },
+    {
+      "path": "Textures/hum_head_metallic_roughness_v005.png",
+      "bytes": 226878,
+      "sha256": "b17f0e13f54b0bd252a1a5cc39214554168fa3258888ed2d2397b9800e48b674"
+    },
+    {
+      "path": "Textures/hum_head_normal_v005.png",
+      "bytes": 578470,
+      "sha256": "7a7d20f73eaf43d6ddc778a378f2009e41eb2db6a4b868b67f65fc58edeb59e5"
+    },
+    {
+      "path": "Textures/hum_shoe_L_basecolor_v004.png",
+      "bytes": 1713737,
+      "sha256": "3849965ead2a7b0b7a76fca0bfdaac909d0f54c416dfc6df949c5d6ac83323eb"
+    },
+    {
+      "path": "Textures/hum_shoe_L_metallic_roughness_v004.png",
+      "bytes": 268378,
+      "sha256": "78165b55e12851b14b5eedbce9484ecda7e6e59068674d80ba3dcd975cd8b025"
+    },
+    {
+      "path": "Textures/hum_shoe_L_normal_v004.png",
+      "bytes": 1900988,
+      "sha256": "625a9ab3dcdcef6fdb55a472ba0ef03525d9b3d064701bf81cafed2cb0f6b899"
+    },
+    {
+      "path": "Textures/hum_shoe_R_basecolor_v004.png",
+      "bytes": 1787220,
+      "sha256": "4606046e1ff6b5358ab20586dea89ce3d275c3b59db263fc1ff412fff9189700"
+    },
+    {
+      "path": "Textures/hum_shoe_R_metallic_roughness_v004.png",
+      "bytes": 275818,
+      "sha256": "d1a90a97da90b5711353ca15c8769e94c84ed2c652c11134e5c062b08fbd9168"
+    },
+    {
+      "path": "Textures/hum_shoe_R_normal_v004.png",
+      "bytes": 1945543,
+      "sha256": "875bb6ac5cc891956f65cfa98b182fd1b28daa0aec07559dd4d59cd1da9fe447"
+    },
+    {
+      "path": "Textures/hum_workcloth_basecolor_v009.png",
+      "bytes": 3091484,
+      "sha256": "5c822c5726b92f695d04a639eee072078a7d3e89846ee1924057fe4349243e53"
+    },
+    {
+      "path": "Textures/hum_workcloth_metallic_roughness_v009.png",
+      "bytes": 970998,
+      "sha256": "1db3b3b331ac4ae279a95f30d3592afe7d548ed6db2b773cfa4299d7fa983a0b"
+    },
+    {
+      "path": "Textures/hum_workcloth_normal_v009.png",
+      "bytes": 591391,
+      "sha256": "95e2a677fe866b77272c3765219a8db193e88add14e3eeb8ba1f220a693feb2e"
+    },
+    {
+      "path": "Textures/prop_sword_common_basecolor_v001.png",
+      "bytes": 135321,
+      "sha256": "b8d3a2483775d31247d34f871b73347e91050be93a7bbf50b10d8f9ea6f8fac5"
+    },
+    {
+      "path": "Textures/prop_sword_common_metallic_roughness_v001.png",
+      "bytes": 132019,
+      "sha256": "3ce3f820e22fa4b79ad9a4d0fb672bc341dd1c5257ca80bbe9cdea1a3f5709af"
+    },
+    {
+      "path": "Textures/prop_sword_common_normal_v001.png",
+      "bytes": 101263,
+      "sha256": "a7c155a2b92a883d94032a3bec041e0360ee930cbe2cd446822146b50e7896e4"
+    },
+    {
+      "path": "TRANSITIONS.md",
+      "bytes": 4407,
+      "sha256": "4d2e188d8c8453b7dbb4eadae4ea15e97c9618831ea356b93b43bf4408f187ce"
+    },
+    {
+      "path": "Videos/hum_death_normal_v001.mp4",
+      "bytes": 390303,
+      "sha256": "367654769584f1c3671111940ccdaed32c0b9d67238bfa08eb1828f8fbc80a50"
+    },
+    {
+      "path": "Videos/hum_death_slow_v001.mp4",
+      "bytes": 472436,
+      "sha256": "dea0ed8b88d473f2b336eae14774546b9618226aced317cba8fccff39bd648cf"
+    },
+    {
+      "path": "Videos/hum_hit_react_normal_v001.mp4",
+      "bytes": 273309,
+      "sha256": "387e30ad530dd345338dfc8bce67f966d9d9b06493bd11a571f840fb1d2af7c4"
+    },
+    {
+      "path": "Videos/hum_hit_react_slow_v001.mp4",
+      "bytes": 308404,
+      "sha256": "e3702a2fcaa78fca9223876585486f083121edcec0842619bd9b8a2bf4d5d586"
+    },
+    {
+      "path": "Videos/human_hit_death_overview_v001.mp4",
+      "bytes": 472735,
+      "sha256": "524f22aa20a3efb47a507853cbea8702435e7d6691f1f9e5afe4f86501f8138b"
+    },
+    {
+      "path": "WORK_PLAN.md",
+      "bytes": 1888,
+      "sha256": "9736c11fcf644ebfbfb5d0a7212e0a6c058731fb4a934f2a5bfd855990bdb5ed"
+    }
+  ],
+  "total_files_including_manifest": 72,
+  "markdown_broken_links": [],
+  "prior_resources_audit": "source_file_audit_v001.json",
+  "game_build_run_performance_test": false,
+  "remote_push": false
+}

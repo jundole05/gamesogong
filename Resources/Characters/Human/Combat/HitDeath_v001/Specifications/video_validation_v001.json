@@ -1,0 +1,52 @@
+[
+  {
+    "file": "Videos/hum_hit_react_normal_v001.mp4",
+    "frames": 128,
+    "fps": 30.0,
+    "size": [
+      1280,
+      1060
+    ],
+    "duration": 4.266666666666667
+  },
+  {
+    "file": "Videos/hum_hit_react_slow_v001.mp4",
+    "frames": 166,
+    "fps": 30.0,
+    "size": [
+      1280,
+      1060
+    ],
+    "duration": 5.533333333333333
+  },
+  {
+    "file": "Videos/hum_death_normal_v001.mp4",
+    "frames": 121,
+    "fps": 30.0,
+    "size": [
+      1280,
+      1060
+    ],
+    "duration": 4.033333333333333
+  },
+  {
+    "file": "Videos/hum_death_slow_v001.mp4",
+    "frames": 182,
+    "fps": 30.0,
+    "size": [
+      1280,
+      1060
+    ],
+    "duration": 6.066666666666666
+  },
+  {
+    "file": "Videos/human_hit_death_overview_v001.mp4",
+    "frames": 185,
+    "fps": 30.0,
+    "size": [
+      1280,
+      1060
+    ],
+    "duration": 6.166666666666667
+  }
+]

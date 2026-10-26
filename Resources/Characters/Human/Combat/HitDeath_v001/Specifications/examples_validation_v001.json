@@ -1,0 +1,71 @@
+[
+  {
+    "file": "hum_hit_react_playback_v001.blend",
+    "fps": 30,
+    "range": [
+      1,
+      19
+    ],
+    "current_frame": 1,
+    "action": "hum_hit_react",
+    "bones": 49,
+    "actions": [
+      "hum_attack_sword",
+      "hum_death",
+      "hum_hit_react",
+      "hum_idle_relaxed",
+      "hum_run_fwd",
+      "hum_walk_fwd",
+      "qc_idle_free_arm_relaxed_v004"
+    ],
+    "active_texture_images": 27,
+    "packed_images": 27,
+    "external_libraries": 0
+  },
+  {
+    "file": "hum_death_playback_v001.blend",
+    "fps": 30,
+    "range": [
+      1,
+      61
+    ],
+    "current_frame": 1,
+    "action": "hum_death",
+    "bones": 49,
+    "actions": [
+      "hum_attack_sword",
+      "hum_death",
+      "hum_hit_react",
+      "hum_idle_relaxed",
+      "hum_run_fwd",
+      "hum_walk_fwd",
+      "qc_idle_free_arm_relaxed_v004"
+    ],
+    "active_texture_images": 27,
+    "packed_images": 27,
+    "external_libraries": 0
+  },
+  {
+    "file": "hum_death_final_pose_v001.blend",
+    "fps": 30,
+    "range": [
+      61,
+      61
+    ],
+    "current_frame": 61,
+    "action": "hum_death",
+    "bones": 49,
+    "actions": [
+      "hum_attack_sword",
+      "hum_death",
+      "hum_hit_react",
+      "hum_idle_relaxed",
+      "hum_run_fwd",
+      "hum_walk_fwd",
+      "qc_idle_free_arm_relaxed_v004"
+    ],
+    "active_texture_images": 27,
+    "packed_images": 27,
+    "external_libraries": 0
+  }
+]
