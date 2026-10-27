@@ -41,6 +41,7 @@ namespace skeletal
         int baseTexture = -1, normalTexture = -1, mrTexture = -1;
         float normalScale = 1;
         bool doubleSided = false;
+        std::string materialName;
     };
 
     struct Node

@@ -33,7 +33,8 @@ namespace tutorial
                                     "cpu_world_events",
                                     "cpu_monitoring_publish",
                                     "cpu_skeletal_animation",
-                                    "cpu_skeletal_render"};
+                                    "cpu_skeletal_render",
+                                    "cpu_wolf_pose"};
         const char* CounterNames[] = {"draw_calls",
                                       "world_draw_calls",
                                       "post_draw_calls",
@@ -74,7 +75,25 @@ namespace tutorial
                                       "world_submitted_triangles",
                                       "world_mesh_draw_calls",
                                       "world_billboard_triangles",
-                                      "world_billboard_sprites"};
+                                      "world_billboard_sprites",
+                                      "world_wolf_instances",
+                                      "world_tree_instances",
+                                      "world_rock_instances",
+                                      "world_grass_instances",
+                                      "world_soil_instances",
+                                      "world_house_instances",
+                                      "world_wolf_draws",
+                                      "world_tree_draws",
+                                      "world_rock_draws",
+                                      "world_grass_draws",
+                                      "world_soil_draws",
+                                      "world_house_draws",
+                                      "world_wolf_triangles",
+                                      "world_tree_triangles",
+                                      "world_rock_triangles",
+                                      "world_grass_triangles",
+                                      "world_soil_triangles",
+                                      "world_house_triangles"};
 
         double Percentile(std::vector<double> samples, double percentile)
         {
@@ -86,6 +105,20 @@ namespace tutorial
             return samples[static_cast<std::size_t>((samples.size() - 1) * percentile)];
         }
     } // namespace
+
+    void PerformanceProfiler::WorldResource(int category,
+                                            std::uint64_t instances,
+                                            std::uint64_t draws,
+                                            std::uint64_t triangles)
+    {
+        if (category < 0 || category >= 6)
+        {
+            return;
+        }
+        Count(static_cast<PerfCounter>(int(PerfCounter::WolfInstances) + category), instances);
+        Count(static_cast<PerfCounter>(int(PerfCounter::WolfDraws) + category), draws);
+        Count(static_cast<PerfCounter>(int(PerfCounter::WolfTriangles) + category), triangles);
+    }
 
     PerformanceProfiler& PerformanceProfiler::Get()
     {

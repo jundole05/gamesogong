@@ -42,6 +42,7 @@ namespace skeletal
             Shutdown();
             return false;
         }
+        glGenBuffers(1, &instanceBuffer);
         for (const auto& primitive : source.primitives)
         {
             Geometry gpu;
@@ -119,13 +120,15 @@ namespace skeletal
             glDeleteBuffers(1, &gpu.ebo);
         }
         geometry.clear();
+        glDeleteBuffers(1, &instanceBuffer);
+        instanceBuffer = 0;
         textures.Shutdown();
         if (program)
         {
             glDeleteProgram(program);
         }
         program = 0;
-        bufferBytes = 0;
+        bufferBytes = instanceBytes = 0;
     }
 
     void MeshRenderer::Draw(const Asset& asset,
@@ -133,7 +136,8 @@ namespace skeletal
                             const Mat4& instance,
                             const Mat4& camera,
                             Vec3 eye,
-                            float brightness)
+                            float brightness,
+                            std::array<float, 4> tint)
     {
         using namespace tutorial;
         ProfileScope scope(PerfStage::SkeletalRender);
@@ -146,6 +150,10 @@ namespace skeletal
         {
             return glGetUniformLocation(program, name);
         };
+        glUniform1i(uniform("instanced"), 0);
+        glUniform1i(uniform("soilMode"), 0);
+        glUniform1i(uniform("tintEnabled"), 1);
+        glUniform4fv(uniform("drawTint"), 1, tint.data());
         glUniformMatrix4fv(uniform("viewProjection"), 1, GL_FALSE, camera.m);
         glUniformMatrix4fv(uniform("instanceTransform"), 1, GL_FALSE, instance.m);
         glUniform3f(uniform("eye"), eye.x, eye.y, eye.z);
@@ -216,6 +224,121 @@ namespace skeletal
         glActiveTexture(GL_TEXTURE0);
     }
 
+    void MeshRenderer::DrawInstances(const Asset& asset,
+                                     const Pose& bind,
+                                     int primitive,
+                                     const std::vector<MeshInstance>& instances,
+                                     const Mat4& camera,
+                                     Vec3 eye,
+                                     bool tintMaterial,
+                                     bool transparent,
+                                     bool soil)
+    {
+        if (instances.empty())
+        {
+            return;
+        }
+        const auto& p = asset.primitives[primitive];
+        const auto& gpu = geometry[primitive];
+        glUseProgram(program);
+        auto uniform = [&](const char* name)
+        {
+            return glGetUniformLocation(program, name);
+        };
+        glEnable(GL_DEPTH_TEST);
+        glDepthFunc(GL_LEQUAL);
+        glDepthMask(transparent ? GL_FALSE : GL_TRUE);
+        if (transparent)
+        {
+            glEnable(GL_BLEND);
+            glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        }
+        else
+        {
+            glDisable(GL_BLEND);
+        }
+        if (p.doubleSided)
+        {
+            glDisable(GL_CULL_FACE);
+        }
+        else
+        {
+            glEnable(GL_CULL_FACE);
+        }
+        glUniform1i(uniform("instanced"), 1);
+        glUniform1i(uniform("instanceColor"), tintMaterial);
+        glUniform1i(uniform("skinned"), 0);
+        glUniform1i(uniform("ground"), 0);
+        glUniform1i(uniform("tintEnabled"), 0);
+        glUniform1i(uniform("soilMode"), soil);
+        glUniformMatrix4fv(uniform("viewProjection"), 1, GL_FALSE, camera.m);
+        glUniformMatrix4fv(uniform("meshTransform"), 1, GL_FALSE, bind.global[p.node].m);
+        glUniform3f(uniform("eye"), eye.x, eye.y, eye.z);
+        glUniform4fv(uniform("baseColor"), 1, p.color.data());
+        glUniform1f(uniform("roughness"), p.roughness);
+        glUniform1f(uniform("metallic"), p.metallic);
+        textures.Bind(p);
+        glUniform1i(uniform("baseMap"), 0);
+        glUniform1i(uniform("normalMap"), 1);
+        glUniform1i(uniform("mrMap"), 2);
+        glUniform1i(uniform("hasBase"), p.baseTexture >= 0);
+        glUniform1i(uniform("hasNormal"), p.normalTexture >= 0);
+        glUniform1i(uniform("hasMR"), p.mrTexture >= 0);
+        glUniform1f(uniform("normalScale"), p.normalScale);
+        glBindVertexArray(gpu.vao);
+        glBindBuffer(GL_ARRAY_BUFFER, instanceBuffer);
+        instanceBytes = instances.size() * sizeof(MeshInstance);
+        glBufferData(GL_ARRAY_BUFFER,
+                     instances.size() * sizeof(MeshInstance),
+                     instances.data(),
+                     GL_STREAM_DRAW);
+        for (int c = 0; c < 4; ++c)
+        {
+            glEnableVertexAttribArray(6 + c);
+            glVertexAttribPointer(6 + c,
+                                  4,
+                                  GL_FLOAT,
+                                  GL_FALSE,
+                                  sizeof(MeshInstance),
+                                  reinterpret_cast<void*>(c * 4 * sizeof(float)));
+            glVertexAttribDivisor(6 + c, 1);
+        }
+        glEnableVertexAttribArray(10);
+        glEnableVertexAttribArray(11);
+        glVertexAttribPointer(10,
+                              4,
+                              GL_FLOAT,
+                              GL_FALSE,
+                              sizeof(MeshInstance),
+                              reinterpret_cast<void*>(offsetof(MeshInstance, tint)));
+        glVertexAttribPointer(11,
+                              4,
+                              GL_FLOAT,
+                              GL_FALSE,
+                              sizeof(MeshInstance),
+                              reinterpret_cast<void*>(offsetof(MeshInstance, edges)));
+        glVertexAttribDivisor(10, 1);
+        glVertexAttribDivisor(11, 1);
+        glDrawElementsInstanced(GL_TRIANGLES, gpu.count, GL_UNSIGNED_INT, nullptr, GLsizei(instances.size()));
+        using namespace tutorial;
+        auto& profiler = PerformanceProfiler::Get();
+        profiler.Count(PerfCounter::DrawCalls);
+        profiler.Count(PerfCounter::WorldDrawCalls);
+        profiler.Count(PerfCounter::MeshDrawCalls);
+        profiler.Count(PerfCounter::DrawSubcommands);
+        profiler.Count(PerfCounter::WorldTriangles, std::uint64_t(gpu.count / 3) * instances.size());
+        profiler.Count(PerfCounter::SubmittedVertices, p.referencedVertices * instances.size());
+        profiler.Count(PerfCounter::UploadedBytes, instances.size() * sizeof(MeshInstance));
+        profiler.Count(PerfCounter::BufferUploads);
+        profiler.Count(PerfCounter::TextureBinds, 3);
+        for (int i = 0; i < 3; ++i)
+        {
+            glBindSampler(i, 0);
+        }
+        glActiveTexture(GL_TEXTURE0);
+        glDisable(GL_CULL_FACE);
+    }
+
     void DrawMeshes(std::vector<MeshDraw>& items, const Mat4& camera, Vec3 eye, float brightness)
     {
         std::stable_sort(items.begin(),
@@ -226,7 +349,14 @@ namespace skeletal
                          });
         for (const auto& item : items)
         {
-            item.renderer->Draw(*item.asset, *item.pose, item.transform, camera, eye, brightness);
+            item.renderer->Draw(*item.asset, *item.pose, item.transform, camera, eye, brightness, item.tint);
+            if (item.category >= 0)
+            {
+                tutorial::PerformanceProfiler::Get().WorldResource(item.category,
+                                                                   1,
+                                                                   item.asset->primitives.size(),
+                                                                   item.asset->triangles);
+            }
         }
     }
 } // namespace skeletal

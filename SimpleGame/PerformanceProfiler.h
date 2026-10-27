@@ -35,6 +35,7 @@ namespace tutorial
         Monitoring,
         SkeletalAnimation,
         SkeletalRender,
+        WolfPose,
         Count
     };
 
@@ -81,6 +82,25 @@ namespace tutorial
         MeshDrawCalls,
         BillboardTriangles,
         Billboards,
+        WolfInstances,
+        TreeInstances,
+        RockInstances,
+        GrassInstances,
+        SoilInstances,
+        HouseInstances,
+        WolfDraws,
+        TreeDraws,
+        RockDraws,
+        GrassDraws,
+        SoilDraws,
+        HouseDraws,
+        WolfTriangles,
+        TreeTriangles,
+        RockTriangles,
+        GrassTriangles,
+        SoilTriangles,
+        HouseTriangles,
+
         Count
     };
 
@@ -106,6 +126,10 @@ namespace tutorial
         void EndFrame();
         void AddTime(PerfStage stage, double milliseconds);
         void Count(PerfCounter counter, std::uint64_t amount = 1);
+        void WorldResource(int category,
+                           std::uint64_t instances,
+                           std::uint64_t draws,
+                           std::uint64_t triangles);
         void GPUResult(std::uint64_t frame, double world, double post, double ui);
         void SetResources(std::uint64_t textureBytes, std::uint64_t bufferBytes, std::size_t textEntries);
         std::uint64_t FrameId() const;

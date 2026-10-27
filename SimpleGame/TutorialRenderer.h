@@ -26,6 +26,12 @@ namespace tutorial
         }
     };
 
+    struct WorldTransparentDraw
+    {
+        float depth;
+        std::function<void()> draw;
+    };
+
     // Screen coordinates are top-left based in a letterboxed 1280 x 720 canvas.
     // Geometry and Korean text use the same shader and alpha-blended triangle stream.
     class TutorialRenderer
@@ -40,7 +46,10 @@ namespace tutorial
         void FinishWorld(std::vector<skeletal::MeshDraw>& meshes,
                          const skeletal::Mat4& camera,
                          skeletal::Vec3 eye,
-                         float brightness);
+                         float brightness,
+                         const std::function<void()>& groundPass = {},
+                         const std::function<void()>& opaquePass = {},
+                         std::vector<WorldTransparentDraw> transparentDraws = {});
 
         void GroundEffects(bool value)
         {

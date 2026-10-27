@@ -3,6 +3,13 @@
 
 namespace skeletal
 {
+    struct MeshInstance
+    {
+        Mat4 transform;
+        std::array<float, 4> tint{{1, 1, 1, 1}};
+        std::array<float, 4> edges{{0, 0, 0, 0}};
+    };
+
     // Mesh data is shared; each draw supplies an independent pose and instance transform.
     class MeshRenderer
     {
@@ -14,11 +21,21 @@ namespace skeletal
                   const Mat4& instance,
                   const Mat4& camera,
                   Vec3 eye,
-                  float brightness = 1);
+                  float brightness = 1,
+                  std::array<float, 4> tint = {{1, 1, 1, 1}});
+        void DrawInstances(const Asset& asset,
+                           const Pose& bind,
+                           int primitive,
+                           const std::vector<MeshInstance>& instances,
+                           const Mat4& camera,
+                           Vec3 eye,
+                           bool tintMaterial,
+                           bool transparent,
+                           bool soil = false);
 
         std::uint64_t BufferBytes() const
         {
-            return bufferBytes;
+            return bufferBytes + instanceBytes;
         }
 
         std::uint64_t TextureBytes() const
@@ -36,7 +53,8 @@ namespace skeletal
         std::vector<Geometry> geometry;
         TextureSet textures;
         GLuint program = 0;
-        std::uint64_t bufferBytes = 0;
+        GLuint instanceBuffer = 0;
+        std::uint64_t bufferBytes = 0, instanceBytes = 0;
     };
 
     struct MeshDraw
@@ -45,6 +63,8 @@ namespace skeletal
         const Asset* asset;
         const Pose* pose;
         Mat4 transform;
+        std::array<float, 4> tint{{1, 1, 1, 1}};
+        int category = -1;
     };
 
     // CODE-002 can submit more shared meshes with independent transforms/poses here.

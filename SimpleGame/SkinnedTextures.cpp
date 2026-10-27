@@ -13,6 +13,16 @@ namespace skeletal
     {
         using Microsoft::WRL::ComPtr;
 
+        struct SharedImage
+        {
+            GLuint id = 0;
+            unsigned references = 0;
+            std::uint64_t bytes = 0;
+        };
+
+        using ImageKey = std::pair<bool, std::vector<unsigned char>>;
+        std::map<ImageKey, SharedImage> sharedImages;
+
         bool Decode(IWICImagingFactory* factory,
                     const EmbeddedImage& image,
                     UINT& width,
@@ -97,43 +107,59 @@ namespace skeletal
             }
             else
             {
-                UINT width = 0, height = 0;
-                std::vector<unsigned char> pixels;
-                if (!Decode(factory.Get(), asset.images[texture.image], width, height, pixels) ||
-                    width > UINT(maximum) || height > UINT(maximum))
+                ImageKey sharedKey{srgb, asset.images[texture.image].png};
+                auto shared = sharedImages.find(sharedKey);
+                if (shared != sharedImages.end())
                 {
-                    ok = false;
-                    error = L"내장 PNG 읽기 실패 또는 GPU 텍스처 크기 제한 초과입니다.";
-                    return;
+                    binding.image = shared->second.id;
+                    ++shared->second.references;
+                    images.push_back(binding.image);
+                    cache.emplace(key, binding.image);
+                    payloadBytes += shared->second.bytes;
                 }
-                GLuint image = 0;
-                glGenTextures(1, &image);
-                images.push_back(image);
-                glActiveTexture(GL_TEXTURE0);
-                glBindTexture(GL_TEXTURE_2D, image);
-                glBindSampler(0, 0);
-                glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
-                glTexImage2D(GL_TEXTURE_2D,
-                             0,
-                             srgb ? GL_SRGB8_ALPHA8 : GL_RGBA8,
-                             GLsizei(width),
-                             GLsizei(height),
-                             0,
-                             GL_RGBA,
-                             GL_UNSIGNED_BYTE,
-                             pixels.data());
-                glGenerateMipmap(GL_TEXTURE_2D);
-                // Logical RGBA8 storage, not physical VRAM residency or driver overhead.
-                for (UINT w = width, h = height;; w = (std::max)(1U, w / 2), h = (std::max)(1U, h / 2))
+                else
                 {
-                    payloadBytes += std::uint64_t(w) * h * 4;
-                    if (w == 1 && h == 1)
+                    UINT width = 0, height = 0;
+                    std::vector<unsigned char> pixels;
+                    if (!Decode(factory.Get(), asset.images[texture.image], width, height, pixels) ||
+                        width > UINT(maximum) || height > UINT(maximum))
                     {
-                        break;
+                        ok = false;
+                        error = L"내장 PNG 읽기 실패 또는 GPU 텍스처 크기 제한 초과입니다.";
+                        return;
                     }
+                    std::uint64_t previousBytes = payloadBytes;
+                    GLuint image = 0;
+                    glGenTextures(1, &image);
+                    images.push_back(image);
+                    glActiveTexture(GL_TEXTURE0);
+                    glBindTexture(GL_TEXTURE_2D, image);
+                    glBindSampler(0, 0);
+                    glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+                    glTexImage2D(GL_TEXTURE_2D,
+                                 0,
+                                 srgb ? GL_SRGB8_ALPHA8 : GL_RGBA8,
+                                 GLsizei(width),
+                                 GLsizei(height),
+                                 0,
+                                 GL_RGBA,
+                                 GL_UNSIGNED_BYTE,
+                                 pixels.data());
+                    glGenerateMipmap(GL_TEXTURE_2D);
+                    // Logical RGBA8 storage, not physical VRAM residency or driver overhead.
+                    for (UINT w = width, h = height;; w = (std::max)(1U, w / 2), h = (std::max)(1U, h / 2))
+                    {
+                        payloadBytes += std::uint64_t(w) * h * 4;
+                        if (w == 1 && h == 1)
+                        {
+                            break;
+                        }
+                    }
+                    binding.image = image;
+                    cache.emplace(key, image);
+                    sharedImages.emplace(std::move(sharedKey),
+                                         SharedImage{image, 1, payloadBytes - previousBytes});
                 }
-                binding.image = image;
-                cache.emplace(key, image);
             }
             glGenSamplers(1, &binding.sampler);
             samplers.push_back(binding.sampler);
@@ -172,7 +198,18 @@ namespace skeletal
     {
         for (GLuint image : images)
         {
-            glDeleteTextures(1, &image);
+            for (auto it = sharedImages.begin(); it != sharedImages.end(); ++it)
+            {
+                if (it->second.id == image)
+                {
+                    if (--it->second.references == 0)
+                    {
+                        glDeleteTextures(1, &image);
+                        sharedImages.erase(it);
+                    }
+                    break;
+                }
+            }
         }
         for (GLuint sampler : samplers)
         {
@@ -199,6 +236,16 @@ namespace skeletal
             glBindTexture(GL_TEXTURE_2D, binding.image);
             glBindSampler(unit, binding.sampler);
         }
+    }
+
+    std::uint64_t TextureSet::SharedPayloadBytes()
+    {
+        std::uint64_t bytes = 0;
+        for (const auto& image : sharedImages)
+        {
+            bytes += image.second.bytes;
+        }
+        return bytes;
     }
 
     std::uint64_t TextureSet::PayloadBytes() const

@@ -9,6 +9,14 @@ namespace skeletal
                                              layout(location = 3) in vec4 jointWeight;
                                              layout(location = 4) in vec2 uv;
                                              layout(location = 5) in vec4 tangent;
+                                             layout(location = 6) in mat4 perInstance;
+                                             layout(location = 10) in vec4 perTint;
+                                             layout(location = 11) in vec4 perEdges;
+                                             uniform bool instanced;
+                                             uniform bool instanceColor;
+                                             uniform bool soilMode;
+                                             out vec4 objectTint;
+                                             flat out vec4 edgeMask;
                                              uniform mat4 viewProjection;
                                              uniform mat4 instanceTransform;
                                              uniform mat4 meshTransform;
@@ -29,12 +37,14 @@ namespace skeletal
                                                             jointWeight.z * jointMatrices[jointIndex.z] +
                                                             jointWeight.w * jointMatrices[jointIndex.w];
                                                  }
-                                                 mat4 world = instanceTransform * meshTransform * skin;
+                                                 mat4 world = (instanced ? perInstance : instanceTransform) * meshTransform * skin;
+                                                 objectTint = instanced ? vec4(instanceColor ? perTint.rgb : vec3(1), perTint.a) : vec4(1);
+                                                 edgeMask = instanced ? perEdges : vec4(0);
                                                  vec4 p = world * vec4(position, 1.0);
                                                  worldPosition = p.xyz;
                                                  worldNormal = transpose(inverse(mat3(world))) * normal;
                                                  worldTangent = vec4(mat3(world) * tangent.xyz, tangent.w * sign(determinant(mat3(world))));
-                                                 texcoord = uv;
+                                                 texcoord = soilMode ? p.xz / 2.0 : uv;
                                                  gl_Position = viewProjection * p;
                                              }
     )GLSL";
@@ -45,6 +55,11 @@ namespace skeletal
                                                in vec2 texcoord;
                                                in vec4 worldTangent;
                                                out vec4 fragment;
+                                               in vec4 objectTint;
+                                               flat in vec4 edgeMask;
+                                               uniform bool soilMode;
+                                               uniform bool tintEnabled;
+                                               uniform vec4 drawTint;
                                                uniform vec4 baseColor;
                                                uniform float roughness;
                                                uniform float metallic;
@@ -78,7 +93,7 @@ namespace skeletal
                                                        n = -n;
                                                    }
                                                    vec3 light = normalize(vec3(-0.4, 0.85, 0.5));
-                                                   vec3 color = baseColor.rgb;
+                                                   vec3 color = baseColor.rgb * objectTint.rgb * (tintEnabled ? drawTint.rgb : vec3(1));
                                                    if (hasBase && !ground)
                                                    {
                                                        color *= texture(baseMap, texcoord).rgb;
@@ -112,7 +127,15 @@ namespace skeletal
                                                    float specular = pow(max(dot(n, halfway), 0.0), mix(96.0, 8.0, r));
                                                    vec3 f0 = mix(vec3(0.04), color, m);
                                                    vec3 lit = color * (0.30 + 0.70 * max(dot(n, light), 0.0)) + f0 * specular * 0.35;
-                                                   fragment = vec4(pow(max(lit, vec3(0.0)), vec3(1.0 / 2.2)), baseColor.a);
+                                                   float alpha = baseColor.a * objectTint.a * (tintEnabled ? drawTint.a : 1.0);
+                                                   if (soilMode)
+                                                   {
+                                                       vec2 cell = fract(worldPosition.xz);
+                                                       vec4 edge = smoothstep(vec4(0), vec4(.18), vec4(cell.x, 1. - cell.x, cell.y, 1. - cell.y));
+                                                       vec4 blend = mix(vec4(1), edge, edgeMask);
+                                                       alpha *= min(min(blend.x, blend.y), min(blend.z, blend.w));
+                                                   }
+                                                   fragment = vec4(pow(max(lit, vec3(0.0)), vec3(1.0 / 2.2)), alpha);
                                                }
     )GLSL";
 } // namespace skeletal

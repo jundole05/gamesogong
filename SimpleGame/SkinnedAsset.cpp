@@ -344,6 +344,7 @@ namespace skeletal
                         primitive.roughness = pbr.roughness_factor;
                         primitive.metallic = pbr.metallic_factor;
                         primitive.doubleSided = material.double_sided != 0;
+                        primitive.materialName = material.name ? material.name : "";
                         auto textureIndex = [&](const cgltf_texture_view& view)
                         {
                             if (!view.texture)

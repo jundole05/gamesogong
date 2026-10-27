@@ -366,7 +366,10 @@ namespace tutorial
     void TutorialRenderer::FinishWorld(std::vector<skeletal::MeshDraw>& meshes,
                                        const skeletal::Mat4& camera,
                                        skeletal::Vec3 eye,
-                                       float brightness)
+                                       float brightness,
+                                       const std::function<void()>& groundPass,
+                                       const std::function<void()>& opaquePass,
+                                       std::vector<WorldTransparentDraw> transparentDraws)
     {
         struct TriangleItem
         {
@@ -391,7 +394,19 @@ namespace tutorial
         vertices.clear();
         renderQueue.clear();
 
+        if (groundPass)
+        {
+            groundPass();
+        }
+        if (gpuSlot >= 0)
+        {
+            glQueryCounter(gpuFrames[gpuSlot].queries[5], GL_TIMESTAMP);
+        }
         skeletal::DrawMeshes(meshes, camera, eye, brightness);
+        if (opaquePass)
+        {
+            opaquePass();
+        }
         if (gpuSlot >= 0)
         {
             glQueryCounter(gpuFrames[gpuSlot].queries[6], GL_TIMESTAMP);
@@ -438,7 +453,42 @@ namespace tutorial
         }
         glDepthMask(GL_FALSE);
         glUniform1i(glGetUniformLocation(program, "alphaCutout"), 0);
-        submit(transparent);
+        std::stable_sort(transparentDraws.begin(),
+                         transparentDraws.end(),
+                         [](const WorldTransparentDraw& a, const WorldTransparentDraw& b)
+                         {
+                             return a.depth > b.depth;
+                         });
+        size_t extra = 0;
+        auto drawExtra = [&]()
+        {
+            Flush();
+            transparentDraws[extra++].draw();
+            RestoreGeometryState();
+            glDepthMask(GL_FALSE);
+            glUniform1i(glGetUniformLocation(program, "alphaCutout"), 0);
+        };
+        for (const auto& triangle : transparent)
+        {
+            while (extra < transparentDraws.size() && transparentDraws[extra].depth >= triangle.depth)
+            {
+                drawExtra();
+            }
+            if (renderQueue.empty() || renderQueue.back().texture != triangle.texture)
+            {
+                renderQueue.push_back({triangle.texture, GLint(vertices.size()), 0});
+            }
+            for (const auto& point : triangle.points)
+            {
+                vertices.push_back(point);
+            }
+            renderQueue.back().count += 3;
+        }
+        Flush();
+        while (extra < transparentDraws.size())
+        {
+            drawExtra();
+        }
         glDepthMask(GL_TRUE);
         if (gpuSlot >= 0)
         {
@@ -762,10 +812,6 @@ namespace tutorial
         if (worldDepth)
         {
             glUniform1i(glGetUniformLocation(program, "depthMode"), 2);
-            if (gpuSlot >= 0)
-            {
-                glQueryCounter(gpuFrames[gpuSlot].queries[5], GL_TIMESTAMP);
-            }
         }
     }
 

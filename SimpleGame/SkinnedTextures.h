@@ -14,6 +14,7 @@ namespace skeletal
         void Bind(const Primitive& primitive) const;
         std::uint64_t PayloadBytes() const;
         std::size_t ImageCount() const;
+        static std::uint64_t SharedPayloadBytes();
 
     private:
         struct Binding
