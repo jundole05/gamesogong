@@ -159,6 +159,7 @@ namespace tutorial
         {
             visitor(actor);
         }
+        worldSet.VisitDecorationActors(visitor);
         visitor(herbSite);
         visitor(relicSite);
         for (auto& actor : terrain)
@@ -263,6 +264,7 @@ namespace tutorial
         enemy.level = (std::max)(1, progress.level - 1 + enemy.kind);
         enemy.maxHealth = 34 + enemy.level * 8 + enemy.kind * 10;
         enemy.health = enemy.maxHealth;
+        enemy.deathElapsed = -1;
         enemy.windup = enemy.respawn = enemy.flash = 0;
         enemy.cooldown = 1;
     }
@@ -380,9 +382,10 @@ namespace tutorial
     void FirstLevel::Defeat(Enemy& enemy)
     {
         enemy.health = 0;
-        enemy.SetVisible(false);
+        enemy.deathElapsed = 0;
+        enemy.SetVisible(!legacyRendering && worldSet.Enabled(WorldSet::Wolf) && MonsterDeathSeconds > 0);
         enemy.windup = 0;
-        enemy.respawn = 10;
+        enemy.respawn = MonsterRespawnSeconds;
         ++progress.kills;
         int experience = 20 + enemy.level * 5 + enemy.kind * 5;
         bool levelUp = progress.GainExperience(experience);
@@ -503,6 +506,12 @@ namespace tutorial
             return;
         }
         keys[key] = true;
+        if (!legacyRendering && worldSet.Toggle(key))
+        {
+            UpdateWorldVisuals(0);
+            Notify(L"3D 종류별 표시 전환: 6 늑대 · 7 나무 · 8 바위 · 9 풀 · 0 길 · - 집");
+            return;
+        }
         if (key == 'v')
         {
             player3D.visible = !player3D.visible;
@@ -629,6 +638,9 @@ namespace tutorial
             }
             if (enemy.health <= 0)
             {
+                enemy.deathElapsed = enemy.deathElapsed < 0 ? 0 : enemy.deathElapsed + dt;
+                enemy.SetVisible(!legacyRendering && worldSet.Enabled(WorldSet::Wolf) &&
+                                 enemy.deathElapsed < MonsterDeathSeconds);
                 enemy.respawn -= dt;
                 if (enemy.respawn <= 0)
                 {
@@ -829,6 +841,7 @@ namespace tutorial
             Notify(L"야영지에서 회복했습니다. 경험치·장비·획득 아이템은 유지됩니다.");
         }
 
+        UpdateWorldVisuals(dt);
         SyncStoryVillage(true);
         loot.erase(std::remove_if(loot.begin(),
                                   loot.end(),
@@ -879,49 +892,53 @@ namespace tutorial
         {
             renderer.BeginWorld();
         }
-        renderer.DrawStaticTerrain(terrain,
-                                   map.Seed(),
-                                   Project({0, 0}),
-                                   [&]()
-                                   {
-                                       for (int sum = 0; sum < LevelMap::Width + LevelMap::Height - 1; ++sum)
-                                       {
-                                           for (int x = 0; x < LevelMap::Width; ++x)
-                                           {
-                                               int y = sum - x;
-                                               if (y < 0 || y >= LevelMap::Height)
-                                               {
-                                                   continue;
-                                               }
-                                               const Actor& tileActor = terrain[y * LevelMap::Width + x];
-                                               Vec2 p = Project(tileActor.GetPosition());
-                                               tileActor.Render(
-                                                   renderer,
-                                                   p,
-                                                   [&]()
-                                                   {
-                                                       Ground tile = map.At(x, y);
-                                                       int material = tile == Ground::Water    ? 3
-                                                                      : tile == Ground::Path   ? 2
-                                                                      : tile == Ground::Bridge ? 6
-                                                                                               : 1;
-                                                       unsigned color = tile == Ground::Water    ? 0x315c65
-                                                                        : tile == Ground::Path   ? 0x9b9272
-                                                                        : tile == Ground::Bridge ? 0x9e845b
-                                                                        : x < 28                 ? 0x657d5c
-                                                                                                 : 0x4d665b;
-                                                       renderer.MaterialQuad(p + Vec2(0, -19.5f),
-                                                                             p + Vec2(39, 0),
-                                                                             p + Vec2(0, 19.5f),
-                                                                             p + Vec2(-39, 0),
-                                                                             Color(color),
-                                                                             material,
-                                                                             {float(x), float(y)},
-                                                                             {1, 1});
-                                                   });
-                                           }
-                                       }
-                                   });
+        renderer.DrawStaticTerrain(
+            terrain,
+            std::uint64_t(map.Seed()) | (worldSet.Enabled(WorldSet::Soil) ? 1ULL << 32 : 0),
+            Project({0, 0}),
+            [&]()
+            {
+                for (int sum = 0; sum < LevelMap::Width + LevelMap::Height - 1; ++sum)
+                {
+                    for (int x = 0; x < LevelMap::Width; ++x)
+                    {
+                        int y = sum - x;
+                        if (y < 0 || y >= LevelMap::Height)
+                        {
+                            continue;
+                        }
+                        const Actor& tileActor = terrain[y * LevelMap::Width + x];
+                        Vec2 p = Project(tileActor.GetPosition());
+                        tileActor.Render(renderer,
+                                         p,
+                                         [&]()
+                                         {
+                                             Ground tile = map.At(x, y);
+                                             if (tile == Ground::Path && worldSet.Enabled(WorldSet::Soil))
+                                             {
+                                                 tile = Ground::Grass;
+                                             }
+                                             int material = tile == Ground::Water    ? 3
+                                                            : tile == Ground::Path   ? 2
+                                                            : tile == Ground::Bridge ? 6
+                                                                                     : 1;
+                                             unsigned color = tile == Ground::Water    ? 0x315c65
+                                                              : tile == Ground::Path   ? 0x9b9272
+                                                              : tile == Ground::Bridge ? 0x9e845b
+                                                              : x < 28                 ? 0x657d5c
+                                                                                       : 0x4d665b;
+                                             renderer.MaterialQuad(p + Vec2(0, -19.5f),
+                                                                   p + Vec2(39, 0),
+                                                                   p + Vec2(0, 19.5f),
+                                                                   p + Vec2(-39, 0),
+                                                                   Color(color),
+                                                                   material,
+                                                                   {float(x), float(y)},
+                                                                   {1, 1});
+                                         });
+                    }
+                }
+            });
         renderer.GroundEffects(true);
         int minX = (std::max)(0, int(camera.x) - 42),
             maxX = (std::min)(LevelMap::Width - 1, int(camera.x) + 42);
@@ -956,7 +973,8 @@ namespace tutorial
                                 renderer.Line(p + Vec2(-38, 0), p + Vec2(0, -19), 2, Color(0xc0e0cf, foam));
                             }
                         }
-                        if (tile == Ground::Grass && (x * 13 + y * 7) % 9 == 0)
+                        if (tile == Ground::Grass && !worldSet.Enabled(WorldSet::Grass) &&
+                            (x * 13 + y * 7) % 9 == 0)
                         {
                             renderer.Line(p,
                                           p + Vec2(std::sin(time + x) * 3, -9),
@@ -1065,7 +1083,7 @@ namespace tutorial
         for (int i = 0; i < static_cast<int>(enemies.size()); ++i)
         {
             const auto& enemy = enemies[i];
-            if (enemy.health > 0)
+            if (enemy.health > 0 || (worldSet.Enabled(WorldSet::Wolf) && enemy.IsVisible()))
             {
                 drawItems.push_back({&enemy, 5, i});
                 enemy.Render(renderer,
@@ -1110,6 +1128,10 @@ namespace tutorial
                     }
                     else if (item.kind == 0)
                     {
+                        if (worldSet.Enabled(item.index == 0 ? WorldSet::Tree : WorldSet::Rock))
+                        {
+                            return;
+                        }
                         float opacity = Length(item.actor->GetPosition() - player.GetPosition()) < 2.8f &&
                                                 item.actor->GetPosition().x + item.actor->GetPosition().y >
                                                     player.GetPosition().x + player.GetPosition().y
@@ -1194,6 +1216,10 @@ namespace tutorial
                     }
                     else if (item.kind == 5)
                     {
+                        if (worldSet.Enabled(WorldSet::Wolf))
+                        {
+                            return;
+                        }
                         const auto& enemy = enemies[item.index];
                         float pulse = std::sin(time * 5 + item.index) * .04f;
                         float elite = enemy.kind == 2 ? 1.22f : 1;
@@ -1247,13 +1273,13 @@ namespace tutorial
 
     void FirstLevel::WorldLabels(TutorialRenderer& renderer)
     {
-        auto label = [&](const Actor& actor)
+        auto label = [&](const Actor& actor, float height = 100.f)
         {
             actor.Render(renderer,
                          Project(actor.GetPosition()),
                          [&]()
                          {
-                             Vec2 p = Project(actor.GetPosition(), 100);
+                             Vec2 p = Project(actor.GetPosition(), height);
                              renderer.Text(p.x - 38, p.y, actor.GetName(), 14, Color(0xf2dbaf));
                          });
         };
@@ -1266,7 +1292,8 @@ namespace tutorial
         }
         for (const auto& building : villageBuildings)
         {
-            label(building);
+            size_t index = size_t(&building - villageBuildings.data());
+            label(building, worldSet.HousePlaced(index) ? worldSet.RoofHeight() * 47.76505f + 12 : 100.f);
         }
         label(herbSite);
         label(relicSite);
@@ -1554,11 +1581,20 @@ namespace tutorial
         if (!legacy)
         {
             std::wstring error;
-            if (!player3D.Initialize(error))
+            if (!worldSet.Initialize(error))
+            {
+                Notify(L"일부 월드 리소스를 기존 모습으로 표시합니다. " + error);
+            }
+            error.clear();
+            if (!player3D.Initialize(worldSet.PlayerPath(), error))
             {
                 PerformanceProfiler::Get().WorldEvent("{\"event\":\"world_player_load_failed\"}");
                 Notify(L"3D 로딩 실패: 기존 캐릭터로 표시합니다. " + error);
             }
+        }
+        if (worldSet.ready)
+        {
+            BuildWorldVisuals();
         }
         PerformanceProfiler::Get().WorldEvent(
             legacy ? "{\"event\":\"world_render_configuration\",\"mode\":\"legacy_2d\"}"
@@ -1568,10 +1604,12 @@ namespace tutorial
     void FirstLevel::ShutdownRendering()
     {
         player3D.Shutdown();
+        worldSet.Shutdown();
     }
 
     void FirstLevel::Draw(TutorialRenderer& renderer)
     {
+        worldSet.Prepare(camera, player.GetPosition());
         renderer.Begin(time);
         Terrain(renderer);
         Actors(renderer);
@@ -1587,10 +1625,33 @@ namespace tutorial
             {
                 meshes.push_back(player3D.DrawItem(player.GetPosition()));
             }
-            renderer.FinishWorld(meshes,
-                                 skeletal::WorldCamera(camera.x, camera.y),
-                                 {camera.x + 100, 81.64966f, camera.y + 100},
-                                 Player3DBrightness);
+            for (const auto& enemy : enemies)
+            {
+                if (enemy.IsActive() && enemy.IsVisible())
+                {
+                    skeletal::MeshDraw wolf;
+                    if (worldSet.WolfDraw(enemy.GetId(), enemy.GetPosition(), enemy.kind, enemy.flash, wolf))
+                    {
+                        meshes.push_back(wolf);
+                    }
+                }
+            }
+            std::vector<WorldTransparentDraw> transparent;
+            worldSet.AppendTransparent(transparent);
+            renderer.FinishWorld(
+                meshes,
+                skeletal::WorldCamera(camera.x, camera.y),
+                {camera.x + 100, 81.64966f, camera.y + 100},
+                Player3DBrightness,
+                [&]()
+                {
+                    worldSet.GroundPass();
+                },
+                [&]()
+                {
+                    worldSet.OpaquePass();
+                },
+                std::move(transparent));
         }
         renderer.Composite();
         if (player3D.debugProjection)
@@ -1619,9 +1680,12 @@ namespace tutorial
                                  [&]()
                                  {
                                      Vec2 p = Project(enemy.GetPosition());
-                                     renderer.Rect(p.x - 22, p.y - 67, 44, 4, Color(0x253c43));
+                                     float bar = worldSet.Enabled(WorldSet::Wolf)
+                                                     ? worldSet.WolfHeight(enemy.kind) * 47.76505f + 8
+                                                     : 67;
+                                     renderer.Rect(p.x - 22, p.y - bar, 44, 4, Color(0x253c43));
                                      renderer.Rect(p.x - 22,
-                                                   p.y - 67,
+                                                   p.y - bar,
                                                    44.f * enemy.health / enemy.maxHealth,
                                                    4,
                                                    Color(0xd28b9b));
@@ -1651,6 +1715,7 @@ namespace tutorial
                        WorldInterface(renderer);
                        DrawActionBar(renderer);
                    });
-        renderer.End(player3D.renderer.BufferBytes(), player3D.renderer.TextureBytes());
+        renderer.End(player3D.renderer.BufferBytes() + worldSet.BufferBytes(),
+                     skeletal::TextureSet::SharedPayloadBytes());
     }
 } // namespace tutorial

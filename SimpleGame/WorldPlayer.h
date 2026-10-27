@@ -10,7 +10,7 @@ namespace tutorial
     class WorldPlayer
     {
     public:
-        bool Initialize(std::wstring& error);
+        bool Initialize(const std::wstring& modelPath, std::wstring& error);
         void Shutdown();
         void ResetPose(Vec2 direction);
         void Update(float dt,

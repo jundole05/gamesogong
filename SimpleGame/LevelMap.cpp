@@ -26,7 +26,114 @@ namespace tutorial
     bool LevelMap::Walkable(int x, int y) const
     {
         Ground tile = At(x, y);
+        if (houseCollision && HousePlot(x, y))
+        {
+            return false;
+        }
         return tile == Ground::Grass || tile == Ground::Path || tile == Ground::Bridge;
+    }
+
+    bool LevelMap::HousePlot(int x, int y) const
+    {
+        return x >= 0 && y >= 0 && x < Width && y < Height && housePlots[y * Width + x] != 0;
+    }
+
+    void LevelMap::ClearHousePlots(bool collision)
+    {
+        housePlots.assign(CellCount, 0);
+        houseCollision = collision;
+    }
+
+    bool LevelMap::ProtectedRoad(int x, int y) const
+    {
+        if (std::abs(y - 18) <= 1 || std::abs(x - 152) <= 1 || std::abs(x - 296) <= 1 ||
+            (x >= 140 && std::abs(y - 162) <= 1))
+        {
+            return true;
+        }
+        for (const auto& village : VillageDefinitions())
+        {
+            if (std::abs(x + .5f - village.centre.x) <= 3 && std::abs(y + .5f - village.centre.y) <= 3)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    bool LevelMap::ReserveHouse(Vec2 centre, Vec2 halfSize, const std::vector<Vec2>& protectedPoints)
+    {
+        int x0 = int(std::floor(centre.x - halfSize.x)), x1 = int(std::ceil(centre.x + halfSize.x)) - 1;
+        int y0 = int(std::floor(centre.y - halfSize.y)), y1 = int(std::ceil(centre.y + halfSize.y)) - 1;
+        if (x0 < 1 || y0 < 1 || x1 >= Width - 1 || y1 >= Height - 1)
+        {
+            return false;
+        }
+        // Reserve the whole conservative roof bound and a walkable apron between houses.
+        for (int y = y0 - 1; y <= y1 + 1; ++y)
+        {
+            for (int x = x0 - 1; x <= x1 + 1; ++x)
+            {
+                if (HousePlot(x, y))
+                {
+                    return false;
+                }
+            }
+        }
+        for (int y = y0; y <= y1; ++y)
+        {
+            for (int x = x0; x <= x1; ++x)
+            {
+                if (ProtectedRoad(x, y) || !Walkable(x, y) || At(x, y) == Ground::Bridge)
+                {
+                    return false;
+                }
+            }
+        }
+        for (Vec2 p : protectedPoints)
+        {
+            if (p.x >= x0 - .3f && p.x <= x1 + 1.3f && p.y >= y0 - .3f && p.y <= y1 + 1.3f)
+            {
+                return false;
+            }
+        }
+        for (int y = y0; y <= y1; ++y)
+        {
+            for (int x = x0; x <= x1; ++x)
+            {
+                housePlots[y * Width + x] = 1;
+            }
+        }
+        auto distance = Distances(Camp());
+        int reachable = 0, walkable = 0;
+        for (int y = 0; y < Height; ++y)
+        {
+            for (int x = 0; x < Width; ++x)
+            {
+                if (Walkable(x, y))
+                {
+                    ++walkable;
+                }
+                if (distance[y * Width + x] >= 0)
+                {
+                    ++reachable;
+                }
+            }
+        }
+        if (reachable != walkable)
+        {
+            for (int y = y0; y <= y1; ++y)
+            {
+                for (int x = x0; x <= x1; ++x)
+                {
+                    housePlots[y * Width + x] = 0;
+                }
+            }
+            return false;
+        }
+        reachableCount = reachable;
+        walkableCount = walkable;
+        return true;
     }
 
     bool LevelMap::CanStand(Vec2 position) const
@@ -201,6 +308,7 @@ namespace tutorial
     void LevelMap::Generate(std::uint32_t newSeed)
     {
         seed = newSeed;
+        ClearHousePlots(houseCollision);
         std::mt19937 random(seed);
         cells.assign(CellCount, Ground::Grass);
         spawnCells.clear();

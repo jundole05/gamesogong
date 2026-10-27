@@ -52,6 +52,8 @@
     <ClInclude Include="SkinnedRenderer.h" />
     <ClInclude Include="WorldPlayer.h" />
     <ClInclude Include="WorldCamera.h" />
+    <ClInclude Include="WorldSet.h" />
+    <ClInclude Include="ManifestJson.h" />
     <ClInclude Include="Test3DAsset.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
@@ -131,6 +133,9 @@
     </ClCompile>
     <ClCompile Include="SkinnedRenderer.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="WorldPlayer.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="WorldSet.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="WorldSetAnimation.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="FirstLevelWorldSet.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="Test3DScene.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>

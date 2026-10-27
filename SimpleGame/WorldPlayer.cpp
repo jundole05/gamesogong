@@ -4,19 +4,9 @@
 
 namespace tutorial
 {
-    bool WorldPlayer::Initialize(std::wstring& error)
+    bool WorldPlayer::Initialize(const std::wstring& modelPath, std::wstring& error)
     {
-        wchar_t executable[32768] = {};
-        DWORD length = GetModuleFileNameW(nullptr, executable, 32768);
-        if (!length || length >= 32768)
-        {
-            error = L"실행 파일 경로를 찾지 못했습니다.";
-            return false;
-        }
-        std::wstring path(executable, length);
-        path.resize(path.find_last_of(L"\\/"));
-        path += L"\\Resources\\Characters\\Human\\GameLODW_v010\\Exports\\hum_adult_lodw_worn_sword_v010.glb";
-        if (!asset.Load(path, error))
+        if (!asset.Load(modelPath, error))
         {
             return false;
         }

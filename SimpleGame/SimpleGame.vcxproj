@@ -172,6 +172,8 @@
     <ClInclude Include="SkinnedRenderer.h" />
     <ClInclude Include="WorldPlayer.h" />
     <ClInclude Include="WorldCamera.h" />
+    <ClInclude Include="WorldSet.h" />
+    <ClInclude Include="ManifestJson.h" />
     <ClInclude Include="Test3DAsset.h" />
     <ClInclude Include="Test3DMath.h" />
     <ClInclude Include="Test3DScene.h" />
@@ -252,6 +254,9 @@
     </ClCompile>
     <ClCompile Include="SkinnedRenderer.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions></ClCompile>
     <ClCompile Include="WorldPlayer.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions></ClCompile>
+    <ClCompile Include="WorldSet.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions></ClCompile>
+    <ClCompile Include="WorldSetAnimation.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions></ClCompile>
+    <ClCompile Include="FirstLevelWorldSet.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions></ClCompile>
     <ClCompile Include="Test3DScene.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
@@ -272,6 +277,7 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <None Include="CopyWorldSet.ps1" />
     <None Include="Shaders\SolidRect.fs" />
     <None Include="Shaders\SolidRect.vs" />
   </ItemGroup>
@@ -283,7 +289,7 @@
           SkipUnchangedFiles="true" />
   </Target>
   <Target Name="CopySkeletalComparisonAssets" AfterTargets="Build">
-    <Copy SourceFiles="$(ProjectDir)..\Resources\Characters\Human\GameLODW_v010\Exports\hum_adult_lodw_worn_sword_v010.glb" DestinationFiles="$(OutDir)Resources\Characters\Human\GameLODW_v010\Exports\hum_adult_lodw_worn_sword_v010.glb" SkipUnchangedFiles="true" />
+
     <Copy SourceFiles="$(ProjectDir)..\Resources\Characters\Human\GameParts_v007\Exports\hum_adult_game_worn_test_v007.glb"
           DestinationFiles="$(OutDir)Resources\Characters\Human\GameParts_v007\Exports\hum_adult_game_worn_test_v007.glb"
           SkipUnchangedFiles="true" />
@@ -299,6 +305,9 @@
     <Copy SourceFiles="$(ProjectDir)..\Resources\Characters\Human\ProductionHigh_v003\TestExports\hum_adult_production_preview_test_v003.glb"
           DestinationFiles="$(OutDir)Resources\Characters\Human\ProductionHigh_v003\TestExports\hum_adult_production_preview_test_v003.glb"
           SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyWorldSetAssets" AfterTargets="Build">
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)CopyWorldSet.ps1&quot; -Repository &quot;$(ProjectDir)..&quot; -OutputDirectory &quot;$(TargetDir).&quot;" />
   </Target>
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

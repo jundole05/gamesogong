@@ -106,6 +106,10 @@ namespace tutorial
         villageBuildings.emplace_back(ActorKind::Prop, Vec2(10.5f, 9.5f), L"공동 조사 숙소");
         villageBuildings.emplace_back(ActorKind::Prop, Vec2(11.5f, 27.5f), L"여행자 숙소");
         InitializeExpandedVillages();
+        if (worldSet.ready)
+        {
+            BuildWorldVisuals();
+        }
         RecordWorld("INTRO_ARRIVAL", L"회복력 27년. 여울목은 아르켈과 바르카가 함께 머무는 중립 마을입니다.");
     }
 
@@ -205,8 +209,11 @@ namespace tutorial
                 if (enemy.health <= 0)
                 {
                     enemy.health = 0;
-                    enemy.SetVisible(false);
-                    enemy.respawn = 15;
+                    enemy.deathElapsed = 0;
+                    enemy.SetVisible(!legacyRendering && worldSet.Enabled(WorldSet::Wolf) &&
+                                     MonsterDeathSeconds > 0);
+                    enemy.windup = 0;
+                    enemy.respawn = MonsterRespawnSeconds;
                     npc.goods += 2;
                     ++npc.insight;
                     if (auto* buyer = VillageBuyer(npc.homeVillage))
@@ -1052,13 +1059,20 @@ namespace tutorial
         else if (kind == 8)
         {
             int villageIndex = NearestVillage(villageBuildings[index].GetPosition());
-            renderer.Model(ModelKind::Shelter,
-                           p,
-                           {1.5f, 1.3f},
-                           Color(VillageDefinitions()[villageIndex].tint));
-            renderer.Rect(p.x - 32, p.y - 61, 64, 7, Color(0xc7a568));
+            if (!worldSet.HousePlaced(index))
+            {
+                renderer.Model(ModelKind::Shelter,
+                               p,
+                               {1.5f, 1.3f},
+                               Color(VillageDefinitions()[villageIndex].tint));
+                renderer.Rect(p.x - 32, p.y - 61, 64, 7, Color(0xc7a568));
+            }
             if (villageIndex == 0 && world.festivalStatus.find("held_") == 0)
             {
+                if (worldSet.HousePlaced(index))
+                {
+                    p.y -= worldSet.RoofHeight() * 47.76505f - 86;
+                }
                 renderer.Line(p + Vec2(-50, -86), p + Vec2(50, -86), 2, Color(0xd9be86));
                 for (int lantern = -1; lantern <= 1; ++lantern)
                 {

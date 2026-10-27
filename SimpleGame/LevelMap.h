@@ -37,6 +37,10 @@ namespace tutorial
         int ReachableCount() const;
         int WalkableCount() const;
         static Vec2 Camp();
+        void ClearHousePlots(bool collision);
+        bool HousePlot(int x, int y) const;
+        bool ReserveHouse(Vec2 centre, Vec2 halfSize, const std::vector<Vec2>& protectedPoints);
+        bool ProtectedRoad(int x, int y) const;
 
     private:
         std::vector<Ground> cells = std::vector<Ground>(CellCount);
@@ -44,6 +48,8 @@ namespace tutorial
         std::uint32_t seed = 0;
         int reachableCount = 0;
         int walkableCount = 0;
+        std::vector<unsigned char> housePlots = std::vector<unsigned char>(CellCount, 0);
+        bool houseCollision = true;
 
         void Carve(int x, int y);
     };

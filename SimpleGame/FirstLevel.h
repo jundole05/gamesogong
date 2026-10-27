@@ -2,6 +2,7 @@
 
 #include "LevelMap.h"
 #include "WorldPlayer.h"
+#include "WorldSet.h"
 #include "Actor.h"
 #include "RpgProgress.h"
 #include "OpenWorldState.h"
@@ -49,6 +50,7 @@ namespace tutorial
             float cooldown = 0;
             float respawn = 0;
             float flash = 0;
+            float deathElapsed = -1;
         };
 
         struct Loot : Actor
@@ -150,6 +152,9 @@ namespace tutorial
 
         bool legacyRendering = false;
         WorldPlayer player3D;
+        WorldSet worldSet;
+        void BuildWorldVisuals();
+        void UpdateWorldVisuals(float dt);
         float deathTime = -1;
         LevelMap map;
         RpgProgress progress;
