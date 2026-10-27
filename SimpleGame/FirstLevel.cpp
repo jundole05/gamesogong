@@ -509,7 +509,8 @@ namespace tutorial
         if (!legacyRendering && worldSet.Toggle(key))
         {
             UpdateWorldVisuals(0);
-            Notify(L"3D 종류별 표시 전환: 6 늑대 · 7 나무 · 8 바위 · 9 풀 · 0 길 · - 집");
+            Notify(
+                L"3D 종류별 표시 전환: 6 늑대 · 7 나무 · 8 바위 · 9 풀 · 0 길 · - 집 · = 지면 · [ 다리 · ] 야영지 · \\ 전리품");
             return;
         }
         if (key == 'v')
@@ -894,7 +895,8 @@ namespace tutorial
         }
         renderer.DrawStaticTerrain(
             terrain,
-            std::uint64_t(map.Seed()) | (worldSet.Enabled(WorldSet::Soil) ? 1ULL << 32 : 0),
+            std::uint64_t(map.Seed()) | (worldSet.Enabled(WorldSet::Soil) ? 1ULL << 32 : 0) |
+                (worldSet.Enabled(WorldSet::Bridge) ? 1ULL << 33 : 0),
             Project({0, 0}),
             [&]()
             {
@@ -914,6 +916,10 @@ namespace tutorial
                                          [&]()
                                          {
                                              Ground tile = map.At(x, y);
+                                             if (tile == Ground::Bridge && worldSet.Enabled(WorldSet::Bridge))
+                                             {
+                                                 tile = Ground::Water;
+                                             }
                                              if (tile == Ground::Path && worldSet.Enabled(WorldSet::Soil))
                                              {
                                                  tile = Ground::Grass;
@@ -1144,12 +1150,25 @@ namespace tutorial
                     }
                     else if (item.kind == 1)
                     {
-                        renderer.Model(ModelKind::Shelter, p);
+                        if (!worldSet.Enabled(WorldSet::Camp))
+                        {
+                            renderer.Model(ModelKind::Shelter, p);
+                        }
                     }
                     else if (item.kind == 2)
                     {
-                        renderer.Model(ModelKind::Firewood, p);
-                        EffectQuad(renderer, p + Vec2(0, -38), {31, 48}, 7, Color(0xffffff));
+                        Vec2 anchor;
+                        if (worldSet.Enabled(WorldSet::Camp))
+                        {
+                            auto flame = worldSet.FlameAnchor();
+                            anchor = Vec2(39 * (flame.x - flame.z),
+                                          19.5f * (flame.x + flame.z) - 47.76505f * flame.y);
+                        }
+                        else
+                        {
+                            renderer.Model(ModelKind::Firewood, p);
+                        }
+                        EffectQuad(renderer, p + anchor + Vec2(0, -38), {31, 48}, 7, Color(0xffffff));
                     }
                     else if (item.kind == 3)
                     {
@@ -1240,6 +1259,20 @@ namespace tutorial
                     else
                     {
                         const auto& drop = loot[item.index];
+                        if (worldSet.Enabled(WorldSet::Loot))
+                        {
+                            if (drop.GetLifetime() < 5 && int(time * 8) % 2 == 0)
+                            {
+                                return;
+                            }
+                            EffectQuad(renderer,
+                                       p + Vec2(0, -8),
+                                       {14, 14},
+                                       9,
+                                       Color(drop.equipment.Empty() ? 0xf5dfa0 : drop.equipment.BorderColor(),
+                                             .35f + .15f * std::sin(time * 4 + item.index)));
+                            return;
+                        }
                         renderer.Model(
                             ItemModel(drop.kind),
                             p + Vec2(0, -3 - std::sin(time * 3 + item.index) * 2),
@@ -1610,6 +1643,26 @@ namespace tutorial
     void FirstLevel::Draw(TutorialRenderer& renderer)
     {
         worldSet.Prepare(camera, player.GetPosition());
+        Vec2 campDirection = campfire.GetPosition() - shelter.GetPosition();
+        worldSet.AddDynamic(WorldSet::Tent, shelter, 0, std::atan2(-campDirection.x, -campDirection.y));
+        worldSet.AddDynamic(WorldSet::Fire, campfire);
+        for (size_t i = 0; i < loot.size(); ++i)
+        {
+            const auto& drop = loot[i];
+            if (drop.GetLifetime() < 5 && int(time * 8) % 2 == 0)
+            {
+                continue;
+            }
+            int resource = drop.kind == ItemKind::Coin     ? WorldSet::Coin
+                           : drop.kind == ItemKind::Potion ? WorldSet::Potion
+                           : drop.kind == ItemKind::Armor  ? WorldSet::Armour
+                                                           : WorldSet::Weapon;
+            worldSet.AddDynamic(resource,
+                                drop,
+                                (3 + std::sin(time * 3 + i) * 2) / 47.76505f,
+                                -3 * skeletal::Pi / 4,
+                                Color(drop.equipment.Empty() ? 0xffffff : drop.equipment.BorderColor()));
+        }
         renderer.Begin(time);
         Terrain(renderer);
         Actors(renderer);

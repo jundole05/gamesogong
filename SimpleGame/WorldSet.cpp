@@ -14,7 +14,16 @@ namespace tutorial
                                       "grass_clump",
                                       "soil_tile_2m",
                                       "cottage_4x4",
-                                      "cottage_4x6"};
+                                      "cottage_4x6",
+                                      "grass_ground_2m",
+                                      "bridge_deck_1m",
+                                      "bridge_rail_1m",
+                                      "camp_tent",
+                                      "campfire",
+                                      "loot_coin_pile",
+                                      "loot_potion",
+                                      "loot_armour",
+                                      "loot_weapon"};
         constexpr int ChunkSize = 16, ChunkColumns = (LevelMap::Width + 15) / 16,
                       ChunkRows = (LevelMap::Height + 15) / 16;
 
@@ -67,7 +76,7 @@ namespace tutorial
             }
             root.assign(executable, size);
             root.resize(root.find_last_of(L"\\/"));
-            std::wstring file = root + L"/Resources/Game/WorldSet_v001/world_set_manifest_v001.json";
+            std::wstring file = root + L"/Resources/Game/WorldSet_v002/world_set_manifest_v002.json";
             HANDLE handle = CreateFileW(file.c_str(),
                                         GENERIC_READ,
                                         FILE_SHARE_READ,
@@ -93,12 +102,12 @@ namespace tutorial
                 throw std::runtime_error("manifest read");
             }
             manifest = ManifestJson::Parse(source);
-            if (manifest.At("version").String() != "world_set_v001")
+            if (manifest.At("version").String() != "world_set_v002")
             {
                 throw std::runtime_error("manifest version");
             }
             ResourcePath(manifest.At("resources").At("player_adult_sword"));
-            for (int i = 0; i < 7; ++i)
+            for (int i = 0; i < ResourceCount; ++i)
             {
                 resources[i] = std::make_unique<Resource>();
                 auto& r = *resources[i];
@@ -132,7 +141,7 @@ namespace tutorial
                     continue;
                 }
                 r.asset.BindPose(r.bind);
-                if (i == Soil)
+                if (i == Soil || i == GroundMesh)
                 {
                     // Reuse only the GLB material; runtime unit planes carry world-space UVs.
                     for (auto& texture : r.asset.textures)
@@ -208,7 +217,7 @@ namespace tutorial
                     }
                 }
             }
-            for (int i = 0; i < 7; ++i)
+            for (int i = 0; i < ResourceCount; ++i)
             {
                 PerformanceProfiler::Get().WorldEvent(
                     "{\"event\":\"world_resource_load\",\"resource\":\"" + std::string(ResourceKeys[i]) +
@@ -248,12 +257,19 @@ namespace tutorial
         {
             return false;
         }
-        return resources[category]->loaded && (category != House || resources[6]->loaded);
+        for (int i = 0; i < ResourceCount; ++i)
+        {
+            if (Category(i) == category && !resources[i]->loaded)
+            {
+                return false;
+            }
+        }
+        return true;
     }
 
     bool WorldSet::Toggle(unsigned char key)
     {
-        const char* keys = "67890-";
+        const char* keys = "67890-=[]\\";
         for (int i = 0; i < CategoryCount; ++i)
         {
             if (key == keys[i])
@@ -401,7 +417,7 @@ namespace tutorial
         entranceValid.assign(buildings.size(), false);
         for (const auto& item : placements)
         {
-            if (item.resource >= House)
+            if (item.resource == House || item.resource == 6)
             {
                 size_t index = size_t(item.owner - buildings.data());
                 float distance = resources[item.resource]->depth / 2 + .9f;
@@ -461,6 +477,51 @@ namespace tutorial
                                    map.At(x, y - 1) != Ground::Path ? 1.f : 0,
                                    map.At(x, y + 1) != Ground::Path ? 1.f : 0}};
                     placements.push_back(item);
+                }
+                if (tile != Ground::Water && tile != Ground::Bridge)
+                {
+                    Placement ground;
+                    ground.resource = GroundMesh;
+                    ground.centre = {float(x), float(y)};
+                    ground.edges[0] = tile == Ground::Path ? -1.f : 0;
+                    placements.push_back(ground);
+                }
+                if (tile == Ground::Bridge)
+                {
+                    Placement deck;
+                    deck.resource = BridgeDeck;
+                    deck.centre = {x + .5f, y + .5f};
+                    int horizontal = 0, vertical = 0;
+                    for (int side : {-1, 1})
+                    {
+                        for (int step = 1; map.At(x + side * step, y) == Ground::Bridge; ++step)
+                        {
+                            ++horizontal;
+                        }
+                        for (int step = 1; map.At(x, y + side * step) == Ground::Bridge; ++step)
+                        {
+                            ++vertical;
+                        }
+                    }
+                    bool alongX = horizontal > vertical;
+                    if (horizontal == vertical)
+                    {
+                        alongX = map.At(x - 1, y) == Ground::Path || map.At(x + 1, y) == Ground::Path;
+                    }
+                    deck.yaw = alongX ? skeletal::Pi / 2 : 0;
+                    placements.push_back(deck);
+                    for (int side : {-1, 1})
+                    {
+                        int nx = x + (alongX ? 0 : side), ny = y + (alongX ? side : 0);
+                        if (map.At(nx, ny) != Ground::Water)
+                        {
+                            continue;
+                        }
+                        Placement rail = deck;
+                        rail.resource = BridgeRail;
+                        rail.centre = deck.centre + (alongX ? Vec2(0, side * .45f) : Vec2(side * .45f, 0));
+                        placements.push_back(rail);
+                    }
                 }
                 bool edge = false;
                 for (Vec2 d : {Vec2(1, 0), Vec2(-1, 0), Vec2(0, 1), Vec2(0, -1)})
@@ -529,7 +590,11 @@ namespace tutorial
                 for (size_t index : chunks[cy * ChunkColumns + cx])
                 {
                     const auto& p = placements[index];
-                    int category = (std::min)(p.resource, 5);
+                    int category = Category(p.resource);
+                    if (p.resource == GroundMesh && p.edges[0] < 0 && !Enabled(Soil))
+                    {
+                        continue;
+                    }
                     if (!Enabled(category) || (p.owner && !p.owner->IsVisible()))
                     {
                         continue;
@@ -545,11 +610,14 @@ namespace tutorial
                         continue;
                     }
                     skeletal::MeshInstance instance;
-                    instance.transform = skeletal::TRS({centre.x, p.resource == Soil ? .003f : 0, centre.y},
-                                                       {0, std::sin(p.yaw / 2), 0, std::cos(p.yaw / 2)},
-                                                       {p.scale, p.scale, p.scale});
+                    instance.transform =
+                        skeletal::TRS({centre.x,
+                                       p.resource == Soil ? .003f : (p.resource == GroundMesh ? .001f : 0),
+                                       centre.y},
+                                      {0, std::sin(p.yaw / 2), 0, std::cos(p.yaw / 2)},
+                                      {p.scale, p.scale, p.scale});
                     instance.tint = p.tint;
-                    instance.edges = p.edges;
+                    instance.edges = p.resource == GroundMesh ? std::array<float, 4>{{0, 0, 0, 0}} : p.edges;
                     bool fade = p.resource == Tree && Distance(centre, player) < 2.8f &&
                                 centre.x + centre.y > player.x + player.y;
                     if (fade)
@@ -582,8 +650,11 @@ namespace tutorial
         const auto& material = r.asset.primitives[primitive];
         bool tint =
             r.config.Has("tint_material") && material.materialName == r.config.At("tint_material").String();
+        tint = tint || resource == Weapon ||
+               (resource == Armour &&
+                material.materialName == r.config.At("materials").array.at(0).At("name").String());
         r.renderer.DrawInstances(r.asset, r.bind, primitive, list, cameraMatrix, eye, tint, alpha, soil);
-        PerformanceProfiler::Get().WorldResource((std::min)(resource, 5),
+        PerformanceProfiler::Get().WorldResource(Category(resource),
                                                  0,
                                                  1,
                                                  material.indices.size() / 3 * list.size());
@@ -591,6 +662,13 @@ namespace tutorial
 
     void WorldSet::GroundPass()
     {
+        if (Enabled(GroundMaterial))
+        {
+            for (size_t i = 0; i < resources[GroundMesh]->asset.primitives.size(); ++i)
+            {
+                DrawBatch(GroundMesh, int(i), visible[GroundMesh], false, true);
+            }
+        }
         if (Enabled(Soil))
         {
             DrawBatch(Soil, 0, visible[Soil], true, true);
@@ -606,9 +684,9 @@ namespace tutorial
         };
 
         std::vector<Batch> batches;
-        for (int i = 1; i < 7; ++i)
+        for (int i = 1; i < ResourceCount; ++i)
         {
-            if (i != Soil && Enabled((std::min)(i, 5)))
+            if (i != Soil && i != GroundMesh && Enabled(Category(i)))
             {
                 for (size_t p = 0; p < resources[i]->asset.primitives.size(); ++p)
                 {
@@ -665,5 +743,74 @@ namespace tutorial
                 }
             }
         }
+    }
+} // namespace tutorial
+
+namespace tutorial
+{
+    int WorldSet::Category(int resource)
+    {
+        if (resource <= 6)
+        {
+            return (std::min)(resource, 5);
+        }
+        if (resource == GroundMesh)
+        {
+            return GroundMaterial;
+        }
+        if (resource <= BridgeRail)
+        {
+            return Bridge;
+        }
+        if (resource <= Fire)
+        {
+            return Camp;
+        }
+        return Loot;
+    }
+
+    skeletal::Vec3 WorldSet::FlameAnchor() const
+    {
+        if (!Enabled(Camp))
+        {
+            return {};
+        }
+        const auto& a = resources[Fire]->config.At("flame_anchor_m").array;
+        return {a.at(0).Number(), a.at(1).Number(), a.at(2).Number()};
+    }
+
+    void WorldSet::AddDynamic(int resource, const Actor& actor, float height, float yaw, Color tint)
+    {
+        if (!Enabled(Category(resource)) || !actor.IsVisible() || !actor.IsActive())
+        {
+            return;
+        }
+        Vec2 p = actor.GetPosition();
+        const auto& r = *resources[resource];
+        auto projected = cameraMatrix;
+        float sx = (projected.m[0] * p.x + projected.m[8] * p.y + projected.m[12] + 1) * 640;
+        float sy = (1 - projected.m[1] * p.x - projected.m[9] * p.y - projected.m[13]) * 360;
+        if (sx < -200 || sx > 1480 || sy < -200 || sy > 920)
+        {
+            return;
+        }
+        float scale = r.config.Has("display_scale") ? r.config.At("display_scale").Number() : 1;
+        Vec2 actorScale = actor.GetScale();
+        height += actor.GetElevation() / 47.76505f;
+        yaw += actor.GetRotation();
+        skeletal::MeshInstance instance;
+        instance.transform =
+            skeletal::TRS({p.x, height, p.y},
+                          {0, std::sin(yaw / 2), 0, std::cos(yaw / 2)},
+                          {scale * actorScale.x, scale * actorScale.y, scale * actorScale.x});
+        if (resource == Weapon)
+        {
+            instance.transform =
+                instance.transform *
+                skeletal::TRS({}, {std::sin(skeletal::Pi / 4), 0, 0, std::cos(skeletal::Pi / 4)}, {1, 1, 1});
+        }
+        instance.tint = {{tint.r, tint.g, tint.b, 1}};
+        visible[resource].push_back(instance);
+        PerformanceProfiler::Get().WorldResource(Category(resource), 1, 0, 0);
     }
 } // namespace tutorial

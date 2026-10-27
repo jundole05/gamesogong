@@ -82,18 +82,30 @@ namespace tutorial
                                       "world_grass_instances",
                                       "world_soil_instances",
                                       "world_house_instances",
+                                      "world_ground_instances",
+                                      "world_bridge_instances",
+                                      "world_camp_instances",
+                                      "world_loot_instances",
                                       "world_wolf_draws",
                                       "world_tree_draws",
                                       "world_rock_draws",
                                       "world_grass_draws",
                                       "world_soil_draws",
                                       "world_house_draws",
+                                      "world_ground_draws",
+                                      "world_bridge_draws",
+                                      "world_camp_draws",
+                                      "world_loot_draws",
                                       "world_wolf_triangles",
                                       "world_tree_triangles",
                                       "world_rock_triangles",
                                       "world_grass_triangles",
                                       "world_soil_triangles",
-                                      "world_house_triangles"};
+                                      "world_house_triangles",
+                                      "world_ground_triangles",
+                                      "world_bridge_triangles",
+                                      "world_camp_triangles",
+                                      "world_loot_triangles"};
 
         double Percentile(std::vector<double> samples, double percentile)
         {
@@ -111,7 +123,7 @@ namespace tutorial
                                             std::uint64_t draws,
                                             std::uint64_t triangles)
     {
-        if (category < 0 || category >= 6)
+        if (category < 0 || category >= 10)
         {
             return;
         }

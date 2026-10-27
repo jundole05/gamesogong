@@ -21,9 +21,34 @@ namespace tutorial
             Grass,
             Soil,
             House,
+            GroundMaterial,
+            Bridge,
+            Camp,
+            Loot,
             CategoryCount
         };
 
+        enum ResourceIndex
+        {
+            GroundMesh = 7,
+            BridgeDeck,
+            BridgeRail,
+            Tent,
+            Fire,
+            Coin,
+            Potion,
+            Armour,
+            Weapon,
+            ResourceCount
+        };
+
+        static int Category(int resource);
+        void AddDynamic(int resource,
+                        const Actor& actor,
+                        float height = 0,
+                        float yaw = 0,
+                        Color tint = Color(0xffffff));
+        skeletal::Vec3 FlameAnchor() const;
         bool Initialize(std::wstring& error);
         void Shutdown();
         std::wstring PlayerPath() const;
@@ -64,10 +89,10 @@ namespace tutorial
             bool loaded = false;
         };
 
-        std::array<std::unique_ptr<Resource>, 7> resources;
+        std::array<std::unique_ptr<Resource>, ResourceCount> resources;
         ManifestJson manifest;
         std::wstring root;
-        bool enabled[CategoryCount] = {true, true, true, true, true, true};
+        bool enabled[CategoryCount] = {true, true, true, true, true, true, true, true, true, true};
 
         struct Placement
         {
@@ -84,7 +109,7 @@ namespace tutorial
         std::vector<bool> housePlaced;
         std::vector<Vec2> houseEntrances;
         std::vector<bool> entranceValid;
-        std::array<std::vector<skeletal::MeshInstance>, 7> visible;
+        std::array<std::vector<skeletal::MeshInstance>, ResourceCount> visible;
 
         struct Faded
         {

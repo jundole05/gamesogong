@@ -42,6 +42,7 @@ namespace tutorial
             "layout(location=4) in float vertexDepth; uniform int depthMode;"
             "out vec2 canvasPosition; out vec2 texcoord; out vec4 tint; flat out float surface; uniform vec2 drawOffset;"
             "void main(){vec2 screen=p+drawOffset; canvasPosition=screen; float d=depthMode==1?-(screen.y-365.)*.612372436/(19.5*256.):vertexDepth;"
+            "if(depthMode==1 && material==3.){screen.y+=47.76505*.05;d+=.5*.05/256.;}"
             "gl_Position=vec4(screen.x/640.-1.,1.-screen.y/360.,depthMode==0?0.:d,1.);texcoord=uv;tint=color;surface=material;}";
         const char* fs = MaterialFragment;
         GLuint v = Compile(GL_VERTEX_SHADER, vs), f = Compile(GL_FRAGMENT_SHADER, fs);
