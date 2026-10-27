@@ -13,7 +13,7 @@ import struct
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
-manifest = json.loads((ROOT / 'Resources/Game/WorldSet_v001/world_set_manifest_v001.json').read_text(encoding='utf-8'))
+manifest = json.loads((ROOT / globals().get('MANIFEST_RELATIVE', 'Resources/Game/WorldSet_v001/world_set_manifest_v001.json')).read_text(encoding='utf-8'))
 reports, texture_hashes = {}, {}
 for key, resource in manifest['resources'].items():
     relative = resource['glb']
@@ -67,7 +67,7 @@ for key, resource in manifest['resources'].items():
         for role, mapping in resource['clip_map'].items():
             assert (mapping if isinstance(mapping, str) else mapping['clip']) in clips
     texture_hashes[key] = set()
-    for image in glb['images']:
+    for image in glb.get('images', []):
         view = glb['bufferViews'][image['bufferView']]
         start = view.get('byteOffset', 0)
         png = binary[start:start+view['byteLength']]
