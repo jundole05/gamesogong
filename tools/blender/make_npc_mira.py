@@ -43,6 +43,9 @@ P = "hum_adult_f_{}_lodw_v001"
 NAME = "hum_npc_mira_{}_v002"
 VERSION = "v002"
 PREFIX = "npc_mira"  # texture and material names
+SLEEVE_FLARE = 0.025  # extra looseness toward the cuffs (m)
+SKIRT_FLARE = 0.13  # how much wider the skirt is at the hem than at the hips (m)
+BODY_OFFSET, SLEEVE_OFFSET = 0.016, 0.02  # garment lift off the body and the arms (m)
 KS = 0.955  # female kit height scale; heights below are given for the v010 body
 
 # Colours from the 2D appearance (TutorialVisuals.h): cloth 0x675981, hair 0xb5aaa0, accent 0xe8c585.
@@ -246,13 +249,13 @@ def build_robe_top(rig, torso, arm_l, arm_r, material):
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0015)
     bm.normal_update()
     for v in bm.verts:
-        offset = 0.016
+        offset = BODY_OFFSET
         for side in ("L", "R"):
             wrist, axis = cuff[side]
             along = (v.co - wrist).dot(axis)
             radial = (v.co - wrist - axis * along).length
             if along < 0.35 and radial < 0.09:  # on this arm: looser sleeve, flared cuff
-                offset = 0.02 + 0.025 * smooth((0.14 - along) / 0.1)
+                offset = SLEEVE_OFFSET + SLEEVE_FLARE * smooth((0.14 - along) / 0.1)
         v.co += v.normal * offset
     bm.to_mesh(robe.data)
     bm.free()
@@ -323,7 +326,7 @@ def build_skirt(rig, torso, material, trim):
 
     def point(angle, t):
         z = SKIRT_TOP - span * t
-        r = sample(hip, angle) + 0.022 + 0.13 * t ** 1.25 + 0.008 * math.sin(angle * 7) * t
+        r = sample(hip, angle) + 0.022 + SKIRT_FLARE * t ** 1.25 + 0.008 * math.sin(angle * 7) * t
         return Vector((math.cos(angle) * r, math.sin(angle) * r, z))
 
     skirt = lofted_tube(NAME.format("robe_skirt"), 32, 9, point)

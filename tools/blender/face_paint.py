@@ -318,7 +318,10 @@ def stroke(pos, path, half_width):
 def paint_head(head, out_dir, prefix, params, size=1024):
     """Repaint the head texels of the skin atlas. Returns (new skin material, info).
     params: skin, blush, blush_amount, lips, brow, iris (hex colours), age (0..1),
-    keep_shading (0..1), brow_weight (0.6..1.4)."""
+    keep_shading (0..1), brow_weight (0.6..1.4).
+    Optional (defaults give the original female look): brow_arch (1 = arched, 0 = straight),
+    liner (0..1 strength), lashes (outer flick on/off), lip_strength (0..1),
+    stubble (0..1) with stubble_colour (hex): shaved beard shadow on the jaw, chin and upper lip."""
     maps, eyes = bake_maps(head, size)
     pos = maps["position"][..., :3] * SPAN + LO
     mask = maps["position"][..., :3].sum(-1) > 1e-4
@@ -369,10 +372,23 @@ def paint_head(head, out_dir, prefix, params, size=1024):
     if lips.any():
         lc = pos[lips].mean(0)
         shape = np.clip(1.25 - np.sqrt(((x - lc[0]) / 0.0165) ** 2 + ((z - lc[2]) / 0.0068) ** 2), 0, 1) * front
-        a = np.clip(shape * 1.6, 0, 0.85)[..., None]
+        ls = p.get("lip_strength", 1.0)
+        a = np.clip(shape * 1.6, 0, 0.85 * ls)[..., None]
         colour = colour * (1 - a) + srgb(p["lips"]) * a
-        colour[lips] = srgb(p["lips"]) * 0.8
+        colour[lips] = colour[lips] * (1 - ls) + srgb(p["lips"]) * 0.8 * ls
     colour[nostril] *= 0.5
+
+    # Beard shadow: jaw, chin and upper lip, speckled, fading at the cheeks, ears and neck.
+    if p.get("stubble", 0) > 0:
+        # Upper edge follows the jaw: high round the mouth, lower toward the ears.
+        edge = ez - 0.05 - 0.012 * np.clip(np.abs(x) / 0.06, 0, 1)
+        lower = np.clip((edge - z) / 0.016, 0, 1) * np.clip((z - (ez - 0.112)) / 0.014, 0, 1)
+        lip_top = gauss(0, ez - 0.047, 0.016, 0.006) * front
+        side = np.clip((nrm[..., 1] + 0.35) / 0.5, 0, 1)
+        speck = np.random.default_rng(3).uniform(0.55, 1.0, x.shape).astype(np.float32)
+        beard = np.clip(np.maximum(lower * side, lip_top), 0, 1) * speck * skin * ~lips
+        a = (beard * 0.3 * p["stubble"])[..., None]
+        colour = colour * (1 - a) + srgb(p.get("stubble_colour", "#4a3a32")) * a
 
     # Age lines (faint): crow's feet and smile folds.
     if p.get("age", 0) > 0:
@@ -389,9 +405,12 @@ def paint_head(head, out_dir, prefix, params, size=1024):
     # Brows: tapered arcs above each eye.
     bw = p.get("brow_weight", 1.0)
     brows = np.zeros_like(x)
+    arch = p.get("brow_arch", 1.0)
     for sd in (1, -1):
-        path = [((sd * (ex - sx * 1.1), ez + 0.015), 0.0028 * bw), ((sd * (ex - sx * 0.1), ez + 0.019), 0.0026 * bw),
-                ((sd * (ex + sx * 0.9), ez + 0.0175), 0.0019 * bw), ((sd * (ex + sx * 1.5), ez + 0.012), 0.0008 * bw)]
+        def hz(dz):  # height above the eye, flattened toward 0.0165 for straight brows
+            return ez + 0.0165 + (dz - 0.0165) * arch
+        path = [((sd * (ex - sx * 1.1), hz(0.015)), 0.0028 * bw), ((sd * (ex - sx * 0.1), hz(0.019)), 0.0026 * bw),
+                ((sd * (ex + sx * 0.9), hz(0.0175)), 0.0019 * bw), ((sd * (ex + sx * 1.5), hz(0.012)), 0.0008 * bw)]
         brows = np.maximum(brows, stroke(pos, path, 0.003))
     brows *= front * skin
     a = (brows * 0.9)[..., None]
@@ -406,11 +425,13 @@ def paint_head(head, out_dir, prefix, params, size=1024):
         upper = np.clip((z - c.z) / (hz * 0.4), 0, 1)
         liner = np.maximum(liner, rim * (0.25 + 0.75 * upper))
         sd = math.copysign(1, c.x)
+        if not p.get("lashes", True):
+            continue
         flick = stroke(pos, [((c.x + sd * hx * 0.85, c.z + hz * 0.45), 0.0009),
                              ((c.x + sd * (hx + 0.004), c.z + hz * 0.9), 0.0003)], 0.001)
         liner = np.maximum(liner, flick)
     liner *= (lid | skin) * front
-    a = (liner * 0.85)[..., None]
+    a = (liner * 0.85 * p.get("liner", 1.0))[..., None]
     colour = colour * (1 - a) + srgb("#2b1e1b") * a
 
     k = p.get("keep_shading", 0.3)

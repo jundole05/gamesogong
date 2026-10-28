@@ -92,26 +92,8 @@ def build_belt(rig, gown, teal):
 
 
 def build_collar(rig, robe, torso, teal):
-    """Teal collar narrowing from the gown's neckline (over the shoulder slope) up
-    to the neck, so it hides the cut border without standing out like a ring."""
-    robe_pts = [v.co.copy() for v in robe.data.vertices]
-    neck_pts = [v.co.copy() for v in torso.data.vertices]
     z0, z1 = 1.335, 1.418
-    low = base.horizontal_profile(robe_pts, z0 + 0.012, 0.018, floor=0.06)
-    high = base.horizontal_profile(neck_pts, z1 - 0.008, 0.006, floor=0.04)
-
-    levels = np.linspace(z0, z1, 8)
-    under = [base.horizontal_profile(robe_pts + neck_pts, z, 0.008, floor=0.04) for z in levels]
-
-    def point(a, t):
-        z = z0 + (z1 - z0) * t
-        r = (base.sample(low, a) + 0.008) * (1 - t) + (base.sample(high, a) + 0.011) * t
-        k = min(int(t * (len(levels) - 1) + 0.5), len(levels) - 1)
-        r = max(r, base.sample(under[k], a) + 0.008)  # stay over the gown's shoulder slope
-        return Vector((math.cos(a) * r, math.sin(a) * r, z))
-
-    collar = base.lofted_tube("collar", 24, 6, lambda a, t: point(a, 1 - t))
-    collar.data.materials.append(teal)
+    collar = npc_gear.neck_collar("collar", robe, torso, teal, z0, z1)
     part_object(collar, "collar")
     weights = [{"neck": smooth_t, "chest": 1 - smooth_t} for smooth_t in
                (base.smooth((v.co.z - z0) / (z1 - z0)) * 0.6 for v in collar.data.vertices)]

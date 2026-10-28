@@ -402,3 +402,50 @@ def make_long(head, rig, out_dir, prefix, params, body):
         wc = smooth((t - 0.35) / 0.6)
         weights.append({"head": wh, "neck": max(0.0, 1.0 - wh - wc), "chest": wc})
     return finish_hair(layer, rig, out_dir, prefix, params, weights, recalc=False)
+
+
+def make_short(head, rig, out_dir, prefix, params):
+    """Short hair: the scalp layer with strands combed from the crown whorl, and a
+    thick front edge (the hairline is extruded off the scalp) so it reads as hair,
+    not paint. params: dark, light, front, side, back, crown (as make_updo),
+    fringe (thickness of the front edge, m), whorl (x, y, z direction of the crown whorl),
+    volume (extra lift on the top and front, m), tufts (spacing of the fringe points, m)."""
+    layer, centre, eye_z, top = scalp_layer(head, params)
+    volume = params.get("volume", 0.0)
+    for v in layer.verts:
+        if not v.is_boundary:
+            fwd = min(max((v.co.y - centre.y) / 0.08, 0.0), 1.0)
+            v.co += v.normal * volume * smooth((v.co.z - (eye_z + 0.035)) / 0.045) * (0.6 + 0.4 * fwd)
+    uv, _, _ = scalp_uv(layer, centre, Vector(params.get("whorl", (0.0, -0.35, 1.0))).normalized())
+    fringe = params.get("fringe", 0.008)
+    front = [e for e in layer.edges if e.is_boundary
+             and all(v.co.y - centre.y > 0.0 and v.co.z > eye_z for v in e.verts)]
+    if front and fringe > 0:
+        old = {v for e in front for v in e.verts}
+        normals = {v: v.normal.copy() for v in old}
+        geom = bmesh.ops.extrude_edge_only(layer, edges=front)["geom"]
+        new = [g for g in geom if isinstance(g, bmesh.types.BMVert)]
+        # The extruded copy stays on the scalp; the original hairline lifts and tips forward.
+        spacing = params.get("tufts", 0.0)
+        for v in old:
+            v.co += normals[v] * fringe + Vector((0, 0.002, -0.002))
+        if spacing > 0:  # the fringe ends in points; the wall below follows them
+            pair = {}
+            for e in layer.edges:
+                a, b = e.verts
+                if (a in old) != (b in old) and (a in new or b in new):
+                    pair[a if a in old else b] = b if a in old else a
+            for v in old:
+                tip = max(0.0, math.cos(v.co.x / spacing * math.tau + 0.7)) ** 1.5
+                drop = Vector((0, 0.002, -0.008)) * tip
+                v.co += drop
+                if v in pair:
+                    pair[v].co += drop * 0.8
+        for f in [g for g in geom if isinstance(g, bmesh.types.BMFace)]:
+            for loop in f.loops:
+                loop[uv].uv = (loop[uv].uv[0], loop[uv].uv[1] + 0.05)
+        inner = [v for v in layer.verts if v not in old and v not in new and not v.is_boundary
+                 and any(n in old for e in v.link_edges for n in e.verts)]
+        for v in inner:  # blend the lift a row inward so the edge is a soft roll
+            v.co += v.normal * fringe * 0.5
+    return finish_hair(layer, rig, out_dir, prefix, params, recalc=False)
