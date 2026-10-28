@@ -1,0 +1,171 @@
+{
+  "total_triangles": 31016,
+  "parts": {
+    "hum_npc_rak_arm_L_v001": {
+      "triangles": 1250,
+      "materials": [
+        "npc_rak_v001_skin"
+      ]
+    },
+    "hum_npc_rak_arm_R_v001": {
+      "triangles": 954,
+      "materials": [
+        "npc_rak_v001_skin"
+      ]
+    },
+    "hum_npc_rak_belt_v001": {
+      "triangles": 172,
+      "materials": [
+        "npc_rak_leather_v001",
+        "npc_rak_steel_v001"
+      ]
+    },
+    "hum_npc_rak_cloak_v001": {
+      "triangles": 2084,
+      "materials": [
+        "npc_rak_cloak_v001",
+        "npc_rak_steel_v001"
+      ]
+    },
+    "hum_npc_rak_dagger_v001": {
+      "triangles": 388,
+      "materials": [
+        "npc_rak_leather_v001",
+        "npc_rak_steel_v001"
+      ]
+    },
+    "hum_npc_rak_hair_short_v001": {
+      "triangles": 981,
+      "materials": [
+        "npc_rak_v001_hair"
+      ]
+    },
+    "hum_npc_rak_hand_L_v001": {
+      "triangles": 1528,
+      "materials": [
+        "npc_rak_v001_skin"
+      ]
+    },
+    "hum_npc_rak_hand_R_v001": {
+      "triangles": 1528,
+      "materials": [
+        "npc_rak_v001_skin"
+      ]
+    },
+    "hum_npc_rak_head_v001": {
+      "triangles": 5344,
+      "materials": [
+        "npc_rak_v001_skin",
+        "npc_rak_v001_eye"
+      ]
+    },
+    "hum_npc_rak_leg_L_v001": {
+      "triangles": 1060,
+      "materials": [
+        "npc_rak_v001_skin"
+      ]
+    },
+    "hum_npc_rak_leg_R_v001": {
+      "triangles": 885,
+      "materials": [
+        "npc_rak_v001_skin"
+      ]
+    },
+    "hum_npc_rak_mask_v001": {
+      "triangles": 1096,
+      "materials": [
+        "npc_rak_cloak_v001"
+      ]
+    },
+    "hum_npc_rak_shirt_v001": {
+      "triangles": 5999,
+      "materials": [
+        "npc_rak_shirt_v001"
+      ]
+    },
+    "hum_npc_rak_shoe_L_v001": {
+      "triangles": 1200,
+      "materials": [
+        "game_shoe_L_lodw_pbr_v010"
+      ]
+    },
+    "hum_npc_rak_shoe_R_v001": {
+      "triangles": 1200,
+      "materials": [
+        "game_shoe_R_lodw_pbr_v010"
+      ]
+    },
+    "hum_npc_rak_torso_v001": {
+      "triangles": 1304,
+      "materials": [
+        "npc_rak_v001_skin"
+      ]
+    },
+    "hum_npc_rak_trousers_v001": {
+      "triangles": 4043,
+      "materials": [
+        "game_bottom_lodw_pbr_v010"
+      ]
+    }
+  },
+  "texture_sets": {
+    "skin": [
+      "head",
+      "torso",
+      "arm_L",
+      "arm_R",
+      "leg_L",
+      "leg_R",
+      "hand_L",
+      "hand_R"
+    ],
+    "hair": [
+      "hair_short"
+    ],
+    "shirt": [
+      "shirt"
+    ],
+    "gear": [
+      "cloak",
+      "mask",
+      "belt",
+      "dagger"
+    ],
+    "trousers": [
+      "trousers"
+    ],
+    "shoe_L": [
+      "shoe_L"
+    ],
+    "shoe_R": [
+      "shoe_R"
+    ]
+  },
+  "face": {
+    "eyes": [
+      [
+        -0.0308,
+        0.0614,
+        1.6246,
+        0.0082
+      ],
+      [
+        0.0309,
+        0.0612,
+        1.6239,
+        0.0077
+      ]
+    ],
+    "head_texels": 125780
+  },
+  "clips": [
+    "hum_attack_sword",
+    "hum_death",
+    "hum_dodge",
+    "hum_hit_react",
+    "hum_idle_relaxed",
+    "hum_run_fwd",
+    "hum_sprint_fwd",
+    "hum_walk_fwd"
+  ]
+}
