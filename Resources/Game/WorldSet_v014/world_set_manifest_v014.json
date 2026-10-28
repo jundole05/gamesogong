@@ -1,0 +1,4894 @@
+{
+  "version": "world_set_v014",
+  "units": "1 m = 1 tile",
+  "axes": "GLB: Y-up, model front -Z, origin on the ground. Blender bounds below are Z-up with front +Y.",
+  "resources": {
+    "player_adult_sword": {
+      "glb": "Resources/Characters/Human/GameLODW_v010/Exports/hum_adult_lodw_worn_sword_v010.glb",
+      "file_mb": 7.96,
+      "primitives": 7,
+      "triangles": 31634,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "prop_sword_iron_leather_pbr_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_hair_low_tied_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_skin_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_top_work_sand_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 21,
+      "bounds_m": {
+        "width_x": 0.577,
+        "depth_front_back": 0.973,
+        "height": 1.741,
+        "min_xyz_blender": [
+          -0.299,
+          -0.145,
+          0.0
+        ],
+        "max_xyz_blender": [
+          0.279,
+          0.828,
+          1.742
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "player (CODE-001)",
+      "notes": "Sword-hand fingers: override index_01.R..thumb_02.R with hum_attack_sword frame 0 in locomotion clips."
+    },
+    "wolf": {
+      "glb": "Resources/Creatures/Canine/WolfCombat_v001/Exports/canine_wolf_combat_v001.glb",
+      "file_mb": 2.63,
+      "primitives": 1,
+      "triangles": 5808,
+      "skinned": true,
+      "joints": 33,
+      "materials": [
+        {
+          "name": "mat_wolf_graybrown_game_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        }
+      ],
+      "images": 3,
+      "bounds_m": {
+        "width_x": 0.41,
+        "depth_front_back": 2.297,
+        "height": 1.144,
+        "min_xyz_blender": [
+          -0.205,
+          -1.173,
+          -0.0
+        ],
+        "max_xyz_blender": [
+          0.205,
+          1.124,
+          1.144
+        ]
+      },
+      "clips": [
+        {
+          "name": "canine_attack_bite",
+          "seconds": 0.9
+        },
+        {
+          "name": "canine_death",
+          "seconds": 1.8
+        },
+        {
+          "name": "canine_hit_react",
+          "seconds": 0.6
+        },
+        {
+          "name": "canine_idle_relaxed",
+          "seconds": 3
+        },
+        {
+          "name": "canine_run",
+          "seconds": 0.8
+        },
+        {
+          "name": "canine_walk",
+          "seconds": 1.2
+        }
+      ],
+      "replaces": "enemy kind 0 (slime), 1 (shadow), 2 (big shadow)",
+      "enemy_kinds": {
+        "0": {
+          "scale": 0.85,
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "note": "slime -> canine (user decision 2026-10-27)"
+        },
+        "1": {
+          "scale": 1.0,
+          "tint": [
+            0.55,
+            0.52,
+            0.62
+          ],
+          "note": "shadow: temporary dark tint until a corruption variant exists"
+        },
+        "2": {
+          "scale": 1.22,
+          "tint": [
+            0.42,
+            0.38,
+            0.52
+          ],
+          "note": "big shadow: game already draws it 1.22x"
+        }
+      },
+      "clip_map": {
+        "idle": "canine_idle_relaxed",
+        "walk": {
+          "clip": "canine_walk",
+          "speed_mps": 0.65
+        },
+        "run": {
+          "clip": "canine_run",
+          "speed_mps": 2.0
+        },
+        "attack": {
+          "clip": "canine_attack_bite",
+          "contact_seconds": 0.4333,
+          "note": "game windup 0.72 s: start the bite 0.287 s after windup starts so the mouth reaches forward when damage applies"
+        },
+        "hit": "canine_hit_react",
+        "death": {
+          "clip": "canine_death",
+          "hold_from_seconds": 1.4
+        }
+      },
+      "game_speed_mps": "1.5 + kind * 0.23 (blend walk<->run on the same normalised phase)",
+      "collision_radius_m": 0.45
+    },
+    "tree_broadleaf": {
+      "glb": "Resources/Environment/Nature/StarterVegetation_v001/Exports/veg_tree_broadleaf_medium_v001.glb",
+      "file_mb": 2.65,
+      "primitives": 2,
+      "triangles": 5932,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "veg_bark_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        },
+        {
+          "name": "veg_foliage_atlas_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 6,
+      "bounds_m": {
+        "width_x": 5.343,
+        "depth_front_back": 4.748,
+        "height": 5.6,
+        "min_xyz_blender": [
+          -2.522,
+          -1.911,
+          0.0
+        ],
+        "max_xyz_blender": [
+          2.821,
+          2.837,
+          5.6
+        ]
+      },
+      "clips": [],
+      "replaces": "Ground::Tree tiles and ModelKind::Tree",
+      "scale_range": [
+        0.65,
+        0.9
+      ],
+      "random_yaw": true,
+      "foliage_material": "veg_foliage_atlas_v001",
+      "notes": "Fade only the foliage material near the player (existing 2.8-tile rule). The tile stays the obstacle; trunk radius is about 0.25 m at scale 1."
+    },
+    "rock_fieldstone": {
+      "glb": "Resources/Environment/Nature/RockSoil_v001/Exports/nat_rock_fieldstone_medium_v001.glb",
+      "file_mb": 2.49,
+      "primitives": 1,
+      "triangles": 524,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "nat_rock_pbr_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        }
+      ],
+      "images": 3,
+      "bounds_m": {
+        "width_x": 1.08,
+        "depth_front_back": 0.86,
+        "height": 0.68,
+        "min_xyz_blender": [
+          -0.561,
+          -0.436,
+          0.0
+        ],
+        "max_xyz_blender": [
+          0.519,
+          0.424,
+          0.68
+        ]
+      },
+      "clips": [],
+      "replaces": "Ground::Rock tiles and ModelKind::Rock (also the herb marker and relic stand-ins until their own models exist)",
+      "scale_range": [
+        0.8,
+        1.3
+      ],
+      "random_yaw": true
+    },
+    "grass_clump": {
+      "glb": "Resources/Environment/Nature/StarterVegetation_v001/Exports/veg_grass_clump_v001.glb",
+      "file_mb": 0.87,
+      "primitives": 1,
+      "triangles": 120,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "veg_foliage_atlas_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 3,
+      "bounds_m": {
+        "width_x": 0.513,
+        "depth_front_back": 0.592,
+        "height": 0.383,
+        "min_xyz_blender": [
+          -0.266,
+          -0.313,
+          0.0
+        ],
+        "max_xyz_blender": [
+          0.247,
+          0.279,
+          0.383
+        ]
+      },
+      "clips": [],
+      "replaces": "new decoration on Ground::Grass tiles (none today)",
+      "scale_range": [
+        0.8,
+        1.4
+      ],
+      "random_yaw": true,
+      "density_per_tile": 0.35,
+      "foliage_material": "veg_foliage_atlas_v001",
+      "notes": "Shares the tree foliage material: batch with trees. Skip on paths, water, bridges and house plots."
+    },
+    "soil_tile_2m": {
+      "glb": "Resources/Environment/Nature/RockSoil_v001/Exports/nat_soil_tile_2m_v001.glb",
+      "file_mb": 2.78,
+      "primitives": 1,
+      "triangles": 2,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "nat_soil_pbr_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        }
+      ],
+      "images": 3,
+      "bounds_m": {
+        "width_x": 2.0,
+        "depth_front_back": 2.0,
+        "height": 0.0,
+        "min_xyz_blender": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_xyz_blender": [
+          2.0,
+          2.0,
+          0.0
+        ]
+      },
+      "clips": [],
+      "replaces": "Ground::Path ground material (texture repeats every 2 m)",
+      "notes": "Use the material on the terrain mesh with world-space UV = position / 2 m. Blend with grass_ground_2m at path edges."
+    },
+    "cottage_4x4": {
+      "glb": "Resources/Game/WorldSet_v001/Exports/cottage_4x4m_game_v001.glb",
+      "file_mb": 8.11,
+      "primitives": 5,
+      "triangles": 20052,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "cottage_wood_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        },
+        {
+          "name": "cottage_iron_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        },
+        {
+          "name": "cottage_stone_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        },
+        {
+          "name": "cottage_plaster_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        },
+        {
+          "name": "cottage_roof_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        }
+      ],
+      "images": 9,
+      "bounds_m": {
+        "width_x": 4.547,
+        "depth_front_back": 4.8,
+        "height": 4.27,
+        "min_xyz_blender": [
+          -2.274,
+          -2.4,
+          -0.25
+        ],
+        "max_xyz_blender": [
+          2.274,
+          2.4,
+          4.02
+        ]
+      },
+      "clips": [],
+      "replaces": "village buildings (ModelKind::Shelter scaled 1.5) - workshops, clinic, survey lodge",
+      "tint_material": "cottage_plaster_v001",
+      "notes": "Village colour: multiply the plaster base colour by the village tint. Exterior only; no interior or door opening. Keep 3-wide roads clear."
+    },
+    "cottage_4x6": {
+      "glb": "Resources/Game/WorldSet_v001/Exports/cottage_4x6m_game_v001.glb",
+      "file_mb": 8.68,
+      "primitives": 5,
+      "triangles": 26168,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "cottage_wood_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        },
+        {
+          "name": "cottage_iron_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        },
+        {
+          "name": "cottage_stone_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        },
+        {
+          "name": "cottage_plaster_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        },
+        {
+          "name": "cottage_roof_v001",
+          "alpha": "OPAQUE",
+          "double_sided": false
+        }
+      ],
+      "images": 9,
+      "bounds_m": {
+        "width_x": 4.547,
+        "depth_front_back": 6.8,
+        "height": 4.27,
+        "min_xyz_blender": [
+          -2.274,
+          -3.4,
+          -0.25
+        ],
+        "max_xyz_blender": [
+          2.274,
+          3.4,
+          4.02
+        ]
+      },
+      "clips": [],
+      "replaces": "larger village buildings - bakery, traveller's inn",
+      "tint_material": "cottage_plaster_v001",
+      "notes": "6 m side: in Riverford some buildings are 5 m apart - orient the long side along the free axis or use 4x4."
+    },
+    "grass_ground_2m": {
+      "glb": "Resources/Environment/GameProps_v001/Exports/ground_grass_tile_2m_v001.glb",
+      "file_mb": 3.99,
+      "primitives": 1,
+      "triangles": 2,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "game_grass_ground_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 3,
+      "bounds_m": {
+        "width_x": 2.0,
+        "depth_front_back": 2.0,
+        "height": 0.0,
+        "min_xyz_blender": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_xyz_blender": [
+          2.0,
+          2.0,
+          0.0
+        ]
+      },
+      "clips": [],
+      "replaces": "Ground::Grass, Ground::Tree and Ground::Rock ground material (texture repeats every 2 m)",
+      "notes": "Same tile layout as soil_tile_2m (origin at a corner, 2 x 2 m). Use world-space UV = position / 2 m; soften the grass/soil border by blending, as the 2.5D terrain does today."
+    },
+    "bridge_deck_1m": {
+      "glb": "Resources/Environment/GameProps_v001/Exports/bridge_deck_1m_v001.glb",
+      "file_mb": 0.9,
+      "primitives": 1,
+      "triangles": 72,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "game_wood_planks_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 3,
+      "bounds_m": {
+        "width_x": 1.0,
+        "depth_front_back": 1.01,
+        "height": 0.191,
+        "min_xyz_blender": [
+          -0.5,
+          -0.5,
+          -0.13
+        ],
+        "max_xyz_blender": [
+          0.5,
+          0.51,
+          0.061
+        ]
+      },
+      "clips": [],
+      "replaces": "Ground::Bridge tiles",
+      "notes": "One per bridge tile, origin at the tile centre. Travel runs along the model's front-back axis: rotate so it follows the road (the run of bridge tiles). Deck top at +0.06 m; stringers reach 0.13 m below ground for the water to show under the edge. Water surface suggestion: -0.05 m."
+    },
+    "bridge_rail_1m": {
+      "glb": "Resources/Environment/GameProps_v001/Exports/bridge_rail_1m_v001.glb",
+      "file_mb": 0.89,
+      "primitives": 1,
+      "triangles": 36,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "game_wood_planks_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 3,
+      "bounds_m": {
+        "width_x": 0.1,
+        "depth_front_back": 1.0,
+        "height": 1.4,
+        "min_xyz_blender": [
+          -0.05,
+          -0.5,
+          -0.5
+        ],
+        "max_xyz_blender": [
+          0.05,
+          0.5,
+          0.9
+        ]
+      },
+      "clips": [],
+      "replaces": "edge of bridge tiles that border water",
+      "notes": "One per bridge tile side that touches water, rotated like the deck and moved 0.45 m from the tile centre to that side. The post sits at one end so repeated rails give a post every metre. Rail top 0.9 m; the post goes 0.5 m into the water."
+    },
+    "camp_tent": {
+      "glb": "Resources/Environment/GameProps_v001/Exports/camp_tent_v001.glb",
+      "file_mb": 1.18,
+      "primitives": 3,
+      "triangles": 295,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "game_canvas_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_wood_planks_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_rope_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 6,
+      "bounds_m": {
+        "width_x": 2.135,
+        "depth_front_back": 4.04,
+        "height": 1.57,
+        "min_xyz_blender": [
+          -1.067,
+          -2.02,
+          -0.04
+        ],
+        "max_xyz_blender": [
+          1.067,
+          2.02,
+          1.53
+        ]
+      },
+      "clips": [],
+      "replaces": "camp shelter (ModelKind::Shelter at the camp, Actor 'shelter')",
+      "notes": "Opening on the model front. Footprint 2.1 x 2.4 m plus guy ropes (4.0 m deep overall). Decorative, keep it non-blocking like today."
+    },
+    "campfire": {
+      "glb": "Resources/Environment/GameProps_v001/Exports/campfire_v001.glb",
+      "file_mb": 2.78,
+      "primitives": 3,
+      "triangles": 754,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "game_stone_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_ash_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_wood_planks_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 9,
+      "bounds_m": {
+        "width_x": 1.102,
+        "depth_front_back": 1.115,
+        "height": 0.456,
+        "min_xyz_blender": [
+          -0.564,
+          -0.575,
+          -0.054
+        ],
+        "max_xyz_blender": [
+          0.537,
+          0.54,
+          0.402
+        ]
+      },
+      "clips": [],
+      "replaces": "campfire wood (ModelKind::Firewood); keep the existing flame shader",
+      "flame_anchor_m": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "notes": "flame_anchor_m is in glTF axes (Y up). Draw the existing flame effect at that point; glow may light the ground."
+    },
+    "loot_coin_pile": {
+      "glb": "Resources/Environment/GameProps_v001/Exports/loot_coin_pile_v001.glb",
+      "file_mb": 0.03,
+      "primitives": 1,
+      "triangles": 360,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "game_gold_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 0,
+      "bounds_m": {
+        "width_x": 0.308,
+        "depth_front_back": 0.289,
+        "height": 0.057,
+        "min_xyz_blender": [
+          -0.158,
+          -0.138,
+          -0.007
+        ],
+        "max_xyz_blender": [
+          0.15,
+          0.151,
+          0.05
+        ]
+      },
+      "clips": [],
+      "replaces": "ItemKind::Coin drop (ModelKind::Coin)",
+      "display_scale": 1.4,
+      "notes": "Real size 0.3 m is only ~17 px at zoom 1; draw at display_scale and keep the existing bob/glow so drops stay readable."
+    },
+    "loot_potion": {
+      "glb": "Resources/Environment/GameProps_v001/Exports/loot_potion_v001.glb",
+      "file_mb": 0.01,
+      "primitives": 2,
+      "triangles": 188,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "game_potion_glass_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_cork_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 0,
+      "bounds_m": {
+        "width_x": 0.16,
+        "depth_front_back": 0.152,
+        "height": 0.24,
+        "min_xyz_blender": [
+          -0.08,
+          -0.076,
+          0.0
+        ],
+        "max_xyz_blender": [
+          0.08,
+          0.076,
+          0.24
+        ]
+      },
+      "clips": [],
+      "replaces": "ItemKind::Potion drop (ModelKind::Potion)",
+      "display_scale": 1.4
+    },
+    "loot_armour": {
+      "glb": "Resources/Environment/GameProps_v001/Exports/loot_armour_leather_v001.glb",
+      "file_mb": 0.81,
+      "primitives": 2,
+      "triangles": 396,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "game_leather_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_iron_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 3,
+      "bounds_m": {
+        "width_x": 0.36,
+        "depth_front_back": 0.24,
+        "height": 0.485,
+        "min_xyz_blender": [
+          -0.18,
+          -0.12,
+          -0.002
+        ],
+        "max_xyz_blender": [
+          0.18,
+          0.12,
+          0.483
+        ]
+      },
+      "clips": [],
+      "replaces": "ItemKind::Armor drop (ModelKind::Armor)",
+      "display_scale": 1.2,
+      "notes": "Stands upright (a cuirass), front on the model front: face it toward the camera. Grade colour: tint the leather by the existing equipment grade colour."
+    },
+    "loot_weapon": {
+      "glb": "Resources/Characters/Human/Combat/SwordBasic_v001/Exports/prop_sword_common_v001.glb",
+      "file_mb": 0.52,
+      "primitives": 1,
+      "triangles": 1384,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "prop_sword_iron_leather_pbr_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 3,
+      "bounds_m": {
+        "width_x": 0.169,
+        "depth_front_back": 0.032,
+        "height": 0.929,
+        "min_xyz_blender": [
+          -0.084,
+          -0.016,
+          -0.09
+        ],
+        "max_xyz_blender": [
+          0.084,
+          0.016,
+          0.84
+        ]
+      },
+      "clips": [],
+      "replaces": "ItemKind::Weapon drop (ModelKind::Weapon)",
+      "display_scale": 1.0,
+      "notes": "Same sword the player holds. Lay it flat on the ground (rotate 90 degrees so the blade lies along the ground) and tint by the grade colour."
+    },
+    "herb_marker": {
+      "glb": "Resources/Environment/GameProps_v002/Exports/herb_marker_v001.glb",
+      "file_mb": 1.95,
+      "primitives": 5,
+      "triangles": 944,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "game_stone_v002",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_wood_planks_v002",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_marker_cloth_v002",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_herb_leaf_v002",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_herb_flower_v002",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 6,
+      "bounds_m": {
+        "width_x": 1.116,
+        "depth_front_back": 1.146,
+        "height": 1.109,
+        "min_xyz_blender": [
+          -0.482,
+          -0.573,
+          -0.022
+        ],
+        "max_xyz_blender": [
+          0.634,
+          0.573,
+          1.087
+        ]
+      },
+      "clips": [],
+      "replaces": "herb site (herbSite: ModelKind::Rock + glow quad)",
+      "tint_material": "game_marker_cloth_v002",
+      "glow_anchor_m": [
+        0.05,
+        0.84,
+        0.05
+      ],
+      "notes": "Multiply the cloth band base colour by the existing path-access colour (0x87cbb7 open, 0xe9d090 community rules, 0xc26e66 closed). Draw the existing glow quad at glow_anchor_m (glTF axes). About 1.0 m across; keep grass clumps 0.6 m away. Interaction radius unchanged."
+    },
+    "seraph_relic": {
+      "glb": "Resources/Environment/GameProps_v002/Exports/seraph_relic_v001.glb",
+      "file_mb": 1.2,
+      "primitives": 2,
+      "triangles": 456,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "game_relic_stone_v002",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_relic_crystal_v002",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 3,
+      "bounds_m": {
+        "width_x": 2.407,
+        "depth_front_back": 2.038,
+        "height": 1.829,
+        "min_xyz_blender": [
+          -1.383,
+          -0.983,
+          -0.065
+        ],
+        "max_xyz_blender": [
+          1.024,
+          1.055,
+          1.763
+        ]
+      },
+      "clips": [],
+      "replaces": "relic site (relicSite: ModelKind::Rock x1.7 + blue glow quad)",
+      "glow_anchor_m": [
+        0.3,
+        0.45,
+        -0.2
+      ],
+      "notes": "Draw the existing blue glow quad at glow_anchor_m (the crystal cluster). Footprint about 2.6 x 2.4 m with rubble; decorative and non-blocking like today. The wing faces the game camera at yaw 0, so do not rotate it."
+    },
+    "festival_lanterns": {
+      "glb": "Resources/Environment/GameProps_v002/Exports/festival_lantern_poles_v001.glb",
+      "file_mb": 1.74,
+      "primitives": 4,
+      "triangles": 776,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "game_wood_planks_v002",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_rope_v002",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_lantern_paper_v002",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_tassel_v002",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 6,
+      "bounds_m": {
+        "width_x": 3.3,
+        "depth_front_back": 0.276,
+        "height": 2.6,
+        "min_xyz_blender": [
+          -1.65,
+          -0.138,
+          0.0
+        ],
+        "max_xyz_blender": [
+          1.65,
+          0.138,
+          2.6
+        ]
+      },
+      "clips": [],
+      "replaces": "festival lanterns drawn over village 0 roofs once the festival is held",
+      "light_anchors_m": [
+        [
+          -0.85,
+          1.966,
+          0.0
+        ],
+        [
+          0.0,
+          1.87,
+          0.0
+        ],
+        [
+          0.85,
+          1.966,
+          0.0
+        ]
+      ],
+      "notes": "Two poles 3 m apart along local X, string on the model front. Place one set 1.1 m in front of each village-0 house's door side (house front + 1.1 m along the house facing), same yaw as the house, only while the festival is held. Draw the existing small glow quad at each light anchor. Decorative, non-blocking; if a pole would stand on a path tile, shift the set sideways along the house front."
+    },
+    "shore_edge_a": {
+      "glb": "Resources/Environment/GameProps_v002/Exports/shore_edge_a_v001.glb",
+      "file_mb": 2.07,
+      "primitives": 2,
+      "triangles": 188,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "game_shore_v002",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_stone_v002",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 6,
+      "bounds_m": {
+        "width_x": 0.5,
+        "depth_front_back": 0.5,
+        "height": 0.16,
+        "min_xyz_blender": [
+          -0.5,
+          0.0,
+          -0.16
+        ],
+        "max_xyz_blender": [
+          0.0,
+          0.5,
+          0.0
+        ]
+      },
+      "clips": [],
+      "replaces": "water tile edge (new: bank slope where water meets land)",
+      "notes": "Quarter tile piece (0.5 x 0.5 m). Origin = water tile centre; at yaw 0 it covers glTF x,z in [-0.5,0] (towards the -X/-Z corner). Use when land across local -Z only. Mud shelf -0.035 m at 0.16 m (above the -0.05 m water surface), then down to -0.16 m by 0.42 m. See CODE-004 for the yaw table."
+    },
+    "shore_edge_b": {
+      "glb": "Resources/Environment/GameProps_v002/Exports/shore_edge_b_v001.glb",
+      "file_mb": 2.07,
+      "primitives": 2,
+      "triangles": 188,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "game_shore_v002",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_stone_v002",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 6,
+      "bounds_m": {
+        "width_x": 0.5,
+        "depth_front_back": 0.5,
+        "height": 0.171,
+        "min_xyz_blender": [
+          -0.5,
+          0.0,
+          -0.16
+        ],
+        "max_xyz_blender": [
+          0.0,
+          0.5,
+          0.011
+        ]
+      },
+      "clips": [],
+      "replaces": "water tile edge (new: bank slope where water meets land)",
+      "notes": "Quarter tile piece (0.5 x 0.5 m). Origin = water tile centre; at yaw 0 it covers glTF x,z in [-0.5,0] (towards the -X/-Z corner). Use when land across local -X only. Mud shelf -0.035 m at 0.16 m (above the -0.05 m water surface), then down to -0.16 m by 0.42 m. See CODE-004 for the yaw table."
+    },
+    "shore_corner_out": {
+      "glb": "Resources/Environment/GameProps_v002/Exports/shore_corner_out_v001.glb",
+      "file_mb": 1.08,
+      "primitives": 1,
+      "triangles": 128,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "game_shore_v002",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 3,
+      "bounds_m": {
+        "width_x": 0.5,
+        "depth_front_back": 0.5,
+        "height": 0.16,
+        "min_xyz_blender": [
+          -0.5,
+          0.0,
+          -0.16
+        ],
+        "max_xyz_blender": [
+          0.0,
+          0.5,
+          0.0
+        ]
+      },
+      "clips": [],
+      "replaces": "water tile edge (new: bank slope where water meets land)",
+      "notes": "Quarter tile piece (0.5 x 0.5 m). Origin = water tile centre; at yaw 0 it covers glTF x,z in [-0.5,0] (towards the -X/-Z corner). Use when land across both local -X and -Z. Mud shelf -0.035 m at 0.16 m (above the -0.05 m water surface), then down to -0.16 m by 0.42 m. See CODE-004 for the yaw table."
+    },
+    "shore_corner_in": {
+      "glb": "Resources/Environment/GameProps_v002/Exports/shore_corner_in_v001.glb",
+      "file_mb": 1.08,
+      "primitives": 1,
+      "triangles": 128,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "game_shore_v002",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 3,
+      "bounds_m": {
+        "width_x": 0.5,
+        "depth_front_back": 0.5,
+        "height": 0.16,
+        "min_xyz_blender": [
+          -0.5,
+          0.0,
+          -0.16
+        ],
+        "max_xyz_blender": [
+          0.0,
+          0.5,
+          0.0
+        ]
+      },
+      "clips": [],
+      "replaces": "water tile edge (new: bank slope where water meets land)",
+      "notes": "Quarter tile piece (0.5 x 0.5 m). Origin = water tile centre; at yaw 0 it covers glTF x,z in [-0.5,0] (towards the -X/-Z corner). Use when only the diagonal tile (local -X,-Z) is land. Mud shelf -0.035 m at 0.16 m (above the -0.05 m water surface), then down to -0.16 m by 0.42 m. See CODE-004 for the yaw table."
+    },
+    "reed_clump": {
+      "glb": "Resources/Environment/GameProps_v002/Exports/reed_clump_v001.glb",
+      "file_mb": 0.02,
+      "primitives": 2,
+      "triangles": 162,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "game_reed_v002",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_cattail_v002",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 0,
+      "bounds_m": {
+        "width_x": 0.489,
+        "depth_front_back": 0.659,
+        "height": 1.014,
+        "min_xyz_blender": [
+          -0.286,
+          -0.358,
+          -0.1
+        ],
+        "max_xyz_blender": [
+          0.203,
+          0.302,
+          0.913
+        ]
+      },
+      "clips": [],
+      "replaces": "new decoration on shore edge pieces",
+      "scale_range": [
+        0.8,
+        1.1
+      ],
+      "random_yaw": true,
+      "density_per_edge_quarter": 0.3,
+      "notes": "Place at the centre of a shore edge_a / edge_b quarter (0.25 m from the land side); base is 0.1 m below the origin so it stands in shallow water."
+    },
+    "tree_conifer": {
+      "glb": "Resources/Environment/GameProps_v002/Exports/tree_conifer_v001.glb",
+      "file_mb": 2.1,
+      "primitives": 2,
+      "triangles": 710,
+      "skinned": false,
+      "joints": 0,
+      "materials": [
+        {
+          "name": "game_pine_bark_v002",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_pine_needles_v002",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 6,
+      "bounds_m": {
+        "width_x": 2.906,
+        "depth_front_back": 3.171,
+        "height": 6.5,
+        "min_xyz_blender": [
+          -1.435,
+          -1.544,
+          0.0
+        ],
+        "max_xyz_blender": [
+          1.471,
+          1.626,
+          6.5
+        ]
+      },
+      "clips": [],
+      "replaces": "Ground::Tree tiles in the Pinewatch area (REGION_PINEWATCH, 솔바람 초소)",
+      "scale_range": [
+        0.75,
+        1.05
+      ],
+      "random_yaw": true,
+      "foliage_material": "game_pine_needles_v002",
+      "notes": "Use for Tree tiles within 14 tiles of the Pinewatch centre (152.5, 18.5), and for about 15% of other Tree tiles (seeded). Fade only the needle material near the player (same 2.8-tile rule as the broadleaf). Crown 3.2 m wide, 6.5 m tall at scale 1; trunk radius 0.19 m."
+    },
+    "npc_mira": {
+      "glb": "Resources/Characters/Human/NPC/Mira_v002/Exports/hum_npc_mira_v002.glb",
+      "file_mb": 7.18,
+      "primitives": 10,
+      "triangles": 26354,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "npc_mira_cloak_v002",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_mira_gold_v002",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_mira_v002_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_mira_robe_v002",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_mira_trim_v002",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_mira_v002_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_mira_v002_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 22,
+      "bounds_m": {
+        "width_x": 0.622,
+        "depth_front_back": 0.531,
+        "height": 1.677,
+        "min_xyz_blender": [
+          -0.311,
+          -0.201,
+          -0.0
+        ],
+        "max_xyz_blender": [
+          0.312,
+          0.33,
+          1.677
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "resident NPC_MIRA only (CharacterAppearance::Mira for that story id). Other residents, including generic mayors that share the Mira appearance today, stay 2D until resident variants exist.",
+      "body": "adult female kit GameLODW_F_v001: same 49-joint rig and clip names as the player, height 1.65 m",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.1
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 2.87
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration (npc.attack.duration, 0.5 s for non-hunters); empty hand, no weapon mesh in this GLB"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 62% run)",
+      "silhouette": "optional faint silhouette like the player (MeshDraw::silhouette); suggested colour (0.95, 0.85, 1.0, 0.35)",
+      "notes": "Skinned like the player: one pose per resident, eight clips, ten primitives. Texture sets: skin (+eye material), hair, robe (+trim), cloak (+gold), trousers, shoes. Front is the model front (same as the player GLB)."
+    },
+    "npc_yena": {
+      "glb": "Resources/Characters/Human/NPC/Yena_v001/Exports/hum_npc_yena_v001.glb",
+      "file_mb": 6.46,
+      "primitives": 10,
+      "triangles": 25976,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "npc_yena_gown_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_yena_trim_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_yena_leather_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_yena_glass_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_yena_v001_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_yena_v001_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_yena_v001_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 19,
+      "bounds_m": {
+        "width_x": 0.622,
+        "depth_front_back": 0.518,
+        "height": 1.651,
+        "min_xyz_blender": [
+          -0.311,
+          -0.184,
+          -0.0
+        ],
+        "max_xyz_blender": [
+          0.311,
+          0.334,
+          1.651
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "resident NPC_YENA only. Other residents that share this appearance today stay 2D until resident variants exist.",
+      "body": "adult female kit GameLODW_F_v001: same 49-joint rig and clip names as the player, height 1.65 m",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.1
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 2.87
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration (npc.attack.duration, 0.5 s for non-hunters); empty hand, no weapon mesh in this GLB"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 62% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.7, 1.0, 0.92, 0.35)",
+      "notes": "Skinned like the player: one pose per resident, eight clips, ten primitives. Texture sets: skin (+eye material), hair, gown (+teal trim, leather bag and strap, glass vials), trousers, shoes. Front is the model front (same as the player GLB)."
+    },
+    "npc_leon": {
+      "glb": "Resources/Characters/Human/NPC/Leon_v001/Exports/hum_npc_leon_v001.glb",
+      "file_mb": 6.5,
+      "primitives": 10,
+      "triangles": 27810,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "npc_leon_v001_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_leon_v001_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_leon_v001_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_leon_uniform_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_leon_silver_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_leon_leather_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_leon_gold_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 19,
+      "bounds_m": {
+        "width_x": 0.605,
+        "depth_front_back": 0.377,
+        "height": 1.74,
+        "min_xyz_blender": [
+          -0.308,
+          -0.171,
+          0.0
+        ],
+        "max_xyz_blender": [
+          0.297,
+          0.206,
+          1.741
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "resident NPC_LEON only. Other residents that share this appearance today stay 2D until resident variants exist.",
+      "body": "adult male LODW v010 body (same as the player): 49-joint rig and the player's clips, height 1.75 m",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration (npc.attack.duration, 0.5 s for non-hunters); empty hand, no weapon mesh in this GLB"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.65, 0.8, 1.0, 0.35)",
+      "notes": "Skinned like the player: one pose per resident, eight clips, ten primitives. Texture sets: skin (+eye material), hair, uniform (+silver cuffs, hem, buckle and pauldrons, gold emblem, leather belt and notebook), trousers, shoes. Front is the model front (same as the player GLB)."
+    },
+    "npc_doran": {
+      "glb": "Resources/Characters/Human/NPC/Doran_v001/Exports/hum_npc_doran_v001.glb",
+      "file_mb": 9.21,
+      "primitives": 10,
+      "triangles": 31930,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "npc_doran_linen_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_doran_tie_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_doran_cap_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_doran_v001_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_doran_shirt_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_doran_v001_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_doran_v001_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 25,
+      "bounds_m": {
+        "width_x": 0.565,
+        "depth_front_back": 0.349,
+        "height": 1.802,
+        "min_xyz_blender": [
+          -0.287,
+          -0.144,
+          0.0
+        ],
+        "max_xyz_blender": [
+          0.279,
+          0.206,
+          1.803
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "resident NPC_DORAN only. Other merchants (the travelling trader Hamin and village merchants) stay 2D until resident variants exist.",
+      "body": "adult male LODW v010 body (same as the player): 49-joint rig and the player's clips, height 1.75 m",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration (npc.attack.duration, 0.5 s for non-hunters); empty hand, no weapon mesh in this GLB"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (1.0, 0.8, 0.6, 0.35)",
+      "notes": "Skinned like the player: one pose per resident, eight clips, ten primitives. Texture sets: skin (+eye material), hair (+moustache), shirt, apron (linen apron and pocket, +brown strap, waist tie and pocket trim, +baker cap), trousers, shoes. Front is the model front (same as the player GLB)."
+    },
+    "npc_oren": {
+      "glb": "Resources/Characters/Human/NPC/Oren_v001/Exports/hum_npc_oren_v001.glb",
+      "file_mb": 8.3,
+      "primitives": 10,
+      "triangles": 31748,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "npc_oren_leather_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_oren_strap_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_oren_iron_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_oren_v001_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_oren_shirt_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_oren_v001_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_oren_v001_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 22,
+      "bounds_m": {
+        "width_x": 0.565,
+        "depth_front_back": 0.346,
+        "height": 1.737,
+        "min_xyz_blender": [
+          -0.287,
+          -0.141,
+          0.0
+        ],
+        "max_xyz_blender": [
+          0.279,
+          0.206,
+          1.737
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "resident NPC_OREN only. Other artisans stay 2D until resident variants exist.",
+      "body": "adult male LODW v010 body (same as the player): 49-joint rig and the player's clips, height 1.75 m",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration (npc.attack.duration, 0.5 s for non-hunters); empty hand, no weapon mesh in this GLB"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.75, 0.9, 0.85, 0.35)",
+      "notes": "Skinned like the player: one pose per resident, eight clips, ten primitives. Texture sets: skin (+eye material), hair (+moustache and beard), shirt, apron (leather apron and pocket, +dark straps, waist tie, pocket trim and hammer handle, +iron hammer head), trousers, shoes. The hammer is decoration, not a weapon. Front is the model front (same as the player GLB)."
+    },
+    "npc_saha": {
+      "glb": "Resources/Characters/Human/NPC/Saha_v002/Exports/hum_npc_saha_v002.glb",
+      "file_mb": 7.75,
+      "primitives": 12,
+      "triangles": 31590,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "npc_saha_leather_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_saha_v001_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_saha_tunic_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_saha_green_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_saha_gold_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_saha_v001_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_saha_v001_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 22,
+      "bounds_m": {
+        "width_x": 0.811,
+        "depth_front_back": 0.719,
+        "height": 1.747,
+        "min_xyz_blender": [
+          -0.25,
+          -0.315,
+          0.0
+        ],
+        "max_xyz_blender": [
+          0.561,
+          0.405,
+          1.747
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_bow",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "resident NPC_SAHA only. Other hunters (Danwoo and village hunters) stay 2D until their own resources exist.",
+      "body": "adult female kit GameLODW_F_v001: same 49-joint rig and clip names as the player, height 1.65 m",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.1
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 2.87
+        },
+        "attack": {
+          "clip": "hum_attack_bow",
+          "note": "stretch to the resident attack duration (0.8 s); show the hand weapon node only while it plays and hide the worn one"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 62% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.6, 1.0, 0.55, 0.35)",
+      "notes": "Skinned like the player: one pose per resident, eight clips, twelve primitives (two weapon nodes of one material each). Texture sets: skin (+eye material), hair, outfit (green cloak and hunter hat, +olive tunic, feathers and fletching, +leather trims, belt, strap, quiver and bow, +gold clasp, crest and studs), trousers, shoes. The bow and quiver are worn on the back; there is no bow attack clip yet, so the attack uses the sword clip with empty hands like the other residents. Front is the model front (same as the player GLB).",
+      "weapon_nodes": {
+        "hand": "hum_npc_saha_hand_bow_game_v002",
+        "worn": "hum_npc_saha_back_bow_game_v002",
+        "rule": "hand hidden and worn shown except while the attack clip plays"
+      }
+    },
+    "npc_danwoo": {
+      "glb": "Resources/Characters/Human/NPC/Danwoo_v002/Exports/hum_npc_danwoo_v002.glb",
+      "file_mb": 9.25,
+      "primitives": 12,
+      "triangles": 31910,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "npc_danwoo_leather_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_danwoo_light_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_danwoo_felt_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_danwoo_v001_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_danwoo_shirt_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_danwoo_v001_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_danwoo_v001_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 25,
+      "bounds_m": {
+        "width_x": 0.877,
+        "depth_front_back": 0.718,
+        "height": 1.767,
+        "min_xyz_blender": [
+          -0.277,
+          -0.311,
+          0.0
+        ],
+        "max_xyz_blender": [
+          0.601,
+          0.408,
+          1.768
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_bow",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "resident NPC_HUNTER_A (hunter Danwoo) only. Hunters of the other villages stay 2D until resident variants exist.",
+      "body": "adult male LODW v010 body (same as the player): 49-joint rig and the player's clips, height 1.75 m",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_bow",
+          "note": "stretch to the resident attack duration (0.8 s); show the hand weapon node only while it plays and hide the worn one"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.85, 0.95, 0.6, 0.35)",
+      "notes": "Skinned like the player: one pose per resident, eight clips, twelve primitives (two weapon nodes of one material each). Texture sets: skin (+eye material), hair, shirt, gear (leather vest, strap, quiver and bow, +felt hat, +light feather, fletching, bow string and hat band), trousers, shoes. The bow and quiver are worn on the back (same npc_archery parts as Saha); there is no bow attack clip yet. Front is the model front (same as the player GLB).",
+      "weapon_nodes": {
+        "hand": "hum_npc_danwoo_hand_bow_game_v002",
+        "worn": "hum_npc_danwoo_back_bow_game_v002",
+        "rule": "hand hidden and worn shown except while the attack clip plays"
+      }
+    },
+    "npc_hamin": {
+      "glb": "Resources/Characters/Human/NPC/Hamin_v001/Exports/hum_npc_hamin_v001.glb",
+      "file_mb": 7.32,
+      "primitives": 10,
+      "triangles": 26212,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "npc_hamin_coat_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_hamin_leather_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_hamin_brass_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_hamin_canvas_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_hamin_v001_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_hamin_v001_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_hamin_v001_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 22,
+      "bounds_m": {
+        "width_x": 0.597,
+        "depth_front_back": 0.543,
+        "height": 1.74,
+        "min_xyz_blender": [
+          -0.31,
+          -0.269,
+          0.0
+        ],
+        "max_xyz_blender": [
+          0.287,
+          0.275,
+          1.741
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "resident NPC_TRADER_A (travelling trader Hamin) only. Merchants of the other villages stay 2D until resident variants exist.",
+      "body": "adult male LODW v010 body (same as the player): 49-joint rig and the player's clips, height 1.75 m",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration (npc.attack.duration, 0.5 s for non-hunters); empty hand, no weapon mesh in this GLB"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.95, 0.8, 0.6, 0.35)",
+      "notes": "Skinned like the player: one pose per character, eight clips, ten primitives. Texture sets: skin (+eye material), hair, coat (knee-length travel coat and collar, +canvas backpack and bedroll, +leather trims, belt, straps and bedroll ties, +brass buckles), trousers, shoes. Front is the model front (same as the player GLB)."
+    },
+    "npc_keeper": {
+      "glb": "Resources/Characters/Human/NPC/Keeper_v001/Exports/hum_npc_keeper_v001.glb",
+      "file_mb": 7.39,
+      "primitives": 10,
+      "triangles": 27170,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "npc_keeper_coat_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_keeper_leather_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_keeper_brass_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_keeper_canvas_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_keeper_v001_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_keeper_v001_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_keeper_v001_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 22,
+      "bounds_m": {
+        "width_x": 0.597,
+        "depth_front_back": 0.543,
+        "height": 1.735,
+        "min_xyz_blender": [
+          -0.31,
+          -0.269,
+          0.0
+        ],
+        "max_xyz_blender": [
+          0.287,
+          0.275,
+          1.735
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "the camp keeper (FirstLevel::keeper, CharacterAppearance::Keeper, drawn with renderer.Character today). Not a resident: stands at the camp and only idles.",
+      "body": "adult male LODW v010 body (same as the player): 49-joint rig and the player's clips, height 1.75 m",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration (npc.attack.duration, 0.5 s for non-hunters); empty hand, no weapon mesh in this GLB"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (1.0, 0.75, 0.5, 0.35)",
+      "notes": "Skinned like the player: one pose per character, eight clips, ten primitives. Texture sets: skin (+eye material), hair (+moustache and beard), coat (knee-length travel coat and collar, +canvas backpack and bedroll, +leather trims, belt, straps and bedroll ties, +brass buckles), trousers, shoes. Front is the model front (same as the player GLB)."
+    },
+    "npc_rak": {
+      "glb": "Resources/Characters/Human/NPC/Rak_v002/Exports/hum_npc_rak_v002.glb",
+      "file_mb": 8.28,
+      "primitives": 12,
+      "triangles": 31296,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "npc_rak_steel_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_rak_cloak_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_rak_leather_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_rak_v001_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_rak_shirt_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_rak_v001_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_rak_v001_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 22,
+      "bounds_m": {
+        "width_x": 0.557,
+        "depth_front_back": 0.356,
+        "height": 1.748,
+        "min_xyz_blender": [
+          -0.278,
+          -0.15,
+          0.0
+        ],
+        "max_xyz_blender": [
+          0.279,
+          0.206,
+          1.749
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_dagger",
+          "seconds": 0.5333
+        },
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "resident NPC_RAIDER_A (raider Rak) only. Raiders of the other villages stay 2D until resident variants exist.",
+      "body": "adult male LODW v010 body (same as the player): 49-joint rig and the player's clips, height 1.75 m",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_dagger",
+          "note": "stretch to the resident attack duration (0.5 s); show the hand weapon node only while it plays and hide the worn one"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.85, 0.6, 0.9, 0.35)",
+      "notes": "Skinned like the player: one pose per resident, eight clips, twelve primitives (two weapon nodes of one material each). Texture sets: skin (+eye material), hair, shirt, gear (dark purple cloak and face mask, +leather belt, sheath and grip, +steel clasp, buckle, guard and pommel), trousers, shoes. The dagger stays sheathed on the right hip; there is no dagger attack clip yet. Front is the model front (same as the player GLB).",
+      "weapon_nodes": {
+        "hand": "hum_npc_rak_hand_dagger_game_v002",
+        "worn": "hum_npc_rak_dagger_hilt_game_v002",
+        "rule": "hand hidden and worn shown except while the attack clip plays"
+      }
+    },
+    "npc_nari": {
+      "glb": "Resources/Characters/Human/NPC/Nari_v001/Exports/hum_npc_nari_v001.glb",
+      "file_mb": 6.4,
+      "primitives": 8,
+      "triangles": 25613,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "npc_nari_dress_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_nari_yellow_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_nari_v001_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_nari_v001_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "npc_nari_v001_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 19,
+      "bounds_m": {
+        "width_x": 0.445,
+        "depth_front_back": 0.363,
+        "height": 1.334,
+        "min_xyz_blender": [
+          -0.222,
+          -0.138,
+          -0.0
+        ],
+        "max_xyz_blender": [
+          0.222,
+          0.225,
+          1.334
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "resident NPC_NARI only. Children of the other villages stay 2D until resident variants exist.",
+      "body": "child body: the adult female kit scaled by 0.79 (meshes, rest bones and every clip location key), head 1.16x above the neck seam; same 49-joint rig and clip names as the player, height about 1.3 m",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 0.87
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 2.27
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration (npc.attack.duration, 0.5 s for non-hunters); empty hand, no weapon mesh in this GLB"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 95% run for this small body)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (1.0, 0.85, 0.5, 0.35)",
+      "notes": "Skinned like the player: one pose per resident, eight clips, ten primitives or fewer. Texture sets: skin (+eye material), hair (short base and two bunches), dress (terracotta dress, +yellow trims, sash and ribbons), trousers, shoes. Children do not fight (residents never attack a child); attack and hit clips exist but are not expected. Front is the model front (same as the player GLB)."
+    },
+    "res_artisan_a": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_artisan_a_v001.glb",
+      "file_mb": 8.27,
+      "primitives": 10,
+      "triangles": 31208,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "res_artisan_a_v001_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_artisan_a_cloth_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_artisan_a_v001_trim",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_artisan_a_v001_iron",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_artisan_a_shirt_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_artisan_a_v001_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_artisan_a_v001_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 22,
+      "bounds_m": {
+        "width_x": 0.565,
+        "depth_front_back": 0.346,
+        "height": 1.736,
+        "min_xyz_blender": [
+          -0.287,
+          -0.141,
+          0.0
+        ],
+        "max_xyz_blender": [
+          0.279,
+          0.206,
+          1.737
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "ordinary residents of the other villages with profession Artisan (variant a); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult male LODW v010 (1.75 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration; empty hand"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 10 primitives. Front is the model front.",
+      "profession": "Artisan",
+      "variant": "a"
+    },
+    "res_artisan_b": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_artisan_b_v001.glb",
+      "file_mb": 8.26,
+      "primitives": 9,
+      "triangles": 32343,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "res_artisan_b_v001_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_artisan_b_cloth_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_artisan_b_v001_trim",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_artisan_b_shirt_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_artisan_b_v001_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_artisan_b_v001_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 22,
+      "bounds_m": {
+        "width_x": 0.464,
+        "depth_front_back": 0.33,
+        "height": 1.677,
+        "min_xyz_blender": [
+          -0.236,
+          -0.133,
+          -0.0
+        ],
+        "max_xyz_blender": [
+          0.228,
+          0.196,
+          1.677
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "ordinary residents of the other villages with profession Artisan (variant b); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult female kit (1.65 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.1
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 2.87
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration; empty hand"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 62% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 9 primitives. Front is the model front.",
+      "profession": "Artisan",
+      "variant": "b"
+    },
+    "res_child_a": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_child_a_v001.glb",
+      "file_mb": 7.25,
+      "primitives": 7,
+      "triangles": 27276,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "res_child_a_v001_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_child_a_shirt_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_child_a_v001_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_child_a_v001_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 19,
+      "bounds_m": {
+        "width_x": 0.424,
+        "depth_front_back": 0.251,
+        "height": 1.329,
+        "min_xyz_blender": [
+          -0.215,
+          -0.096,
+          0.0
+        ],
+        "max_xyz_blender": [
+          0.209,
+          0.154,
+          1.329
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "ordinary residents of the other villages with profession Child (variant a); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "child body: male kit x0.75, head x1.16",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 0.86
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 2.25
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 95% run for this small body)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Child: never attacks and is never targeted (no attack clip in the map, no weapon meshes). Front is the model front.",
+      "profession": "Child",
+      "variant": "a"
+    },
+    "res_child_b": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_child_b_v001.glb",
+      "file_mb": 6.38,
+      "primitives": 9,
+      "triangles": 25983,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "res_child_b_v001_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_child_b_cloth_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_child_b_v001_trim",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_child_b_v001_leather",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_child_b_v001_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_child_b_v001_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 19,
+      "bounds_m": {
+        "width_x": 0.445,
+        "depth_front_back": 0.363,
+        "height": 1.33,
+        "min_xyz_blender": [
+          -0.222,
+          -0.138,
+          -0.0
+        ],
+        "max_xyz_blender": [
+          0.222,
+          0.225,
+          1.33
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "ordinary residents of the other villages with profession Child (variant b); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "child body: female kit x0.79, head x1.16",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 0.87
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 2.27
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 95% run for this small body)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Child: never attacks and is never targeted (no attack clip in the map, no weapon meshes). Front is the model front.",
+      "profession": "Child",
+      "variant": "b"
+    },
+    "res_healer_a": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_healer_a_v001.glb",
+      "file_mb": 6.46,
+      "primitives": 9,
+      "triangles": 26388,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "res_healer_a_v001_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_healer_a_cloth_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_healer_a_v001_trim",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_healer_a_v001_leather",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_healer_a_v001_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_healer_a_v001_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 19,
+      "bounds_m": {
+        "width_x": 0.602,
+        "depth_front_back": 0.498,
+        "height": 1.677,
+        "min_xyz_blender": [
+          -0.301,
+          -0.174,
+          -0.0
+        ],
+        "max_xyz_blender": [
+          0.301,
+          0.325,
+          1.677
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "ordinary residents of the other villages with profession Healer (variant a); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult female kit (1.65 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.1
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 2.87
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration; empty hand"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 62% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 9 primitives. Front is the model front.",
+      "profession": "Healer",
+      "variant": "a"
+    },
+    "res_healer_b": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_healer_b_v001.glb",
+      "file_mb": 6.34,
+      "primitives": 9,
+      "triangles": 25372,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "res_healer_b_v001_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_healer_b_cloth_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_healer_b_v001_trim",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_healer_b_v001_leather",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_healer_b_v001_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_healer_b_v001_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 19,
+      "bounds_m": {
+        "width_x": 0.597,
+        "depth_front_back": 0.428,
+        "height": 1.736,
+        "min_xyz_blender": [
+          -0.31,
+          -0.163,
+          0.0
+        ],
+        "max_xyz_blender": [
+          0.287,
+          0.265,
+          1.737
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "ordinary residents of the other villages with profession Healer (variant b); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult male LODW v010 (1.75 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration; empty hand"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 9 primitives. Front is the model front.",
+      "profession": "Healer",
+      "variant": "b"
+    },
+    "res_hunter_a": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_hunter_a_v001.glb",
+      "file_mb": 8.23,
+      "primitives": 12,
+      "triangles": 30315,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "res_hunter_a_v001_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_hunter_a_v001_leather",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_hunter_a_cloth_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_hunter_a_v001_light",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_hunter_a_shirt_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_hunter_a_v001_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_hunter_a_v001_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 22,
+      "bounds_m": {
+        "width_x": 0.877,
+        "depth_front_back": 0.718,
+        "height": 1.744,
+        "min_xyz_blender": [
+          -0.277,
+          -0.311,
+          0.0
+        ],
+        "max_xyz_blender": [
+          0.601,
+          0.408,
+          1.745
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_bow",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "ordinary residents of the other villages with profession Hunter (variant a); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult male LODW v010 (1.75 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_bow",
+          "note": "stretch to the resident attack duration; show the hand weapon node only while it plays and hide the worn one"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 12 primitives including two weapon nodes. Front is the model front.",
+      "profession": "Hunter",
+      "variant": "a",
+      "weapon_nodes": {
+        "hand": "hum_res_hunter_a_hand_weapon_game_v001",
+        "worn": "hum_res_hunter_a_worn_weapon_game_v001",
+        "rule": "hand hidden and worn shown except while the attack clip plays"
+      }
+    },
+    "res_hunter_b": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_hunter_b_v001.glb",
+      "file_mb": 6.53,
+      "primitives": 12,
+      "triangles": 28197,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "res_hunter_b_v001_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_hunter_b_v001_leather",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_hunter_b_cloth_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_hunter_b_v001_trim",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_hunter_b_v001_light",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_hunter_b_v001_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_hunter_b_v001_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 19,
+      "bounds_m": {
+        "width_x": 0.802,
+        "depth_front_back": 0.719,
+        "height": 1.685,
+        "min_xyz_blender": [
+          -0.241,
+          -0.315,
+          0.0
+        ],
+        "max_xyz_blender": [
+          0.561,
+          0.405,
+          1.685
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_bow",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "ordinary residents of the other villages with profession Hunter (variant b); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult female kit (1.65 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.1
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 2.87
+        },
+        "attack": {
+          "clip": "hum_attack_bow",
+          "note": "stretch to the resident attack duration; show the hand weapon node only while it plays and hide the worn one"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 62% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 12 primitives including two weapon nodes. Front is the model front.",
+      "profession": "Hunter",
+      "variant": "b",
+      "weapon_nodes": {
+        "hand": "hum_res_hunter_b_hand_weapon_game_v001",
+        "worn": "hum_res_hunter_b_worn_weapon_game_v001",
+        "rule": "hand hidden and worn shown except while the attack clip plays"
+      }
+    },
+    "res_investigator_a": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_investigator_a_v001.glb",
+      "file_mb": 6.48,
+      "primitives": 9,
+      "triangles": 27457,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "res_investigator_a_v001_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_investigator_a_cloth_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_investigator_a_v001_trim",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_investigator_a_v001_leather",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_investigator_a_v001_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_investigator_a_v001_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 19,
+      "bounds_m": {
+        "width_x": 0.61,
+        "depth_front_back": 0.377,
+        "height": 1.736,
+        "min_xyz_blender": [
+          -0.311,
+          -0.171,
+          0.0
+        ],
+        "max_xyz_blender": [
+          0.3,
+          0.206,
+          1.737
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "ordinary residents of the other villages with profession Investigator (variant a); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult male LODW v010 (1.75 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration; empty hand"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 9 primitives. Front is the model front.",
+      "profession": "Investigator",
+      "variant": "a"
+    },
+    "res_investigator_b": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_investigator_b_v001.glb",
+      "file_mb": 6.36,
+      "primitives": 9,
+      "triangles": 26417,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "res_investigator_b_v001_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_investigator_b_cloth_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_investigator_b_v001_trim",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_investigator_b_v001_leather",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_investigator_b_v001_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_investigator_b_v001_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 19,
+      "bounds_m": {
+        "width_x": 0.52,
+        "depth_front_back": 0.381,
+        "height": 1.651,
+        "min_xyz_blender": [
+          -0.272,
+          -0.149,
+          -0.0
+        ],
+        "max_xyz_blender": [
+          0.249,
+          0.233,
+          1.651
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "ordinary residents of the other villages with profession Investigator (variant b); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult female kit (1.65 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.1
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 2.87
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration; empty hand"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 62% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 9 primitives. Front is the model front.",
+      "profession": "Investigator",
+      "variant": "b"
+    },
+    "res_mayor_a": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_mayor_a_v001.glb",
+      "file_mb": 6.37,
+      "primitives": 9,
+      "triangles": 26042,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "res_mayor_a_v001_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_mayor_a_cloth_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_mayor_a_v001_trim",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_mayor_a_v001_leather",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_mayor_a_v001_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_mayor_a_v001_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 19,
+      "bounds_m": {
+        "width_x": 0.602,
+        "depth_front_back": 0.498,
+        "height": 1.677,
+        "min_xyz_blender": [
+          -0.301,
+          -0.178,
+          -0.0
+        ],
+        "max_xyz_blender": [
+          0.302,
+          0.32,
+          1.677
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "ordinary residents of the other villages with profession Mayor (variant a); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult female kit (1.65 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.1
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 2.87
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration; empty hand"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 62% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 9 primitives. Front is the model front.",
+      "profession": "Mayor",
+      "variant": "a"
+    },
+    "res_mayor_b": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_mayor_b_v001.glb",
+      "file_mb": 6.3,
+      "primitives": 9,
+      "triangles": 25127,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "res_mayor_b_v001_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_mayor_b_cloth_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_mayor_b_v001_trim",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_mayor_b_v001_leather",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_mayor_b_v001_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_mayor_b_v001_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 19,
+      "bounds_m": {
+        "width_x": 0.597,
+        "depth_front_back": 0.467,
+        "height": 1.736,
+        "min_xyz_blender": [
+          -0.31,
+          -0.161,
+          0.0
+        ],
+        "max_xyz_blender": [
+          0.287,
+          0.306,
+          1.737
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "ordinary residents of the other villages with profession Mayor (variant b); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult male LODW v010 (1.75 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration; empty hand"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 9 primitives. Front is the model front.",
+      "profession": "Mayor",
+      "variant": "b"
+    },
+    "res_merchant_a": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_merchant_a_v001.glb",
+      "file_mb": 6.44,
+      "primitives": 9,
+      "triangles": 26451,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "res_merchant_a_v001_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_merchant_a_cloth_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_merchant_a_v001_trim",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_merchant_a_v001_leather",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_merchant_a_v001_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_merchant_a_v001_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 19,
+      "bounds_m": {
+        "width_x": 0.57,
+        "depth_front_back": 0.459,
+        "height": 1.651,
+        "min_xyz_blender": [
+          -0.288,
+          -0.175,
+          -0.0
+        ],
+        "max_xyz_blender": [
+          0.282,
+          0.285,
+          1.651
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "ordinary residents of the other villages with profession Merchant (variant a); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult female kit (1.65 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.1
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 2.87
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration; empty hand"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 62% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 9 primitives. Front is the model front.",
+      "profession": "Merchant",
+      "variant": "a"
+    },
+    "res_merchant_b": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_merchant_b_v001.glb",
+      "file_mb": 6.45,
+      "primitives": 10,
+      "triangles": 26217,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "res_merchant_b_v001_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_merchant_b_cloth_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_merchant_b_v001_trim",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_merchant_b_v001_leather",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_merchant_b_v001_light",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_merchant_b_v001_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_merchant_b_v001_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 19,
+      "bounds_m": {
+        "width_x": 0.597,
+        "depth_front_back": 0.534,
+        "height": 1.736,
+        "min_xyz_blender": [
+          -0.31,
+          -0.269,
+          0.0
+        ],
+        "max_xyz_blender": [
+          0.287,
+          0.265,
+          1.737
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "ordinary residents of the other villages with profession Merchant (variant b); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult male LODW v010 (1.75 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration; empty hand"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 10 primitives. Front is the model front.",
+      "profession": "Merchant",
+      "variant": "b"
+    },
+    "res_raider_a": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_raider_a_v001.glb",
+      "file_mb": 8.07,
+      "primitives": 12,
+      "triangles": 31311,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "res_raider_a_v001_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_raider_a_v001_trim",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_raider_a_v001_leather",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_raider_a_cloth_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_raider_a_shirt_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_raider_a_v001_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_raider_a_v001_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 22,
+      "bounds_m": {
+        "width_x": 0.557,
+        "depth_front_back": 0.356,
+        "height": 1.744,
+        "min_xyz_blender": [
+          -0.278,
+          -0.15,
+          0.0
+        ],
+        "max_xyz_blender": [
+          0.279,
+          0.206,
+          1.745
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_dagger",
+          "seconds": 0.5333
+        },
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "ordinary residents of the other villages with profession Raider (variant a); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult male LODW v010 (1.75 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_dagger",
+          "note": "stretch to the resident attack duration; show the hand weapon node only while it plays and hide the worn one"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 12 primitives including two weapon nodes. Front is the model front.",
+      "profession": "Raider",
+      "variant": "a",
+      "weapon_nodes": {
+        "hand": "hum_res_raider_a_hand_weapon_game_v001",
+        "worn": "hum_res_raider_a_worn_weapon_game_v001",
+        "rule": "hand hidden and worn shown except while the attack clip plays"
+      }
+    },
+    "res_raider_b": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_raider_b_v001.glb",
+      "file_mb": 8.02,
+      "primitives": 12,
+      "triangles": 30363,
+      "skinned": true,
+      "joints": 49,
+      "materials": [
+        {
+          "name": "res_raider_b_v001_hair",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_raider_b_v001_trim",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_raider_b_v001_leather",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_raider_b_cloth_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_raider_b_shirt_v001",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_L_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_shoe_R_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_raider_b_v001_skin",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "res_raider_b_v001_eye",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        },
+        {
+          "name": "game_bottom_lodw_pbr_v010",
+          "alpha": "OPAQUE",
+          "double_sided": true
+        }
+      ],
+      "images": 22,
+      "bounds_m": {
+        "width_x": 0.456,
+        "depth_front_back": 0.333,
+        "height": 1.659,
+        "min_xyz_blender": [
+          -0.228,
+          -0.137,
+          0.0
+        ],
+        "max_xyz_blender": [
+          0.228,
+          0.196,
+          1.659
+        ]
+      },
+      "clips": [
+        {
+          "name": "hum_attack_dagger",
+          "seconds": 0.5333
+        },
+        {
+          "name": "hum_attack_sword",
+          "seconds": 0.8333
+        },
+        {
+          "name": "hum_death",
+          "seconds": 2.0333
+        },
+        {
+          "name": "hum_dodge",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_hit_react",
+          "seconds": 0.6333
+        },
+        {
+          "name": "hum_idle_relaxed",
+          "seconds": 3.0333
+        },
+        {
+          "name": "hum_run_fwd",
+          "seconds": 0.7
+        },
+        {
+          "name": "hum_sprint_fwd",
+          "seconds": 0.5
+        },
+        {
+          "name": "hum_walk_fwd",
+          "seconds": 1.0333
+        }
+      ],
+      "replaces": "ordinary residents of the other villages with profession Raider (variant b); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult female kit (1.65 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.1
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 2.87
+        },
+        "attack": {
+          "clip": "hum_attack_dagger",
+          "note": "stretch to the resident attack duration; show the hand weapon node only while it plays and hide the worn one"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 62% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 12 primitives including two weapon nodes. Front is the model front.",
+      "profession": "Raider",
+      "variant": "b",
+      "weapon_nodes": {
+        "hand": "hum_res_raider_b_hand_weapon_game_v001",
+        "worn": "hum_res_raider_b_worn_weapon_game_v001",
+        "rule": "hand hidden and worn shown except while the attack clip plays"
+      }
+    }
+  }
+}
