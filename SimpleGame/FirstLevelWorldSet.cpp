@@ -215,7 +215,7 @@ namespace tutorial
                                npc.GetPosition(),
                                npc.heading,
                                npc.health,
-                               npc.attack.active ? npc.attack.Phase() : -1,
+                               npc.job != Profession::Child && npc.attack.active ? npc.attack.Phase() : -1,
                                dt,
                                visible);
         }

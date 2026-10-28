@@ -132,8 +132,25 @@ namespace tutorial
         npc.routeIndex = 0;
     }
 
+    bool FirstLevel::IsChildActor(ActorId id) const
+    {
+        for (const auto& resident : residents)
+        {
+            if (resident.GetId() == id)
+            {
+                return resident.job == Profession::Child;
+            }
+        }
+        return false;
+    }
+
     void FirstLevel::StartResidentAttack(Resident& npc, Actor& target)
     {
+        if (npc.job == Profession::Child || IsChildActor(target.GetId()))
+        {
+            npc.attack.active = false;
+            return;
+        }
         npc.attackTarget = target.GetId();
         npc.attackAim = target.GetPosition();
         Vec2 delta = npc.attackAim - npc.GetPosition();
@@ -152,7 +169,8 @@ namespace tutorial
     {
         for (auto& npc : residents)
         {
-            if (npc.health <= 0 || !npc.IsActive())
+            if (npc.job == Profession::Child || npc.health <= 0 || !npc.IsActive() ||
+                (npc.attack.active && IsChildActor(npc.attackTarget)))
             {
                 npc.attack.active = false;
                 continue;
@@ -179,6 +197,11 @@ namespace tutorial
 
     void FirstLevel::ResolveResidentAttack(Resident& npc)
     {
+        if (npc.job == Profession::Child || IsChildActor(npc.attackTarget))
+        {
+            npc.attack.active = false;
+            return;
+        }
         Actor* target = FindActor(npc.attackTarget);
         float range = npc.attack.weapon == AttackWeapon::Bow ? 7.5f : 1.8f;
         if (!target || !target->IsActive() || Distance(npc.GetPosition(), target->GetPosition()) > range ||
@@ -243,7 +266,8 @@ namespace tutorial
         {
             for (auto& victim : residents)
             {
-                if (victim.GetId() != npc.attackTarget || victim.health <= 0)
+                if (victim.job == Profession::Child || victim.GetId() != npc.attackTarget ||
+                    victim.health <= 0)
                 {
                     continue;
                 }
@@ -430,8 +454,9 @@ namespace tutorial
                             for (const auto& victim : residents)
                             {
                                 float distance = Distance(npc.GetPosition(), victim.GetPosition());
-                                if (&victim != &npc && victim.health > 0 && victim.wealth > 0 &&
-                                    VillageAt(victim.GetPosition()) < 0 && distance < best)
+                                if (&victim != &npc && victim.job != Profession::Child && victim.health > 0 &&
+                                    victim.wealth > 0 && VillageAt(victim.GetPosition()) < 0 &&
+                                    distance < best)
                                 {
                                     target = victim.GetPosition();
                                     best = distance;
@@ -632,7 +657,8 @@ namespace tutorial
     {
         for (auto& npc : residents)
         {
-            if (npc.health <= 0 || (!world.pkEnabled && npc.job != Profession::Raider) ||
+            if (npc.job == Profession::Child || npc.health <= 0 ||
+                (!world.pkEnabled && npc.job != Profession::Raider) ||
                 Distance(npc.GetPosition(), player.GetPosition()) > 1.9f ||
                 !ClearLine(player.GetPosition(), npc.GetPosition()))
             {
@@ -1014,6 +1040,7 @@ namespace tutorial
             }
             float angle = std::atan2((npc.heading.x + npc.heading.y) * .5f, npc.heading.x - npc.heading.y);
             int direction = (int(std::floor(angle * 4 / 3.14159265f + .5f)) + 8) % 8;
+            float phase = npc.job == Profession::Child ? -1 : npc.attack.Phase();
             if (!worldSet.NpcMesh(npc.GetId()))
             {
                 renderer.Character(p,
@@ -1022,14 +1049,16 @@ namespace tutorial
                                    npc.walking ? int(npc.walkCycle) % 8 : 0,
                                    1,
                                    appearance,
-                                   npc.attack.Phase());
+                                   phase);
             }
             renderer.TransparentEffect(true);
-            float phase = npc.attack.Phase();
-            if (npc.attack.weapon == AttackWeapon::Bow && phase >= .5f && phase < .65f)
+            bool weaponClip = worldSet.NpcWeaponAttack(npc.GetId());
+            float bowRelease = weaponClip ? .64f : .5f;
+            float daggerStrike = weaponClip ? .5f : .4f;
+            if (npc.attack.weapon == AttackWeapon::Bow && phase >= bowRelease && phase < bowRelease + .15f)
             {
                 Vec2 from = p + Vec2(0, -36), to = Project(npc.attackAim, 32);
-                float travel = (phase - .5f) / .15f;
+                float travel = (phase - bowRelease) / .15f;
                 Vec2 head = from + (to - from) * travel;
                 Vec2 delta = to - from;
                 float length = std::sqrt(delta.x * delta.x + delta.y * delta.y);
@@ -1044,7 +1073,8 @@ namespace tutorial
                                   Color(0xe4eddf));
                 }
             }
-            else if (npc.attack.weapon == AttackWeapon::Dagger && phase >= .4f && phase < .7f)
+            else if (npc.attack.weapon == AttackWeapon::Dagger && phase >= daggerStrike &&
+                     phase < daggerStrike + .3f)
             {
                 EffectQuad(renderer,
                            p + Vec2(std::cos(angle) * 23, -30 + std::sin(angle) * 16),

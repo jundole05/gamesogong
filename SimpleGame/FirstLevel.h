@@ -180,6 +180,7 @@ namespace tutorial
         void WorldChoice(int choice);
         void AttackResident();
         void StartResidentAttack(Resident& npc, Actor& target);
+        bool IsChildActor(ActorId id) const;
         void UpdateResidentAttacks(float dt);
         void ResolveResidentAttack(Resident& npc);
         void ResolvePlayerAttack();
