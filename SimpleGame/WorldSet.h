@@ -71,6 +71,7 @@ namespace tutorial
                        float attackPhase,
                        float dt,
                        bool visible);
+        void UpdateKeeper(ActorId id, Vec2 position, Vec2 heading, float dt, bool visible);
         bool NpcDraw(ActorId id, Vec2 position, skeletal::MeshDraw& draw);
         bool NpcMesh(ActorId id) const;
         bool NpcCorpse(ActorId id) const;
@@ -160,6 +161,16 @@ namespace tutorial
         std::map<std::string, std::unique_ptr<NpcAsset>> npcAssets;
         std::map<ActorId, NpcState> npcStates;
         void LoadNpcs(std::wstring& error);
+        void LoadNpcAsset(const char* key, std::wstring& error);
+        void UpdateNpcInstance(const char* key,
+                               ActorId id,
+                               Vec2 position,
+                               Vec2 heading,
+                               int health,
+                               float attackPhase,
+                               float dt,
+                               bool visible,
+                               bool idleOnly = false);
         std::array<std::unique_ptr<Resource>, ResourceCount> resources;
         bool renderEnabled = true;
         ManifestJson manifest;

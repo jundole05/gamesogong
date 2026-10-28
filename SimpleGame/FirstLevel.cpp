@@ -1173,7 +1173,10 @@ namespace tutorial
                     }
                     else if (item.kind == 3)
                     {
-                        renderer.Character(p, 0xc88b56, 1, 0, 1, CharacterAppearance::Keeper);
+                        if (!worldSet.NpcMesh(keeper.GetId()))
+                        {
+                            renderer.Character(p, 0xc88b56, 1, 0, 1, CharacterAppearance::Keeper);
+                        }
                     }
                     else if (item.kind == 4)
                     {
@@ -1350,7 +1353,7 @@ namespace tutorial
                                             Color(effect.color, (std::min)(1.f, effect.GetLifetime() * 2)));
                           });
         }
-        Vec2 labelPosition = Project(keeper.GetPosition(), 88);
+        Vec2 labelPosition = Project(keeper.GetPosition(), worldSet.NpcLabelHeight(keeper.GetId(), 88));
         if (keeper.IsVisible())
         {
             keeper.Render(renderer,
@@ -1721,6 +1724,12 @@ namespace tutorial
                 {
                     meshes.push_back(draw);
                 }
+            }
+            skeletal::MeshDraw keeperDraw;
+            if (keeper.IsActive() && keeper.IsVisible() &&
+                worldSet.NpcDraw(keeper.GetId(), keeper.GetPosition(), keeperDraw))
+            {
+                meshes.push_back(keeperDraw);
             }
             std::vector<WorldTransparentDraw> transparent;
             worldSet.AppendTransparent(transparent);

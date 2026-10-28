@@ -177,91 +177,99 @@ namespace tutorial
                                                                    {"NPC_DORAN", "npc_doran"},
                                                                    {"NPC_OREN", "npc_oren"},
                                                                    {"NPC_SAHA", "npc_saha"},
-                                                                   {"NPC_HUNTER_A", "npc_danwoo"}};
+                                                                   {"NPC_HUNTER_A", "npc_danwoo"},
+                                                                   {"NPC_TRADER_A", "npc_hamin"}};
     }
 
     void WorldSet::LoadNpcs(std::wstring& error)
     {
         for (const auto& binding : NpcBindings)
         {
-            if (npcAssets.count(binding.second))
-            {
-                continue;
-            }
-            auto asset = std::make_unique<NpcAsset>();
-            auto& r = asset->data;
-            try
-            {
-                r.config = manifest.At("resources").At(binding.second);
-                std::wstring issue;
-                if (!r.asset.Load(ResourcePath(r.config), issue))
-                {
-                    throw std::runtime_error("NPC GLB load");
-                }
-                if (r.asset.triangles != size_t(r.config.At("triangles").Number()) ||
-                    r.asset.primitives.size() != size_t(r.config.At("primitives").Number()))
-                {
-                    throw std::runtime_error("NPC mesh counts");
-                }
-                const char* roles[] = {"idle", "walk", "run", "attack", "hit", "death"};
-                for (int i = 0; i < 6; ++i)
-                {
-                    const auto& entry = r.config.At("clip_map").At(roles[i]);
-                    std::string name =
-                        entry.type == ManifestJson::Type::String ? entry.String() : entry.At("clip").String();
-                    asset->clips[i] = -1;
-                    for (size_t j = 0; j < r.asset.clips.size(); ++j)
-                    {
-                        if (r.asset.clips[j].name == name)
-                        {
-                            asset->clips[i] = int(j);
-                        }
-                    }
-                    if (asset->clips[i] < 0)
-                    {
-                        throw std::runtime_error("NPC clip missing");
-                    }
-                }
-                asset->walk = r.config.At("clip_map").At("walk").At("speed_mps").Number();
-                asset->run = r.config.At("clip_map").At("run").At("speed_mps").Number();
-                asset->hold = r.config.At("clip_map").At("death").At("hold_from_seconds").Number();
-                r.height = r.config.At("bounds_m").At("height").Number();
-                // v004 expresses the optional RGBA in the silhouette description.
-                std::string silhouette = r.config.At("silhouette").String();
-                size_t begin = silhouette.find_last_of('('), end = silhouette.find(')', begin);
-                if (begin == std::string::npos || end == std::string::npos)
-                {
-                    throw std::runtime_error("NPC silhouette metadata");
-                }
-                silhouette = silhouette.substr(begin + 1, end - begin - 1);
-                std::replace(silhouette.begin(), silhouette.end(), ',', ' ');
-                std::istringstream values(silhouette);
-                for (float& value : asset->silhouette)
-                {
-                    if (!(values >> value) || value < 0 || value > 1)
-                    {
-                        throw std::runtime_error("NPC silhouette RGBA");
-                    }
-                }
-                if (asset->walk <= 0 || asset->run <= asset->walk || asset->hold <= 0)
-                {
-                    throw std::runtime_error("NPC animation parameters");
-                }
-                if (!r.renderer.Initialize(r.asset, issue))
-                {
-                    throw std::runtime_error("NPC GPU load");
-                }
-                r.loaded = true;
-            }
-            catch (const std::exception&)
-            {
-                r.renderer.Shutdown();
-                error += L"NPC 3D 로딩 실패: 기존 주민 외형을 사용합니다.\n";
-                PerformanceProfiler::Get().WorldEvent("{\"event\":\"npc_asset_load_failed\",\"resource\":\"" +
-                                                      std::string(binding.second) + "\"}");
-            }
-            npcAssets.emplace(binding.second, std::move(asset));
+            LoadNpcAsset(binding.second, error);
         }
+        // The keeper is a separate Actor, not a resident or a story binding.
+        LoadNpcAsset("npc_keeper", error);
+    }
+
+    void WorldSet::LoadNpcAsset(const char* key, std::wstring& error)
+    {
+        if (npcAssets.count(key))
+        {
+            return;
+        }
+        auto asset = std::make_unique<NpcAsset>();
+        auto& r = asset->data;
+        try
+        {
+            r.config = manifest.At("resources").At(key);
+            std::wstring issue;
+            if (!r.asset.Load(ResourcePath(r.config), issue))
+            {
+                throw std::runtime_error("NPC GLB load");
+            }
+            if (r.asset.triangles != size_t(r.config.At("triangles").Number()) ||
+                r.asset.primitives.size() != size_t(r.config.At("primitives").Number()))
+            {
+                throw std::runtime_error("NPC mesh counts");
+            }
+            const char* roles[] = {"idle", "walk", "run", "attack", "hit", "death"};
+            for (int i = 0; i < 6; ++i)
+            {
+                const auto& entry = r.config.At("clip_map").At(roles[i]);
+                std::string name =
+                    entry.type == ManifestJson::Type::String ? entry.String() : entry.At("clip").String();
+                asset->clips[i] = -1;
+                for (size_t j = 0; j < r.asset.clips.size(); ++j)
+                {
+                    if (r.asset.clips[j].name == name)
+                    {
+                        asset->clips[i] = int(j);
+                    }
+                }
+                if (asset->clips[i] < 0)
+                {
+                    throw std::runtime_error("NPC clip missing");
+                }
+            }
+            asset->walk = r.config.At("clip_map").At("walk").At("speed_mps").Number();
+            asset->run = r.config.At("clip_map").At("run").At("speed_mps").Number();
+            asset->hold = r.config.At("clip_map").At("death").At("hold_from_seconds").Number();
+            r.height = r.config.At("bounds_m").At("height").Number();
+            // v004 expresses the optional RGBA in the silhouette description.
+            std::string silhouette = r.config.At("silhouette").String();
+            size_t begin = silhouette.find_last_of('('), end = silhouette.find(')', begin);
+            if (begin == std::string::npos || end == std::string::npos)
+            {
+                throw std::runtime_error("NPC silhouette metadata");
+            }
+            silhouette = silhouette.substr(begin + 1, end - begin - 1);
+            std::replace(silhouette.begin(), silhouette.end(), ',', ' ');
+            std::istringstream values(silhouette);
+            for (float& value : asset->silhouette)
+            {
+                if (!(values >> value) || value < 0 || value > 1)
+                {
+                    throw std::runtime_error("NPC silhouette RGBA");
+                }
+            }
+            if (asset->walk <= 0 || asset->run <= asset->walk || asset->hold <= 0)
+            {
+                throw std::runtime_error("NPC animation parameters");
+            }
+            if (!r.renderer.Initialize(r.asset, issue))
+            {
+                throw std::runtime_error("NPC GPU load");
+            }
+            r.loaded = true;
+        }
+        catch (const std::exception&)
+        {
+            r.renderer.Shutdown();
+            error += L"NPC 3D 로딩 실패: 기존 주민 외형을 사용합니다.\n";
+            PerformanceProfiler::Get().WorldEvent("{\"event\":\"npc_asset_load_failed\",\"resource\":\"" +
+                                                  std::string(key) + "\"}");
+        }
+        npcAssets.emplace(key, std::move(asset));
     }
 
     void WorldSet::UpdateNpc(const std::string& story,
@@ -282,6 +290,28 @@ namespace tutorial
             }
         }
         if (!ready || !key)
+        {
+            return;
+        }
+        UpdateNpcInstance(key, id, position, heading, health, attackPhase, dt, visible);
+    }
+
+    void WorldSet::UpdateKeeper(ActorId id, Vec2 position, Vec2 heading, float dt, bool visible)
+    {
+        UpdateNpcInstance("npc_keeper", id, position, heading, 100, -1, dt, visible, true);
+    }
+
+    void WorldSet::UpdateNpcInstance(const char* key,
+                                     ActorId id,
+                                     Vec2 position,
+                                     Vec2 heading,
+                                     int health,
+                                     float attackPhase,
+                                     float dt,
+                                     bool visible,
+                                     bool idleOnly)
+    {
+        if (!ready)
         {
             return;
         }
@@ -344,7 +374,8 @@ namespace tutorial
             return;
         }
         ProfileScope scope(PerfStage::NpcPose);
-        int next = health <= 0                                              ? 5
+        int next = idleOnly                                                 ? 0
+                   : health <= 0                                            ? 5
                    : attackPhase >= 0                                       ? 3
                    : s.hit >= 0 && s.hit < asset.clips[a.clips[4]].duration ? 4
                    : speed > .02f                                           ? 1

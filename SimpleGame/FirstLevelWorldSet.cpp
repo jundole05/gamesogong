@@ -192,6 +192,19 @@ namespace tutorial
         {
             return;
         }
+        Vec2 keeperScreen = Project(keeper.GetPosition());
+        Vec2 keeperHeading = campfire.GetPosition() - keeper.GetPosition();
+        float keeperHeadingLength = Length(keeperHeading);
+        if (keeperHeadingLength > .001f)
+        {
+            keeperHeading = keeperHeading * (1.f / keeperHeadingLength);
+        }
+        worldSet.UpdateKeeper(keeper.GetId(),
+                              keeper.GetPosition(),
+                              keeperHeading,
+                              dt,
+                              keeper.IsActive() && keeper.IsVisible() && keeperScreen.x > -160 &&
+                                  keeperScreen.x < 1440 && keeperScreen.y > -160 && keeperScreen.y < 880);
         for (const auto& npc : residents)
         {
             Vec2 p = Project(npc.GetPosition());
