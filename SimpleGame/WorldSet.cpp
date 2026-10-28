@@ -53,9 +53,10 @@ namespace tutorial
         return ready ? ResourcePath(manifest.At("resources").At("player_adult_sword")) : L"";
     }
 
-    bool WorldSet::Initialize(std::wstring& error)
+    bool WorldSet::Initialize(std::wstring& error, bool layoutOnly)
     {
         Shutdown();
+        renderEnabled = !layoutOnly;
         try
         {
             wchar_t executable[32768] = {};
@@ -66,7 +67,7 @@ namespace tutorial
             }
             root.assign(executable, size);
             root.resize(root.find_last_of(L"\\/"));
-            std::wstring file = root + L"/Resources/Game/WorldSet_v005/world_set_manifest_v005.json";
+            std::wstring file = root + L"/Resources/Game/WorldSet_v006/world_set_manifest_v006.json";
             HANDLE handle = CreateFileW(file.c_str(),
                                         GENERIC_READ,
                                         FILE_SHARE_READ,
@@ -92,7 +93,7 @@ namespace tutorial
                 throw std::runtime_error("manifest read");
             }
             manifest = ManifestJson::Parse(source);
-            if (manifest.At("version").String() != "world_set_v005")
+            if (manifest.At("version").String() != "world_set_v006")
             {
                 throw std::runtime_error("manifest version");
             }
@@ -117,6 +118,11 @@ namespace tutorial
                     {
                         throw std::runtime_error("manifest scale range");
                     }
+                }
+                if (layoutOnly)
+                {
+                    r.loaded = true;
+                    continue;
                 }
                 std::wstring issue;
                 if (!r.asset.Load(ResourcePath(r.config), issue))
@@ -163,7 +169,7 @@ namespace tutorial
                 r.loaded = true;
             }
             auto& wolf = *resources[Wolf];
-            if (wolf.loaded)
+            if (wolf.loaded && !layoutOnly)
             {
                 const auto& mapping = wolf.config.At("clip_map");
                 const char* roles[] = {"idle", "walk", "run", "attack", "hit", "death"};
@@ -213,7 +219,10 @@ namespace tutorial
                     "{\"event\":\"world_resource_load\",\"resource\":\"" + std::string(ResourceKeys[i]) +
                     "\",\"loaded\":" + (resources[i]->loaded ? "true" : "false") + "}");
             }
-            LoadNpcs(error);
+            if (!layoutOnly)
+            {
+                LoadNpcs(error);
+            }
             ready = true;
             return error.empty();
         }
@@ -253,7 +262,7 @@ namespace tutorial
 
     bool WorldSet::Enabled(int category) const
     {
-        if (!ready || category < 0 || category >= CategoryCount || !enabled[category])
+        if (!renderEnabled || !ready || category < 0 || category >= CategoryCount || !enabled[category])
         {
             return false;
         }

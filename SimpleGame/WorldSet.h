@@ -87,7 +87,7 @@ namespace tutorial
         void PrepareFestival(bool held);
         bool LanternOffsets(size_t house, std::vector<Vec2>& offsets) const;
         skeletal::Vec3 FlameAnchor() const;
-        bool Initialize(std::wstring& error);
+        bool Initialize(std::wstring& error, bool layoutOnly = false);
         void Shutdown();
         std::wstring PlayerPath() const;
         bool Enabled(int category) const;
@@ -161,6 +161,7 @@ namespace tutorial
         std::map<ActorId, NpcState> npcStates;
         void LoadNpcs(std::wstring& error);
         std::array<std::unique_ptr<Resource>, ResourceCount> resources;
+        bool renderEnabled = true;
         ManifestJson manifest;
         std::wstring root;
         bool enabled[CategoryCount] =

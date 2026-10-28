@@ -1617,13 +1617,13 @@ namespace tutorial
     void FirstLevel::InitializeRendering(bool legacy)
     {
         legacyRendering = legacy;
+        std::wstring error;
+        if (!worldSet.Initialize(error, legacy))
+        {
+            Notify(L"일부 월드 자료를 읽지 못해 기존 표시를 사용합니다. " + error);
+        }
         if (!legacy)
         {
-            std::wstring error;
-            if (!worldSet.Initialize(error))
-            {
-                Notify(L"일부 월드 리소스를 기존 모습으로 표시합니다. " + error);
-            }
             error.clear();
             if (!player3D.Initialize(worldSet.PlayerPath(), error))
             {

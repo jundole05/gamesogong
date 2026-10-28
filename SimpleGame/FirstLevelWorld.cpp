@@ -79,7 +79,7 @@ namespace tutorial
         residents.emplace_back("NPC_SAHA", L"사하", Profession::Hunter, Vec2(12.5f, 24.5f));
         residents.emplace_back("NPC_YENA", L"예나", Profession::Healer, Vec2(5.5f, 24.5f));
         residents.emplace_back("NPC_DORAN", L"도란", Profession::Merchant, Vec2(5.5f, 13.5f));
-        residents.emplace_back("NPC_NARI", L"나리", Profession::Child, Vec2(7.5f, 20.5f));
+        residents.emplace_back("NPC_NARI", L"나리", Profession::Child, Vec2(9.0f, 21.5f));
         residents.emplace_back("NPC_OREN", L"오렌", Profession::Artisan, Vec2(5.5f, 8.5f));
         residents.emplace_back("NPC_TRADER_A", L"이동 상인 하민", Profession::Merchant, Vec2(11.5f, 14.5f));
         residents.emplace_back("NPC_HUNTER_A", L"사냥꾼 단우", Profession::Hunter, Vec2(11.5f, 22.5f));

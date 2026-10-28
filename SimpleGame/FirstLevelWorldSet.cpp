@@ -4,6 +4,11 @@ namespace tutorial
 {
     void FirstLevel::BuildWorldVisuals()
     {
+        std::unique_ptr<LevelMap> legacyMap;
+        if (legacyRendering)
+        {
+            legacyMap = std::make_unique<LevelMap>(map);
+        }
         std::vector<Vec2> protectedPoints = {player.GetPosition(),
                                              keeper.GetPosition(),
                                              campfire.GetPosition(),
@@ -55,6 +60,93 @@ namespace tutorial
                 }
             }
         }
+        auto* nari = ResidentById("NPC_NARI");
+        auto* yena = ResidentById("NPC_YENA");
+        if (nari && yena)
+        {
+            const Vec2 proposed(9.f, 21.5f);
+            Vec2 chosen = nari->home;
+            float best = 1e9f;
+            auto distance = [](Vec2 a, Vec2 b)
+            {
+                Vec2 d = a - b;
+                return std::sqrt(d.x * d.x + d.y * d.y);
+            };
+            for (int iy = -20; iy <= 20; ++iy)
+            {
+                for (int ix = -20; ix <= 20; ++ix)
+                {
+                    Vec2 candidate = proposed + Vec2(ix * .5f, iy * .5f);
+                    if (!map.CanStand(candidate) || VillageAt(candidate) != 0)
+                    {
+                        continue;
+                    }
+                    bool safe = true;
+                    for (const auto& other : residents)
+                    {
+                        if (other.GetId() == nari->GetId())
+                        {
+                            continue;
+                        }
+                        for (Vec2 point : {other.home, other.GetPosition()})
+                        {
+                            Vec2 d = candidate - point;
+                            if (std::abs(d.x - d.y) / 1.41421356f < 1.5f &&
+                                std::abs(d.x + d.y) / 1.41421356f < 2.f)
+                            {
+                                safe = false;
+                            }
+                        }
+                    }
+                    for (size_t i = 0; i < villageBuildings.size(); ++i)
+                    {
+                        Vec2 entrance;
+                        if (worldSet.HouseEntrance(i, entrance) && distance(candidate, entrance) < 1.2f)
+                        {
+                            safe = false;
+                        }
+                    }
+                    for (const Actor* prop : {&shelter, &campfire, &keeper, &herbSite, &relicSite})
+                    {
+                        if (distance(candidate, prop->GetPosition()) < (prop == &shelter ? 3.f : 1.2f))
+                        {
+                            safe = false;
+                        }
+                    }
+                    if (!safe || map.FindPath(LevelMap::Camp(), candidate).empty())
+                    {
+                        continue;
+                    }
+                    float score = distance(candidate, proposed);
+                    if (score < best)
+                    {
+                        best = score;
+                        chosen = candidate;
+                    }
+                }
+            }
+            bool found = best < 1e9f;
+            if (found)
+            {
+                nari->home = chosen;
+                nari->SetPosition(chosen);
+                nari->destination = chosen;
+                nari->route.clear();
+                nari->routeIndex = 0;
+            }
+            else
+            {
+                Notify(L"나리의 안전한 배치 후보를 찾지 못했습니다. 배치 로그를 확인해 주세요.");
+            }
+            Vec2 delta = chosen - yena->GetPosition();
+            PerformanceProfiler::Get().WorldEvent(
+                "{\"event\":\"nari_placement\",\"valid\":" + std::string(found ? "true" : "false") +
+                ",\"x\":" + std::to_string(chosen.x) + ",\"z\":" + std::to_string(chosen.y) +
+                ",\"yena_entrance_x\":" + std::to_string(yena->GetPosition().x) +
+                ",\"yena_entrance_z\":" + std::to_string(yena->GetPosition().y) +
+                ",\"screen_horizontal_m\":" + std::to_string(std::abs(delta.x - delta.y) / 1.41421356f) +
+                ",\"screen_vertical_m\":" + std::to_string(std::abs(delta.x + delta.y) / 1.41421356f) + "}");
+        }
         flow = map.Distances(player.GetPosition(), 24);
         flowTimer = .25f;
         unsigned failed = 0;
@@ -85,6 +177,11 @@ namespace tutorial
         if (failed || !connected)
         {
             Notify(L"마을 경로 검사 실패가 있습니다. 성능 로그의 경로 검사 항목을 확인해 주세요.");
+        }
+        if (legacyRendering)
+        {
+            map = std::move(*legacyMap);
+            flow = map.Distances(player.GetPosition(), 24);
         }
         UpdateWorldVisuals(0);
     }
