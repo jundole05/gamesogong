@@ -265,4 +265,5 @@ def main():
     print("PREVIEWS_DONE")
 
 
-main()
+if __name__ == "__main__":
+    main()

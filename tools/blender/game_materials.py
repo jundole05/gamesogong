@@ -171,6 +171,20 @@ def lantern_paper(n, rng):
     return base, normal_from_height(fibre * 0.2, 1.5), mr(0.58 + fibre * 0.06)
 
 
+def wool(n, rng, dark, light):
+    """Soft woven wool for clothing in two given colours (hex): fine twill,
+    slight mottling and a few darker fibres."""
+    x = np.arange(n)[None, :].repeat(n, axis=0)
+    y = x.T
+    twill = 0.5 + 0.5 * np.sin((x + y) * np.pi * 2 / 6)
+    mottle = periodic_noise(n, rng, beta=2.6, low=1, high=14)
+    fibre = periodic_noise(n, rng, beta=0.7, low=40, high=n / 3)
+    base = lerp(srgb(dark), srgb(light), np.clip(mottle * 0.75 + fibre * 0.25, 0, 1))
+    base *= (0.95 + twill[..., None] * 0.05)
+    base = lerp(base, srgb(dark) * 0.7, np.clip((0.12 - fibre) * 5, 0, 1))
+    return base, normal_from_height(twill * 0.25 + fibre * 0.2, 2.5), mr(0.88 - twill * 0.04)
+
+
 LIBRARY = {
     # name: (builder, world size of one repeat in metres)
     "grass_ground": (grass_ground, 2.0),
