@@ -174,7 +174,8 @@ namespace tutorial
         const std::pair<const char*, const char*> NpcBindings[] = {{"NPC_MIRA", "npc_mira"},
                                                                    {"NPC_YENA", "npc_yena"},
                                                                    {"NPC_LEON", "npc_leon"},
-                                                                   {"NPC_DORAN", "npc_doran"}};
+                                                                   {"NPC_DORAN", "npc_doran"},
+                                                                   {"NPC_OREN", "npc_oren"}};
     }
 
     void WorldSet::LoadNpcs(std::wstring& error)
