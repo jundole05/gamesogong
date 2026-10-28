@@ -86,6 +86,10 @@ namespace tutorial
                                       "world_bridge_instances",
                                       "world_camp_instances",
                                       "world_loot_instances",
+                                      "world_shore_instances",
+                                      "world_markers_instances",
+                                      "world_lanterns_instances",
+                                      "world_conifers_instances",
                                       "world_wolf_draws",
                                       "world_tree_draws",
                                       "world_rock_draws",
@@ -96,6 +100,10 @@ namespace tutorial
                                       "world_bridge_draws",
                                       "world_camp_draws",
                                       "world_loot_draws",
+                                      "world_shore_draws",
+                                      "world_markers_draws",
+                                      "world_lanterns_draws",
+                                      "world_conifers_draws",
                                       "world_wolf_triangles",
                                       "world_tree_triangles",
                                       "world_rock_triangles",
@@ -105,7 +113,11 @@ namespace tutorial
                                       "world_ground_triangles",
                                       "world_bridge_triangles",
                                       "world_camp_triangles",
-                                      "world_loot_triangles"};
+                                      "world_loot_triangles",
+                                      "world_shore_triangles",
+                                      "world_markers_triangles",
+                                      "world_lanterns_triangles",
+                                      "world_conifers_triangles"};
 
         double Percentile(std::vector<double> samples, double percentile)
         {
@@ -123,7 +135,7 @@ namespace tutorial
                                             std::uint64_t draws,
                                             std::uint64_t triangles)
     {
-        if (category < 0 || category >= 10)
+        if (category < 0 || category >= 14)
         {
             return;
         }

@@ -8,22 +8,12 @@ namespace tutorial
 {
     namespace
     {
-        const char* ResourceKeys[] = {"wolf",
-                                      "tree_broadleaf",
-                                      "rock_fieldstone",
-                                      "grass_clump",
-                                      "soil_tile_2m",
-                                      "cottage_4x4",
-                                      "cottage_4x6",
-                                      "grass_ground_2m",
-                                      "bridge_deck_1m",
-                                      "bridge_rail_1m",
-                                      "camp_tent",
-                                      "campfire",
-                                      "loot_coin_pile",
-                                      "loot_potion",
-                                      "loot_armour",
-                                      "loot_weapon"};
+        const char* ResourceKeys[] = {
+            "wolf",         "tree_broadleaf",   "rock_fieldstone", "grass_clump",       "soil_tile_2m",
+            "cottage_4x4",  "cottage_4x6",      "grass_ground_2m", "bridge_deck_1m",    "bridge_rail_1m",
+            "camp_tent",    "campfire",         "loot_coin_pile",  "loot_potion",       "loot_armour",
+            "loot_weapon",  "herb_marker",      "seraph_relic",    "festival_lanterns", "shore_edge_a",
+            "shore_edge_b", "shore_corner_out", "shore_corner_in", "reed_clump",        "tree_conifer"};
         constexpr int ChunkSize = 16, ChunkColumns = (LevelMap::Width + 15) / 16,
                       ChunkRows = (LevelMap::Height + 15) / 16;
 
@@ -76,7 +66,7 @@ namespace tutorial
             }
             root.assign(executable, size);
             root.resize(root.find_last_of(L"\\/"));
-            std::wstring file = root + L"/Resources/Game/WorldSet_v002/world_set_manifest_v002.json";
+            std::wstring file = root + L"/Resources/Game/WorldSet_v003/world_set_manifest_v003.json";
             HANDLE handle = CreateFileW(file.c_str(),
                                         GENERIC_READ,
                                         FILE_SHARE_READ,
@@ -102,7 +92,7 @@ namespace tutorial
                 throw std::runtime_error("manifest read");
             }
             manifest = ManifestJson::Parse(source);
-            if (manifest.At("version").String() != "world_set_v002")
+            if (manifest.At("version").String() != "world_set_v003")
             {
                 throw std::runtime_error("manifest version");
             }
@@ -236,6 +226,8 @@ namespace tutorial
 
     void WorldSet::Shutdown()
     {
+        treeCategories.clear();
+        festival.clear();
         placements.clear();
         decorations.clear();
         wolves.clear();
@@ -257,6 +249,10 @@ namespace tutorial
         {
             return false;
         }
+        if (category == Conifers && !enabled[Tree])
+        {
+            return false;
+        }
         for (int i = 0; i < ResourceCount; ++i)
         {
             if (Category(i) == category && !resources[i]->loaded)
@@ -269,7 +265,7 @@ namespace tutorial
 
     bool WorldSet::Toggle(unsigned char key)
     {
-        const char* keys = "67890-=[]\\";
+        const char* keys = "67890-=[]\\,./;";
         for (int i = 0; i < CategoryCount; ++i)
         {
             if (key == keys[i])
@@ -333,12 +329,16 @@ namespace tutorial
     void WorldSet::Build(LevelMap& map,
                          std::vector<Actor>& buildings,
                          const std::vector<Vec2>& protectedPoints,
-                         const std::vector<const Actor*>& scenery)
+                         const std::vector<const Actor*>& scenery,
+                         Vec2 herb,
+                         Vec2 relic)
     {
         if (!ready)
         {
             return;
         }
+        treeCategories.clear();
+        festival.clear();
         placements.clear();
         decorations.clear();
         decorations.reserve(LevelMap::CellCount);
@@ -447,16 +447,26 @@ namespace tutorial
         {
             Vec2 position = actor->GetPosition();
             int resource = map.At(int(position.x), int(position.y)) == Ground::Tree ? Tree : Rock;
+            if (resource == Tree && (Distance(position, {152.5f, 18.5f}) <= 14 || unit() < .15f))
+            {
+                resource = Conifer;
+            }
             const auto& config = resources[resource]->config;
             Placement item;
+            if (resource == Tree || resource == Conifer)
+            {
+                treeCategories[actor->GetId()] = Category(resource);
+            }
             item.owner = actor;
             item.centre = position;
             item.resource = resource;
             item.scale = config.At("scale_range").array[0].Number() +
                          unit() * (config.At("scale_range").array[1].Number() -
                                    config.At("scale_range").array[0].Number());
-            item.yaw = config.At("random_yaw").boolean ? unit() * 2 * skeletal::Pi : 0;
-            if (resource == Tree)
+            item.yaw = (!config.Has("random_yaw") || config.At("random_yaw").boolean)
+                           ? unit() * 2 * skeletal::Pi
+                           : 0;
+            if (resource == Tree || resource == Conifer)
             {
                 item.jitter = {(unit() - .5f) * .5f, (unit() - .5f) * .5f};
             }
@@ -530,7 +540,9 @@ namespace tutorial
                     edge = edge || adjacent == Ground::Path || adjacent == Ground::Water ||
                            adjacent == Ground::Bridge || map.HousePlot(x + int(d.x), y + int(d.y));
                 }
-                if (edge || tile != Ground::Grass || map.HousePlot(x, y) ||
+                if (Distance({x + .5f, y + .5f}, herb) < 1.3f ||
+                    (std::abs(x + .5f - relic.x) < 1.8f && std::abs(y + .5f - relic.y) < 1.7f) || edge ||
+                    tile != Ground::Grass || map.HousePlot(x, y) ||
                     Distance({x + .5f, y + .5f}, {6.5f, 14.5f}) < 5 ||
                     unit() >= resources[Grass]->config.At("density_per_tile").Number())
                 {
@@ -542,12 +554,103 @@ namespace tutorial
                 item.scale = config.At("scale_range").array[0].Number() +
                              unit() * (config.At("scale_range").array[1].Number() -
                                        config.At("scale_range").array[0].Number());
-                item.yaw = config.At("random_yaw").boolean ? unit() * 2 * skeletal::Pi : 0;
+                item.yaw = (!config.Has("random_yaw") || config.At("random_yaw").boolean)
+                               ? unit() * 2 * skeletal::Pi
+                               : 0;
                 decorations.emplace_back(ActorKind::Prop, item.centre, L"풀 군집");
                 item.owner = &decorations.back();
                 placements.push_back(item);
             }
         }
+        auto land = [&](int x, int y)
+        {
+            return x >= 0 && y >= 0 && x < LevelMap::Width && y < LevelMap::Height &&
+                   map.At(x, y) != Ground::Water && map.At(x, y) != Ground::Bridge;
+        };
+        const int directions[4][4] = {{-1, 0, 0, -1}, {0, 1, -1, 0}, {1, 0, 0, 1}, {0, -1, 1, 0}};
+        for (int y = 0; y < LevelMap::Height; ++y)
+        {
+            for (int x = 0; x < LevelMap::Width; ++x)
+            {
+                if (map.At(x, y) != Ground::Water)
+                {
+                    continue;
+                }
+                bool bridge = false;
+                for (int dy = -1; dy <= 1; ++dy)
+                {
+                    for (int dx = -1; dx <= 1; ++dx)
+                    {
+                        bridge = bridge || map.At(x + dx, y + dy) == Ground::Bridge;
+                    }
+                }
+                for (int q = 0; q < 4; ++q)
+                {
+                    const auto& d = directions[q];
+                    bool a = land(x + d[0], y + d[1]), b = land(x + d[2], y + d[3]);
+                    int resource = a && b                                   ? ShoreOut
+                                   : b                                      ? ShoreA
+                                   : a                                      ? ShoreB
+                                   : land(x + d[0] + d[2], y + d[1] + d[3]) ? ShoreIn
+                                                                            : -1;
+                    if (resource < 0)
+                    {
+                        continue;
+                    }
+                    Placement piece;
+                    piece.centre = {x + .5f, y + .5f};
+                    piece.resource = resource;
+                    piece.yaw = q * skeletal::Pi / 2;
+                    placements.push_back(piece);
+                    if (!bridge && (resource == ShoreA || resource == ShoreB) &&
+                        unit() < resources[Reed]->config.At("density_per_edge_quarter").Number())
+                    {
+                        float c = std::cos(piece.yaw), sn = std::sin(piece.yaw);
+                        piece.centre = piece.centre + Vec2(-.25f * (c + sn), .25f * (sn - c));
+                        piece.resource = Reed;
+                        const auto& range = resources[Reed]->config.At("scale_range").array;
+                        piece.scale = range[0].Number() + unit() * (range[1].Number() - range[0].Number());
+                        piece.yaw = unit() * 2 * skeletal::Pi;
+                        placements.push_back(piece);
+                    }
+                }
+            }
+        }
+        unsigned skipped = 0;
+        for (const auto& house : placements)
+        {
+            if ((house.resource != House && house.resource != 6) || NearestVillage(house.centre) != 0)
+            {
+                continue;
+            }
+            bool placed = false;
+            float c = std::cos(house.yaw), sn = std::sin(house.yaw);
+            float front = resources[house.resource]->depth / 2 + 1.1f;
+            for (int step : {0, 1, -1, 2, -2, 3, -3, 4, -4})
+            {
+                Vec2 offset(c * step - sn * front, -sn * step - c * front), centre = house.centre + offset;
+                bool safe = true;
+                for (float side : {-1.5f, 1.5f})
+                {
+                    Vec2 post = centre + Vec2(c * side, -sn * side);
+                    int x = int(std::floor(post.x)), y = int(std::floor(post.y));
+                    safe = safe && land(x, y) && map.At(x, y) != Ground::Path && !map.HousePlot(x, y);
+                }
+                if (!safe)
+                {
+                    continue;
+                }
+                festival.push_back({size_t(house.owner - buildings.data()), house.owner, offset, house.yaw});
+                placed = true;
+                break;
+            }
+            if (!placed)
+            {
+                ++skipped;
+            }
+        }
+        PerformanceProfiler::Get().WorldEvent(
+            "{\"event\":\"festival_lantern_placement\",\"skipped_houses\":" + std::to_string(skipped) + "}");
         chunks.assign(ChunkColumns * ChunkRows, {});
         for (size_t i = 0; i < placements.size(); ++i)
         {
@@ -589,7 +692,7 @@ namespace tutorial
             {
                 for (size_t index : chunks[cy * ChunkColumns + cx])
                 {
-                    const auto& p = placements[index];
+                    auto p = placements[index];
                     int category = Category(p.resource);
                     if (p.resource == GroundMesh && p.edges[0] < 0 && !Enabled(Soil))
                     {
@@ -618,15 +721,15 @@ namespace tutorial
                                       {p.scale, p.scale, p.scale});
                     instance.tint = p.tint;
                     instance.edges = p.resource == GroundMesh ? std::array<float, 4>{{0, 0, 0, 0}} : p.edges;
-                    bool fade = p.resource == Tree && Distance(centre, player) < 2.8f &&
-                                centre.x + centre.y > player.x + player.y;
+                    bool fade = (p.resource == Tree || p.resource == Conifer) &&
+                                Distance(centre, player) < 2.8f && centre.x + centre.y > player.x + player.y;
                     if (fade)
                     {
                         auto leaves = instance;
                         leaves.tint[3] = .38f;
                         float depth = cameraMatrix.m[2] * centre.x + cameraMatrix.m[10] * centre.y +
                                       cameraMatrix.m[14] - r.height * p.scale * .25f / 256;
-                        faded.push_back({leaves, depth});
+                        faded.push_back({leaves, depth, p.resource});
                         instance.tint[3] = .38f; // Tag for splitting foliage; trunks always restore alpha=1.
                     }
                     visible[p.resource].push_back(instance);
@@ -702,14 +805,14 @@ namespace tutorial
                          });
         for (const auto& batch : batches)
         {
-            if (batch.resource != Tree)
+            if (batch.resource != Tree && batch.resource != Conifer)
             {
                 DrawBatch(batch.resource, batch.primitive, visible[batch.resource], false);
                 continue;
             }
-            bool leaf = batch.material == resources[Tree]->config.At("foliage_material").String();
+            bool leaf = batch.material == resources[batch.resource]->config.At("foliage_material").String();
             std::vector<skeletal::MeshInstance> list;
-            for (auto instance : visible[Tree])
+            for (auto instance : visible[batch.resource])
             {
                 if (leaf && instance.tint[3] < 1)
                 {
@@ -718,27 +821,23 @@ namespace tutorial
                 instance.tint[3] = 1;
                 list.push_back(instance);
             }
-            DrawBatch(Tree, batch.primitive, list, false);
+            DrawBatch(batch.resource, batch.primitive, list, false);
         }
     }
 
     void WorldSet::AppendTransparent(std::vector<WorldTransparentDraw>& draws)
     {
-        if (!Enabled(Tree))
+        for (const auto& leaf : faded)
         {
-            return;
-        }
-        for (size_t p = 0; p < resources[Tree]->asset.primitives.size(); ++p)
-        {
-            if (resources[Tree]->asset.primitives[p].materialName ==
-                resources[Tree]->config.At("foliage_material").String())
+            const auto& r = *resources[leaf.resource];
+            for (size_t p = 0; p < r.asset.primitives.size(); ++p)
             {
-                for (const auto& leaf : faded)
+                if (r.asset.primitives[p].materialName == r.config.At("foliage_material").String())
                 {
                     draws.push_back({leaf.depth,
                                      [this, leaf, p]()
                                      {
-                                         DrawBatch(Tree, int(p), {leaf.instance}, true);
+                                         DrawBatch(leaf.resource, int(p), {leaf.instance}, true);
                                      }});
                 }
             }
@@ -766,7 +865,23 @@ namespace tutorial
         {
             return Camp;
         }
-        return Loot;
+        if (resource <= Weapon)
+        {
+            return Loot;
+        }
+        if (resource <= Relic)
+        {
+            return Markers;
+        }
+        if (resource == Lantern)
+        {
+            return Lanterns;
+        }
+        if (resource <= Reed)
+        {
+            return Shore;
+        }
+        return Conifers;
     }
 
     skeletal::Vec3 WorldSet::FlameAnchor() const
@@ -779,13 +894,18 @@ namespace tutorial
         return {a.at(0).Number(), a.at(1).Number(), a.at(2).Number()};
     }
 
-    void WorldSet::AddDynamic(int resource, const Actor& actor, float height, float yaw, Color tint)
+    void WorldSet::AddDynamic(int resource,
+                              const Actor& actor,
+                              float height,
+                              float yaw,
+                              Color tint,
+                              Vec2 offset)
     {
         if (!Enabled(Category(resource)) || !actor.IsVisible() || !actor.IsActive())
         {
             return;
         }
-        Vec2 p = actor.GetPosition();
+        Vec2 p = actor.GetPosition() + offset;
         const auto& r = *resources[resource];
         auto projected = cameraMatrix;
         float sx = (projected.m[0] * p.x + projected.m[8] * p.y + projected.m[12] + 1) * 640;
@@ -812,5 +932,69 @@ namespace tutorial
         instance.tint = {{tint.r, tint.g, tint.b, 1}};
         visible[resource].push_back(instance);
         PerformanceProfiler::Get().WorldResource(Category(resource), 1, 0, 0);
+    }
+} // namespace tutorial
+
+namespace tutorial
+{
+    Vec2 WorldSet::GlowOffset(int resource) const
+    {
+        if (!Enabled(Category(resource)))
+        {
+            return {};
+        }
+        const auto& a = resources[resource]->config.At("glow_anchor_m").array;
+        return {39 * (a[0].Number() - a[2].Number()),
+                19.5f * (a[0].Number() + a[2].Number()) - 47.76505f * a[1].Number()};
+    }
+
+    void WorldSet::PrepareFestival(bool held)
+    {
+        if (!held || !Enabled(Lanterns))
+        {
+            return;
+        }
+        for (const auto& f : festival)
+        {
+            if (HousePlaced(f.house))
+            {
+                AddDynamic(Lantern, *f.owner, 0, f.yaw, Color(0xffffff), f.offset);
+            }
+        }
+    }
+
+    bool WorldSet::LanternOffsets(size_t house, std::vector<Vec2>& offsets) const
+    {
+        if (!Enabled(Lanterns) || !HousePlaced(house))
+        {
+            return false;
+        }
+        for (const auto& f : festival)
+        {
+            if (f.house == house)
+            {
+                float c = std::cos(f.yaw), s = std::sin(f.yaw);
+                for (const auto& a : resources[Lantern]->config.At("light_anchors_m").array)
+                {
+                    float x = f.offset.x + c * a.array[0].Number() + s * a.array[2].Number();
+                    float z = f.offset.y - s * a.array[0].Number() + c * a.array[2].Number();
+                    offsets.push_back({39 * (x - z), 19.5f * (x + z) - 47.76505f * a.array[1].Number()});
+                }
+            }
+        }
+        return true;
+    }
+} // namespace tutorial
+
+namespace tutorial
+{
+    bool WorldSet::TreeMeshEnabled(ActorId id) const
+    {
+        if (!ready)
+        {
+            return false;
+        }
+        auto found = treeCategories.find(id);
+        return found != treeCategories.end() && Enabled(found->second);
     }
 } // namespace tutorial

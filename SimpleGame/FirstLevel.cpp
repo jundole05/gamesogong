@@ -510,7 +510,7 @@ namespace tutorial
         {
             UpdateWorldVisuals(0);
             Notify(
-                L"3D 종류별 표시 전환: 6 늑대 · 7 나무 · 8 바위 · 9 풀 · 0 길 · - 집 · = 지면 · [ 다리 · ] 야영지 · \\ 전리품");
+                L"3D 종류별 표시 전환: 6 늑대 · 7 나무 · 8 바위 · 9 풀 · 0 길 · - 집 · = 지면 · [ 다리 · ] 야영지 · \\ 전리품 · , 물가 · . 표식 · / 등불 · ; 침엽수");
             return;
         }
         if (key == 'v')
@@ -1134,7 +1134,8 @@ namespace tutorial
                     }
                     else if (item.kind == 0)
                     {
-                        if (worldSet.Enabled(item.index == 0 ? WorldSet::Tree : WorldSet::Rock))
+                        if ((item.index == 0 ? worldSet.TreeMeshEnabled(item.actor->GetId())
+                                             : worldSet.Enabled(WorldSet::Rock)))
                         {
                             return;
                         }
@@ -1663,6 +1664,12 @@ namespace tutorial
                                 -3 * skeletal::Pi / 4,
                                 Color(drop.equipment.Empty() ? 0xffffff : drop.equipment.BorderColor()));
         }
+        unsigned markerTint = world.pathAccess == "closed_temporarily" ? 0xc26e66
+                              : world.pathAccess == "community_rules"  ? 0xe9d090
+                                                                       : 0x87cbb7;
+        worldSet.AddDynamic(WorldSet::Herb, herbSite, 0, 0, Color(markerTint));
+        worldSet.AddDynamic(WorldSet::Relic, relicSite);
+        worldSet.PrepareFestival(world.festivalStatus.find("held_") == 0);
         renderer.Begin(time);
         Terrain(renderer);
         Actors(renderer);

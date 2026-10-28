@@ -1069,6 +1069,15 @@ namespace tutorial
             }
             if (villageIndex == 0 && world.festivalStatus.find("held_") == 0)
             {
+                std::vector<Vec2> lanternOffsets;
+                if (worldSet.LanternOffsets(index, lanternOffsets))
+                {
+                    for (Vec2 offset : lanternOffsets)
+                    {
+                        EffectQuad(renderer, p + offset, {10, 14}, 7, Color(0xffce87));
+                    }
+                    return;
+                }
                 if (worldSet.HousePlaced(index))
                 {
                     p.y -= worldSet.RoofHeight() * 47.76505f - 86;
@@ -1084,16 +1093,32 @@ namespace tutorial
         }
         else if (kind == 9)
         {
-            renderer.Model(ModelKind::Rock, p);
+            if (!worldSet.Enabled(WorldSet::Markers))
+            {
+                renderer.Model(ModelKind::Rock, p);
+            }
             unsigned tint = world.pathAccess == "closed_temporarily" ? 0xc26e66
                             : world.pathAccess == "community_rules"  ? 0xe9d090
                                                                      : 0x87cbb7;
-            EffectQuad(renderer, p + Vec2(0, -30), {20, 30}, 9, Color(tint));
+            EffectQuad(renderer,
+                       p + (worldSet.Enabled(WorldSet::Markers) ? worldSet.GlowOffset(WorldSet::Herb)
+                                                                : Vec2(0, -30)),
+                       {20, 30},
+                       9,
+                       Color(tint));
         }
         else
         {
-            renderer.Model(ModelKind::Rock, p, {1.7f, 1.7f});
-            EffectQuad(renderer, p + Vec2(0, -40), {38, 60}, 7, Color(0x99b9ff));
+            if (!worldSet.Enabled(WorldSet::Markers))
+            {
+                renderer.Model(ModelKind::Rock, p, {1.7f, 1.7f});
+            }
+            EffectQuad(renderer,
+                       p + (worldSet.Enabled(WorldSet::Markers) ? worldSet.GlowOffset(WorldSet::Relic)
+                                                                : Vec2(0, -40)),
+                       {38, 60},
+                       7,
+                       Color(0x99b9ff));
         }
     }
 

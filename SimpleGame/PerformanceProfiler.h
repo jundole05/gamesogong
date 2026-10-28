@@ -92,6 +92,10 @@ namespace tutorial
         BridgeInstances,
         CampInstances,
         LootInstances,
+        ShoreInstances,
+        MarkersInstances,
+        LanternsInstances,
+        ConifersInstances,
         WolfDraws,
         TreeDraws,
         RockDraws,
@@ -102,6 +106,10 @@ namespace tutorial
         BridgeDraws,
         CampDraws,
         LootDraws,
+        ShoreDraws,
+        MarkersDraws,
+        LanternsDraws,
+        ConifersDraws,
         WolfTriangles,
         TreeTriangles,
         RockTriangles,
@@ -112,6 +120,10 @@ namespace tutorial
         BridgeTriangles,
         CampTriangles,
         LootTriangles,
+        ShoreTriangles,
+        MarkersTriangles,
+        LanternsTriangles,
+        ConifersTriangles,
 
         Count
     };

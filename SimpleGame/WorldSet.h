@@ -27,6 +27,10 @@ namespace tutorial
             Bridge,
             Camp,
             Loot,
+            Shore,
+            Markers,
+            Lanterns,
+            Conifers,
             CategoryCount
         };
 
@@ -41,6 +45,15 @@ namespace tutorial
             Potion,
             Armour,
             Weapon,
+            Herb,
+            Relic,
+            Lantern,
+            ShoreA,
+            ShoreB,
+            ShoreOut,
+            ShoreIn,
+            Reed,
+            Conifer,
             ResourceCount
         };
 
@@ -49,7 +62,12 @@ namespace tutorial
                         const Actor& actor,
                         float height = 0,
                         float yaw = 0,
-                        Color tint = Color(0xffffff));
+                        Color tint = Color(0xffffff),
+                        Vec2 offset = {});
+        bool TreeMeshEnabled(ActorId id) const;
+        Vec2 GlowOffset(int resource) const;
+        void PrepareFestival(bool held);
+        bool LanternOffsets(size_t house, std::vector<Vec2>& offsets) const;
         skeletal::Vec3 FlameAnchor() const;
         bool Initialize(std::wstring& error);
         void Shutdown();
@@ -59,7 +77,9 @@ namespace tutorial
         void Build(LevelMap& map,
                    std::vector<Actor>& buildings,
                    const std::vector<Vec2>& protectedPoints,
-                   const std::vector<const Actor*>& scenery);
+                   const std::vector<const Actor*>& scenery,
+                   Vec2 herb,
+                   Vec2 relic);
         void Prepare(Vec2 camera, Vec2 player);
         void GroundPass();
         void OpaquePass();
@@ -94,7 +114,8 @@ namespace tutorial
         std::array<std::unique_ptr<Resource>, ResourceCount> resources;
         ManifestJson manifest;
         std::wstring root;
-        bool enabled[CategoryCount] = {true, true, true, true, true, true, true, true, true, true};
+        bool enabled[CategoryCount] =
+            {true, true, true, true, true, true, true, true, true, true, true, true, true, true};
 
         struct Placement
         {
@@ -105,6 +126,7 @@ namespace tutorial
             std::array<float, 4> tint{{1, 1, 1, 1}}, edges{{0, 0, 0, 0}};
         };
 
+        std::map<ActorId, int> treeCategories;
         std::vector<Placement> placements;
         std::vector<Actor> decorations;
         std::vector<std::vector<size_t>> chunks;
@@ -117,8 +139,18 @@ namespace tutorial
         {
             skeletal::MeshInstance instance;
             float depth;
+            int resource;
         };
 
+        struct Festival
+        {
+            size_t house;
+            const Actor* owner;
+            Vec2 offset;
+            float yaw;
+        };
+
+        std::vector<Festival> festival;
         std::vector<Faded> faded;
         skeletal::Mat4 cameraMatrix;
         skeletal::Vec3 eye;

@@ -27,7 +27,12 @@ namespace tutorial
         {
             props.push_back(&prop);
         }
-        worldSet.Build(map, villageBuildings, protectedPoints, props);
+        worldSet.Build(map,
+                       villageBuildings,
+                       protectedPoints,
+                       props,
+                       herbSite.GetPosition(),
+                       relicSite.GetPosition());
         for (auto& npc : residents)
         {
             const wchar_t* owner = npc.storyId == "NPC_YENA"    ? L"예나"
