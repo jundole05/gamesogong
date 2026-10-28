@@ -1,0 +1,184 @@
+{
+  "total_triangles": 27810,
+  "parts": {
+    "hum_npc_leon_belt_v001": {
+      "triangles": 172,
+      "materials": [
+        "npc_leon_leather_v001",
+        "npc_leon_silver_v001"
+      ]
+    },
+    "hum_npc_leon_collar_v001": {
+      "triangles": 288,
+      "materials": [
+        "npc_leon_uniform_v001"
+      ]
+    },
+    "hum_npc_leon_emblem_v001": {
+      "triangles": 152,
+      "materials": [
+        "npc_leon_gold_v001"
+      ]
+    },
+    "hum_npc_leon_hair_short_v001": {
+      "triangles": 981,
+      "materials": [
+        "npc_leon_v001_hair"
+      ]
+    },
+    "hum_npc_leon_hand_L_v001": {
+      "triangles": 1528,
+      "materials": [
+        "npc_leon_v001_skin"
+      ]
+    },
+    "hum_npc_leon_hand_R_v001": {
+      "triangles": 1528,
+      "materials": [
+        "npc_leon_v001_skin"
+      ]
+    },
+    "hum_npc_leon_head_v001": {
+      "triangles": 5344,
+      "materials": [
+        "npc_leon_v001_skin",
+        "npc_leon_v001_eye"
+      ]
+    },
+    "hum_npc_leon_leg_L_v001": {
+      "triangles": 1060,
+      "materials": [
+        "npc_leon_v001_skin"
+      ]
+    },
+    "hum_npc_leon_leg_R_v001": {
+      "triangles": 885,
+      "materials": [
+        "npc_leon_v001_skin"
+      ]
+    },
+    "hum_npc_leon_neck_v001": {
+      "triangles": 3031,
+      "materials": [
+        "npc_leon_v001_skin"
+      ]
+    },
+    "hum_npc_leon_notebook_v001": {
+      "triangles": 216,
+      "materials": [
+        "npc_leon_leather_v001",
+        "npc_leon_silver_v001"
+      ]
+    },
+    "hum_npc_leon_pauldrons_v001": {
+      "triangles": 1440,
+      "materials": [
+        "npc_leon_silver_v001"
+      ]
+    },
+    "hum_npc_leon_robe_skirt_v001": {
+      "triangles": 676,
+      "materials": [
+        "npc_leon_uniform_v001",
+        "npc_leon_silver_v001"
+      ]
+    },
+    "hum_npc_leon_robe_top_v001": {
+      "triangles": 3055,
+      "materials": [
+        "npc_leon_uniform_v001",
+        "npc_leon_silver_v001"
+      ]
+    },
+    "hum_npc_leon_shoe_L_v001": {
+      "triangles": 1200,
+      "materials": [
+        "game_shoe_L_lodw_pbr_v010"
+      ]
+    },
+    "hum_npc_leon_shoe_R_v001": {
+      "triangles": 1200,
+      "materials": [
+        "game_shoe_R_lodw_pbr_v010"
+      ]
+    },
+    "hum_npc_leon_trousers_v001": {
+      "triangles": 3610,
+      "materials": [
+        "game_bottom_lodw_pbr_v010"
+      ]
+    },
+    "hum_npc_leon_wrist_L_v001": {
+      "triangles": 1070,
+      "materials": [
+        "npc_leon_v001_skin"
+      ]
+    },
+    "hum_npc_leon_wrist_R_v001": {
+      "triangles": 374,
+      "materials": [
+        "npc_leon_v001_skin"
+      ]
+    }
+  },
+  "texture_sets": {
+    "skin": [
+      "head",
+      "neck",
+      "wrist_L",
+      "wrist_R",
+      "leg_L",
+      "leg_R",
+      "hand_L",
+      "hand_R"
+    ],
+    "hair": [
+      "hair_short"
+    ],
+    "uniform": [
+      "robe_top",
+      "collar",
+      "robe_skirt",
+      "belt",
+      "pauldrons",
+      "emblem",
+      "notebook"
+    ],
+    "trousers": [
+      "trousers"
+    ],
+    "shoe_L": [
+      "shoe_L"
+    ],
+    "shoe_R": [
+      "shoe_R"
+    ]
+  },
+  "face": {
+    "eyes": [
+      [
+        -0.0303,
+        0.061,
+        1.6237,
+        0.0036
+      ],
+      [
+        0.0309,
+        0.0612,
+        1.6239,
+        0.0077
+      ]
+    ],
+    "head_texels": 125827
+  },
+  "clips": [
+    "hum_attack_sword",
+    "hum_death",
+    "hum_dodge",
+    "hum_hit_react",
+    "hum_idle_relaxed",
+    "hum_run_fwd",
+    "hum_sprint_fwd",
+    "hum_walk_fwd"
+  ]
+}
