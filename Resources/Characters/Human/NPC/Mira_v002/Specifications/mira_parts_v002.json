@@ -1,0 +1,157 @@
+{
+  "total_triangles": 26354,
+  "parts": {
+    "hum_npc_mira_cloak_v002": {
+      "triangles": 632,
+      "materials": [
+        "npc_mira_cloak_v002",
+        "npc_mira_gold_v002"
+      ]
+    },
+    "hum_npc_mira_hair_updo_v002": {
+      "triangles": 2916,
+      "materials": [
+        "npc_mira_v002_hair"
+      ]
+    },
+    "hum_npc_mira_hand_L_v002": {
+      "triangles": 1528,
+      "materials": [
+        "npc_mira_v002_skin"
+      ]
+    },
+    "hum_npc_mira_hand_R_v002": {
+      "triangles": 1528,
+      "materials": [
+        "npc_mira_v002_skin"
+      ]
+    },
+    "hum_npc_mira_head_v002": {
+      "triangles": 5344,
+      "materials": [
+        "npc_mira_v002_skin",
+        "npc_mira_v002_eye"
+      ]
+    },
+    "hum_npc_mira_leg_L_v002": {
+      "triangles": 1060,
+      "materials": [
+        "npc_mira_v002_skin"
+      ]
+    },
+    "hum_npc_mira_leg_R_v002": {
+      "triangles": 885,
+      "materials": [
+        "npc_mira_v002_skin"
+      ]
+    },
+    "hum_npc_mira_neck_v002": {
+      "triangles": 3090,
+      "materials": [
+        "npc_mira_v002_skin"
+      ]
+    },
+    "hum_npc_mira_robe_skirt_v002": {
+      "triangles": 676,
+      "materials": [
+        "npc_mira_robe_v002",
+        "npc_mira_trim_v002"
+      ]
+    },
+    "hum_npc_mira_robe_top_v002": {
+      "triangles": 3087,
+      "materials": [
+        "npc_mira_robe_v002",
+        "npc_mira_trim_v002"
+      ]
+    },
+    "hum_npc_mira_shoe_L_v002": {
+      "triangles": 1200,
+      "materials": [
+        "game_shoe_L_lodw_pbr_v010"
+      ]
+    },
+    "hum_npc_mira_shoe_R_v002": {
+      "triangles": 1200,
+      "materials": [
+        "game_shoe_R_lodw_pbr_v010"
+      ]
+    },
+    "hum_npc_mira_trousers_v002": {
+      "triangles": 1747,
+      "materials": [
+        "game_bottom_lodw_pbr_v010"
+      ]
+    },
+    "hum_npc_mira_wrist_L_v002": {
+      "triangles": 1070,
+      "materials": [
+        "npc_mira_v002_skin"
+      ]
+    },
+    "hum_npc_mira_wrist_R_v002": {
+      "triangles": 391,
+      "materials": [
+        "npc_mira_v002_skin"
+      ]
+    }
+  },
+  "texture_sets": {
+    "skin": [
+      "head",
+      "neck",
+      "wrist_L",
+      "wrist_R",
+      "leg_L",
+      "leg_R",
+      "hand_L",
+      "hand_R"
+    ],
+    "hair": [
+      "hair_updo"
+    ],
+    "robe": [
+      "robe_top",
+      "robe_skirt"
+    ],
+    "cloak": [
+      "cloak"
+    ],
+    "trousers": [
+      "trousers"
+    ],
+    "shoe_L": [
+      "shoe_L"
+    ],
+    "shoe_R": [
+      "shoe_R"
+    ]
+  },
+  "face": {
+    "eyes": [
+      [
+        -0.0293,
+        0.0576,
+        1.5505,
+        0.0045
+      ],
+      [
+        0.0293,
+        0.0576,
+        1.551,
+        0.0044
+      ]
+    ],
+    "head_texels": 125853
+  },
+  "clips": [
+    "hum_attack_sword",
+    "hum_death",
+    "hum_dodge",
+    "hum_hit_react",
+    "hum_idle_relaxed",
+    "hum_run_fwd",
+    "hum_sprint_fwd",
+    "hum_walk_fwd"
+  ]
+}

@@ -1,10 +1,12 @@
-"""Build the game NPC Mira (village chief of Yeoulmok) on the adult LODW v010 kit.
+"""Build the game NPC Mira (village chief of Yeoulmok) on the adult female kit.
 
 Run headless (the source assembly is opened, never saved over):
   blender -b --factory-startup --python tools/blender/make_npc_mira.py -- <out_dir>
 
-Reused from GameLODW_v010: rig and clips, calm resident head, hands, shoes,
-the base trousers (only below the robe hem) and the exposed body skin.
+Reused from GameLODW_F_v001 (female kit derived from LODW v010): rig and
+clips, head, hands, shoes, the base trousers (only below the robe hem) and the
+exposed body skin. The face is repainted with face_paint (own eye material,
+larger irises) and the hair is grown with hair_gen.
 New parts, all skinned to the common rig:
   - robe: a fitted bodice and long sleeves grown from the body surface
     (offset along the normals, flared cuffs), plus a skirt lofted from the
@@ -12,8 +14,7 @@ New parts, all skinned to the common rig:
     gold hem band and two front trim lines.
   - cloak: shoulder mantle all round, long at the back, clasped by a gold
     brooch on the chest.
-  - hair: the low tied hair with its tail removed and a bun on top, recoloured
-    silver.
+  - hair: silver scalp layer swept back into a coiled bun (hair_gen).
 Body skin hidden by the robe is deleted (not masked) so the game mesh only
 carries what can be seen. Character front is +Y, left is +X (rig rest A-pose).
 """
@@ -21,33 +22,37 @@ carries what can be seen. Character front is +Y, left is +X (rig rest A-pose).
 import json
 import math
 import os
-import random
 import sys
 
 import bmesh
 import bpy
-import mathutils
 import numpy as np
 from mathutils import Vector
 from mathutils.kdtree import KDTree
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import face_paint  # noqa: E402
 import game_materials as gm  # noqa: E402
+import hair_gen  # noqa: E402
 import make_game_props as v1  # noqa: E402
 
 ROOT = "C:/GitGit/gamesogong/"
-SRC = ROOT + "Resources/Characters/Human/GameLODW_v010/Examples/hum_adult_lodw_worn_sword_v010.blend"
-RIG = "rig_hum_adult_common_v001"
-P = "hum_adult_{}_lodw_v010"
-NAME = "hum_npc_mira_{}_v001"
-VERSION = "v001"
+SRC = ROOT + "Resources/Characters/Human/GameLODW_F_v001/Examples/hum_adult_f_lodw_v001.blend"
+RIG = "rig_hum_adult_f_v001"
+P = "hum_adult_f_{}_lodw_v001"
+NAME = "hum_npc_mira_{}_v002"
+VERSION = "v002"
+KS = 0.955  # female kit height scale; heights below are given for the v010 body
 
 # Colours from the 2D appearance (TutorialVisuals.h): cloth 0x675981, hair 0xb5aaa0, accent 0xe8c585.
 ROBE = ("#4e4363", "#76688f")
 CLOAK = ("#3a2f4d", "#5a4a73")
-HAIR_TINT = (0xB5 / 255, 0xAA / 255, 0xA0 / 255)
-WAIST_Z, COLLAR_Z, HEM_Z = 0.90, 1.455, 0.33
-SKIRT_TOP = 1.0
+WAIST_Z, COLLAR_Z, HEM_Z = 0.90 * KS, 1.455 * KS, 0.33 * KS
+SKIRT_TOP = 1.0 * KS
+FACE = dict(skin="#e6bfa1", blush="#d4887a", blush_amount=0.22, lips="#a95c5a", brow="#a49c93",
+            iris="#62798a", age=1.0, keep_shading=0.3, brow_weight=0.9)
+HAIR = dict(dark="#8a837b", light="#e0d9cf", front=0.040, side=0.012, back=-0.06,
+            bun_dir=(0.0, -0.45, 0.89), bun_size=0.04, crown=0.002)
 DEFORM = None  # filled with the rig's deform bone names
 
 
@@ -80,32 +85,6 @@ def cloth_material(key, dark, light, out_dir, seed, world_size=0.5, px=512):
     nt.links.new(sep.outputs["Blue"], bsdf.inputs["Metallic"])
     mat["world_size_m"] = world_size
     return mat
-
-
-def silver_hair(hair_obj, out_dir):
-    """Copy the hair material with its base colour recoloured silver-grey."""
-    mat = hair_obj.data.materials[0].copy()
-    mat.name = "npc_mira_hair_silver_" + VERSION
-    node = next(n for n in mat.node_tree.nodes if n.type == "TEX_IMAGE"
-                and any(l.to_socket.name == "Base Color" for l in n.outputs["Color"].links))
-    src = node.image
-    w, h = src.size
-    px = np.array(src.pixels[:], dtype=np.float32).reshape(h, w, 4)
-    lum = px[..., :3] @ np.array([0.299, 0.587, 0.114], dtype=np.float32)
-    lo, hi = np.percentile(lum, 5), np.percentile(lum, 95)
-    t = np.clip((lum - lo) / max(hi - lo, 1e-4), 0, 1)
-    tint = np.array(HAIR_TINT, dtype=np.float32)
-    rgb = tint[None, None, :] * (0.55 + 0.6 * t[..., None])
-    px[..., :3] = np.clip(rgb, 0, 1)
-    img = bpy.data.images.new("npc_mira_hair_silver_" + VERSION + "_basecolor", w, h, alpha=True)
-    img.colorspace_settings.name = "sRGB"
-    img.pixels[:] = px.ravel()
-    img.filepath_raw = os.path.join(out_dir, "Textures", img.name + ".png")
-    img.file_format = "PNG"
-    img.save()
-    img.pack()
-    node.image = img
-    hair_obj.data.materials[0] = mat
 
 
 # ---------------------------------------------------------------- mesh helpers
@@ -311,10 +290,10 @@ def add_bands(rig, robe, trim, torso):
         rig_mesh(band, rig, [{"forearm." + side: 1.0}] * len(band.data.vertices))
         bands.append(band)
     # Collar from the neck skin, not the robe (the robe at this height includes the shoulder tops).
-    neck = [v.co for v in torso.data.vertices if 1.44 < v.co.z < 1.475]
+    neck = [v.co for v in torso.data.vertices if 1.44 * KS < v.co.z < 1.475 * KS]
     cy = sum(v.y for v in neck) / len(neck)
     radial = [math.hypot(v.x, v.y - cy) for v in neck]
-    collar = ring_band("collar", Vector((0, cy, 0)), Vector((0, 0, 1)), max(radial) + 0.016, 1.43, 1.48, 16)
+    collar = ring_band("collar", Vector((0, cy, 0)), Vector((0, 0, 1)), max(radial) + 0.016, 1.43 * KS, 1.48 * KS, 16)
     collar.data.materials.append(robe.data.materials[0])
     rig_mesh(collar, rig, [{"neck": 0.5, "chest": 0.5}] * len(collar.data.vertices))
     bands.append(collar)
@@ -337,7 +316,7 @@ def add_bands(rig, robe, trim, torso):
 
 def build_skirt(rig, torso, material, trim):
     pts = [v.co.copy() for v in torso.data.vertices]
-    hip = horizontal_profile(pts, 0.96, 0.04)
+    hip = horizontal_profile(pts, 0.96 * KS, 0.04)
     span = SKIRT_TOP - HEM_Z
 
     def point(angle, t):
@@ -403,10 +382,10 @@ def build_skirt(rig, torso, material, trim):
     return skirt
 
 
-def build_cloak(rig, torso, material, gold, gem):
+def build_cloak(rig, torso, material, gold):
     pts = [v.co.copy() for v in torso.data.vertices]
-    top_z = 1.47
-    levels = np.linspace(0.9, top_z, 24)
+    top_z = 1.47 * KS
+    levels = np.linspace(0.9 * KS, top_z, 24)
     profiles = [horizontal_profile(pts, z, 0.03, floor=0.06) for z in levels]
 
     def body_radius(angle, z):
@@ -417,7 +396,7 @@ def build_cloak(rig, torso, material, gold, gem):
 
     def hem(angle):
         back = max(0.0, -math.sin(angle)) ** 1.4  # -Y is the back
-        return 1.30 - 0.40 * back
+        return (1.30 - 0.40 * back) * KS
 
     def point(angle, t):
         z = top_z + (hem(angle) - top_z) * t
@@ -443,7 +422,7 @@ def build_cloak(rig, torso, material, gold, gem):
     bm.to_mesh(stone.data)
     bm.free()
     bpy.context.scene.collection.objects.link(stone)
-    stone.data.materials.append(gem)
+    stone.data.materials.append(gold)
     parts += [disc, stone]
     cloak.data.materials.append(material)
     for p in parts:
@@ -482,45 +461,6 @@ def build_cloak(rig, torso, material, gold, gem):
     return cloak
 
 
-def build_hair(rig, hair):
-    obj = copy_object(hair, NAME.format("hair_updo"))
-    # Drop the low tie and tail at the back (front is +Y).
-    delete_faces(obj, lambda vs: any(v.y < -0.085 and v.z < 1.69 for v in vs))
-    bm = bmesh.new()
-    bm.from_mesh(obj.data)
-    uv = bm.loops.layers.uv.active
-    tree = KDTree(len(bm.verts))
-    vert_uv = {}
-    for v in bm.verts:
-        tree.insert(v.co, v.index)
-        if v.link_loops:
-            vert_uv[v.index] = v.link_loops[0][uv].uv.copy()
-    tree.balance()
-    group = obj.vertex_groups["head"].index
-    deform = bm.verts.layers.deform.verify()
-    centre = Vector((0.0, -0.075, 1.715))
-    sphere = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0)["verts"]
-    rnd = random.Random(3)
-    for v in sphere:
-        v.co = Vector((v.co.x * 0.062, v.co.y * 0.05, v.co.z * 0.048)) * (1 + rnd.uniform(-0.05, 0.05))
-        v.co.rotate(mathutils.Euler((math.radians(-25), 0, 0)))
-        v.co += centre
-        v[deform].clear()
-        v[deform][group] = 1.0
-    new_faces = {f for v in sphere for f in v.link_faces}
-    for f in new_faces:
-        for loop in f.loops:
-            # Sample the hair texture from the nearest strand surface, shifted along the bun.
-            _, idx, _ = tree.find(loop.vert.co)
-            loop[uv].uv = vert_uv.get(idx, loop[uv].uv)
-    bm.to_mesh(obj.data)
-    bm.free()
-    keep_bone_groups(obj)
-    for p in obj.data.polygons:
-        p.use_smooth = True
-    return obj
-
-
 # ---------------------------------------------------------------- main
 
 def main():
@@ -540,21 +480,26 @@ def main():
     cloak_mat = cloth_material("cloak", *CLOAK, out_dir, 2)
     trim = v1.constant_material("npc_mira_trim_" + VERSION, "#d9b46e", 0.7)
     gold = v1.constant_material("npc_mira_gold_" + VERSION, "#e8c585", 0.35, 1.0)
-    gem = v1.constant_material("npc_mira_gem_" + VERSION, "#7a3a6a", 0.15)
 
     robe_top = build_robe_top(rig, obj["torso"], obj["arm_L"], obj["arm_R"], robe_mat)
     robe_top = add_bands(rig, robe_top, trim, obj["torso"])
     skirt = build_skirt(rig, obj["torso"], robe_mat, trim)
-    cloak = build_cloak(rig, obj["torso"], cloak_mat, gold, gem)
-    hair = build_hair(rig, obj["hair_low_tied"])
-    silver_hair(hair, out_dir)
+    cloak = build_cloak(rig, obj["torso"], cloak_mat, gold)
+    head = obj["head_resident_calm"]
+    hair = hair_gen.make_updo(head, rig, out_dir, "npc_mira_" + VERSION, HAIR)
+    hair.name = hair.data.name = NAME.format("hair_updo")
+    face_paint.enlarge_iris(head, 1.7)
+    face_paint.make_eye_material(head, out_dir, "npc_mira_" + VERSION, FACE)
+    skin_mat, face_info = face_paint.paint_head(head, out_dir, "npc_mira_" + VERSION, FACE)
+    for key in ("head_resident_calm", "torso", "arm_L", "arm_R", "leg_L", "leg_R", "hand_L", "hand_R"):
+        obj[key].data.materials[0] = skin_mat
 
     # Hide body under the robe: keep the neck, the skin just above the wrists and the trousers below the hem.
     for side in ("L", "R"):
         wrist, axis = wrist_axis(rig, side)
         delete_faces(obj["arm_" + side], lambda vs, w=wrist, ax=axis: all((v - w).dot(ax) > 0.08 for v in vs))
     # Neck only: the shoulder tops at this height sit under the collar and cloak.
-    delete_faces(obj["torso"], lambda vs: all(v.z < 1.44 for v in vs) or all(math.hypot(v.x, v.y) > 0.1 for v in vs))
+    delete_faces(obj["torso"], lambda vs: all(v.z < 1.44 * KS for v in vs) or all(math.hypot(v.x, v.y) > 0.1 for v in vs))
     delete_faces(obj["bottom"], lambda vs: all(v.z > HEM_Z + 0.07 for v in vs))
     for key in ("torso", "arm_L", "arm_R"):
         for mod in list(obj[key].modifiers):
@@ -583,7 +528,7 @@ def main():
         ev.to_mesh_clear()
     os.makedirs(os.path.join(out_dir, "Parts"), exist_ok=True)
     bpy.context.preferences.filepaths.save_version = 0
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out_dir, "Parts", "hum_npc_mira_v001.blend"), compress=True)
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out_dir, "Parts", "hum_npc_mira_v002.blend"), compress=True)
 
     # Game GLB: masks applied, one mesh per texture set.
     sets = {
@@ -612,7 +557,7 @@ def main():
         if len(copies) > 1:
             bpy.ops.object.join()
         merged = bpy.context.view_layer.objects.active
-        merged.name = merged.data.name = "hum_npc_mira_" + set_name + "_game_v001"
+        merged.name = merged.data.name = "hum_npc_mira_" + set_name + "_game_" + VERSION
         exported.append(merged)
     if "qc_idle_free_arm_relaxed_v004" in bpy.data.actions:
         bpy.data.actions.remove(bpy.data.actions["qc_idle_free_arm_relaxed_v004"])
@@ -621,15 +566,15 @@ def main():
     rig.select_set(True)
     for o in exported:
         o.select_set(True)
-    glb = os.path.join(out_dir, "Exports", "hum_npc_mira_v001.glb")
+    glb = os.path.join(out_dir, "Exports", "hum_npc_mira_v002.glb")
     os.makedirs(os.path.dirname(glb), exist_ok=True)
     bpy.ops.export_scene.gltf(filepath=glb, export_format="GLB", use_selection=True, export_apply=False,
                               export_skins=True, export_tangents=True, export_animations=True,
                               export_animation_mode="ACTIONS", export_yup=True)
     total = sum(s["triangles"] for s in stats.values())
     os.makedirs(os.path.join(out_dir, "Specifications"), exist_ok=True)
-    with open(os.path.join(out_dir, "Specifications", "mira_parts_v001.json"), "w", encoding="utf-8") as f:
-        json.dump({"total_triangles": total, "parts": stats, "texture_sets": sets,
+    with open(os.path.join(out_dir, "Specifications", "mira_parts_v002.json"), "w", encoding="utf-8") as f:
+        json.dump({"total_triangles": total, "parts": stats, "texture_sets": sets, "face": face_info,
                    "clips": sorted(a.name for a in bpy.data.actions)}, f, ensure_ascii=False, indent=2)
     print("MIRA_DONE", total, flush=True)
 
