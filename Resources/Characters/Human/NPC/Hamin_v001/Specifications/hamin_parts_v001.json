@@ -1,0 +1,178 @@
+{
+  "total_triangles": 26212,
+  "parts": {
+    "hum_npc_hamin_belt_v001": {
+      "triangles": 172,
+      "materials": [
+        "npc_hamin_leather_v001",
+        "npc_hamin_brass_v001"
+      ]
+    },
+    "hum_npc_hamin_collar_v001": {
+      "triangles": 288,
+      "materials": [
+        "npc_hamin_coat_v001"
+      ]
+    },
+    "hum_npc_hamin_hair_v001": {
+      "triangles": 976,
+      "materials": [
+        "npc_hamin_v001_hair"
+      ]
+    },
+    "hum_npc_hamin_hand_L_v001": {
+      "triangles": 1528,
+      "materials": [
+        "npc_hamin_v001_skin"
+      ]
+    },
+    "hum_npc_hamin_hand_R_v001": {
+      "triangles": 1528,
+      "materials": [
+        "npc_hamin_v001_skin"
+      ]
+    },
+    "hum_npc_hamin_head_v001": {
+      "triangles": 5344,
+      "materials": [
+        "npc_hamin_v001_skin",
+        "npc_hamin_v001_eye"
+      ]
+    },
+    "hum_npc_hamin_leg_L_v001": {
+      "triangles": 1060,
+      "materials": [
+        "npc_hamin_v001_skin"
+      ]
+    },
+    "hum_npc_hamin_leg_R_v001": {
+      "triangles": 885,
+      "materials": [
+        "npc_hamin_v001_skin"
+      ]
+    },
+    "hum_npc_hamin_neck_v001": {
+      "triangles": 3031,
+      "materials": [
+        "npc_hamin_v001_skin"
+      ]
+    },
+    "hum_npc_hamin_pack_strap_v001": {
+      "triangles": 776,
+      "materials": [
+        "npc_hamin_leather_v001"
+      ]
+    },
+    "hum_npc_hamin_pack_v001": {
+      "triangles": 480,
+      "materials": [
+        "npc_hamin_canvas_v001",
+        "npc_hamin_brass_v001",
+        "npc_hamin_leather_v001"
+      ]
+    },
+    "hum_npc_hamin_robe_skirt_v001": {
+      "triangles": 676,
+      "materials": [
+        "npc_hamin_coat_v001",
+        "npc_hamin_leather_v001"
+      ]
+    },
+    "hum_npc_hamin_robe_top_v001": {
+      "triangles": 3056,
+      "materials": [
+        "npc_hamin_coat_v001",
+        "npc_hamin_leather_v001"
+      ]
+    },
+    "hum_npc_hamin_shoe_L_v001": {
+      "triangles": 1200,
+      "materials": [
+        "game_shoe_L_lodw_pbr_v010"
+      ]
+    },
+    "hum_npc_hamin_shoe_R_v001": {
+      "triangles": 1200,
+      "materials": [
+        "game_shoe_R_lodw_pbr_v010"
+      ]
+    },
+    "hum_npc_hamin_trousers_v001": {
+      "triangles": 2568,
+      "materials": [
+        "game_bottom_lodw_pbr_v010"
+      ]
+    },
+    "hum_npc_hamin_wrist_L_v001": {
+      "triangles": 1070,
+      "materials": [
+        "npc_hamin_v001_skin"
+      ]
+    },
+    "hum_npc_hamin_wrist_R_v001": {
+      "triangles": 374,
+      "materials": [
+        "npc_hamin_v001_skin"
+      ]
+    }
+  },
+  "texture_sets": {
+    "skin": [
+      "head",
+      "neck",
+      "wrist_L",
+      "wrist_R",
+      "leg_L",
+      "leg_R",
+      "hand_L",
+      "hand_R"
+    ],
+    "hair": [
+      "hair"
+    ],
+    "coat": [
+      "robe_top",
+      "collar",
+      "robe_skirt",
+      "belt",
+      "pack",
+      "pack_strap"
+    ],
+    "trousers": [
+      "trousers"
+    ],
+    "shoe_L": [
+      "shoe_L"
+    ],
+    "shoe_R": [
+      "shoe_R"
+    ]
+  },
+  "face": {
+    "eyes": [
+      [
+        -0.0332,
+        0.0619,
+        1.6246,
+        0.0087
+      ],
+      [
+        0.0333,
+        0.0617,
+        1.6239,
+        0.0082
+      ]
+    ],
+    "head_texels": 125780
+  },
+  "clips": [
+    "hum_attack_sword",
+    "hum_death",
+    "hum_dodge",
+    "hum_hit_react",
+    "hum_idle_relaxed",
+    "hum_run_fwd",
+    "hum_sprint_fwd",
+    "hum_walk_fwd"
+  ]
+}
