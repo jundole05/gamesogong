@@ -209,9 +209,12 @@ namespace tutorial
 
     skeletal::MeshDraw WorldPlayer::DrawItem(Vec2 position)
     {
-        return {&renderer,
-                &asset,
-                &pose,
-                skeletal::TRS({position.x, 0, position.y}, {0, std::sin(yaw / 2), 0, std::cos(yaw / 2)})};
+        skeletal::MeshDraw draw{
+            &renderer,
+            &asset,
+            &pose,
+            skeletal::TRS({position.x, 0, position.y}, {0, std::sin(yaw / 2), 0, std::cos(yaw / 2)})};
+        draw.silhouette = PlayerSilhouette;
+        return draw;
     }
 } // namespace tutorial

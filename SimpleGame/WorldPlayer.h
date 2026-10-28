@@ -6,6 +6,8 @@ namespace tutorial
 {
     constexpr float PlayerDeathSeconds = 2.f; // 0 restores immediate revival.
     constexpr float Player3DBrightness = 1.f;
+    // Shown where houses or trees hide the player (display-space RGBA). Alpha 0 disables it.
+    constexpr std::array<float, 4> PlayerSilhouette{{.62f, .9f, 1.f, .55f}};
 
     class WorldPlayer
     {

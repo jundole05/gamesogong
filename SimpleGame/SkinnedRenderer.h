@@ -3,6 +3,10 @@
 
 namespace skeletal
 {
+    // Occluders must be at least this far in front (along the view) before a silhouette shows.
+    // Keeps grass clumps and the ground under the feet from triggering it.
+    constexpr float SilhouetteGapMetres = .45f;
+
     struct MeshInstance
     {
         Mat4 transform;
@@ -22,7 +26,8 @@ namespace skeletal
                   const Mat4& camera,
                   Vec3 eye,
                   float brightness = 1,
-                  std::array<float, 4> tint = {{1, 1, 1, 1}});
+                  std::array<float, 4> tint = {{1, 1, 1, 1}},
+                  std::array<float, 4> silhouette = {{0, 0, 0, 0}});
         void DrawInstances(const Asset& asset,
                            const Pose& bind,
                            int primitive,
@@ -65,8 +70,10 @@ namespace skeletal
         Mat4 transform;
         std::array<float, 4> tint{{1, 1, 1, 1}};
         int category = -1;
+        std::array<float, 4> silhouette{{0, 0, 0, 0}}; // Display-space colour where hidden; alpha 0 disables.
     };
 
+    // Draws silhouettes of hidden parts first (needs occluders already in depth), then the meshes.
     // CODE-002 can submit more shared meshes with independent transforms/poses here.
     void DrawMeshes(std::vector<MeshDraw>& items, const Mat4& camera, Vec3 eye, float brightness);
 } // namespace skeletal

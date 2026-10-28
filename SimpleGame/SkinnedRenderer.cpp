@@ -137,19 +137,39 @@ namespace skeletal
                             const Mat4& camera,
                             Vec3 eye,
                             float brightness,
-                            std::array<float, 4> tint)
+                            std::array<float, 4> tint,
+                            std::array<float, 4> silhouette)
     {
         using namespace tutorial;
         ProfileScope scope(PerfStage::SkeletalRender);
+        bool hidden = silhouette[3] > 0;
         glUseProgram(program);
         glEnable(GL_DEPTH_TEST);
-        glDepthMask(GL_TRUE);
-        glDepthFunc(GL_LEQUAL);
-        glDisable(GL_BLEND);
+        if (hidden)
+        {
+            // Only where something is in front; stencil keeps overlapping parts from stacking alpha.
+            glDepthMask(GL_FALSE);
+            glDepthFunc(GL_GREATER);
+            glEnable(GL_BLEND);
+            glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+            glEnable(GL_STENCIL_TEST);
+            glStencilMask(0xff);
+            glStencilFunc(GL_NOTEQUAL, 1, 0xff);
+            glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE);
+        }
+        else
+        {
+            glDepthMask(GL_TRUE);
+            glDepthFunc(GL_LEQUAL);
+            glDisable(GL_BLEND);
+        }
         auto uniform = [&](const char* name)
         {
             return glGetUniformLocation(program, name);
         };
+        glUniform1i(uniform("silhouette"), hidden);
+        glUniform1f(uniform("silhouetteBias"), SilhouetteGapMetres / 256);
+        glUniform4fv(uniform("silhouetteColor"), 1, silhouette.data());
         glUniform1i(uniform("instanced"), 0);
         glUniform1i(uniform("soilMode"), 0);
         glUniform1i(uniform("tintEnabled"), 1);
@@ -185,7 +205,7 @@ namespace skeletal
                                    GL_FALSE,
                                    joints[0].m);
             }
-            if (p.doubleSided)
+            if (p.doubleSided && !hidden)
             {
                 glDisable(GL_CULL_FACE);
             }
@@ -217,6 +237,14 @@ namespace skeletal
             profiler.Count(PerfCounter::TextureBinds, 3);
         }
         glDisable(GL_CULL_FACE);
+        if (hidden)
+        {
+            glDisable(GL_STENCIL_TEST);
+            glDepthFunc(GL_LEQUAL);
+            glDepthMask(GL_TRUE);
+            glDisable(GL_BLEND);
+            glUniform1i(uniform("silhouette"), 0);
+        }
         for (int i = 0; i < 3; ++i)
         {
             glBindSampler(i, 0);
@@ -266,6 +294,7 @@ namespace skeletal
             glEnable(GL_CULL_FACE);
         }
         glUniform1i(uniform("instanced"), 1);
+        glUniform1i(uniform("silhouette"), 0);
         glUniform1i(uniform("instanceColor"), tintMaterial);
         glUniform1i(uniform("skinned"), 0);
         glUniform1i(uniform("ground"), 0);
@@ -347,6 +376,20 @@ namespace skeletal
                          {
                              return std::less<MeshRenderer*>()(a.renderer, b.renderer);
                          });
+        for (const auto& item : items)
+        {
+            if (item.silhouette[3] > 0)
+            {
+                item.renderer->Draw(*item.asset,
+                                    *item.pose,
+                                    item.transform,
+                                    camera,
+                                    eye,
+                                    brightness,
+                                    item.tint,
+                                    item.silhouette);
+            }
+        }
         for (const auto& item : items)
         {
             item.renderer->Draw(*item.asset, *item.pose, item.transform, camera, eye, brightness, item.tint);

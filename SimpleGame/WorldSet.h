@@ -9,6 +9,8 @@ namespace tutorial
     constexpr bool HouseCollisionEnabled = true;
     constexpr float MonsterRespawnSeconds = 10.f;
     constexpr float MonsterDeathSeconds = 1.8f; // 0 restores immediate hiding.
+    // Faint warning silhouette where houses or trees hide a living wolf. Alpha 0 disables it.
+    constexpr std::array<float, 4> WolfSilhouette{{1.f, .48f, .36f, .3f}};
 
     class WorldSet
     {

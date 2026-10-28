@@ -150,6 +150,10 @@ namespace tutorial
                               {scale, scale, scale})};
         draw.tint = wolfTint[kind];
         draw.category = Wolf;
+        if (state.death < 0)
+        {
+            draw.silhouette = WolfSilhouette;
+        }
         if (flash > 0)
         {
             for (int c = 0; c < 3; ++c)

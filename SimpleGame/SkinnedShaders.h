@@ -22,6 +22,8 @@ namespace skeletal
                                              uniform mat4 meshTransform;
                                              uniform mat4 jointMatrices[56];
                                              uniform bool skinned;
+                                             uniform bool silhouette;
+                                             uniform float silhouetteBias;
                                              out vec3 worldPosition;
                                              out vec3 worldNormal;
                                              out vec2 texcoord;
@@ -46,6 +48,11 @@ namespace skeletal
                                                  worldTangent = vec4(mat3(world) * tangent.xyz, tangent.w * sign(determinant(mat3(world))));
                                                  texcoord = soilMode ? p.xz / 2.0 : uv;
                                                  gl_Position = viewProjection * p;
+                                                 if (silhouette)
+                                                 {
+                                                     // Orthographic depth: pull nearer so only occluders this far in front count.
+                                                     gl_Position.z -= silhouetteBias * gl_Position.w;
+                                                 }
                                              }
     )GLSL";
 
@@ -73,9 +80,18 @@ namespace skeletal
                uniform bool hasNormal;
                uniform bool hasMR;
                uniform float normalScale;
+               uniform bool silhouette;
+               uniform vec4 silhouetteColor;
 
                void main()
                {
+                   if (silhouette)
+                   {
+                       vec3 view = normalize(eye - worldPosition);
+                       float rim = 1.0 - abs(dot(normalize(worldNormal), view));
+                       fragment = vec4(silhouetteColor.rgb * (0.75 + 0.5 * rim), silhouetteColor.a * (0.55 + 0.45 * rim));
+                       return;
+                   }
                    vec3 n = normalize(worldNormal);
                    if (hasNormal && !ground)
                    {

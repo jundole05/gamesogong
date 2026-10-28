@@ -202,8 +202,8 @@ namespace tutorial
         bool complete = target(sceneFbo, sceneTexture, 1280, 720);
         glGenRenderbuffers(1, &sceneDepth);
         glBindRenderbuffer(GL_RENDERBUFFER, sceneDepth);
-        glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT24, 1280, 720);
-        glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, sceneDepth);
+        glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, 1280, 720);
+        glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, sceneDepth);
         complete = complete && glCheckFramebufferStatus(GL_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE;
         complete = target(bloomFbo[0], bloomTexture[0], 640, 360) && complete;
         complete = target(bloomFbo[1], bloomTexture[1], 640, 360) && complete;
@@ -319,7 +319,9 @@ namespace tutorial
         glViewport(0, 0, 1280, 720);
         glClear(GL_COLOR_BUFFER_BIT);
         glDepthMask(GL_TRUE);
-        glClear(GL_DEPTH_BUFFER_BIT);
+        glStencilMask(0xff);
+        glClearStencil(0);
+        glClear(GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
         composited = false;
         glDisable(GL_DEPTH_TEST);
         glEnable(GL_BLEND);
@@ -403,11 +405,12 @@ namespace tutorial
         {
             glQueryCounter(gpuFrames[gpuSlot].queries[5], GL_TIMESTAMP);
         }
-        skeletal::DrawMeshes(meshes, camera, eye, brightness);
+        // World meshes first: character silhouettes test against their depth.
         if (opaquePass)
         {
             opaquePass();
         }
+        skeletal::DrawMeshes(meshes, camera, eye, brightness);
         if (gpuSlot >= 0)
         {
             glQueryCounter(gpuFrames[gpuSlot].queries[6], GL_TIMESTAMP);
