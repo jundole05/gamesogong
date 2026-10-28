@@ -1,0 +1,182 @@
+{
+  "total_triangles": 31296,
+  "parts": {
+    "hum_npc_rak_arm_L_v002": {
+      "triangles": 1250,
+      "materials": [
+        "npc_rak_v001_skin"
+      ]
+    },
+    "hum_npc_rak_arm_R_v002": {
+      "triangles": 954,
+      "materials": [
+        "npc_rak_v001_skin"
+      ]
+    },
+    "hum_npc_rak_belt_v002": {
+      "triangles": 172,
+      "materials": [
+        "npc_rak_leather_v001",
+        "npc_rak_steel_v001"
+      ]
+    },
+    "hum_npc_rak_cloak_v002": {
+      "triangles": 2084,
+      "materials": [
+        "npc_rak_cloak_v001",
+        "npc_rak_steel_v001"
+      ]
+    },
+    "hum_npc_rak_dagger_hilt_v002": {
+      "triangles": 172,
+      "materials": [
+        "npc_rak_steel_v001"
+      ]
+    },
+    "hum_npc_rak_dagger_v002": {
+      "triangles": 216,
+      "materials": [
+        "npc_rak_leather_v001",
+        "npc_rak_steel_v001"
+      ]
+    },
+    "hum_npc_rak_hair_short_v002": {
+      "triangles": 981,
+      "materials": [
+        "npc_rak_v001_hair"
+      ]
+    },
+    "hum_npc_rak_hand_L_v002": {
+      "triangles": 1528,
+      "materials": [
+        "npc_rak_v001_skin"
+      ]
+    },
+    "hum_npc_rak_hand_R_v002": {
+      "triangles": 1528,
+      "materials": [
+        "npc_rak_v001_skin"
+      ]
+    },
+    "hum_npc_rak_hand_dagger_v002": {
+      "triangles": 280,
+      "materials": [
+        "npc_rak_steel_v001"
+      ]
+    },
+    "hum_npc_rak_head_v002": {
+      "triangles": 5344,
+      "materials": [
+        "npc_rak_v001_skin",
+        "npc_rak_v001_eye"
+      ]
+    },
+    "hum_npc_rak_leg_L_v002": {
+      "triangles": 1060,
+      "materials": [
+        "npc_rak_v001_skin"
+      ]
+    },
+    "hum_npc_rak_leg_R_v002": {
+      "triangles": 885,
+      "materials": [
+        "npc_rak_v001_skin"
+      ]
+    },
+    "hum_npc_rak_mask_v002": {
+      "triangles": 1096,
+      "materials": [
+        "npc_rak_cloak_v001"
+      ]
+    },
+    "hum_npc_rak_shirt_v002": {
+      "triangles": 5999,
+      "materials": [
+        "npc_rak_shirt_v001"
+      ]
+    },
+    "hum_npc_rak_shoe_L_v002": {
+      "triangles": 1200,
+      "materials": [
+        "game_shoe_L_lodw_pbr_v010"
+      ]
+    },
+    "hum_npc_rak_shoe_R_v002": {
+      "triangles": 1200,
+      "materials": [
+        "game_shoe_R_lodw_pbr_v010"
+      ]
+    },
+    "hum_npc_rak_torso_v002": {
+      "triangles": 1304,
+      "materials": [
+        "npc_rak_v001_skin"
+      ]
+    },
+    "hum_npc_rak_trousers_v002": {
+      "triangles": 4043,
+      "materials": [
+        "game_bottom_lodw_pbr_v010"
+      ]
+    }
+  },
+  "texture_sets": {
+    "skin": [
+      "hum_npc_rak_head_v002",
+      "hum_npc_rak_torso_v002",
+      "hum_npc_rak_arm_L_v002",
+      "hum_npc_rak_arm_R_v002",
+      "hum_npc_rak_leg_L_v002",
+      "hum_npc_rak_leg_R_v002",
+      "hum_npc_rak_hand_L_v002",
+      "hum_npc_rak_hand_R_v002"
+    ],
+    "hair": [
+      "hum_npc_rak_hair_short_v002"
+    ],
+    "shirt": [
+      "hum_npc_rak_shirt_v002"
+    ],
+    "gear": [
+      "hum_npc_rak_cloak_v002",
+      "hum_npc_rak_mask_v002",
+      "hum_npc_rak_belt_v002",
+      "hum_npc_rak_dagger_v002"
+    ],
+    "trousers": [
+      "hum_npc_rak_trousers_v002"
+    ],
+    "shoe_L": [
+      "hum_npc_rak_shoe_L_v002"
+    ],
+    "shoe_R": [
+      "hum_npc_rak_shoe_R_v002"
+    ],
+    "dagger_hilt": [
+      "hum_npc_rak_dagger_hilt_v002"
+    ],
+    "hand_dagger": [
+      "hum_npc_rak_hand_dagger_v002"
+    ]
+  },
+  "attack_clip": "hum_attack_dagger",
+  "attack_frames": [
+    1.0,
+    16.0
+  ],
+  "weapon_nodes": {
+    "hand": "hum_npc_rak_hand_dagger_game_v002",
+    "worn": "hum_npc_rak_dagger_hilt_game_v002"
+  },
+  "clips": [
+    "hum_attack_dagger",
+    "hum_attack_sword",
+    "hum_death",
+    "hum_dodge",
+    "hum_hit_react",
+    "hum_idle_relaxed",
+    "hum_run_fwd",
+    "hum_sprint_fwd",
+    "hum_walk_fwd"
+  ]
+}

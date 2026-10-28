@@ -1,0 +1,181 @@
+{
+  "total_triangles": 31910,
+  "parts": {
+    "hum_npc_danwoo_archery_v002": {
+      "triangles": 264,
+      "materials": [
+        "npc_danwoo_leather_v001",
+        "npc_danwoo_light_v001"
+      ]
+    },
+    "hum_npc_danwoo_arm_L_v002": {
+      "triangles": 1250,
+      "materials": [
+        "npc_danwoo_v001_skin"
+      ]
+    },
+    "hum_npc_danwoo_arm_R_v002": {
+      "triangles": 954,
+      "materials": [
+        "npc_danwoo_v001_skin"
+      ]
+    },
+    "hum_npc_danwoo_back_bow_v002": {
+      "triangles": 420,
+      "materials": [
+        "npc_danwoo_leather_v001"
+      ]
+    },
+    "hum_npc_danwoo_hair_short_v002": {
+      "triangles": 981,
+      "materials": [
+        "npc_danwoo_v001_hair"
+      ]
+    },
+    "hum_npc_danwoo_hand_L_v002": {
+      "triangles": 1528,
+      "materials": [
+        "npc_danwoo_v001_skin"
+      ]
+    },
+    "hum_npc_danwoo_hand_R_v002": {
+      "triangles": 1528,
+      "materials": [
+        "npc_danwoo_v001_skin"
+      ]
+    },
+    "hum_npc_danwoo_hand_bow_v002": {
+      "triangles": 420,
+      "materials": [
+        "npc_danwoo_leather_v001"
+      ]
+    },
+    "hum_npc_danwoo_hat_v002": {
+      "triangles": 1466,
+      "materials": [
+        "npc_danwoo_felt_v001",
+        "npc_danwoo_light_v001"
+      ]
+    },
+    "hum_npc_danwoo_head_v002": {
+      "triangles": 5344,
+      "materials": [
+        "npc_danwoo_v001_skin",
+        "npc_danwoo_v001_eye"
+      ]
+    },
+    "hum_npc_danwoo_leg_L_v002": {
+      "triangles": 1060,
+      "materials": [
+        "npc_danwoo_v001_skin"
+      ]
+    },
+    "hum_npc_danwoo_leg_R_v002": {
+      "triangles": 885,
+      "materials": [
+        "npc_danwoo_v001_skin"
+      ]
+    },
+    "hum_npc_danwoo_shirt_v002": {
+      "triangles": 5999,
+      "materials": [
+        "npc_danwoo_shirt_v001"
+      ]
+    },
+    "hum_npc_danwoo_shoe_L_v002": {
+      "triangles": 1200,
+      "materials": [
+        "game_shoe_L_lodw_pbr_v010"
+      ]
+    },
+    "hum_npc_danwoo_shoe_R_v002": {
+      "triangles": 1200,
+      "materials": [
+        "game_shoe_R_lodw_pbr_v010"
+      ]
+    },
+    "hum_npc_danwoo_strap_v002": {
+      "triangles": 144,
+      "materials": [
+        "npc_danwoo_leather_v001"
+      ]
+    },
+    "hum_npc_danwoo_torso_v002": {
+      "triangles": 1304,
+      "materials": [
+        "npc_danwoo_v001_skin"
+      ]
+    },
+    "hum_npc_danwoo_trousers_v002": {
+      "triangles": 4043,
+      "materials": [
+        "game_bottom_lodw_pbr_v010"
+      ]
+    },
+    "hum_npc_danwoo_vest_v002": {
+      "triangles": 1920,
+      "materials": [
+        "npc_danwoo_leather_v001"
+      ]
+    }
+  },
+  "texture_sets": {
+    "skin": [
+      "hum_npc_danwoo_head_v002",
+      "hum_npc_danwoo_torso_v002",
+      "hum_npc_danwoo_arm_L_v002",
+      "hum_npc_danwoo_arm_R_v002",
+      "hum_npc_danwoo_leg_L_v002",
+      "hum_npc_danwoo_leg_R_v002",
+      "hum_npc_danwoo_hand_L_v002",
+      "hum_npc_danwoo_hand_R_v002"
+    ],
+    "hair": [
+      "hum_npc_danwoo_hair_short_v002"
+    ],
+    "shirt": [
+      "hum_npc_danwoo_shirt_v002"
+    ],
+    "gear": [
+      "hum_npc_danwoo_vest_v002",
+      "hum_npc_danwoo_archery_v002",
+      "hum_npc_danwoo_strap_v002",
+      "hum_npc_danwoo_hat_v002"
+    ],
+    "trousers": [
+      "hum_npc_danwoo_trousers_v002"
+    ],
+    "shoe_L": [
+      "hum_npc_danwoo_shoe_L_v002"
+    ],
+    "shoe_R": [
+      "hum_npc_danwoo_shoe_R_v002"
+    ],
+    "back_bow": [
+      "hum_npc_danwoo_back_bow_v002"
+    ],
+    "hand_bow": [
+      "hum_npc_danwoo_hand_bow_v002"
+    ]
+  },
+  "attack_clip": "hum_attack_bow",
+  "attack_frames": [
+    1.0,
+    25.0
+  ],
+  "weapon_nodes": {
+    "hand": "hum_npc_danwoo_hand_bow_game_v002",
+    "worn": "hum_npc_danwoo_back_bow_game_v002"
+  },
+  "clips": [
+    "hum_attack_bow",
+    "hum_attack_sword",
+    "hum_death",
+    "hum_dodge",
+    "hum_hit_react",
+    "hum_idle_relaxed",
+    "hum_run_fwd",
+    "hum_sprint_fwd",
+    "hum_walk_fwd"
+  ]
+}

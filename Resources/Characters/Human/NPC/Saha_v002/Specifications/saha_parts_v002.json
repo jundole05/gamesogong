@@ -1,0 +1,206 @@
+{
+  "total_triangles": 31590,
+  "parts": {
+    "hum_npc_saha_archery_v002": {
+      "triangles": 264,
+      "materials": [
+        "npc_saha_leather_v001",
+        "npc_saha_gold_v001",
+        "npc_saha_tunic_v001"
+      ]
+    },
+    "hum_npc_saha_back_bow_v002": {
+      "triangles": 420,
+      "materials": [
+        "npc_saha_leather_v001"
+      ]
+    },
+    "hum_npc_saha_belt_v002": {
+      "triangles": 64,
+      "materials": [
+        "npc_saha_leather_v001"
+      ]
+    },
+    "hum_npc_saha_cloak_v002": {
+      "triangles": 2084,
+      "materials": [
+        "npc_saha_green_v001",
+        "npc_saha_gold_v001"
+      ]
+    },
+    "hum_npc_saha_collar_v002": {
+      "triangles": 288,
+      "materials": [
+        "npc_saha_tunic_v001"
+      ]
+    },
+    "hum_npc_saha_hair_long_v002": {
+      "triangles": 2240,
+      "materials": [
+        "npc_saha_v001_hair"
+      ]
+    },
+    "hum_npc_saha_hand_L_v002": {
+      "triangles": 1528,
+      "materials": [
+        "npc_saha_v001_skin"
+      ]
+    },
+    "hum_npc_saha_hand_R_v002": {
+      "triangles": 1528,
+      "materials": [
+        "npc_saha_v001_skin"
+      ]
+    },
+    "hum_npc_saha_hand_bow_v002": {
+      "triangles": 420,
+      "materials": [
+        "npc_saha_leather_v001"
+      ]
+    },
+    "hum_npc_saha_hat_v002": {
+      "triangles": 1998,
+      "materials": [
+        "npc_saha_green_v001",
+        "npc_saha_gold_v001",
+        "npc_saha_tunic_v001",
+        "npc_saha_leather_v001"
+      ]
+    },
+    "hum_npc_saha_head_v002": {
+      "triangles": 5344,
+      "materials": [
+        "npc_saha_v001_skin",
+        "npc_saha_v001_eye"
+      ]
+    },
+    "hum_npc_saha_leg_L_v002": {
+      "triangles": 1060,
+      "materials": [
+        "npc_saha_v001_skin"
+      ]
+    },
+    "hum_npc_saha_leg_R_v002": {
+      "triangles": 885,
+      "materials": [
+        "npc_saha_v001_skin"
+      ]
+    },
+    "hum_npc_saha_neck_v002": {
+      "triangles": 3090,
+      "materials": [
+        "npc_saha_v001_skin"
+      ]
+    },
+    "hum_npc_saha_robe_skirt_v002": {
+      "triangles": 676,
+      "materials": [
+        "npc_saha_tunic_v001",
+        "npc_saha_leather_v001"
+      ]
+    },
+    "hum_npc_saha_robe_top_v002": {
+      "triangles": 3055,
+      "materials": [
+        "npc_saha_tunic_v001",
+        "npc_saha_leather_v001"
+      ]
+    },
+    "hum_npc_saha_shoe_L_v002": {
+      "triangles": 1200,
+      "materials": [
+        "game_shoe_L_lodw_pbr_v010"
+      ]
+    },
+    "hum_npc_saha_shoe_R_v002": {
+      "triangles": 1200,
+      "materials": [
+        "game_shoe_R_lodw_pbr_v010"
+      ]
+    },
+    "hum_npc_saha_strap_v002": {
+      "triangles": 116,
+      "materials": [
+        "npc_saha_leather_v001"
+      ]
+    },
+    "hum_npc_saha_trousers_v002": {
+      "triangles": 2669,
+      "materials": [
+        "game_bottom_lodw_pbr_v010"
+      ]
+    },
+    "hum_npc_saha_wrist_L_v002": {
+      "triangles": 1070,
+      "materials": [
+        "npc_saha_v001_skin"
+      ]
+    },
+    "hum_npc_saha_wrist_R_v002": {
+      "triangles": 391,
+      "materials": [
+        "npc_saha_v001_skin"
+      ]
+    }
+  },
+  "texture_sets": {
+    "skin": [
+      "hum_npc_saha_head_v002",
+      "hum_npc_saha_neck_v002",
+      "hum_npc_saha_wrist_L_v002",
+      "hum_npc_saha_wrist_R_v002",
+      "hum_npc_saha_leg_L_v002",
+      "hum_npc_saha_leg_R_v002",
+      "hum_npc_saha_hand_L_v002",
+      "hum_npc_saha_hand_R_v002"
+    ],
+    "hair": [
+      "hum_npc_saha_hair_long_v002"
+    ],
+    "outfit": [
+      "hum_npc_saha_robe_top_v002",
+      "hum_npc_saha_collar_v002",
+      "hum_npc_saha_robe_skirt_v002",
+      "hum_npc_saha_belt_v002",
+      "hum_npc_saha_cloak_v002",
+      "hum_npc_saha_archery_v002",
+      "hum_npc_saha_strap_v002",
+      "hum_npc_saha_hat_v002"
+    ],
+    "trousers": [
+      "hum_npc_saha_trousers_v002"
+    ],
+    "shoe_L": [
+      "hum_npc_saha_shoe_L_v002"
+    ],
+    "shoe_R": [
+      "hum_npc_saha_shoe_R_v002"
+    ],
+    "back_bow": [
+      "hum_npc_saha_back_bow_v002"
+    ],
+    "hand_bow": [
+      "hum_npc_saha_hand_bow_v002"
+    ]
+  },
+  "attack_clip": "hum_attack_bow",
+  "attack_frames": [
+    1.0,
+    25.0
+  ],
+  "weapon_nodes": {
+    "hand": "hum_npc_saha_hand_bow_game_v002",
+    "worn": "hum_npc_saha_back_bow_game_v002"
+  },
+  "clips": [
+    "hum_attack_bow",
+    "hum_attack_sword",
+    "hum_death",
+    "hum_dodge",
+    "hum_hit_react",
+    "hum_idle_relaxed",
+    "hum_run_fwd",
+    "hum_sprint_fwd",
+    "hum_walk_fwd"
+  ]
+}
