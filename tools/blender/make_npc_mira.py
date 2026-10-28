@@ -42,6 +42,7 @@ RIG = "rig_hum_adult_f_v001"
 P = "hum_adult_f_{}_lodw_v001"
 NAME = "hum_npc_mira_{}_v002"
 VERSION = "v002"
+PREFIX = "npc_mira"  # texture and material names
 KS = 0.955  # female kit height scale; heights below are given for the v010 body
 
 # Colours from the 2D appearance (TutorialVisuals.h): cloth 0x675981, hair 0xb5aaa0, accent 0xe8c585.
@@ -60,13 +61,13 @@ DEFORM = None  # filled with the rig's deform bone names
 
 def cloth_material(key, dark, light, out_dir, seed, world_size=0.5, px=512):
     base, normal, mr = gm.wool(px, np.random.default_rng(seed), dark, light)
-    prefix = "npc_mira_" + key + "_" + VERSION
+    prefix = PREFIX + "_" + key + "_" + VERSION
     imgs = (
         v1.image_from_array(prefix + "_basecolor", base, "sRGB", out_dir),
         v1.image_from_array(prefix + "_normal", normal, "Non-Color", out_dir),
         v1.image_from_array(prefix + "_metallic_roughness", mr, "Non-Color", out_dir),
     )
-    mat = bpy.data.materials.new("npc_mira_" + key + "_" + VERSION)
+    mat = bpy.data.materials.new(prefix)
     mat.use_nodes = True
     nt = mat.node_tree
     nt.nodes.clear()
@@ -273,9 +274,9 @@ def ring_band(name, centre, axis, radius, start, end, segments=14):
                        + (u * math.cos(a) + w * math.sin(a)) * radius)
 
 
-def add_bands(rig, robe, trim, torso):
-    """Gold cuffs over the cut sleeve ends and a standing collar: they hide the
-    uneven decimated borders and match the 2D accent at the wrists."""
+def add_bands(rig, robe, trim, torso, collar=True):
+    """Gold cuffs over the cut sleeve ends and (unless collar is False) a standing
+    collar: they hide the uneven decimated borders and match the 2D accent at the wrists."""
     robe.data.materials.append(trim)
     bands = []
     for side in ("L", "R"):
@@ -289,14 +290,15 @@ def add_bands(rig, robe, trim, torso):
         band.data.materials.append(trim)
         rig_mesh(band, rig, [{"forearm." + side: 1.0}] * len(band.data.vertices))
         bands.append(band)
-    # Collar from the neck skin, not the robe (the robe at this height includes the shoulder tops).
-    neck = [v.co for v in torso.data.vertices if 1.44 * KS < v.co.z < 1.475 * KS]
-    cy = sum(v.y for v in neck) / len(neck)
-    radial = [math.hypot(v.x, v.y - cy) for v in neck]
-    collar = ring_band("collar", Vector((0, cy, 0)), Vector((0, 0, 1)), max(radial) + 0.016, 1.43 * KS, 1.48 * KS, 16)
-    collar.data.materials.append(robe.data.materials[0])
-    rig_mesh(collar, rig, [{"neck": 0.5, "chest": 0.5}] * len(collar.data.vertices))
-    bands.append(collar)
+    if collar:
+        # Collar from the neck skin, not the robe (the robe at this height includes the shoulder tops).
+        neck = [v.co for v in torso.data.vertices if 1.44 * KS < v.co.z < 1.475 * KS]
+        cy = sum(v.y for v in neck) / len(neck)
+        radial = [math.hypot(v.x, v.y - cy) for v in neck]
+        ring = ring_band("collar", Vector((0, cy, 0)), Vector((0, 0, 1)), max(radial) + 0.016, 1.43 * KS, 1.48 * KS, 16)
+        ring.data.materials.append(robe.data.materials[0])
+        rig_mesh(ring, rig, [{"neck": 0.5, "chest": 0.5}] * len(ring.data.vertices))
+        bands.append(ring)
     for b in bands:
         b["grain"] = ""
         v1.world_uv(b)
