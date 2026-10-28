@@ -5,6 +5,7 @@ namespace skeletal
 {
     // Occluders must be at least this far in front (along the view) before a silhouette shows.
     // Keeps grass clumps and the ground under the feet from triggering it.
+    constexpr bool CharacterSilhouetteEnabled = false;
     constexpr float SilhouetteGapMetres = .45f;
 
     struct MeshInstance

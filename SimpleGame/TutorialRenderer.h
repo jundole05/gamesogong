@@ -30,6 +30,7 @@ namespace tutorial
     {
         float depth;
         std::function<void()> draw;
+        bool afterSprites = false;
     };
 
     // Screen coordinates are top-left based in a letterboxed 1280 x 720 canvas.

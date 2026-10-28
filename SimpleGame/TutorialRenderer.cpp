@@ -461,7 +461,7 @@ namespace tutorial
                          transparentDraws.end(),
                          [](const WorldTransparentDraw& a, const WorldTransparentDraw& b)
                          {
-                             return a.depth > b.depth;
+                             return a.afterSprites != b.afterSprites ? !a.afterSprites : a.depth > b.depth;
                          });
         size_t extra = 0;
         auto drawExtra = [&]()
@@ -474,7 +474,8 @@ namespace tutorial
         };
         for (const auto& triangle : transparent)
         {
-            while (extra < transparentDraws.size() && transparentDraws[extra].depth >= triangle.depth)
+            while (extra < transparentDraws.size() && !transparentDraws[extra].afterSprites &&
+                   transparentDraws[extra].depth >= triangle.depth)
             {
                 drawExtra();
             }

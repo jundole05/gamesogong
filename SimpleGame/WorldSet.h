@@ -6,6 +6,7 @@
 
 namespace tutorial
 {
+    constexpr float OccluderFadeAlpha = .35f, OccluderFadeOutSeconds = .15f, OccluderFadeInSeconds = .3f;
     constexpr float ResidentDeathSeconds = 2.f;
     constexpr bool HouseCollisionEnabled = true;
     constexpr float MonsterRespawnSeconds = 10.f;
@@ -94,6 +95,15 @@ namespace tutorial
                    const std::vector<const Actor*>& scenery,
                    Vec2 herb,
                    Vec2 relic);
+
+        struct OcclusionTarget
+        {
+            Vec2 position;
+            float height;
+            float halfWidth = 22;
+        };
+
+        void SetOcclusionTargets(std::vector<OcclusionTarget> targets, float time);
         void Prepare(Vec2 camera, Vec2 player);
         void GroundPass();
         void OpaquePass();
@@ -188,6 +198,17 @@ namespace tutorial
 
         std::vector<Festival> festival;
         std::vector<Faded> faded;
+        std::vector<OcclusionTarget> occlusionTargets;
+        std::map<std::uint64_t, float> occluderAlphas;
+        bool occluderFadeEnabled = true;
+        float occlusionTime = 0, occlusionDelta = 0;
+        Vec2 occlusionCamera;
+        bool FadeInstance(int resource,
+                          std::uint64_t key,
+                          Vec2 centre,
+                          float scale,
+                          float yaw,
+                          skeletal::MeshInstance& instance);
         skeletal::Mat4 cameraMatrix;
         skeletal::Vec3 eye;
 

@@ -510,7 +510,7 @@ namespace tutorial
         {
             UpdateWorldVisuals(0);
             Notify(
-                L"3D 종류별 표시 전환: 6 늑대 · 7 나무 · 8 바위 · 9 풀 · 0 길 · - 집 · = 지면 · [ 다리 · ] 야영지 · \\ 전리품 · , 물가 · . 표식 · / 등불 · ; 침엽수 · 작은따옴표 NPC");
+                L"3D 종류별 표시 전환: 6 늑대 · 7 나무 · 8 바위 · 9 풀 · 0 길 · - 집 · = 지면 · [ 다리 · ] 야영지 · \\ 전리품 · , 물가 · . 표식 · / 등불 · ; 침엽수 · 작은따옴표 NPC · ` 가림 투명화");
             return;
         }
         if (key == 'v')
@@ -1648,6 +1648,32 @@ namespace tutorial
 
     void FirstLevel::Draw(TutorialRenderer& renderer)
     {
+        std::vector<WorldSet::OcclusionTarget> targets;
+        auto addTarget = [&](const Actor& actor, float height, float width)
+        {
+            Vec2 p = Project(actor.GetPosition());
+            if (actor.IsVisible() && p.x + width >= 0 && p.x - width <= 1280 && p.y >= 0 &&
+                p.y - height <= 720)
+            {
+                targets.push_back({actor.GetPosition(), height, width});
+            }
+        };
+        addTarget(player, 1.75f * 47.76505f, 22);
+        for (const auto& npc : residents)
+        {
+            if (npc.health > 0)
+            {
+                addTarget(npc, worldSet.NpcLabelHeight(npc.GetId(), 112) - 12, 22);
+            }
+        }
+        for (const auto& enemy : enemies)
+        {
+            if (enemy.health > 0)
+            {
+                addTarget(enemy, worldSet.WolfHeight(enemy.kind) * 47.76505f, 28);
+            }
+        }
+        worldSet.SetOcclusionTargets(std::move(targets), time);
         worldSet.Prepare(camera, player.GetPosition());
         Vec2 campDirection = campfire.GetPosition() - shelter.GetPosition();
         worldSet.AddDynamic(WorldSet::Tent, shelter, 0, std::atan2(-campDirection.x, -campDirection.y));

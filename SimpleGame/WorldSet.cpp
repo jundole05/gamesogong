@@ -227,6 +227,7 @@ namespace tutorial
 
     void WorldSet::Shutdown()
     {
+        occluderAlphas.clear();
         npcStates.clear();
         treeCategories.clear();
         festival.clear();
@@ -272,6 +273,13 @@ namespace tutorial
 
     bool WorldSet::Toggle(unsigned char key)
     {
+        if (key == '`')
+        {
+            occluderFadeEnabled = !occluderFadeEnabled;
+            PerformanceProfiler::Get().WorldEvent("{\"event\":\"occluder_fade_toggle\",\"enabled\":" +
+                                                  std::string(occluderFadeEnabled ? "true" : "false") + "}");
+            return true;
+        }
         const char* keys = "67890-=[]\\,./;\'";
         for (int i = 0; i < CategoryCount; ++i)
         {
@@ -348,6 +356,7 @@ namespace tutorial
         {
             return;
         }
+        occluderAlphas.clear();
         npcStates.clear();
         treeCategories.clear();
         festival.clear();
@@ -692,6 +701,7 @@ namespace tutorial
         {
             return;
         }
+        occlusionCamera = camera;
         cameraMatrix = skeletal::WorldCamera(camera.x, camera.y);
         eye = {camera.x + 100, 81.64966f, camera.y + 100};
         int x0 = (std::max)(0, int(camera.x - 42) / ChunkSize),
@@ -733,18 +743,10 @@ namespace tutorial
                                       {p.scale, p.scale, p.scale});
                     instance.tint = p.tint;
                     instance.edges = p.resource == GroundMesh ? std::array<float, 4>{{0, 0, 0, 0}} : p.edges;
-                    bool fade = (p.resource == Tree || p.resource == Conifer) &&
-                                Distance(centre, player) < 2.8f && centre.x + centre.y > player.x + player.y;
-                    if (fade)
+                    if (!FadeInstance(p.resource, index, centre, p.scale, p.yaw, instance))
                     {
-                        auto leaves = instance;
-                        leaves.tint[3] = .38f;
-                        float depth = cameraMatrix.m[2] * centre.x + cameraMatrix.m[10] * centre.y +
-                                      cameraMatrix.m[14] - r.height * p.scale * .25f / 256;
-                        faded.push_back({leaves, depth, p.resource});
-                        instance.tint[3] = .38f; // Tag for splitting foliage; trunks always restore alpha=1.
+                        visible[p.resource].push_back(instance);
                     }
-                    visible[p.resource].push_back(instance);
                     PerformanceProfiler::Get().WorldResource(category, 1, 0, 0);
                 }
             }
@@ -817,42 +819,30 @@ namespace tutorial
                          });
         for (const auto& batch : batches)
         {
-            if (batch.resource != Tree && batch.resource != Conifer)
-            {
-                DrawBatch(batch.resource, batch.primitive, visible[batch.resource], false);
-                continue;
-            }
-            bool leaf = batch.material == resources[batch.resource]->config.At("foliage_material").String();
-            std::vector<skeletal::MeshInstance> list;
-            for (auto instance : visible[batch.resource])
-            {
-                if (leaf && instance.tint[3] < 1)
-                {
-                    continue;
-                }
-                instance.tint[3] = 1;
-                list.push_back(instance);
-            }
-            DrawBatch(batch.resource, batch.primitive, list, false);
+            DrawBatch(batch.resource, batch.primitive, visible[batch.resource], false);
         }
     }
 
     void WorldSet::AppendTransparent(std::vector<WorldTransparentDraw>& draws)
     {
-        for (const auto& leaf : faded)
+        for (const auto& item : faded)
         {
-            const auto& r = *resources[leaf.resource];
-            for (size_t p = 0; p < r.asset.primitives.size(); ++p)
-            {
-                if (r.asset.primitives[p].materialName == r.config.At("foliage_material").String())
-                {
-                    draws.push_back({leaf.depth,
-                                     [this, leaf, p]()
-                                     {
-                                         DrawBatch(leaf.resource, int(p), {leaf.instance}, true);
-                                     }});
-                }
-            }
+            draws.push_back({item.depth,
+                             [this, item]()
+                             {
+                                 const auto& r = *resources[item.resource];
+                                 glColorMask(GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE);
+                                 for (size_t p = 0; p < r.asset.primitives.size(); ++p)
+                                 {
+                                     DrawBatch(item.resource, int(p), {item.instance}, false);
+                                 }
+                                 glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+                                 for (size_t p = 0; p < r.asset.primitives.size(); ++p)
+                                 {
+                                     DrawBatch(item.resource, int(p), {item.instance}, true);
+                                 }
+                             },
+                             true});
         }
     }
 } // namespace tutorial
@@ -942,7 +932,15 @@ namespace tutorial
                 skeletal::TRS({}, {std::sin(skeletal::Pi / 4), 0, 0, std::cos(skeletal::Pi / 4)}, {1, 1, 1});
         }
         instance.tint = {{tint.r, tint.g, tint.b, 1}};
-        visible[resource].push_back(instance);
+        if (!FadeInstance(resource,
+                          (1ULL << 63) | (std::uint64_t(actor.GetId()) << 8) | resource,
+                          p,
+                          scale,
+                          yaw,
+                          instance))
+        {
+            visible[resource].push_back(instance);
+        }
         PerformanceProfiler::Get().WorldResource(Category(resource), 1, 0, 0);
     }
 } // namespace tutorial
@@ -1008,5 +1006,74 @@ namespace tutorial
         }
         auto found = treeCategories.find(id);
         return found != treeCategories.end() && Enabled(found->second);
+    }
+} // namespace tutorial
+
+namespace tutorial
+{
+    void WorldSet::SetOcclusionTargets(std::vector<OcclusionTarget> targets, float time)
+    {
+        occlusionTargets = std::move(targets);
+        occlusionDelta = (std::max)(0.f, (std::min)(.1f, time - occlusionTime));
+        occlusionTime = time;
+    }
+
+    bool WorldSet::FadeInstance(int resource,
+                                std::uint64_t key,
+                                Vec2 centre,
+                                float scale,
+                                float yaw,
+                                skeletal::MeshInstance& instance)
+    {
+        if (!(resource == House || resource == 6 || resource == Tree || resource == Conifer ||
+              resource == Tent || resource == Lantern))
+        {
+            return false;
+        }
+        ProfileScope scope(PerfStage::Occlusion);
+        const auto& r = *resources[resource];
+        Vec2 d = centre - occlusionCamera;
+        float sx = 640 + 39 * (d.x - d.y), sy = 365 + 19.5f * (d.x + d.y);
+        float c = std::cos(yaw), s = std::sin(yaw);
+        float extentX = (std::abs(c) * r.width + std::abs(s) * r.depth) * scale / 2;
+        float extentZ = (std::abs(s) * r.width + std::abs(c) * r.depth) * scale / 2;
+        float radius = 39 * (extentX + extentZ), bottom = 19.5f * (extentX + extentZ),
+              top = r.height * scale * 47.76505f;
+        bool hidden = false;
+        if (occluderFadeEnabled)
+        {
+            for (const auto& target : occlusionTargets)
+            {
+                Vec2 t = target.position - occlusionCamera;
+                float tx = 640 + 39 * (t.x - t.y), ty = 365 + 19.5f * (t.x + t.y);
+                float back = centre.x + centre.y - extentX - extentZ;
+                if (back <= target.position.x + target.position.y + .05f)
+                {
+                    continue;
+                }
+                if (sx - radius < tx + target.halfWidth && sx + radius > tx - target.halfWidth &&
+                    sy + bottom > ty - target.height && sy - top - bottom < ty)
+                {
+                    hidden = true;
+                    break;
+                }
+            }
+        }
+        auto entry = occluderAlphas.emplace(key, 1.f);
+        float& alpha = entry.first->second;
+        float target = hidden ? OccluderFadeAlpha : 1.f;
+        float step = (1 - OccluderFadeAlpha) * occlusionDelta /
+                     (hidden ? OccluderFadeOutSeconds : OccluderFadeInSeconds);
+        alpha = alpha > target ? (std::max)(target, alpha - step) : (std::min)(target, alpha + step);
+        if (alpha >= .999f)
+        {
+            return false;
+        }
+        instance.tint[3] = alpha;
+        float depth = cameraMatrix.m[2] * centre.x + cameraMatrix.m[10] * centre.y + cameraMatrix.m[14] -
+                      r.height * scale * .25f / 256;
+        faded.push_back({instance, depth, resource});
+        PerformanceProfiler::Get().Count(PerfCounter::OccludersFaded);
+        return true;
     }
 } // namespace tutorial

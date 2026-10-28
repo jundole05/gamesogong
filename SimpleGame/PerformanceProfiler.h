@@ -37,6 +37,7 @@ namespace tutorial
         SkeletalRender,
         WolfPose,
         NpcPose,
+        Occlusion,
         Count
     };
 
@@ -128,6 +129,7 @@ namespace tutorial
         LanternsTriangles,
         ConifersTriangles,
         NpcsTriangles,
+        OccludersFaded,
 
         Count
     };

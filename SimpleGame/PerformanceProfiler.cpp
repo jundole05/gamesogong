@@ -35,7 +35,8 @@ namespace tutorial
                                     "cpu_skeletal_animation",
                                     "cpu_skeletal_render",
                                     "cpu_wolf_pose",
-                                    "cpu_npc_pose"};
+                                    "cpu_npc_pose",
+                                    "cpu_occluder_test"};
         const char* CounterNames[] = {"draw_calls",
                                       "world_draw_calls",
                                       "post_draw_calls",
@@ -121,7 +122,8 @@ namespace tutorial
                                       "world_markers_triangles",
                                       "world_lanterns_triangles",
                                       "world_conifers_triangles",
-                                      "world_npc_triangles"};
+                                      "world_npc_triangles",
+                                      "occluders_faded"};
 
         double Percentile(std::vector<double> samples, double percentile)
         {
