@@ -1,0 +1,191 @@
+{
+  "total_triangles": 25976,
+  "parts": {
+    "hum_npc_yena_bag_v001": {
+      "triangles": 324,
+      "materials": [
+        "npc_yena_leather_v001",
+        "npc_yena_trim_v001"
+      ]
+    },
+    "hum_npc_yena_belt_v001": {
+      "triangles": 64,
+      "materials": [
+        "npc_yena_trim_v001"
+      ]
+    },
+    "hum_npc_yena_collar_v001": {
+      "triangles": 288,
+      "materials": [
+        "npc_yena_trim_v001"
+      ]
+    },
+    "hum_npc_yena_hair_long_v001": {
+      "triangles": 2240,
+      "materials": [
+        "npc_yena_v001_hair"
+      ]
+    },
+    "hum_npc_yena_hand_L_v001": {
+      "triangles": 1528,
+      "materials": [
+        "npc_yena_v001_skin"
+      ]
+    },
+    "hum_npc_yena_hand_R_v001": {
+      "triangles": 1528,
+      "materials": [
+        "npc_yena_v001_skin"
+      ]
+    },
+    "hum_npc_yena_head_v001": {
+      "triangles": 5344,
+      "materials": [
+        "npc_yena_v001_skin",
+        "npc_yena_v001_eye"
+      ]
+    },
+    "hum_npc_yena_headband_v001": {
+      "triangles": 112,
+      "materials": [
+        "npc_yena_trim_v001"
+      ]
+    },
+    "hum_npc_yena_leg_L_v001": {
+      "triangles": 1060,
+      "materials": [
+        "npc_yena_v001_skin"
+      ]
+    },
+    "hum_npc_yena_leg_R_v001": {
+      "triangles": 885,
+      "materials": [
+        "npc_yena_v001_skin"
+      ]
+    },
+    "hum_npc_yena_neck_v001": {
+      "triangles": 3090,
+      "materials": [
+        "npc_yena_v001_skin"
+      ]
+    },
+    "hum_npc_yena_robe_skirt_v001": {
+      "triangles": 676,
+      "materials": [
+        "npc_yena_gown_v001",
+        "npc_yena_trim_v001"
+      ]
+    },
+    "hum_npc_yena_robe_top_v001": {
+      "triangles": 3055,
+      "materials": [
+        "npc_yena_gown_v001",
+        "npc_yena_trim_v001"
+      ]
+    },
+    "hum_npc_yena_shoe_L_v001": {
+      "triangles": 1200,
+      "materials": [
+        "game_shoe_L_lodw_pbr_v010"
+      ]
+    },
+    "hum_npc_yena_shoe_R_v001": {
+      "triangles": 1200,
+      "materials": [
+        "game_shoe_R_lodw_pbr_v010"
+      ]
+    },
+    "hum_npc_yena_strap_v001": {
+      "triangles": 144,
+      "materials": [
+        "npc_yena_leather_v001"
+      ]
+    },
+    "hum_npc_yena_trousers_v001": {
+      "triangles": 1625,
+      "materials": [
+        "game_bottom_lodw_pbr_v010"
+      ]
+    },
+    "hum_npc_yena_vials_v001": {
+      "triangles": 152,
+      "materials": [
+        "npc_yena_glass_v001",
+        "npc_yena_leather_v001"
+      ]
+    },
+    "hum_npc_yena_wrist_L_v001": {
+      "triangles": 1070,
+      "materials": [
+        "npc_yena_v001_skin"
+      ]
+    },
+    "hum_npc_yena_wrist_R_v001": {
+      "triangles": 391,
+      "materials": [
+        "npc_yena_v001_skin"
+      ]
+    }
+  },
+  "texture_sets": {
+    "skin": [
+      "head",
+      "neck",
+      "wrist_L",
+      "wrist_R",
+      "leg_L",
+      "leg_R",
+      "hand_L",
+      "hand_R"
+    ],
+    "hair": [
+      "hair_long"
+    ],
+    "gown": [
+      "robe_top",
+      "collar",
+      "robe_skirt",
+      "belt",
+      "headband",
+      "strap",
+      "bag",
+      "vials"
+    ],
+    "trousers": [
+      "trousers"
+    ],
+    "shoe_L": [
+      "shoe_L"
+    ],
+    "shoe_R": [
+      "shoe_R"
+    ]
+  },
+  "face": {
+    "eyes": [
+      [
+        -0.0293,
+        0.0576,
+        1.5505,
+        0.0045
+      ],
+      [
+        0.0293,
+        0.0576,
+        1.551,
+        0.0044
+      ]
+    ],
+    "head_texels": 125853
+  },
+  "clips": [
+    "hum_attack_sword",
+    "hum_death",
+    "hum_dodge",
+    "hum_hit_react",
+    "hum_idle_relaxed",
+    "hum_run_fwd",
+    "hum_sprint_fwd",
+    "hum_walk_fwd"
+  ]
+}
