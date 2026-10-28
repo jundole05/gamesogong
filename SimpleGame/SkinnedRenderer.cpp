@@ -138,7 +138,8 @@ namespace skeletal
                             Vec3 eye,
                             float brightness,
                             std::array<float, 4> tint,
-                            std::array<float, 4> silhouette)
+                            std::array<float, 4> silhouette,
+                            const NodeVisibility* visibility)
     {
         using namespace tutorial;
         ProfileScope scope(PerfStage::SkeletalRender);
@@ -184,6 +185,10 @@ namespace skeletal
         for (size_t i = 0; i < geometry.size(); ++i)
         {
             const auto& p = asset.primitives[i];
+            if (visibility && !visibility->Allows(asset, p.node))
+            {
+                continue;
+            }
             const Mat4& mesh = pose.global[p.node];
             glUniformMatrix4fv(uniform("meshTransform"), 1, GL_FALSE, mesh.m);
             glUniform1i(uniform("skinned"), p.skin >= 0);
@@ -387,19 +392,37 @@ namespace skeletal
                                     eye,
                                     brightness,
                                     item.tint,
-                                    item.silhouette);
+                                    item.silhouette,
+                                    item.visibility);
             }
         }
         for (const auto& item : items)
         {
-            item.renderer->Draw(*item.asset, *item.pose, item.transform, camera, eye, brightness, item.tint);
+            item.renderer->Draw(*item.asset,
+                                *item.pose,
+                                item.transform,
+                                camera,
+                                eye,
+                                brightness,
+                                item.tint,
+                                {{0, 0, 0, 0}},
+                                item.visibility);
             if (item.category >= 0)
             {
+                std::uint64_t primitives = 0, triangles = 0;
+                for (const auto& primitive : item.asset->primitives)
+                {
+                    if (!item.visibility || item.visibility->Allows(*item.asset, primitive.node))
+                    {
+                        ++primitives;
+                        triangles += primitive.indices.size() / 3;
+                    }
+                }
                 tutorial::PerformanceProfiler::Get().WorldResource(
                     item.category,
                     1,
-                    item.asset->primitives.size() * (item.silhouette[3] > 0 ? 2 : 1),
-                    item.asset->triangles * (item.silhouette[3] > 0 ? 2 : 1));
+                    primitives * (item.silhouette[3] > 0 ? 2 : 1),
+                    triangles * (item.silhouette[3] > 0 ? 2 : 1));
             }
         }
     }

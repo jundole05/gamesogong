@@ -74,6 +74,7 @@ namespace tutorial
         void UpdateKeeper(ActorId id, Vec2 position, Vec2 heading, float dt, bool visible);
         bool NpcDraw(ActorId id, Vec2 position, skeletal::MeshDraw& draw);
         bool NpcMesh(ActorId id) const;
+        bool NpcWeaponAttack(ActorId id) const;
         bool NpcCorpse(ActorId id) const;
         float NpcLabelHeight(ActorId id, float fallback) const;
         static int Category(int resource);
@@ -144,6 +145,8 @@ namespace tutorial
             Resource data;
             int clips[6] = {};
             float walk = 1.1f, run = 2.87f, hold = 1.6f;
+            int handNode = -1, wornNode = -1;
+            skeletal::NodeVisibility restingVisibility, attackingVisibility;
             std::array<float, 4> silhouette{{0, 0, 0, 0}};
         };
 
@@ -153,7 +156,7 @@ namespace tutorial
             Vec2 position;
             int health = -1, state = -1;
             float phase = 0, age = 0, hit = -1, death = -1, yaw = 0, blend = .2f;
-            bool initialized = false, poseReady = false;
+            bool initialized = false, poseReady = false, weaponAttack = false;
             skeletal::Pose pose;
             std::vector<skeletal::Transform> previous, target, second;
         };

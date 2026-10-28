@@ -237,6 +237,38 @@ namespace tutorial
             asset->run = r.config.At("clip_map").At("run").At("speed_mps").Number();
             asset->hold = r.config.At("clip_map").At("death").At("hold_from_seconds").Number();
             r.height = r.config.At("bounds_m").At("height").Number();
+            if (r.config.Has("weapon_nodes"))
+            {
+                auto node = [&](const char* role)
+                {
+                    std::string name = r.config.At("weapon_nodes").At(role).String();
+                    int found = -1;
+                    for (size_t i = 0; i < r.asset.nodes.size(); ++i)
+                    {
+                        if (r.asset.nodes[i].name == name)
+                        {
+                            if (found >= 0)
+                            {
+                                throw std::runtime_error("NPC duplicate weapon node");
+                            }
+                            found = int(i);
+                        }
+                    }
+                    if (found < 0)
+                    {
+                        throw std::runtime_error("NPC weapon node missing");
+                    }
+                    return found;
+                };
+                asset->handNode = node("hand");
+                asset->wornNode = node("worn");
+                if (asset->handNode == asset->wornNode)
+                {
+                    throw std::runtime_error("NPC weapon nodes must differ");
+                }
+                asset->restingVisibility.hiddenNodes.push_back(asset->handNode);
+                asset->attackingVisibility.hiddenNodes.push_back(asset->wornNode);
+            }
             // v004 expresses the optional RGBA in the silhouette description.
             std::string silhouette = r.config.At("silhouette").String();
             size_t begin = silhouette.find_last_of('('), end = silhouette.find(')', begin);
@@ -365,6 +397,7 @@ namespace tutorial
         }
         s.position = position;
         s.health = health;
+        s.weaponAttack = !idleOnly && health > 0 && attackPhase >= 0 && a.handNode >= 0;
         float mix = (std::max)(0.f, (std::min)(1.f, (speed - a.walk) / (a.run - a.walk)));
         float cycle = asset.clips[a.clips[1]].duration * (1 - mix) + asset.clips[a.clips[2]].duration * mix;
         s.phase += dt / cycle;
@@ -437,6 +470,11 @@ namespace tutorial
                s->second.death < ResidentDeathSeconds;
     }
 
+    bool WorldSet::NpcWeaponAttack(ActorId id) const
+    {
+        return NpcMesh(id) && npcStates.at(id).weaponAttack;
+    }
+
     float WorldSet::NpcLabelHeight(ActorId id, float fallback) const
     {
         auto s = npcStates.find(id);
@@ -460,6 +498,10 @@ namespace tutorial
                 &s.pose,
                 skeletal::TRS({position.x, 0, position.y}, {0, std::sin(s.yaw / 2), 0, std::cos(s.yaw / 2)})};
         draw.category = Npcs;
+        const auto& npcAsset = *npcAssets.at(s.key);
+        draw.visibility = npcAsset.handNode < 0 ? nullptr
+                          : s.weaponAttack      ? &npcAsset.attackingVisibility
+                                                : &npcAsset.restingVisibility;
         draw.silhouette = skeletal::NpcWolfSilhouetteEnabled && s.health > 0
                               ? npcAssets.at(s.key)->silhouette
                               : std::array<float, 4>{{0, 0, 0, 0}};

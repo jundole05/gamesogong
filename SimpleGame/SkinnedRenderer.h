@@ -16,6 +16,27 @@ namespace skeletal
         std::array<float, 4> edges{{0, 0, 0, 0}};
     };
 
+    // A draw may hide a node and its descendants without changing the shared asset or pose.
+    struct NodeVisibility
+    {
+        std::vector<int> hiddenNodes;
+
+        bool Allows(const Asset& asset, int node) const
+        {
+            for (int hidden : hiddenNodes)
+            {
+                for (int current = node; current >= 0; current = asset.nodes[current].parent)
+                {
+                    if (current == hidden)
+                    {
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
+    };
+
     // Mesh data is shared; each draw supplies an independent pose and instance transform.
     class MeshRenderer
     {
@@ -29,7 +50,8 @@ namespace skeletal
                   Vec3 eye,
                   float brightness = 1,
                   std::array<float, 4> tint = {{1, 1, 1, 1}},
-                  std::array<float, 4> silhouette = {{0, 0, 0, 0}});
+                  std::array<float, 4> silhouette = {{0, 0, 0, 0}},
+                  const NodeVisibility* visibility = nullptr);
         void DrawInstances(const Asset& asset,
                            const Pose& bind,
                            int primitive,
@@ -73,6 +95,7 @@ namespace skeletal
         std::array<float, 4> tint{{1, 1, 1, 1}};
         int category = -1;
         std::array<float, 4> silhouette{{0, 0, 0, 0}}; // Display-space colour where hidden; alpha 0 disables.
+        const NodeVisibility* visibility = nullptr;
     };
 
     // Draws silhouettes of hidden parts first (needs occluders already in depth), then the meshes.
