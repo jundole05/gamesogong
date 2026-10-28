@@ -7,6 +7,9 @@
 namespace tutorial
 {
     constexpr float OccluderFadeAlpha = .35f, OccluderFadeOutSeconds = .15f, OccluderFadeInSeconds = .3f;
+    // Ground displacement per unit of height: 47.76505 / (19.5 * sqrt(2)).
+    constexpr float OccluderRayMetresPerHeight = 1.7320508f;
+    constexpr float OccluderBodyMargin = .22f;
     constexpr float ResidentDeathSeconds = 2.f;
     constexpr bool HouseCollisionEnabled = true;
     constexpr float MonsterRespawnSeconds = 10.f;

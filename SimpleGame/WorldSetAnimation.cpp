@@ -154,7 +154,7 @@ namespace tutorial
         if (state.death < 0)
         {
             draw.silhouette =
-                skeletal::CharacterSilhouetteEnabled ? WolfSilhouette : std::array<float, 4>{{0, 0, 0, 0}};
+                skeletal::NpcWolfSilhouetteEnabled ? WolfSilhouette : std::array<float, 4>{{0, 0, 0, 0}};
         }
         if (flash > 0)
         {
@@ -171,7 +171,9 @@ namespace tutorial
 {
     namespace
     {
-        const std::pair<const char*, const char*> NpcBindings[] = {{"NPC_MIRA", "npc_mira"}};
+        const std::pair<const char*, const char*> NpcBindings[] = {{"NPC_MIRA", "npc_mira"},
+                                                                   {"NPC_YENA", "npc_yena"},
+                                                                   {"NPC_LEON", "npc_leon"}};
     }
 
     void WorldSet::LoadNpcs(std::wstring& error)
@@ -421,7 +423,7 @@ namespace tutorial
                 &s.pose,
                 skeletal::TRS({position.x, 0, position.y}, {0, std::sin(s.yaw / 2), 0, std::cos(s.yaw / 2)})};
         draw.category = Npcs;
-        draw.silhouette = skeletal::CharacterSilhouetteEnabled && s.health > 0
+        draw.silhouette = skeletal::NpcWolfSilhouetteEnabled && s.health > 0
                               ? npcAssets.at(s.key)->silhouette
                               : std::array<float, 4>{{0, 0, 0, 0}};
         return true;

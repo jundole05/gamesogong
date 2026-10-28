@@ -215,7 +215,7 @@ namespace tutorial
             &pose,
             skeletal::TRS({position.x, 0, position.y}, {0, std::sin(yaw / 2), 0, std::cos(yaw / 2)})};
         draw.silhouette =
-            skeletal::CharacterSilhouetteEnabled ? PlayerSilhouette : std::array<float, 4>{{0, 0, 0, 0}};
+            skeletal::PlayerSilhouetteEnabled ? PlayerSilhouette : std::array<float, 4>{{0, 0, 0, 0}};
         return draw;
     }
 } // namespace tutorial

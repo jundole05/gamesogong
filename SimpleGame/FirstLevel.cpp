@@ -1659,20 +1659,6 @@ namespace tutorial
             }
         };
         addTarget(player, 1.75f * 47.76505f, 22);
-        for (const auto& npc : residents)
-        {
-            if (npc.health > 0)
-            {
-                addTarget(npc, worldSet.NpcLabelHeight(npc.GetId(), 112) - 12, 22);
-            }
-        }
-        for (const auto& enemy : enemies)
-        {
-            if (enemy.health > 0)
-            {
-                addTarget(enemy, worldSet.WolfHeight(enemy.kind) * 47.76505f, 28);
-            }
-        }
         worldSet.SetOcclusionTargets(std::move(targets), time);
         worldSet.Prepare(camera, player.GetPosition());
         Vec2 campDirection = campfire.GetPosition() - shelter.GetPosition();

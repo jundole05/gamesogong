@@ -66,7 +66,7 @@ namespace tutorial
             }
             root.assign(executable, size);
             root.resize(root.find_last_of(L"\\/"));
-            std::wstring file = root + L"/Resources/Game/WorldSet_v004/world_set_manifest_v004.json";
+            std::wstring file = root + L"/Resources/Game/WorldSet_v005/world_set_manifest_v005.json";
             HANDLE handle = CreateFileW(file.c_str(),
                                         GENERIC_READ,
                                         FILE_SHARE_READ,
@@ -92,7 +92,7 @@ namespace tutorial
                 throw std::runtime_error("manifest read");
             }
             manifest = ManifestJson::Parse(source);
-            if (manifest.At("version").String() != "world_set_v004")
+            if (manifest.At("version").String() != "world_set_v005")
             {
                 throw std::runtime_error("manifest version");
             }
@@ -1046,15 +1046,66 @@ namespace tutorial
             {
                 Vec2 t = target.position - occlusionCamera;
                 float tx = 640 + 39 * (t.x - t.y), ty = 365 + 19.5f * (t.x + t.y);
-                float back = centre.x + centre.y - extentX - extentZ;
-                if (back <= target.position.x + target.position.y + .05f)
+                bool overlaps = sx - radius < tx + target.halfWidth && sx + radius > tx - target.halfWidth &&
+                                sy + bottom > ty - target.height && sy - top - bottom < ty;
+                if (!overlaps)
                 {
                     continue;
                 }
-                if (sx - radius < tx + target.halfWidth && sx + radius > tx - target.halfWidth &&
-                    sy + bottom > ty - target.height && sy - top - bottom < ty)
+                if (resource == Tree || resource == Conifer || resource == Lantern)
                 {
-                    hidden = true;
+                    if (centre.x + centre.y <= target.position.x + target.position.y + .1f)
+                    {
+                        continue;
+                    }
+                    // Crown bounds, independent of the trunk's front/back test.
+                    float crownRadius = r.width * .5f * scale;
+                    float crownPixels = 39 * 1.41421356f * crownRadius;
+                    float crownBottom = sy - top * .35f + 19.5f * 1.41421356f * crownRadius;
+                    float crownTop = sy - top - 19.5f * 1.41421356f * crownRadius;
+                    if (resource == Lantern)
+                    {
+                        crownBottom = sy;
+                        crownTop = sy - top;
+                    }
+                    hidden = sx - crownPixels < tx + target.halfWidth &&
+                             sx + crownPixels > tx - target.halfWidth && crownBottom > ty - target.height &&
+                             crownTop < ty;
+                }
+                else
+                {
+                    // Transform the camera-directed segment into the rotated footprint's local frame.
+                    Vec2 offset = target.position - centre;
+                    float origin[2] = {c * offset.x - s * offset.y, s * offset.x + c * offset.y};
+                    float rayLength = r.height * scale * OccluderRayMetresPerHeight;
+                    float direction[2] = {(c - s) * .70710678f * rayLength, (s + c) * .70710678f * rayLength};
+                    float half[2] = {r.width * scale * .5f + OccluderBodyMargin,
+                                     r.depth * scale * .5f + OccluderBodyMargin};
+                    float enter = 0, exit = 1;
+                    bool hit = true;
+                    for (int axis = 0; axis < 2; ++axis)
+                    {
+                        if (std::abs(direction[axis]) < .00001f)
+                        {
+                            if (std::abs(origin[axis]) > half[axis])
+                            {
+                                hit = false;
+                            }
+                            continue;
+                        }
+                        float a = (-half[axis] - origin[axis]) / direction[axis],
+                              b = (half[axis] - origin[axis]) / direction[axis];
+                        if (a > b)
+                        {
+                            std::swap(a, b);
+                        }
+                        enter = (std::max)(enter, a);
+                        exit = (std::min)(exit, b);
+                    }
+                    hidden = hit && enter <= exit && exit > .001f;
+                }
+                if (hidden)
+                {
                     break;
                 }
             }
