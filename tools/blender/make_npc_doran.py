@@ -301,9 +301,10 @@ def path_ribbon(name, bvh, route, width, offset, material, samples=48):
 def build_apron_gear(rig, apron, top, bottom, torso, linen, tie):
     """Front pocket (two pockets split by a seam), neck strap, waist tie and bow."""
     bvh = hair_gen.bvh_of([apron])
-    pocket = surface_patch("pocket", bvh, (-0.11, 0.11), (0.74, 0.86), 0.003, linen, cols=10)
-    hem = surface_patch("pocket_hem", bvh, (-0.112, 0.112), (0.85, 0.865), 0.0065, tie, cols=10, rows=1)
-    seam = surface_patch("pocket_seam", bvh, (-0.004, 0.004), (0.745, 0.85), 0.0065, tie, cols=1, rows=4,
+    k = base.KS  # heights below are for the male body
+    pocket = surface_patch("pocket", bvh, (-0.11, 0.11), (0.74 * k, 0.86 * k), 0.003, linen, cols=10)
+    hem = surface_patch("pocket_hem", bvh, (-0.112, 0.112), (0.85 * k, 0.865 * k), 0.0065, tie, cols=10, rows=1)
+    seam = surface_patch("pocket_seam", bvh, (-0.004, 0.004), (0.745 * k, 0.85 * k), 0.0065, tie, cols=1, rows=4,
                          depth=0.002)
     pocket = part_object(join([pocket, hem, seam]), "pocket")
     base.rig_mesh(pocket, rig, npc_gear.follow_weights(pocket, apron, base.DEFORM, base.DEFORM))
@@ -311,8 +312,9 @@ def build_apron_gear(rig, apron, top, bottom, torso, linen, tie):
     # Neck strap: from both bib corners up the chest and round the back of the neck.
     neck_bvh = hair_gen.bvh_of([top, torso])
     corners = [bvh.ray_cast(Vector((sd * 0.08, 1.0, APRON_TOP - 0.01)), Vector((0, -1, 0)))[0] for sd in (1, -1)]
-    route = [corners[0], Vector((0.075, 0.07, 1.42)), Vector((0.066, 0.0, 1.475)), Vector((0.0, -0.065, 1.47)),
-             Vector((-0.066, 0.0, 1.475)), Vector((-0.075, 0.07, 1.42)), corners[1]]
+    route = [corners[0], Vector((0.075, 0.07, 1.42 * k)), Vector((0.066, 0.0, 1.475 * k)),
+             Vector((0.0, -0.065, 1.47 * k)), Vector((-0.066, 0.0, 1.475 * k)), Vector((-0.075, 0.07, 1.42 * k)),
+             corners[1]]
     strap = path_ribbon("strap", neck_bvh, route, 0.022, 0.005, tie)
     strap = part_object(strap, "apron_strap")
     base.rig_mesh(strap, rig, npc_gear.follow_weights(strap, top, base.DEFORM,

@@ -1,0 +1,22 @@
+{
+  "key": "merchant_a",
+  "job": "Merchant",
+  "body": "female",
+  "triangles": 26451,
+  "primitives": 9,
+  "speed_mps": [
+    1.1,
+    2.87
+  ],
+  "clips": [
+    "hum_attack_sword",
+    "hum_death",
+    "hum_dodge",
+    "hum_hit_react",
+    "hum_idle_relaxed",
+    "hum_run_fwd",
+    "hum_sprint_fwd",
+    "hum_walk_fwd"
+  ],
+  "weapon_nodes": null
+}

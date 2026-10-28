@@ -1,0 +1,26 @@
+{
+  "key": "raider_a",
+  "job": "Raider",
+  "body": "male",
+  "triangles": 31311,
+  "primitives": 12,
+  "speed_mps": [
+    1.15,
+    3.0
+  ],
+  "clips": [
+    "hum_attack_dagger",
+    "hum_attack_sword",
+    "hum_death",
+    "hum_dodge",
+    "hum_hit_react",
+    "hum_idle_relaxed",
+    "hum_run_fwd",
+    "hum_sprint_fwd",
+    "hum_walk_fwd"
+  ],
+  "weapon_nodes": {
+    "hand": "hum_res_raider_a_hand_weapon_game_v001",
+    "worn": "hum_res_raider_a_worn_weapon_game_v001"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "key": "hunter_b",
+  "job": "Hunter",
+  "body": "female",
+  "triangles": 28197,
+  "primitives": 12,
+  "speed_mps": [
+    1.1,
+    2.87
+  ],
+  "clips": [
+    "hum_attack_bow",
+    "hum_attack_sword",
+    "hum_death",
+    "hum_dodge",
+    "hum_hit_react",
+    "hum_idle_relaxed",
+    "hum_run_fwd",
+    "hum_sprint_fwd",
+    "hum_walk_fwd"
+  ],
+  "weapon_nodes": {
+    "hand": "hum_res_hunter_b_hand_weapon_game_v001",
+    "worn": "hum_res_hunter_b_worn_weapon_game_v001"
+  }
+}

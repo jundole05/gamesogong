@@ -1,0 +1,22 @@
+{
+  "key": "healer_b",
+  "job": "Healer",
+  "body": "male",
+  "triangles": 25372,
+  "primitives": 9,
+  "speed_mps": [
+    1.15,
+    3.0
+  ],
+  "clips": [
+    "hum_attack_sword",
+    "hum_death",
+    "hum_dodge",
+    "hum_hit_react",
+    "hum_idle_relaxed",
+    "hum_run_fwd",
+    "hum_sprint_fwd",
+    "hum_walk_fwd"
+  ],
+  "weapon_nodes": null
+}
