@@ -175,7 +175,8 @@ namespace tutorial
                                                                    {"NPC_YENA", "npc_yena"},
                                                                    {"NPC_LEON", "npc_leon"},
                                                                    {"NPC_DORAN", "npc_doran"},
-                                                                   {"NPC_OREN", "npc_oren"}};
+                                                                   {"NPC_OREN", "npc_oren"},
+                                                                   {"NPC_SAHA", "npc_saha"}};
     }
 
     void WorldSet::LoadNpcs(std::wstring& error)
