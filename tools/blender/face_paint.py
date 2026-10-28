@@ -60,6 +60,14 @@ def fit_sphere(points):
     return centre, radius, residual
 
 
+# After enlarge_iris by about 1.4 or more the iris disc outgrows the fixed 8 mm split
+# below and the enlarged pupil is taken for the iris, so the painted iris comes out
+# pupil-sized. True picks the iris and pupil per side by size instead. The NPCs made
+# before this switch (Mira v002, Yena v001, Leon v001) keep the old split so their
+# textures regenerate unchanged.
+IRIS_BY_SIZE = False
+
+
 def eye_islands(bm):
     """Per side: iris disc, pupil disc, sclera patch and the two lids, found from
     the small islands around each iris (this head has no eyeball spheres)."""
@@ -70,12 +78,25 @@ def eye_islands(bm):
         pts = np.array([v.co[:] for v in verts])
         info.append((comp, verts, pts.mean(0), fit_sphere(pts) if len(verts) > 6 else (None, 1.0, 1.0)))
     eyes = {}
-    for comp, verts, c, (centre, r, res) in info:
-        if c[1] > 0.02 and len(comp) < 30 and r < 0.008 and res < 0.0005 and c[2] > 1.0:
-            side = c[0] > 0
+    if IRIS_BY_SIZE:
+        # Per side the larger disc is the iris and the smaller the pupil.
+        discs = {}
+        for comp, verts, c, (centre, r, res) in info:
+            if c[1] > 0.02 and len(comp) < 30 and r < 0.012 and res < 0.0005 and c[2] > 1.0:
+                discs.setdefault(c[0] > 0, []).append((r, comp, verts, c))
+        for side, found in discs.items():
+            found.sort(key=lambda d: -d[0])
             entry = eyes.setdefault(side, {})
-            key = "iris" if r > 0.004 else "pupil"
-            entry[key] = (comp, verts, c, r)
+            for key, (r, comp, verts, c) in zip(("iris", "pupil"), found):
+                if key == "pupil" or r > 0.004:
+                    entry[key] = (comp, verts, c, r)
+    else:
+        for comp, verts, c, (centre, r, res) in info:
+            if c[1] > 0.02 and len(comp) < 30 and r < 0.008 and res < 0.0005 and c[2] > 1.0:
+                side = c[0] > 0
+                entry = eyes.setdefault(side, {})
+                key = "iris" if r > 0.004 else "pupil"
+                entry[key] = (comp, verts, c, r)
     result = {}
     for side, entry in eyes.items():
         if "iris" not in entry:
