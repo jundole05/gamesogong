@@ -1,4 +1,5 @@
 #include "WorldSet.h"
+#include <sstream>
 
 namespace tutorial
 {
@@ -161,6 +162,265 @@ namespace tutorial
                 draw.tint[c] = draw.tint[c] * .45f + .55f;
             }
         }
+        return true;
+    }
+} // namespace tutorial
+
+namespace tutorial
+{
+    namespace
+    {
+        const std::pair<const char*, const char*> NpcBindings[] = {{"NPC_MIRA", "npc_mira"}};
+    }
+
+    void WorldSet::LoadNpcs(std::wstring& error)
+    {
+        for (const auto& binding : NpcBindings)
+        {
+            if (npcAssets.count(binding.second))
+            {
+                continue;
+            }
+            auto asset = std::make_unique<NpcAsset>();
+            auto& r = asset->data;
+            try
+            {
+                r.config = manifest.At("resources").At(binding.second);
+                std::wstring issue;
+                if (!r.asset.Load(ResourcePath(r.config), issue))
+                {
+                    throw std::runtime_error("NPC GLB load");
+                }
+                if (r.asset.triangles != size_t(r.config.At("triangles").Number()) ||
+                    r.asset.primitives.size() != size_t(r.config.At("primitives").Number()))
+                {
+                    throw std::runtime_error("NPC mesh counts");
+                }
+                const char* roles[] = {"idle", "walk", "run", "attack", "hit", "death"};
+                for (int i = 0; i < 6; ++i)
+                {
+                    const auto& entry = r.config.At("clip_map").At(roles[i]);
+                    std::string name =
+                        entry.type == ManifestJson::Type::String ? entry.String() : entry.At("clip").String();
+                    asset->clips[i] = -1;
+                    for (size_t j = 0; j < r.asset.clips.size(); ++j)
+                    {
+                        if (r.asset.clips[j].name == name)
+                        {
+                            asset->clips[i] = int(j);
+                        }
+                    }
+                    if (asset->clips[i] < 0)
+                    {
+                        throw std::runtime_error("NPC clip missing");
+                    }
+                }
+                asset->walk = r.config.At("clip_map").At("walk").At("speed_mps").Number();
+                asset->run = r.config.At("clip_map").At("run").At("speed_mps").Number();
+                asset->hold = r.config.At("clip_map").At("death").At("hold_from_seconds").Number();
+                r.height = r.config.At("bounds_m").At("height").Number();
+                // v004 expresses the optional RGBA in the silhouette description.
+                std::string silhouette = r.config.At("silhouette").String();
+                size_t begin = silhouette.find_last_of('('), end = silhouette.find(')', begin);
+                if (begin == std::string::npos || end == std::string::npos)
+                {
+                    throw std::runtime_error("NPC silhouette metadata");
+                }
+                silhouette = silhouette.substr(begin + 1, end - begin - 1);
+                std::replace(silhouette.begin(), silhouette.end(), ',', ' ');
+                std::istringstream values(silhouette);
+                for (float& value : asset->silhouette)
+                {
+                    if (!(values >> value) || value < 0 || value > 1)
+                    {
+                        throw std::runtime_error("NPC silhouette RGBA");
+                    }
+                }
+                if (asset->walk <= 0 || asset->run <= asset->walk || asset->hold <= 0)
+                {
+                    throw std::runtime_error("NPC animation parameters");
+                }
+                if (!r.renderer.Initialize(r.asset, issue))
+                {
+                    throw std::runtime_error("NPC GPU load");
+                }
+                r.loaded = true;
+            }
+            catch (const std::exception&)
+            {
+                r.renderer.Shutdown();
+                error += L"NPC 3D 로딩 실패: 기존 주민 외형을 사용합니다.\n";
+                PerformanceProfiler::Get().WorldEvent("{\"event\":\"npc_asset_load_failed\",\"resource\":\"" +
+                                                      std::string(binding.second) + "\"}");
+            }
+            npcAssets.emplace(binding.second, std::move(asset));
+        }
+    }
+
+    void WorldSet::UpdateNpc(const std::string& story,
+                             ActorId id,
+                             Vec2 position,
+                             Vec2 heading,
+                             int health,
+                             float attackPhase,
+                             float dt,
+                             bool visible)
+    {
+        const char* key = nullptr;
+        for (const auto& b : NpcBindings)
+        {
+            if (story == b.first)
+            {
+                key = b.second;
+            }
+        }
+        if (!ready || !key)
+        {
+            return;
+        }
+        auto found = npcAssets.find(key);
+        if (found == npcAssets.end() || !found->second->data.loaded)
+        {
+            return;
+        }
+        auto& a = *found->second;
+        auto& asset = a.data.asset;
+        auto& s = npcStates[id];
+        if (!s.initialized || (health > 0 && s.health <= 0))
+        {
+            s = NpcState();
+            s.key = key;
+            s.initialized = true;
+            s.position = position;
+            s.health = health;
+            s.yaw = std::atan2(-heading.x, -heading.y);
+        }
+        Vec2 delta = position - s.position;
+        float distance = std::sqrt(delta.x * delta.x + delta.y * delta.y), speed = dt > 0 ? distance / dt : 0;
+        s.age += dt;
+        if (health > 0 && health < s.health && attackPhase < 0)
+        {
+            s.hit = 0;
+        }
+        else if (s.hit >= 0)
+        {
+            s.hit += dt;
+        }
+        if (health <= 0)
+        {
+            s.death = s.death < 0 ? 0 : s.death + dt;
+        }
+        else
+        {
+            s.death = -1;
+        }
+        if (attackPhase >= 0)
+        {
+            s.hit = -1;
+        }
+        Vec2 facing = distance > .0001f ? delta : heading;
+        if (health > 0)
+        {
+            float yaw = std::atan2(-facing.x, -facing.y);
+            s.yaw += std::atan2(std::sin(yaw - s.yaw), std::cos(yaw - s.yaw)) * (1 - std::exp(-dt / .06f));
+        }
+        s.position = position;
+        s.health = health;
+        float mix = (std::max)(0.f, (std::min)(1.f, (speed - a.walk) / (a.run - a.walk)));
+        float cycle = asset.clips[a.clips[1]].duration * (1 - mix) + asset.clips[a.clips[2]].duration * mix;
+        s.phase += dt / cycle;
+        s.phase -= std::floor(s.phase);
+        if (!visible || !Enabled(Npcs) ||
+            (health <= 0 && (ResidentDeathSeconds <= 0 || s.death >= ResidentDeathSeconds)))
+        {
+            s.poseReady = false;
+            return;
+        }
+        ProfileScope scope(PerfStage::NpcPose);
+        int next = health <= 0                                              ? 5
+                   : attackPhase >= 0                                       ? 3
+                   : s.hit >= 0 && s.hit < asset.clips[a.clips[4]].duration ? 4
+                   : speed > .02f                                           ? 1
+                                                                            : 0;
+        if (next != s.state || !s.poseReady)
+        {
+            s.previous = s.pose.local;
+            s.blend = s.poseReady ? 0 : .2f;
+            s.state = next;
+        }
+        using namespace skeletal;
+        if (next == 1)
+        {
+            asset.Sample(a.clips[1], s.phase, s.target);
+            asset.Sample(a.clips[2], s.phase, s.second);
+            for (size_t i = 0; i < s.target.size(); ++i)
+            {
+                s.target[i].translation = Lerp(s.target[i].translation, s.second[i].translation, mix);
+                s.target[i].scale = Lerp(s.target[i].scale, s.second[i].scale, mix);
+                s.target[i].rotation = Slerp(s.target[i].rotation, s.second[i].rotation, mix);
+            }
+        }
+        else
+        {
+            float t = next == 3   ? attackPhase
+                      : next == 5 ? s.death / a.hold
+                      : next == 4 ? s.hit / asset.clips[a.clips[4]].duration
+                                  : s.age / asset.clips[a.clips[0]].duration;
+            asset.Sample(a.clips[next], t, s.target, next == 0);
+        }
+        s.blend = (std::min)(.2f, s.blend + dt);
+        s.pose.local = s.target;
+        if (s.previous.size() == s.target.size() && s.blend < .2f)
+        {
+            for (size_t i = 0; i < s.target.size(); ++i)
+            {
+                float t = s.blend / .2f;
+                s.pose.local[i].translation = Lerp(s.previous[i].translation, s.target[i].translation, t);
+                s.pose.local[i].scale = Lerp(s.previous[i].scale, s.target[i].scale, t);
+                s.pose.local[i].rotation = Slerp(s.previous[i].rotation, s.target[i].rotation, t);
+            }
+        }
+        asset.BuildGlobal(s.pose);
+        s.poseReady = true;
+    }
+
+    bool WorldSet::NpcMesh(ActorId id) const
+    {
+        auto s = npcStates.find(id);
+        return Enabled(Npcs) && s != npcStates.end() && npcAssets.at(s->second.key)->data.loaded;
+    }
+
+    bool WorldSet::NpcCorpse(ActorId id) const
+    {
+        auto s = npcStates.find(id);
+        return NpcMesh(id) && s->second.health <= 0 && s->second.death >= 0 &&
+               s->second.death < ResidentDeathSeconds;
+    }
+
+    float WorldSet::NpcLabelHeight(ActorId id, float fallback) const
+    {
+        auto s = npcStates.find(id);
+        return NpcMesh(id) ? npcAssets.at(s->second.key)->data.height * 47.76505f + 12 : fallback;
+    }
+
+    bool WorldSet::NpcDraw(ActorId id, Vec2 position, skeletal::MeshDraw& draw)
+    {
+        if (!NpcMesh(id))
+        {
+            return false;
+        }
+        auto& s = npcStates.at(id);
+        if (!s.poseReady || (s.health <= 0 && !NpcCorpse(id)))
+        {
+            return false;
+        }
+        auto& r = npcAssets.at(s.key)->data;
+        draw = {&r.renderer,
+                &r.asset,
+                &s.pose,
+                skeletal::TRS({position.x, 0, position.y}, {0, std::sin(s.yaw / 2), 0, std::cos(s.yaw / 2)})};
+        draw.category = Npcs;
+        draw.silhouette = s.health > 0 ? npcAssets.at(s.key)->silhouette : std::array<float, 4>{{0, 0, 0, 0}};
         return true;
     }
 } // namespace tutorial

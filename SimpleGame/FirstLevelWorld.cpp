@@ -1014,13 +1014,16 @@ namespace tutorial
             }
             float angle = std::atan2((npc.heading.x + npc.heading.y) * .5f, npc.heading.x - npc.heading.y);
             int direction = (int(std::floor(angle * 4 / 3.14159265f + .5f)) + 8) % 8;
-            renderer.Character(p,
-                               0xb68e60,
-                               direction,
-                               npc.walking ? int(npc.walkCycle) % 8 : 0,
-                               1,
-                               appearance,
-                               npc.attack.Phase());
+            if (!worldSet.NpcMesh(npc.GetId()))
+            {
+                renderer.Character(p,
+                                   0xb68e60,
+                                   direction,
+                                   npc.walking ? int(npc.walkCycle) % 8 : 0,
+                                   1,
+                                   appearance,
+                                   npc.attack.Phase());
+            }
             renderer.TransparentEffect(true);
             float phase = npc.attack.Phase();
             if (npc.attack.weapon == AttackWeapon::Bow && phase >= .5f && phase < .65f)

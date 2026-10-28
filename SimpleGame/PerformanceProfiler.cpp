@@ -34,7 +34,8 @@ namespace tutorial
                                     "cpu_monitoring_publish",
                                     "cpu_skeletal_animation",
                                     "cpu_skeletal_render",
-                                    "cpu_wolf_pose"};
+                                    "cpu_wolf_pose",
+                                    "cpu_npc_pose"};
         const char* CounterNames[] = {"draw_calls",
                                       "world_draw_calls",
                                       "post_draw_calls",
@@ -90,6 +91,7 @@ namespace tutorial
                                       "world_markers_instances",
                                       "world_lanterns_instances",
                                       "world_conifers_instances",
+                                      "world_npc_instances",
                                       "world_wolf_draws",
                                       "world_tree_draws",
                                       "world_rock_draws",
@@ -104,6 +106,7 @@ namespace tutorial
                                       "world_markers_draws",
                                       "world_lanterns_draws",
                                       "world_conifers_draws",
+                                      "world_npc_draws",
                                       "world_wolf_triangles",
                                       "world_tree_triangles",
                                       "world_rock_triangles",
@@ -117,7 +120,8 @@ namespace tutorial
                                       "world_shore_triangles",
                                       "world_markers_triangles",
                                       "world_lanterns_triangles",
-                                      "world_conifers_triangles"};
+                                      "world_conifers_triangles",
+                                      "world_npc_triangles"};
 
         double Percentile(std::vector<double> samples, double percentile)
         {
@@ -135,7 +139,7 @@ namespace tutorial
                                             std::uint64_t draws,
                                             std::uint64_t triangles)
     {
-        if (category < 0 || category >= 14)
+        if (category < 0 || category >= 15)
         {
             return;
         }

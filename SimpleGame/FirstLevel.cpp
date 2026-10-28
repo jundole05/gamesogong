@@ -510,7 +510,7 @@ namespace tutorial
         {
             UpdateWorldVisuals(0);
             Notify(
-                L"3D 종류별 표시 전환: 6 늑대 · 7 나무 · 8 바위 · 9 풀 · 0 길 · - 집 · = 지면 · [ 다리 · ] 야영지 · \\ 전리품 · , 물가 · . 표식 · / 등불 · ; 침엽수");
+                L"3D 종류별 표시 전환: 6 늑대 · 7 나무 · 8 바위 · 9 풀 · 0 길 · - 집 · = 지면 · [ 다리 · ] 야영지 · \\ 전리품 · , 물가 · . 표식 · / 등불 · ; 침엽수 · 작은따옴표 NPC");
             return;
         }
         if (key == 'v')
@@ -1321,7 +1321,12 @@ namespace tutorial
         {
             if (npc.health > 0)
             {
-                label(npc);
+                label(npc, worldSet.NpcLabelHeight(npc.GetId(), 100));
+                if (worldSet.NpcMesh(npc.GetId()) && talkingTo == npc.storyId && npc.IsVisible())
+                {
+                    Vec2 p = Project(npc.GetPosition(), worldSet.NpcLabelHeight(npc.GetId(), 100) + 18);
+                    renderer.Text(p.x - 24, p.y, L"대화 중", 13, Color(0xe9d090));
+                }
             }
         }
         for (const auto& building : villageBuildings)
@@ -1696,6 +1701,15 @@ namespace tutorial
                     }
                 }
             }
+            for (const auto& npc : residents)
+            {
+                skeletal::MeshDraw draw;
+                if ((npc.IsVisible() || worldSet.NpcCorpse(npc.GetId())) &&
+                    worldSet.NpcDraw(npc.GetId(), npc.GetPosition(), draw))
+                {
+                    meshes.push_back(draw);
+                }
+            }
             std::vector<WorldTransparentDraw> transparent;
             worldSet.AppendTransparent(transparent);
             renderer.FinishWorld(
@@ -1756,14 +1770,17 @@ namespace tutorial
             {
                 if (npc.health > 0)
                 {
-                    npc.Render(
-                        renderer,
-                        Project(npc.GetPosition()),
-                        [&]()
-                        {
-                            Vec2 p = Project(npc.GetPosition());
-                            renderer.Rect(p.x - 20, p.y - 80, 40.f * npc.health / 100, 3, Color(0x91c994));
-                        });
+                    npc.Render(renderer,
+                               Project(npc.GetPosition()),
+                               [&]()
+                               {
+                                   Vec2 p = Project(npc.GetPosition());
+                                   renderer.Rect(p.x - 20,
+                                                 p.y - worldSet.NpcLabelHeight(npc.GetId(), 80),
+                                                 40.f * npc.health / 100,
+                                                 3,
+                                                 Color(0x91c994));
+                               });
                 }
             }
         }

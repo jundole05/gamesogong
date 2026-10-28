@@ -6,6 +6,7 @@
 
 namespace tutorial
 {
+    constexpr float ResidentDeathSeconds = 2.f;
     constexpr bool HouseCollisionEnabled = true;
     constexpr float MonsterRespawnSeconds = 10.f;
     constexpr float MonsterDeathSeconds = 1.8f; // 0 restores immediate hiding.
@@ -31,6 +32,7 @@ namespace tutorial
             Markers,
             Lanterns,
             Conifers,
+            Npcs,
             CategoryCount
         };
 
@@ -57,6 +59,18 @@ namespace tutorial
             ResourceCount
         };
 
+        void UpdateNpc(const std::string& story,
+                       ActorId id,
+                       Vec2 position,
+                       Vec2 heading,
+                       int health,
+                       float attackPhase,
+                       float dt,
+                       bool visible);
+        bool NpcDraw(ActorId id, Vec2 position, skeletal::MeshDraw& draw);
+        bool NpcMesh(ActorId id) const;
+        bool NpcCorpse(ActorId id) const;
+        float NpcLabelHeight(ActorId id, float fallback) const;
         static int Category(int resource);
         void AddDynamic(int resource,
                         const Actor& actor,
@@ -111,11 +125,33 @@ namespace tutorial
             bool loaded = false;
         };
 
+        struct NpcAsset
+        {
+            Resource data;
+            int clips[6] = {};
+            float walk = 1.1f, run = 2.87f, hold = 1.6f;
+            std::array<float, 4> silhouette{{0, 0, 0, 0}};
+        };
+
+        struct NpcState
+        {
+            std::string key;
+            Vec2 position;
+            int health = -1, state = -1;
+            float phase = 0, age = 0, hit = -1, death = -1, yaw = 0, blend = .2f;
+            bool initialized = false, poseReady = false;
+            skeletal::Pose pose;
+            std::vector<skeletal::Transform> previous, target, second;
+        };
+
+        std::map<std::string, std::unique_ptr<NpcAsset>> npcAssets;
+        std::map<ActorId, NpcState> npcStates;
+        void LoadNpcs(std::wstring& error);
         std::array<std::unique_ptr<Resource>, ResourceCount> resources;
         ManifestJson manifest;
         std::wstring root;
         bool enabled[CategoryCount] =
-            {true, true, true, true, true, true, true, true, true, true, true, true, true, true};
+            {true, true, true, true, true, true, true, true, true, true, true, true, true, true, true};
 
         struct Placement
         {

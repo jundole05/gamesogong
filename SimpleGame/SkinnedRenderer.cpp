@@ -395,10 +395,11 @@ namespace skeletal
             item.renderer->Draw(*item.asset, *item.pose, item.transform, camera, eye, brightness, item.tint);
             if (item.category >= 0)
             {
-                tutorial::PerformanceProfiler::Get().WorldResource(item.category,
-                                                                   1,
-                                                                   item.asset->primitives.size(),
-                                                                   item.asset->triangles);
+                tutorial::PerformanceProfiler::Get().WorldResource(
+                    item.category,
+                    1,
+                    item.asset->primitives.size() * (item.silhouette[3] > 0 ? 2 : 1),
+                    item.asset->triangles * (item.silhouette[3] > 0 ? 2 : 1));
             }
         }
     }

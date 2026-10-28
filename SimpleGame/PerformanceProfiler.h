@@ -36,6 +36,7 @@ namespace tutorial
         SkeletalAnimation,
         SkeletalRender,
         WolfPose,
+        NpcPose,
         Count
     };
 
@@ -96,6 +97,7 @@ namespace tutorial
         MarkersInstances,
         LanternsInstances,
         ConifersInstances,
+        NpcsInstances,
         WolfDraws,
         TreeDraws,
         RockDraws,
@@ -110,6 +112,7 @@ namespace tutorial
         MarkersDraws,
         LanternsDraws,
         ConifersDraws,
+        NpcsDraws,
         WolfTriangles,
         TreeTriangles,
         RockTriangles,
@@ -124,6 +127,7 @@ namespace tutorial
         MarkersTriangles,
         LanternsTriangles,
         ConifersTriangles,
+        NpcsTriangles,
 
         Count
     };

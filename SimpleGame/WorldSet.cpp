@@ -66,7 +66,7 @@ namespace tutorial
             }
             root.assign(executable, size);
             root.resize(root.find_last_of(L"\\/"));
-            std::wstring file = root + L"/Resources/Game/WorldSet_v003/world_set_manifest_v003.json";
+            std::wstring file = root + L"/Resources/Game/WorldSet_v004/world_set_manifest_v004.json";
             HANDLE handle = CreateFileW(file.c_str(),
                                         GENERIC_READ,
                                         FILE_SHARE_READ,
@@ -92,7 +92,7 @@ namespace tutorial
                 throw std::runtime_error("manifest read");
             }
             manifest = ManifestJson::Parse(source);
-            if (manifest.At("version").String() != "world_set_v003")
+            if (manifest.At("version").String() != "world_set_v004")
             {
                 throw std::runtime_error("manifest version");
             }
@@ -213,6 +213,7 @@ namespace tutorial
                     "{\"event\":\"world_resource_load\",\"resource\":\"" + std::string(ResourceKeys[i]) +
                     "\",\"loaded\":" + (resources[i]->loaded ? "true" : "false") + "}");
             }
+            LoadNpcs(error);
             ready = true;
             return error.empty();
         }
@@ -226,6 +227,7 @@ namespace tutorial
 
     void WorldSet::Shutdown()
     {
+        npcStates.clear();
         treeCategories.clear();
         festival.clear();
         placements.clear();
@@ -239,6 +241,11 @@ namespace tutorial
                 r->renderer.Shutdown();
             }
         }
+        for (auto& entry : npcAssets)
+        {
+            entry.second->data.renderer.Shutdown();
+        }
+        npcAssets.clear();
         resources = {};
         ready = false;
     }
@@ -265,7 +272,7 @@ namespace tutorial
 
     bool WorldSet::Toggle(unsigned char key)
     {
-        const char* keys = "67890-=[]\\,./;";
+        const char* keys = "67890-=[]\\,./;\'";
         for (int i = 0; i < CategoryCount; ++i)
         {
             if (key == keys[i])
@@ -315,6 +322,10 @@ namespace tutorial
                 bytes += r->renderer.BufferBytes();
             }
         }
+        for (const auto& entry : npcAssets)
+        {
+            bytes += entry.second->data.renderer.BufferBytes();
+        }
         return bytes;
     }
 
@@ -337,6 +348,7 @@ namespace tutorial
         {
             return;
         }
+        npcStates.clear();
         treeCategories.clear();
         festival.clear();
         placements.clear();

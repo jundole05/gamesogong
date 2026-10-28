@@ -95,6 +95,20 @@ namespace tutorial
         {
             return;
         }
+        for (const auto& npc : residents)
+        {
+            Vec2 p = Project(npc.GetPosition());
+            bool visible =
+                (npc.IsVisible() || npc.health <= 0) && p.x > -160 && p.x < 1440 && p.y > -160 && p.y < 880;
+            worldSet.UpdateNpc(npc.storyId,
+                               npc.GetId(),
+                               npc.GetPosition(),
+                               npc.heading,
+                               npc.health,
+                               npc.attack.active ? npc.attack.Phase() : -1,
+                               dt,
+                               visible);
+        }
         for (const auto& enemy : enemies)
         {
             Vec2 screenPosition = Project(enemy.GetPosition());
