@@ -109,7 +109,7 @@ def save(px, path):
     img.save()
 
 
-def closeups(props_dir):
+def closeups(props_dir, sheet="game_props_closeups_v001.png", floor_below=False):
     tiles = []
     tmp = os.path.join(props_dir, "Previews", "_tile.png")
     os.makedirs(os.path.dirname(tmp), exist_ok=True)
@@ -120,12 +120,13 @@ def closeups(props_dir):
         scene.cycles.samples = 48
         objs = import_glb(glb)
         mesh = next(o for o in objs if o.type == "MESH")
-        bpy.ops.mesh.primitive_plane_add(size=8, location=(0, 0, -0.001))
+        lo = mathutils.Vector([min((mesh.matrix_world @ mathutils.Vector(c))[i] for c in mesh.bound_box) for i in range(3)])
+        # floor_below: props that sink under the ground (shore pieces) get the floor under them.
+        bpy.ops.mesh.primitive_plane_add(size=8, location=(0, 0, (min(lo.z, 0) if floor_below else 0) - 0.001))
         floor = bpy.context.active_object
         mat = bpy.data.materials.new("floor")
         mat.diffuse_color = (0.35, 0.36, 0.33, 1)
         floor.data.materials.append(mat)
-        lo = mathutils.Vector([min((mesh.matrix_world @ mathutils.Vector(c))[i] for c in mesh.bound_box) for i in range(3)])
         hi = mathutils.Vector([max((mesh.matrix_world @ mathutils.Vector(c))[i] for c in mesh.bound_box) for i in range(3)])
         centre = (lo + hi) / 2
         size = max((hi - lo).length, 0.3)
@@ -135,7 +136,7 @@ def closeups(props_dir):
     while len(tiles) % 4:
         tiles.append(np.full_like(tiles[0], 0.12))
     rows = [np.concatenate(tiles[i : i + 4], axis=1) for i in range(0, len(tiles), 4)]
-    save(np.concatenate(rows[::-1], axis=0), os.path.join(props_dir, "Previews", "game_props_closeups_v001.png"))
+    save(np.concatenate(rows[::-1], axis=0), os.path.join(props_dir, "Previews", sheet))
 
 
 def mockup(props_dir, images_dir):
@@ -249,4 +250,5 @@ def main():
     print("PREVIEW_DONE")
 
 
-main()
+if __name__ == "__main__":
+    main()

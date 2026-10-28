@@ -48,17 +48,17 @@ def image_from_array(name, rgb, colorspace, out_dir):
     return img
 
 
-def textured_material(key, out_dir, seed):
-    builder, world_size = gm.LIBRARY[key]
+def textured_material(key, out_dir, seed, version="v001", library=None):
+    builder, world_size = (library or gm.LIBRARY)[key]
     px = TEXTURE_PX.get(key, DEFAULT_PX)
     base, normal, mr = builder(px, np.random.default_rng(seed))
-    prefix = "prop_" + key + "_v001"
+    prefix = "prop_" + key + "_" + version
     imgs = (
         image_from_array(prefix + "_basecolor", base, "sRGB", out_dir),
         image_from_array(prefix + "_normal", normal, "Non-Color", out_dir),
         image_from_array(prefix + "_metallic_roughness", mr, "Non-Color", out_dir),
     )
-    mat = bpy.data.materials.new("game_" + key + "_v001")
+    mat = bpy.data.materials.new("game_" + key + "_" + version)
     mat.use_nodes = True
     nt = mat.node_tree
     nt.nodes.clear()
@@ -420,4 +420,5 @@ def main():
     print("PROPS_DONE")
 
 
-main()
+if __name__ == "__main__":
+    main()

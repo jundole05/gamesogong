@@ -1,0 +1,230 @@
+{
+  "herb_marker_v001": {
+    "triangles": 944,
+    "materials": [
+      "game_stone_v002",
+      "game_wood_planks_v002",
+      "game_marker_cloth_v002",
+      "game_herb_leaf_v002",
+      "game_herb_flower_v002"
+    ],
+    "size_m": [
+      1.116,
+      1.146,
+      1.109
+    ],
+    "min_xyz_blender": [
+      -0.482,
+      -0.573,
+      -0.022
+    ],
+    "max_xyz_blender": [
+      0.634,
+      0.573,
+      1.087
+    ],
+    "glow_anchor_m": [
+      0.05,
+      0.84,
+      0.05
+    ]
+  },
+  "seraph_relic_v001": {
+    "triangles": 456,
+    "materials": [
+      "game_relic_stone_v002",
+      "game_relic_crystal_v002"
+    ],
+    "size_m": [
+      2.407,
+      2.038,
+      1.829
+    ],
+    "min_xyz_blender": [
+      -1.383,
+      -0.983,
+      -0.065
+    ],
+    "max_xyz_blender": [
+      1.024,
+      1.055,
+      1.763
+    ],
+    "glow_anchor_m": [
+      0.3,
+      0.45,
+      -0.2
+    ]
+  },
+  "festival_lantern_poles_v001": {
+    "triangles": 776,
+    "materials": [
+      "game_wood_planks_v002",
+      "game_rope_v002",
+      "game_lantern_paper_v002",
+      "game_tassel_v002"
+    ],
+    "size_m": [
+      3.3,
+      0.276,
+      2.6
+    ],
+    "min_xyz_blender": [
+      -1.65,
+      -0.138,
+      0.0
+    ],
+    "max_xyz_blender": [
+      1.65,
+      0.138,
+      2.6
+    ],
+    "light_anchors_m": [
+      [
+        -0.85,
+        1.966,
+        0.0
+      ],
+      [
+        0.0,
+        1.87,
+        0.0
+      ],
+      [
+        0.85,
+        1.966,
+        0.0
+      ]
+    ]
+  },
+  "reed_clump_v001": {
+    "triangles": 162,
+    "materials": [
+      "game_reed_v002",
+      "game_cattail_v002"
+    ],
+    "size_m": [
+      0.489,
+      0.659,
+      1.014
+    ],
+    "min_xyz_blender": [
+      -0.286,
+      -0.358,
+      -0.1
+    ],
+    "max_xyz_blender": [
+      0.203,
+      0.302,
+      0.913
+    ]
+  },
+  "tree_conifer_v001": {
+    "triangles": 710,
+    "materials": [
+      "game_pine_bark_v002",
+      "game_pine_needles_v002"
+    ],
+    "size_m": [
+      2.906,
+      3.171,
+      6.5
+    ],
+    "min_xyz_blender": [
+      -1.435,
+      -1.544,
+      0.0
+    ],
+    "max_xyz_blender": [
+      1.471,
+      1.626,
+      6.5
+    ]
+  },
+  "shore_edge_a_v001": {
+    "triangles": 188,
+    "materials": [
+      "game_shore_v002",
+      "game_stone_v002"
+    ],
+    "size_m": [
+      0.5,
+      0.5,
+      0.16
+    ],
+    "min_xyz_blender": [
+      -0.5,
+      0.0,
+      -0.16
+    ],
+    "max_xyz_blender": [
+      0.0,
+      0.5,
+      0.0
+    ]
+  },
+  "shore_edge_b_v001": {
+    "triangles": 188,
+    "materials": [
+      "game_shore_v002",
+      "game_stone_v002"
+    ],
+    "size_m": [
+      0.5,
+      0.5,
+      0.171
+    ],
+    "min_xyz_blender": [
+      -0.5,
+      0.0,
+      -0.16
+    ],
+    "max_xyz_blender": [
+      0.0,
+      0.5,
+      0.011
+    ]
+  },
+  "shore_corner_out_v001": {
+    "triangles": 128,
+    "materials": [
+      "game_shore_v002"
+    ],
+    "size_m": [
+      0.5,
+      0.5,
+      0.16
+    ],
+    "min_xyz_blender": [
+      -0.5,
+      0.0,
+      -0.16
+    ],
+    "max_xyz_blender": [
+      0.0,
+      0.5,
+      0.0
+    ]
+  },
+  "shore_corner_in_v001": {
+    "triangles": 128,
+    "materials": [
+      "game_shore_v002"
+    ],
+    "size_m": [
+      0.5,
+      0.5,
+      0.16
+    ],
+    "min_xyz_blender": [
+      -0.5,
+      0.0,
+      -0.16
+    ],
+    "max_xyz_blender": [
+      0.0,
+      0.5,
+      0.0
+    ]
+  }
+}

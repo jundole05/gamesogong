@@ -122,6 +122,55 @@ def ash(n, rng):
     return base, normal_from_height(big * 0.5 + fine * 0.5, 4.0), mr(0.95 - ember * 0.3)
 
 
+def shore(n, rng):
+    """Wet bank: dark mud, sand streaks and small pebbles."""
+    big = periodic_noise(n, rng, beta=2.8, low=1, high=16)
+    fine = periodic_noise(n, rng, beta=0.9, low=24, high=n / 3)
+    pebbles = np.clip((periodic_noise(n, rng, beta=1.2, low=16, high=90) - 0.72) * 6, 0, 1)
+    base = lerp(srgb("#3f3a2f"), srgb("#7d725a"), big * 0.7 + fine * 0.3)
+    base = lerp(base, srgb("#8e8b80"), pebbles * 0.8)
+    height = big * 0.3 + fine * 0.2 + pebbles * 0.6
+    return base, normal_from_height(height, 5.0), mr(0.55 + fine * 0.25 - pebbles * 0.1)
+
+
+def pine_needles(n, rng):
+    """Conifer branch mass seen from outside: dark needles streaked along V."""
+    streak = periodic_noise(n, rng, beta=0.9, low=20, high=n / 3, aspect=(1.0, 0.15))
+    clumps = periodic_noise(n, rng, beta=2.6, low=2, high=20)
+    base = lerp(srgb("#1f3a2a"), srgb("#4b6a3f"), clumps * 0.6 + streak * 0.4)
+    base = lerp(base, srgb("#14261c"), np.clip((0.3 - streak) * 3, 0, 1) * 0.6)
+    return base, normal_from_height(streak * 0.7 + clumps * 0.3, 6.0), mr(0.85 - streak * 0.1)
+
+
+def pine_bark(n, rng):
+    """Red-brown conifer bark: vertical plates and dark furrows (along V)."""
+    plates = periodic_noise(n, rng, beta=1.8, low=3, high=60, aspect=(1.0, 0.25))
+    furrow = np.clip((0.32 - plates) * 4, 0, 1)
+    base = lerp(srgb("#5a3a2a"), srgb("#8a5c40"), plates)
+    base = lerp(base, srgb("#2a1d16"), furrow)
+    return base, normal_from_height(plates - furrow, 5.0), mr(0.88 + plates * 0.06)
+
+
+def relic_stone(n, rng):
+    """Pale weathered limestone with grey lichen and fine cracks."""
+    big = periodic_noise(n, rng, beta=2.8, low=1, high=14)
+    fine = periodic_noise(n, rng, beta=1.0, low=20, high=n / 3)
+    cracks = np.clip((0.05 - np.abs(periodic_noise(n, rng, beta=2.0, low=3, high=40) - 0.5)) * 18, 0, 1)
+    lichen = np.clip((periodic_noise(n, rng, beta=3.0, low=1, high=10) - 0.66) * 3, 0, 1)
+    base = lerp(srgb("#a9a597"), srgb("#cfcabb"), big * 0.6 + fine * 0.4)
+    base = lerp(base, srgb("#7f8a7b"), lichen * 0.5)
+    base = lerp(base, srgb("#57554e"), cracks * 0.8)
+    return base, normal_from_height(big * 0.4 + fine * 0.3 - cracks * 0.8, 4.0), mr(0.8 + fine * 0.1)
+
+
+def lantern_paper(n, rng):
+    """Warm oiled paper with faint fibres."""
+    fibre = periodic_noise(n, rng, beta=0.8, low=30, high=n / 3, aspect=(0.3, 1.0))
+    blot = periodic_noise(n, rng, beta=3.0, low=1, high=8)
+    base = lerp(srgb("#d8783a"), srgb("#eda05a"), blot * 0.7 + fibre * 0.3)
+    return base, normal_from_height(fibre * 0.2, 1.5), mr(0.58 + fibre * 0.06)
+
+
 LIBRARY = {
     # name: (builder, world size of one repeat in metres)
     "grass_ground": (grass_ground, 2.0),
@@ -130,4 +179,13 @@ LIBRARY = {
     "stone": (stone, 0.5),
     "leather": (leather, 0.5),
     "ash": (ash, 0.8),
+}
+
+# Added for GameProps v002; kept separate so v001 seeds and textures stay identical.
+LIBRARY_V002 = {
+    "shore": (shore, 1.0),
+    "pine_needles": (pine_needles, 1.0),
+    "pine_bark": (pine_bark, 1.0),
+    "relic_stone": (relic_stone, 1.0),
+    "lantern_paper": (lantern_paper, 0.5),
 }

@@ -21,3 +21,4 @@ monitoring/world-state*.tmp
 
 # Blender backup files
 *.blend1
+__pycache__/
