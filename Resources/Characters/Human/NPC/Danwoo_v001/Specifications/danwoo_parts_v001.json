@@ -1,0 +1,170 @@
+{
+  "total_triangles": 31490,
+  "parts": {
+    "hum_npc_danwoo_archery_v001": {
+      "triangles": 684,
+      "materials": [
+        "npc_danwoo_leather_v001",
+        "npc_danwoo_light_v001"
+      ]
+    },
+    "hum_npc_danwoo_arm_L_v001": {
+      "triangles": 1250,
+      "materials": [
+        "npc_danwoo_v001_skin"
+      ]
+    },
+    "hum_npc_danwoo_arm_R_v001": {
+      "triangles": 954,
+      "materials": [
+        "npc_danwoo_v001_skin"
+      ]
+    },
+    "hum_npc_danwoo_hair_short_v001": {
+      "triangles": 981,
+      "materials": [
+        "npc_danwoo_v001_hair"
+      ]
+    },
+    "hum_npc_danwoo_hand_L_v001": {
+      "triangles": 1528,
+      "materials": [
+        "npc_danwoo_v001_skin"
+      ]
+    },
+    "hum_npc_danwoo_hand_R_v001": {
+      "triangles": 1528,
+      "materials": [
+        "npc_danwoo_v001_skin"
+      ]
+    },
+    "hum_npc_danwoo_hat_v001": {
+      "triangles": 1466,
+      "materials": [
+        "npc_danwoo_felt_v001",
+        "npc_danwoo_light_v001"
+      ]
+    },
+    "hum_npc_danwoo_head_v001": {
+      "triangles": 5344,
+      "materials": [
+        "npc_danwoo_v001_skin",
+        "npc_danwoo_v001_eye"
+      ]
+    },
+    "hum_npc_danwoo_leg_L_v001": {
+      "triangles": 1060,
+      "materials": [
+        "npc_danwoo_v001_skin"
+      ]
+    },
+    "hum_npc_danwoo_leg_R_v001": {
+      "triangles": 885,
+      "materials": [
+        "npc_danwoo_v001_skin"
+      ]
+    },
+    "hum_npc_danwoo_shirt_v001": {
+      "triangles": 5999,
+      "materials": [
+        "npc_danwoo_shirt_v001"
+      ]
+    },
+    "hum_npc_danwoo_shoe_L_v001": {
+      "triangles": 1200,
+      "materials": [
+        "game_shoe_L_lodw_pbr_v010"
+      ]
+    },
+    "hum_npc_danwoo_shoe_R_v001": {
+      "triangles": 1200,
+      "materials": [
+        "game_shoe_R_lodw_pbr_v010"
+      ]
+    },
+    "hum_npc_danwoo_strap_v001": {
+      "triangles": 144,
+      "materials": [
+        "npc_danwoo_leather_v001"
+      ]
+    },
+    "hum_npc_danwoo_torso_v001": {
+      "triangles": 1304,
+      "materials": [
+        "npc_danwoo_v001_skin"
+      ]
+    },
+    "hum_npc_danwoo_trousers_v001": {
+      "triangles": 4043,
+      "materials": [
+        "game_bottom_lodw_pbr_v010"
+      ]
+    },
+    "hum_npc_danwoo_vest_v001": {
+      "triangles": 1920,
+      "materials": [
+        "npc_danwoo_leather_v001"
+      ]
+    }
+  },
+  "texture_sets": {
+    "skin": [
+      "head",
+      "torso",
+      "arm_L",
+      "arm_R",
+      "leg_L",
+      "leg_R",
+      "hand_L",
+      "hand_R"
+    ],
+    "hair": [
+      "hair_short"
+    ],
+    "shirt": [
+      "shirt"
+    ],
+    "gear": [
+      "vest",
+      "archery",
+      "strap",
+      "hat"
+    ],
+    "trousers": [
+      "trousers"
+    ],
+    "shoe_L": [
+      "shoe_L"
+    ],
+    "shoe_R": [
+      "shoe_R"
+    ]
+  },
+  "face": {
+    "eyes": [
+      [
+        -0.0308,
+        0.0614,
+        1.6246,
+        0.0082
+      ],
+      [
+        0.0309,
+        0.0612,
+        1.6239,
+        0.0077
+      ]
+    ],
+    "head_texels": 125780
+  },
+  "clips": [
+    "hum_attack_sword",
+    "hum_death",
+    "hum_dodge",
+    "hum_hit_react",
+    "hum_idle_relaxed",
+    "hum_run_fwd",
+    "hum_sprint_fwd",
+    "hum_walk_fwd"
+  ]
+}
