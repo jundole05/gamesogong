@@ -1,0 +1,17 @@
+{
+  "kind": "shadow",
+  "triangles": 10224,
+  "materials": [
+    "enemy_shadow_v001_hide",
+    "enemy_shadow_v001_wisp",
+    "enemy_shadow_v001_eye"
+  ],
+  "clips": [
+    "canine_attack_bite",
+    "canine_death",
+    "canine_hit_react",
+    "canine_idle_relaxed",
+    "canine_run",
+    "canine_walk"
+  ]
+}

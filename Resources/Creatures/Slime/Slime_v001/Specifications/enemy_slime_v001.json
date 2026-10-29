@@ -1,0 +1,25 @@
+{
+  "triangles": 1344,
+  "materials": [
+    "enemy_slime_v001_jelly",
+    "enemy_slime_v001_eye",
+    "enemy_slime_v001_shine"
+  ],
+  "bones": [
+    "root",
+    "body",
+    "top",
+    "side.L",
+    "side.R",
+    "front",
+    "back"
+  ],
+  "fps": 60,
+  "clips": {
+    "slime_idle": 3.0,
+    "slime_move": 0.8,
+    "slime_attack": 0.9,
+    "slime_hit": 0.6,
+    "slime_death": 1.8
+  }
+}

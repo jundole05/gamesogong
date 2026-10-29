@@ -1,0 +1,17 @@
+{
+  "kind": "brute",
+  "triangles": 6614,
+  "materials": [
+    "enemy_brute_v001_hide",
+    "enemy_brute_v001_wisp",
+    "enemy_brute_v001_eye"
+  ],
+  "clips": [
+    "canine_attack_bite",
+    "canine_death",
+    "canine_hit_react",
+    "canine_idle_relaxed",
+    "canine_run",
+    "canine_walk"
+  ]
+}
