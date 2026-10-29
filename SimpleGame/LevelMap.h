@@ -44,6 +44,8 @@ namespace tutorial
                           const std::vector<Vec2>& protectedPoints,
                           bool allowWater = false);
         bool ReserveProp(Vec2 centre, Vec2 halfSize);
+        bool ReserveFieldProp(Vec2 centre, Vec2 halfSize, bool clearTrees, unsigned& removedTrees);
+        void RefreshSpawnCells();
         bool ProtectedRoad(int x, int y) const;
         bool FixedWater(int x, int y) const;
 

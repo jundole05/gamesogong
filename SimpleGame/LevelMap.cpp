@@ -216,6 +216,62 @@ namespace tutorial
         return true;
     }
 
+    bool LevelMap::ReserveFieldProp(Vec2 centre, Vec2 halfSize, bool clearTrees, unsigned& removedTrees)
+    {
+        removedTrees = 0;
+        if (!clearTrees)
+        {
+            return ReserveProp(centre, halfSize);
+        }
+        int x0 = int(std::floor(centre.x - halfSize.x)) - 2, x1 = int(std::ceil(centre.x + halfSize.x)) + 1;
+        int y0 = int(std::floor(centre.y - halfSize.y)) - 2, y1 = int(std::ceil(centre.y + halfSize.y)) + 1;
+        if (x0 < 1 || y0 < 1 || x1 >= Width - 1 || y1 >= Height - 1)
+        {
+            return false;
+        }
+        std::vector<int> cleared;
+        for (int y = y0; y <= y1; ++y)
+        {
+            for (int x = x0; x <= x1; ++x)
+            {
+                if (At(x, y) == Ground::Water || At(x, y) == Ground::Bridge || ProtectedRoad(x, y) ||
+                    HousePlot(x, y) || propPlots[y * Width + x] || VillageAt({x + .5f, y + .5f}, 32) >= 0)
+                {
+                    return false;
+                }
+                if (At(x, y) == Ground::Tree)
+                {
+                    cleared.push_back(y * Width + x);
+                }
+            }
+        }
+        for (int at : cleared)
+        {
+            cells[at] = Ground::Grass;
+        }
+        if (!ReserveProp(centre, halfSize))
+        {
+            for (int at : cleared)
+            {
+                cells[at] = Ground::Tree;
+            }
+            return false;
+        }
+        removedTrees = unsigned(cleared.size());
+        return true;
+    }
+
+    void LevelMap::RefreshSpawnCells()
+    {
+        spawnCells.erase(std::remove_if(spawnCells.begin(),
+                                        spawnCells.end(),
+                                        [&](Vec2 point)
+                                        {
+                                            return !CanStand(point);
+                                        }),
+                         spawnCells.end());
+    }
+
     bool LevelMap::CanStand(Vec2 position) const
     {
         PerformanceProfiler::Get().Count(PerfCounter::CollisionTests);
@@ -469,6 +525,21 @@ namespace tutorial
             }
         }
 
+        // Fixed roadside grass verges: post sites must not drift with random trees/lakes.
+        for (const auto& site : RoadSignSites())
+        {
+            for (int y = int(site.position.y) - 1; y <= int(site.position.y) + 1; ++y)
+            {
+                for (int x = int(site.position.x) - 1; x <= int(site.position.x) + 1; ++x)
+                {
+                    if (!FixedWater(x, y) && !ProtectedRoad(x, y))
+                    {
+                        cells[y * Width + x] = Ground::Grass;
+                    }
+                }
+            }
+        }
+
         // Incremental flood fill: visit land once rather than recomputing a full BFS per island.
         std::vector<unsigned char> reached(CellCount, 0);
         std::queue<int> pending;
@@ -633,8 +704,8 @@ namespace tutorial
                 // Themed footprints can extend beyond the old 22-tile spawn exclusion.
                 Vec2 point(x + .5f, y + .5f);
                 float spawnExclusion = NearestVillage(point) == 0 ? 22.f : 42.f;
-                if (VillageAt(point, spawnExclusion) < 0 && roadDistance < 24 && Walkable(x + 1, y) &&
-                    Walkable(x, y + 1))
+                if (!RoadSignPad(x, y) && VillageAt(point, spawnExclusion) < 0 && roadDistance < 24 &&
+                    Walkable(x + 1, y) && Walkable(x, y + 1))
                 {
                     spawnCells.push_back({x + .5f, y + .5f});
                 }

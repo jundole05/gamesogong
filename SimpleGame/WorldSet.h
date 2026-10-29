@@ -3,6 +3,7 @@
 #include "LevelMap.h"
 #include "SkinnedRenderer.h"
 #include <memory>
+#include <set>
 
 namespace tutorial
 {
@@ -40,6 +41,7 @@ namespace tutorial
             Conifers,
             Npcs,
             VillageProps,
+            FieldProps,
             CategoryCount
         };
 
@@ -95,6 +97,14 @@ namespace tutorial
             EmberBanner,
             EmberStoneWall,
             EmberCart,
+            SignPost,
+            SignArrow,
+            Cairn,
+            RestStop,
+            RuinedTower,
+            StoneCircle,
+            AbandonedCart,
+            Shrine,
             ResourceCount
         };
 
@@ -142,6 +152,19 @@ namespace tutorial
         void BuildVillageProps(LevelMap& map,
                                const std::vector<Vec2>& standingNpcs,
                                const std::vector<Vec2>& protectedPoints);
+
+        void BuildFieldProps(LevelMap& map, const std::vector<Vec2>& protectedPoints);
+
+        struct SignLabel
+        {
+            const Actor* owner;
+            Vec2 position;
+            float height;
+            int village;
+            bool left;
+        };
+
+        std::vector<SignLabel> SignLabels(Vec2 player) const;
 
         struct OcclusionTarget
         {
@@ -227,15 +250,30 @@ namespace tutorial
         bool renderEnabled = true;
         ManifestJson manifest;
         std::wstring root;
-        bool enabled[CategoryCount] =
-            {true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true};
+        bool enabled[CategoryCount] = {true,
+                                       true,
+                                       true,
+                                       true,
+                                       true,
+                                       true,
+                                       true,
+                                       true,
+                                       true,
+                                       true,
+                                       true,
+                                       true,
+                                       true,
+                                       true,
+                                       true,
+                                       true,
+                                       true};
 
         struct Placement
         {
             const Actor* owner = nullptr;
             Vec2 centre, jitter;
             int resource = 0, villageSlot = -1;
-            float scale = 1, yaw = 0;
+            float scale = 1, yaw = 0, elevation = 0;
             std::array<float, 4> tint{{1, 1, 1, 1}}, edges{{0, 0, 0, 0}};
         };
 
@@ -243,6 +281,8 @@ namespace tutorial
         std::vector<Placement> placements;
         std::vector<Actor> decorations;
         std::vector<Actor> villageProps;
+        std::vector<Actor> fieldProps;
+        std::vector<SignLabel> signLabels;
         std::vector<std::vector<size_t>> chunks;
         std::vector<bool> housePlaced;
         std::vector<int> houseResources;
@@ -269,6 +309,7 @@ namespace tutorial
         std::vector<Faded> faded;
         std::vector<OcclusionTarget> occlusionTargets;
         std::map<std::uint64_t, float> occluderAlphas;
+        std::set<std::uint64_t> occlusionUpdated;
         bool occluderFadeEnabled = true;
         float occlusionTime = 0, occlusionDelta = 0;
         Vec2 occlusionCamera;

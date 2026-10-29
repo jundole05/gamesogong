@@ -104,6 +104,7 @@ namespace tutorial
         ConifersInstances,
         NpcsInstances,
         VillagePropsInstances,
+        FieldPropsInstances,
         WolfDraws,
         TreeDraws,
         RockDraws,
@@ -120,6 +121,7 @@ namespace tutorial
         ConifersDraws,
         NpcsDraws,
         VillagePropsDraws,
+        FieldPropsDraws,
         WolfTriangles,
         TreeTriangles,
         RockTriangles,
@@ -136,6 +138,7 @@ namespace tutorial
         ConifersTriangles,
         NpcsTriangles,
         VillagePropsTriangles,
+        FieldPropsTriangles,
         OccludersFaded,
         NpcPoseUpdates,
 

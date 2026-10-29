@@ -64,7 +64,15 @@ namespace tutorial
                                       "prop_ember_forge",
                                       "prop_ember_banner",
                                       "prop_ember_stone_wall",
-                                      "prop_ember_cart"};
+                                      "prop_ember_cart",
+                                      "field_sign_post",
+                                      "field_sign_arrow",
+                                      "field_cairn",
+                                      "field_rest_stop",
+                                      "field_ruined_tower",
+                                      "field_stone_circle",
+                                      "field_abandoned_cart",
+                                      "field_shrine"};
         constexpr int ChunkSize = 16, ChunkColumns = (LevelMap::Width + 15) / 16,
                       ChunkRows = (LevelMap::Height + 15) / 16;
 
@@ -118,7 +126,7 @@ namespace tutorial
             }
             root.assign(executable, size);
             root.resize(root.find_last_of(L"\\/"));
-            std::wstring file = root + L"/Resources/Game/WorldSet_v018/world_set_manifest_v018.json";
+            std::wstring file = root + L"/Resources/Game/WorldSet_v019/world_set_manifest_v019.json";
             HANDLE handle = CreateFileW(file.c_str(),
                                         GENERIC_READ,
                                         FILE_SHARE_READ,
@@ -144,7 +152,7 @@ namespace tutorial
                 throw std::runtime_error("manifest read");
             }
             manifest = ManifestJson::Parse(source);
-            if (manifest.At("version").String() != "world_set_v018")
+            if (manifest.At("version").String() != "world_set_v019")
             {
                 throw std::runtime_error("manifest version");
             }
@@ -180,6 +188,28 @@ namespace tutorial
                     {
                         error += Wide(ResourceKeys[i]) + L": 소품의 마을 또는 배치 규격이 맞지 않습니다.\n";
                         continue;
+                    }
+                }
+                if (i >= SignPost)
+                {
+                    if (r.config.At("use").String() != (i <= RestStop ? "road" : "field"))
+                    {
+                        throw std::runtime_error("field resource use");
+                    }
+                    if (i == SignArrow)
+                    {
+                        const auto& heights = r.config.At("arrow_heights_m").array;
+                        if (heights.empty() || heights.size() > 4)
+                        {
+                            throw std::runtime_error("sign arrow heights");
+                        }
+                        for (const auto& height : heights)
+                        {
+                            if (height.Number() <= 0 || height.Number() > resources[SignPost]->height)
+                            {
+                                throw std::runtime_error("sign arrow height range");
+                            }
+                        }
                     }
                 }
                 if (i >= Tree && i <= Grass)
@@ -273,6 +303,9 @@ namespace tutorial
         placements.clear();
         decorations.clear();
         villageProps.clear();
+        fieldProps.clear();
+        signLabels.clear();
+        occlusionUpdated.clear();
         wolves.clear();
         chunks.clear();
         for (auto& enemy : enemyAssets)
@@ -320,11 +353,14 @@ namespace tutorial
             }
             return false;
         }
-        if (category == House || category == VillageProps)
+        if (category == House || category == VillageProps || category == FieldProps)
         {
             for (int i = 0; i < ResourceCount; ++i)
             {
-                if ((category == House ? BuildingResource(i) : i >= PineMushrooms) && resources[i]->loaded)
+                if ((category == House          ? BuildingResource(i)
+                     : category == VillageProps ? i >= PineMushrooms && i <= EmberCart
+                                                : i >= SignPost) &&
+                    resources[i]->loaded)
                 {
                     return true;
                 }
@@ -350,7 +386,7 @@ namespace tutorial
                                                   std::string(occluderFadeEnabled ? "true" : "false") + "}");
             return true;
         }
-        const char* keys = "67890-=[]\\,./;\'k";
+        const char* keys = "67890-=[]\\,./;\'kl";
         for (int i = 0; i < CategoryCount; ++i)
         {
             if (key == keys[i])
@@ -431,6 +467,10 @@ namespace tutorial
         {
             visitor(actor);
         }
+        for (auto& actor : fieldProps)
+        {
+            visitor(actor);
+        }
     }
 
     void WorldSet::Build(LevelMap& map,
@@ -451,6 +491,9 @@ namespace tutorial
         placements.clear();
         decorations.clear();
         villageProps.clear();
+        fieldProps.clear();
+        signLabels.clear();
+        occlusionUpdated.clear();
         decorations.reserve(LevelMap::CellCount);
         wolves.clear();
         map.ClearHousePlots(HouseCollisionEnabled);
@@ -957,21 +1000,25 @@ namespace tutorial
                     Vec2 relative = centre - camera;
                     float sx = 640 + (relative.x - relative.y) * 39,
                           sy = 365 + (relative.x + relative.y) * 19.5f;
-                    float radius = (r.width + r.depth) * p.scale * 39, top = r.height * p.scale * 48;
+                    float radius = (r.width + r.depth) * p.scale * 39,
+                          top = (r.height * p.scale + p.elevation) * 48;
                     if (sx + radius < 0 || sx - radius > 1280 || sy + radius < 0 || sy - radius - top > 720)
                     {
                         continue;
                     }
                     skeletal::MeshInstance instance;
-                    instance.transform =
-                        skeletal::TRS({centre.x,
-                                       p.resource == Soil ? .003f : (p.resource == GroundMesh ? .001f : 0),
-                                       centre.y},
-                                      {0, std::sin(p.yaw / 2), 0, std::cos(p.yaw / 2)},
-                                      {p.scale, p.scale, p.scale});
+                    instance.transform = skeletal::TRS(
+                        {centre.x,
+                         p.elevation + (p.resource == Soil ? .003f : (p.resource == GroundMesh ? .001f : 0)),
+                         centre.y},
+                        {0, std::sin(p.yaw / 2), 0, std::cos(p.yaw / 2)},
+                        {p.scale, p.scale, p.scale});
                     instance.tint = p.tint;
                     instance.edges = p.resource == GroundMesh ? std::array<float, 4>{{0, 0, 0, 0}} : p.edges;
-                    if (!FadeInstance(p.resource, index, centre, p.scale, p.yaw, instance))
+                    std::uint64_t fadeKey = (p.resource == SignPost || p.resource == SignArrow) && p.owner
+                                                ? (1ULL << 62) | p.owner->GetId()
+                                                : index;
+                    if (!FadeInstance(p.resource, fadeKey, centre, p.scale, p.yaw, instance))
                     {
                         visible[p.resource].push_back(instance);
                     }
@@ -1093,6 +1140,10 @@ namespace tutorial
 {
     int WorldSet::Category(int resource)
     {
+        if (resource >= SignPost && resource <= Shrine)
+        {
+            return FieldProps;
+        }
         if (resource >= PineMushrooms && resource <= EmberCart)
         {
             return VillageProps;
@@ -1269,6 +1320,7 @@ namespace tutorial
     void WorldSet::SetOcclusionTargets(std::vector<OcclusionTarget> targets, float time)
     {
         occlusionTargets = std::move(targets);
+        occlusionUpdated.clear();
         occlusionDelta = (std::max)(0.f, (std::min)(.1f, time - occlusionTime));
         occlusionTime = time;
     }
@@ -1280,14 +1332,21 @@ namespace tutorial
                                 float yaw,
                                 skeletal::MeshInstance& instance)
     {
-        bool tallProp = resource >= PineMushrooms && resource <= EmberCart && resources[resource]->height > 2;
+        int boundsResource = resource == SignArrow ? SignPost : resource;
+        if (resource == SignArrow)
+        {
+            yaw = 0; // Arrow boards inherit the post's footprint and fade, not their thin rotated bounds.
+        }
+        bool tallProp = ((boundsResource >= PineMushrooms && boundsResource <= EmberCart) ||
+                         boundsResource >= SignPost) &&
+                        resources[boundsResource]->height > 2;
         if (!(tallProp || BuildingResource(resource) || resource == Tree || resource == Conifer ||
               resource == Tent || resource == Lantern))
         {
             return false;
         }
         ProfileScope scope(PerfStage::Occlusion);
-        const auto& r = *resources[resource];
+        const auto& r = *resources[boundsResource];
         Vec2 d = centre - occlusionCamera;
         float sx = 640 + 39 * (d.x - d.y), sy = 365 + 19.5f * (d.x + d.y);
         float c = std::cos(yaw), s = std::sin(yaw);
@@ -1383,7 +1442,10 @@ namespace tutorial
         float target = hidden ? OccluderFadeAlpha : 1.f;
         float step = (1 - OccluderFadeAlpha) * occlusionDelta /
                      (hidden ? OccluderFadeOutSeconds : OccluderFadeInSeconds);
-        alpha = alpha > target ? (std::max)(target, alpha - step) : (std::min)(target, alpha + step);
+        if (occlusionUpdated.insert(key).second)
+        {
+            alpha = alpha > target ? (std::max)(target, alpha - step) : (std::min)(target, alpha + step);
+        }
         if (alpha >= .999f)
         {
             return false;

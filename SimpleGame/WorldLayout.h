@@ -27,6 +27,62 @@ namespace tutorial
         return villages;
     }
 
+    struct VillageRoad
+    {
+        int first, second;
+    };
+
+    inline const std::array<VillageRoad, 5>& VillageRoads()
+    {
+        static const std::array<VillageRoad, 5> roads{{{0, 1}, {1, 2}, {1, 3}, {2, 4}, {3, 4}}};
+        return roads;
+    }
+
+    struct RoadSignSite
+    {
+        Vec2 position;
+        int first, second;
+    };
+
+    inline const std::array<RoadSignSite, 15>& RoadSignSites()
+    {
+        static const auto sites = []()
+        {
+            std::array<RoadSignSite, 15> result{};
+            const int startSide[] = {1, -1, 1, 1, -1};
+            const int endSide[] = {1, 1, -1, -1, -1};
+            const int middleSide[] = {1, 1, -1, -1, -1};
+            for (size_t i = 0; i < VillageRoads().size(); ++i)
+            {
+                auto road = VillageRoads()[i];
+                Vec2 a = VillageDefinitions()[road.first].centre,
+                     b = VillageDefinitions()[road.second].centre;
+                Vec2 d = b - a;
+                d = d * (1 / std::sqrt(d.x * d.x + d.y * d.y));
+                Vec2 side(-d.y, d.x);
+                result[i * 3] = {a + d * 17 + side * float(3 * startSide[i]), road.first, road.second};
+                result[i * 3 + 1] = {b - d * 17 + side * float(3 * endSide[i]), road.first, road.second};
+                result[i * 3 + 2] = {(a + b) * .5f + side * float(3 * middleSide[i]),
+                                     road.first,
+                                     road.second};
+            }
+            return result;
+        }();
+        return sites;
+    }
+
+    inline bool RoadSignPad(int x, int y)
+    {
+        for (const auto& site : RoadSignSites())
+        {
+            if (std::abs(x - int(site.position.x)) <= 1 && std::abs(y - int(site.position.y)) <= 1)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
     inline int NearestVillage(Vec2 position)
     {
         int result = 0;

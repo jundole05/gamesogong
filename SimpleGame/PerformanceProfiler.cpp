@@ -98,6 +98,7 @@ namespace tutorial
                                       "world_conifers_instances",
                                       "world_npc_instances",
                                       "world_village_props_instances",
+                                      "world_field_props_instances",
                                       "world_wolf_draws",
                                       "world_tree_draws",
                                       "world_rock_draws",
@@ -114,6 +115,7 @@ namespace tutorial
                                       "world_conifers_draws",
                                       "world_npc_draws",
                                       "world_village_props_draws",
+                                      "world_field_props_draws",
                                       "world_wolf_triangles",
                                       "world_tree_triangles",
                                       "world_rock_triangles",
@@ -130,6 +132,7 @@ namespace tutorial
                                       "world_conifers_triangles",
                                       "world_npc_triangles",
                                       "world_village_props_triangles",
+                                      "world_field_props_triangles",
                                       "occluders_faded",
                                       "world_npc_pose_updates"};
 
@@ -150,7 +153,7 @@ namespace tutorial
                                             std::uint64_t triangles)
     {
         if (category < 0 ||
-            category >= int(PerfCounter::VillagePropsInstances) - int(PerfCounter::WolfInstances) + 1)
+            category >= int(PerfCounter::FieldPropsInstances) - int(PerfCounter::WolfInstances) + 1)
         {
             return;
         }
