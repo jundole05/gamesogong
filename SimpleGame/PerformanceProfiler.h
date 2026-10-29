@@ -99,6 +99,7 @@ namespace tutorial
         LanternsInstances,
         ConifersInstances,
         NpcsInstances,
+        VillagePropsInstances,
         WolfDraws,
         TreeDraws,
         RockDraws,
@@ -114,6 +115,7 @@ namespace tutorial
         LanternsDraws,
         ConifersDraws,
         NpcsDraws,
+        VillagePropsDraws,
         WolfTriangles,
         TreeTriangles,
         RockTriangles,
@@ -129,6 +131,7 @@ namespace tutorial
         LanternsTriangles,
         ConifersTriangles,
         NpcsTriangles,
+        VillagePropsTriangles,
         OccludersFaded,
         NpcPoseUpdates,
 

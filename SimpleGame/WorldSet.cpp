@@ -44,7 +44,27 @@ namespace tutorial
                                       "bld_mist_landmark",
                                       "bld_ember_house_a",
                                       "bld_ember_house_b",
-                                      "bld_ember_landmark"};
+                                      "bld_ember_landmark",
+                                      "prop_pine_mushrooms",
+                                      "prop_pine_log_bench",
+                                      "prop_pine_vine_lantern",
+                                      "prop_pine_birdhouse",
+                                      "prop_pine_firewood",
+                                      "prop_amber_reeds",
+                                      "prop_amber_rowboat",
+                                      "prop_amber_stepping_stones",
+                                      "prop_amber_fish_rack",
+                                      "prop_amber_hay_bales",
+                                      "prop_mist_sailboat",
+                                      "prop_mist_net_rack",
+                                      "prop_mist_rope_coils",
+                                      "prop_mist_buoys",
+                                      "prop_mist_mooring_post",
+                                      "prop_ember_well",
+                                      "prop_ember_forge",
+                                      "prop_ember_banner",
+                                      "prop_ember_stone_wall",
+                                      "prop_ember_cart"};
         constexpr int ChunkSize = 16, ChunkColumns = (LevelMap::Width + 15) / 16,
                       ChunkRows = (LevelMap::Height + 15) / 16;
 
@@ -98,7 +118,7 @@ namespace tutorial
             }
             root.assign(executable, size);
             root.resize(root.find_last_of(L"\\/"));
-            std::wstring file = root + L"/Resources/Game/WorldSet_v016/world_set_manifest_v016.json";
+            std::wstring file = root + L"/Resources/Game/WorldSet_v017/world_set_manifest_v017.json";
             HANDLE handle = CreateFileW(file.c_str(),
                                         GENERIC_READ,
                                         FILE_SHARE_READ,
@@ -124,7 +144,7 @@ namespace tutorial
                 throw std::runtime_error("manifest read");
             }
             manifest = ManifestJson::Parse(source);
-            if (manifest.At("version").String() != "world_set_v016")
+            if (manifest.At("version").String() != "world_set_v017")
             {
                 throw std::runtime_error("manifest version");
             }
@@ -148,6 +168,17 @@ namespace tutorial
                 {
                     error += Wide(ResourceKeys[i]) + L": 마을 또는 건물 역할이 맞지 않습니다.\n";
                     continue;
+                }
+                if (i >= PineMushrooms && i <= EmberCart)
+                {
+                    std::string placement = r.config.At("placement").String();
+                    if (r.config.At("village").Number() != (i - PineMushrooms) / 5 + 1 ||
+                        (placement != "land" && placement != "water" && placement != "shallow water" &&
+                         placement != "water edge" && placement != "sea"))
+                    {
+                        error += Wide(ResourceKeys[i]) + L": 소품의 마을 또는 배치 규격이 맞지 않습니다.\n";
+                        continue;
+                    }
                 }
                 if (i >= Tree && i <= Grass)
                 {
@@ -239,6 +270,7 @@ namespace tutorial
         festival.clear();
         placements.clear();
         decorations.clear();
+        villageProps.clear();
         wolves.clear();
         chunks.clear();
         for (auto& enemy : enemyAssets)
@@ -286,11 +318,11 @@ namespace tutorial
             }
             return false;
         }
-        if (category == House)
+        if (category == House || category == VillageProps)
         {
             for (int i = 0; i < ResourceCount; ++i)
             {
-                if (BuildingResource(i) && resources[i]->loaded)
+                if ((category == House ? BuildingResource(i) : i >= PineMushrooms) && resources[i]->loaded)
                 {
                     return true;
                 }
@@ -316,7 +348,7 @@ namespace tutorial
                                                   std::string(occluderFadeEnabled ? "true" : "false") + "}");
             return true;
         }
-        const char* keys = "67890-=[]\\,./;\'";
+        const char* keys = "67890-=[]\\,./;\'k";
         for (int i = 0; i < CategoryCount; ++i)
         {
             if (key == keys[i])
@@ -393,6 +425,10 @@ namespace tutorial
         {
             visitor(actor);
         }
+        for (auto& actor : villageProps)
+        {
+            visitor(actor);
+        }
     }
 
     void WorldSet::Build(LevelMap& map,
@@ -412,6 +448,7 @@ namespace tutorial
         festival.clear();
         placements.clear();
         decorations.clear();
+        villageProps.clear();
         decorations.reserve(LevelMap::CellCount);
         wolves.clear();
         map.ClearHousePlots(HouseCollisionEnabled);
@@ -591,6 +628,7 @@ namespace tutorial
                                 item.owner = &building;
                                 item.centre = centre;
                                 item.resource = resource;
+                                item.villageSlot = slot;
                                 item.yaw = yaw;
                                 if (village == 0)
                                 {
@@ -850,6 +888,18 @@ namespace tutorial
         }
         PerformanceProfiler::Get().WorldEvent(
             "{\"event\":\"festival_lantern_placement\",\"skipped_houses\":" + std::to_string(skipped) + "}");
+        RebuildChunks();
+        PerformanceProfiler::Get().WorldEvent(
+            "{\"event\":\"world_set_placement\",\"seed\":" + std::to_string(map.Seed()) +
+            ",\"houses_placed\":" + std::to_string(placed) + ",\"houses_total\":" +
+            std::to_string(buildings.size()) + ",\"walkable\":" + std::to_string(map.WalkableCount()) +
+            ",\"reachable\":" + std::to_string(map.ReachableCount()) +
+            ",\"grass_instances\":" + std::to_string(decorations.size()) +
+            ",\"house_collision\":" + (HouseCollisionEnabled ? "true" : "false") + "}");
+    }
+
+    void WorldSet::RebuildChunks()
+    {
         chunks.assign(ChunkColumns * ChunkRows, {});
         for (size_t i = 0; i < placements.size(); ++i)
         {
@@ -859,13 +909,6 @@ namespace tutorial
                 chunks[y * ChunkColumns + x].push_back(i);
             }
         }
-        PerformanceProfiler::Get().WorldEvent(
-            "{\"event\":\"world_set_placement\",\"seed\":" + std::to_string(map.Seed()) +
-            ",\"houses_placed\":" + std::to_string(placed) + ",\"houses_total\":" +
-            std::to_string(buildings.size()) + ",\"walkable\":" + std::to_string(map.WalkableCount()) +
-            ",\"reachable\":" + std::to_string(map.ReachableCount()) +
-            ",\"grass_instances\":" + std::to_string(decorations.size()) +
-            ",\"house_collision\":" + (HouseCollisionEnabled ? "true" : "false") + "}");
     }
 
     void WorldSet::Prepare(Vec2 camera, Vec2 player)
@@ -1029,6 +1072,10 @@ namespace tutorial
 {
     int WorldSet::Category(int resource)
     {
+        if (resource >= PineMushrooms && resource <= EmberCart)
+        {
+            return VillageProps;
+        }
         if (BuildingResource(resource))
         {
             return House;
@@ -1212,8 +1259,9 @@ namespace tutorial
                                 float yaw,
                                 skeletal::MeshInstance& instance)
     {
-        if (!(BuildingResource(resource) || resource == Tree || resource == Conifer || resource == Tent ||
-              resource == Lantern))
+        bool tallProp = resource >= PineMushrooms && resource <= EmberCart && resources[resource]->height > 2;
+        if (!(tallProp || BuildingResource(resource) || resource == Tree || resource == Conifer ||
+              resource == Tent || resource == Lantern))
         {
             return false;
         }
@@ -1263,7 +1311,7 @@ namespace tutorial
                 {
                     // Transform the camera-directed segment into the rotated footprint's local frame.
                     Vec2 footprintCentre = centre;
-                    if (resource >= PineHouseA && resource <= EmberLandmark)
+                    if ((resource >= PineHouseA && resource <= EmberLandmark) || tallProp)
                     {
                         const auto& bounds = r.config.At("bounds_m");
                         float x = (bounds.At("min_xyz_blender").array[0].Number() +

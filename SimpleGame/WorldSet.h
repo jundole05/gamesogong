@@ -39,6 +39,7 @@ namespace tutorial
             Lanterns,
             Conifers,
             Npcs,
+            VillageProps,
             CategoryCount
         };
 
@@ -74,6 +75,26 @@ namespace tutorial
             EmberHouseA,
             EmberHouseB,
             EmberLandmark,
+            PineMushrooms,
+            PineLogBench,
+            PineVineLantern,
+            PineBirdhouse,
+            PineFirewood,
+            AmberReeds,
+            AmberRowboat,
+            AmberSteppingStones,
+            AmberFishRack,
+            AmberHayBales,
+            MistSailboat,
+            MistNetRack,
+            MistRopeCoils,
+            MistBuoys,
+            MistMooringPost,
+            EmberWell,
+            EmberForge,
+            EmberBanner,
+            EmberStoneWall,
+            EmberCart,
             ResourceCount
         };
 
@@ -117,6 +138,10 @@ namespace tutorial
                    const std::vector<const Actor*>& scenery,
                    Vec2 herb,
                    Vec2 relic);
+
+        void BuildVillageProps(LevelMap& map,
+                               const std::vector<Vec2>& standingNpcs,
+                               const std::vector<Vec2>& protectedPoints);
 
         struct OcclusionTarget
         {
@@ -203,13 +228,13 @@ namespace tutorial
         ManifestJson manifest;
         std::wstring root;
         bool enabled[CategoryCount] =
-            {true, true, true, true, true, true, true, true, true, true, true, true, true, true, true};
+            {true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true};
 
         struct Placement
         {
             const Actor* owner = nullptr;
             Vec2 centre, jitter;
-            int resource = 0;
+            int resource = 0, villageSlot = -1;
             float scale = 1, yaw = 0;
             std::array<float, 4> tint{{1, 1, 1, 1}}, edges{{0, 0, 0, 0}};
         };
@@ -217,6 +242,7 @@ namespace tutorial
         std::map<ActorId, int> treeCategories;
         std::vector<Placement> placements;
         std::vector<Actor> decorations;
+        std::vector<Actor> villageProps;
         std::vector<std::vector<size_t>> chunks;
         std::vector<bool> housePlaced;
         std::vector<int> houseResources;
@@ -298,6 +324,7 @@ namespace tutorial
         std::array<float, 3> wolfScale{{1, 1, 1}};
         std::array<std::array<float, 4>, 3> wolfTint{};
         std::wstring ResourcePath(const ManifestJson& config) const;
+        void RebuildChunks();
         void DrawBatch(int resource,
                        int primitive,
                        const std::vector<skeletal::MeshInstance>& list,
