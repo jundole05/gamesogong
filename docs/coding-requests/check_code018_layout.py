@@ -46,12 +46,14 @@ def rounded(value):
     return math.floor(value + .5) if value >= 0 else math.ceil(value - .5)
 
 
-def fixture(details=False):
+def fixture(details=False, resource_override=None):
     manifest = json.loads((ROOT / "Resources/Game/WorldSet_v016/world_set_manifest_v016.json").read_text())
     previous = json.loads((ROOT / "Resources/Game/WorldSet_v015/world_set_manifest_v015.json").read_text())
     resources = manifest["resources"]
     assert all(resources[key] == value for key, value in previous["resources"].items())
     assert len(resources) - len(previous["resources"]) == 12
+    if resource_override is not None:
+        resources = resource_override
     source = (ROOT / "SimpleGame/FirstLevelWorld.cpp").read_text(encoding="utf-8")
     homes = [(float(x), float(y)) for x, y in re.findall(
         r'residents.emplace_back\([^;]*?Vec2\((\d+\.\d+)f, (\d+\.\d+)f\)', source)]
@@ -192,8 +194,8 @@ def fixture(details=False):
     assert len(rows) == 4 and len(enums) == 12
     index = dict(zip(enums, keys[25:37]))
     assert [[index[entry.strip()] for entry in row.split(",")] for row in rows] == MODELS
-    assert re.search(r"world_set_manifest_v0(?:16|17)\.json", world)
-    assert re.search(r"world_set_manifest_v0(?:16|17)\.json", (ROOT / "SimpleGame/CopyWorldSet.ps1").read_text())
+    assert re.search(r"world_set_manifest_v0(?:16|17|18)\.json", world)
+    assert re.search(r"world_set_manifest_v0(?:16|17|18)\.json", (ROOT / "SimpleGame/CopyWorldSet.ps1").read_text())
     for name in ("FirstLevel.cpp", "FirstLevelWorld.cpp"):
         assert "RoofHeight()" not in (ROOT / "SimpleGame" / name).read_text(encoding="utf-8")
     assert "!BuildingResource(house.resource)" in world

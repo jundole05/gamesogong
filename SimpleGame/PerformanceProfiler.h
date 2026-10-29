@@ -38,6 +38,10 @@ namespace tutorial
         WolfPose,
         NpcPose,
         Occlusion,
+        PineBuildings,
+        AmberBuildings,
+        MistBuildings,
+        EmberBuildings,
         Count
     };
 

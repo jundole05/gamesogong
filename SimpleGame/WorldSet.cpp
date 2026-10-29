@@ -118,7 +118,7 @@ namespace tutorial
             }
             root.assign(executable, size);
             root.resize(root.find_last_of(L"\\/"));
-            std::wstring file = root + L"/Resources/Game/WorldSet_v017/world_set_manifest_v017.json";
+            std::wstring file = root + L"/Resources/Game/WorldSet_v018/world_set_manifest_v018.json";
             HANDLE handle = CreateFileW(file.c_str(),
                                         GENERIC_READ,
                                         FILE_SHARE_READ,
@@ -144,10 +144,12 @@ namespace tutorial
                 throw std::runtime_error("manifest read");
             }
             manifest = ManifestJson::Parse(source);
-            if (manifest.At("version").String() != "world_set_v017")
+            if (manifest.At("version").String() != "world_set_v018")
             {
                 throw std::runtime_error("manifest version");
             }
+            PerformanceProfiler::Get().WorldEvent("{\"event\":\"world_set_manifest\",\"version\":\"" +
+                                                  manifest.At("version").String() + "\"}");
             ResourcePath(manifest.At("resources").At("player_adult_sword"));
             for (int i = 0; i < ResourceCount; ++i)
             {
@@ -996,7 +998,21 @@ namespace tutorial
         tint = tint || resource == Weapon ||
                (resource == Armour &&
                 material.materialName == r.config.At("materials").array.at(0).At("name").String());
-        r.renderer.DrawInstances(r.asset, r.bind, primitive, list, cameraMatrix, eye, tint, alpha, soil);
+        auto draw = [&]()
+        {
+            r.renderer.DrawInstances(r.asset, r.bind, primitive, list, cameraMatrix, eye, tint, alpha, soil);
+        };
+        if (resource >= PineHouseA && resource <= EmberLandmark)
+        {
+            // CPU submission, including both passes of a faded building; this is not GPU elapsed time.
+            auto stage = static_cast<PerfStage>(int(PerfStage::PineBuildings) + (resource - PineHouseA) / 3);
+            ProfileScope scope(stage);
+            draw();
+        }
+        else
+        {
+            draw();
+        }
         PerformanceProfiler::Get().WorldResource(Category(resource),
                                                  0,
                                                  1,

@@ -36,7 +36,11 @@ namespace tutorial
                                     "cpu_skeletal_render",
                                     "cpu_wolf_pose",
                                     "cpu_npc_pose",
-                                    "cpu_occluder_test"};
+                                    "cpu_occluder_test",
+                                    "cpu_village_pine_buildings",
+                                    "cpu_village_amber_buildings",
+                                    "cpu_village_mist_buildings",
+                                    "cpu_village_ember_buildings"};
         const char* CounterNames[] = {"draw_calls",
                                       "world_draw_calls",
                                       "post_draw_calls",
