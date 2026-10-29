@@ -15,6 +15,13 @@ namespace tutorial
     {
     public:
         void Reset();
+
+        void SetWorldSeed(std::uint32_t seed)
+        {
+            fixedWorldSeed = seed;
+            hasFixedWorldSeed = true;
+        }
+
         void InitializeRendering(bool legacy);
         void ShutdownRendering();
         void Update(float dt);
@@ -196,6 +203,8 @@ namespace tutorial
                                 Resident* witness = nullptr);
         Resident* ResidentById(const std::string& id);
         std::mt19937 random;
+        std::uint32_t fixedWorldSeed = 0;
+        bool hasFixedWorldSeed = false;
         std::vector<Enemy> enemies;
         std::vector<Loot> loot;
         std::vector<Effect> effects;

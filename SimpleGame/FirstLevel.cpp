@@ -46,7 +46,7 @@ namespace tutorial
         time = 0;
         allocatedPoint = false;
         auto now = std::chrono::high_resolution_clock::now().time_since_epoch().count();
-        random.seed(static_cast<std::uint32_t>(now));
+        random.seed(hasFixedWorldSeed ? fixedWorldSeed : static_cast<std::uint32_t>(now));
         GenerateMap();
         InitializeWorld();
         InitializeActions();
@@ -56,7 +56,7 @@ namespace tutorial
     void FirstLevel::GenerateMap()
     {
         ProfileScope profileScope(PerfStage::MapGeneration);
-        map.Generate(random());
+        map.Generate(hasFixedWorldSeed ? fixedWorldSeed : random());
         player.ResetState(LevelMap::Camp());
         CreateActors();
         camera = player.GetPosition();

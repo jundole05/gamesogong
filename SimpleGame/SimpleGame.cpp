@@ -34,6 +34,29 @@ namespace
     using Clock = std::chrono::steady_clock;
     Clock::time_point previous;
 
+    bool ParseWorldSeed(const std::string& text, std::uint32_t& seed)
+    {
+        if (text.empty())
+        {
+            return false;
+        }
+        seed = 0;
+        for (char byte : text)
+        {
+            if (byte < '0' || byte > '9')
+            {
+                return false;
+            }
+            unsigned digit = unsigned(byte - '0');
+            if (seed > (0xffffffffu - digit) / 10u)
+            {
+                return false;
+            }
+            seed = seed * 10u + digit;
+        }
+        return true;
+    }
+
     void Display()
     {
         if (ready)
@@ -228,9 +251,23 @@ int main(int argc, char** argv)
 {
     for (int i = 1; i < argc; ++i)
     {
-        if (std::string(argv[i]) == "--tutorial" || std::string(argv[i]) == "--test-3d" ||
-            std::string(argv[i]) == "--render-2d")
+        std::string argument = argv[i];
+        bool seedArgument = argument.compare(0, 13, "--world-seed=") == 0;
+        if (seedArgument || argument == "--tutorial" || argument == "--test-3d" || argument == "--render-2d")
         {
+            if (seedArgument)
+            {
+                std::uint32_t seed = 0;
+                if (!ParseWorldSeed(argument.substr(13), seed))
+                {
+                    MessageBoxW(nullptr,
+                                L"맵 시드는 0부터 4294967295까지의 정수로 입력해 주세요.",
+                                L"맵 시드 입력 오류",
+                                MB_OK | MB_ICONERROR);
+                    return 1;
+                }
+                firstLevel.SetWorldSeed(seed);
+            }
             if (std::string(argv[i]) == "--test-3d")
             {
                 testMode = true;
