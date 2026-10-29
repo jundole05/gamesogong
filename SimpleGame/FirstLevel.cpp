@@ -1269,7 +1269,7 @@ namespace tutorial
                     else
                     {
                         const auto& drop = loot[item.index];
-                        if (worldSet.Enabled(WorldSet::Loot))
+                        if (worldSet.LootResource(drop.kind, drop.equipment) >= 0)
                         {
                             if (drop.GetLifetime() < 5 && int(time * 8) % 2 == 0)
                             {
@@ -1707,14 +1707,15 @@ namespace tutorial
             {
                 continue;
             }
-            int resource = drop.kind == ItemKind::Coin     ? WorldSet::Coin
-                           : drop.kind == ItemKind::Potion ? WorldSet::Potion
-                           : drop.kind == ItemKind::Armor  ? WorldSet::Armour
-                                                           : WorldSet::Weapon;
+            int resource = worldSet.LootResource(drop.kind, drop.equipment);
+            std::uint32_t spin = std::uint32_t(drop.GetId()) ^ map.Seed();
+            spin = (spin ^ (spin >> 16)) * 0x7feb352du;
+            spin ^= spin >> 15;
+            float yaw = float(spin >> 8) / 16777216.f * 2 * skeletal::Pi;
             worldSet.AddDynamic(resource,
                                 drop,
                                 (3 + std::sin(time * 3 + i) * 2) / 47.76505f,
-                                -3 * skeletal::Pi / 4,
+                                yaw,
                                 Color(drop.equipment.Empty() ? 0xffffff : drop.equipment.BorderColor()));
         }
         unsigned markerTint = world.pathAccess == "closed_temporarily" ? 0xc26e66

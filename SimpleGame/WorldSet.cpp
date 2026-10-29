@@ -1,5 +1,6 @@
 #include "WorldSet.h"
 #include "WorldCamera.h"
+#include "RpgProgress.h"
 #include <windows.h>
 #include <random>
 #include <sstream>
@@ -72,7 +73,31 @@ namespace tutorial
                                       "field_ruined_tower",
                                       "field_stone_circle",
                                       "field_abandoned_cart",
-                                      "field_shrine"};
+                                      "field_shrine",
+                                      "loot_weapon_guardian_t1",
+                                      "loot_weapon_guardian_t2",
+                                      "loot_weapon_guardian_t3",
+                                      "loot_weapon_guardian_t4",
+                                      "loot_weapon_tracker_t1",
+                                      "loot_weapon_tracker_t2",
+                                      "loot_weapon_tracker_t3",
+                                      "loot_weapon_tracker_t4",
+                                      "loot_weapon_vanguard_t1",
+                                      "loot_weapon_vanguard_t2",
+                                      "loot_weapon_vanguard_t3",
+                                      "loot_weapon_vanguard_t4",
+                                      "loot_armor_guardian_t1",
+                                      "loot_armor_guardian_t2",
+                                      "loot_armor_guardian_t3",
+                                      "loot_armor_guardian_t4",
+                                      "loot_armor_tracker_t1",
+                                      "loot_armor_tracker_t2",
+                                      "loot_armor_tracker_t3",
+                                      "loot_armor_tracker_t4",
+                                      "loot_armor_vanguard_t1",
+                                      "loot_armor_vanguard_t2",
+                                      "loot_armor_vanguard_t3",
+                                      "loot_armor_vanguard_t4"};
         constexpr int ChunkSize = 16, ChunkColumns = (LevelMap::Width + 15) / 16,
                       ChunkRows = (LevelMap::Height + 15) / 16;
 
@@ -126,7 +151,7 @@ namespace tutorial
             }
             root.assign(executable, size);
             root.resize(root.find_last_of(L"\\/"));
-            std::wstring file = root + L"/Resources/Game/WorldSet_v019/world_set_manifest_v019.json";
+            std::wstring file = root + L"/Resources/Game/WorldSet_v020/world_set_manifest_v020.json";
             HANDLE handle = CreateFileW(file.c_str(),
                                         GENERIC_READ,
                                         FILE_SHARE_READ,
@@ -152,7 +177,7 @@ namespace tutorial
                 throw std::runtime_error("manifest read");
             }
             manifest = ManifestJson::Parse(source);
-            if (manifest.At("version").String() != "world_set_v019")
+            if (manifest.At("version").String() != "world_set_v020")
             {
                 throw std::runtime_error("manifest version");
             }
@@ -190,7 +215,7 @@ namespace tutorial
                         continue;
                     }
                 }
-                if (i >= SignPost)
+                if (i >= SignPost && i <= Shrine)
                 {
                     if (r.config.At("use").String() != (i <= RestStop ? "road" : "field"))
                     {
@@ -210,6 +235,16 @@ namespace tutorial
                                 throw std::runtime_error("sign arrow height range");
                             }
                         }
+                    }
+                }
+                if (i >= LootWeaponGuardianT1)
+                {
+                    int offset = i - LootWeaponGuardianT1;
+                    if (r.config.At("kind").String() != (offset < 12 ? "weapon" : "armor") ||
+                        r.config.At("variant").Number() != (offset % 12) / 4 ||
+                        r.config.At("tier").Number() != offset % 4 + 1)
+                    {
+                        throw std::runtime_error("equipment loot identity");
                     }
                 }
                 if (i >= Tree && i <= Grass)
@@ -353,13 +388,24 @@ namespace tutorial
             }
             return false;
         }
+        if (category == Loot)
+        {
+            for (int i = Coin; i < ResourceCount; ++i)
+            {
+                if (Category(i) == Loot && resources[i]->loaded)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
         if (category == House || category == VillageProps || category == FieldProps)
         {
             for (int i = 0; i < ResourceCount; ++i)
             {
                 if ((category == House          ? BuildingResource(i)
                      : category == VillageProps ? i >= PineMushrooms && i <= EmberCart
-                                                : i >= SignPost) &&
+                                                : i >= SignPost && i <= Shrine) &&
                     resources[i]->loaded)
                 {
                     return true;
@@ -399,6 +445,29 @@ namespace tutorial
             }
         }
         return false;
+    }
+
+    int WorldSet::LootResource(ItemKind kind, const EquipmentItem& item) const
+    {
+        if (!Enabled(Loot))
+        {
+            return -1;
+        }
+        int fallback = kind == ItemKind::Coin     ? Coin
+                       : kind == ItemKind::Potion ? Potion
+                       : kind == ItemKind::Armor  ? Armour
+                                                  : Weapon;
+        if ((kind == ItemKind::Weapon || kind == ItemKind::Armor) && !item.Empty())
+        {
+            int variant = (std::max)(0, (std::min)(2, item.variant)),
+                tier = (std::max)(1, (std::min)(4, item.tier));
+            int resource = LootWeaponGuardianT1 + (kind == ItemKind::Armor ? 12 : 0) + variant * 4 + tier - 1;
+            if (resources[resource]->loaded)
+            {
+                return resource;
+            }
+        }
+        return resources[fallback]->loaded ? fallback : -1;
     }
 
     bool WorldSet::HousePlaced(size_t index) const
@@ -1140,6 +1209,10 @@ namespace tutorial
 {
     int WorldSet::Category(int resource)
     {
+        if (resource >= LootWeaponGuardianT1 && resource <= LootArmorVanguardT4)
+        {
+            return Loot;
+        }
         if (resource >= SignPost && resource <= Shrine)
         {
             return FieldProps;
@@ -1209,7 +1282,8 @@ namespace tutorial
                               Color tint,
                               Vec2 offset)
     {
-        if (!Enabled(Category(resource)) || !actor.IsVisible() || !actor.IsActive())
+        if (resource < 0 || resource >= ResourceCount || !resources[resource]->loaded ||
+            !Enabled(Category(resource)) || !actor.IsVisible() || !actor.IsActive())
         {
             return;
         }
@@ -1338,7 +1412,7 @@ namespace tutorial
             yaw = 0; // Arrow boards inherit the post's footprint and fade, not their thin rotated bounds.
         }
         bool tallProp = ((boundsResource >= PineMushrooms && boundsResource <= EmberCart) ||
-                         boundsResource >= SignPost) &&
+                         (boundsResource >= SignPost && boundsResource <= Shrine)) &&
                         resources[boundsResource]->height > 2;
         if (!(tallProp || BuildingResource(resource) || resource == Tree || resource == Conifer ||
               resource == Tent || resource == Lantern))

@@ -8,6 +8,8 @@
 namespace tutorial
 {
     enum class Profession;
+    enum class ItemKind;
+    struct EquipmentItem;
     constexpr float OccluderFadeAlpha = .35f, OccluderFadeOutSeconds = .15f, OccluderFadeInSeconds = .3f;
     // Ground displacement per unit of height: 47.76505 / (19.5 * sqrt(2)).
     constexpr float OccluderRayMetresPerHeight = 1.7320508f;
@@ -105,6 +107,30 @@ namespace tutorial
             StoneCircle,
             AbandonedCart,
             Shrine,
+            LootWeaponGuardianT1,
+            LootWeaponGuardianT2,
+            LootWeaponGuardianT3,
+            LootWeaponGuardianT4,
+            LootWeaponTrackerT1,
+            LootWeaponTrackerT2,
+            LootWeaponTrackerT3,
+            LootWeaponTrackerT4,
+            LootWeaponVanguardT1,
+            LootWeaponVanguardT2,
+            LootWeaponVanguardT3,
+            LootWeaponVanguardT4,
+            LootArmorGuardianT1,
+            LootArmorGuardianT2,
+            LootArmorGuardianT3,
+            LootArmorGuardianT4,
+            LootArmorTrackerT1,
+            LootArmorTrackerT2,
+            LootArmorTrackerT3,
+            LootArmorTrackerT4,
+            LootArmorVanguardT1,
+            LootArmorVanguardT2,
+            LootArmorVanguardT3,
+            LootArmorVanguardT4,
             ResourceCount
         };
 
@@ -189,6 +215,7 @@ namespace tutorial
         bool WolfDraw(ActorId id, Vec2 position, int kind, float flash, skeletal::MeshDraw& draw) const;
         bool EnemyMeshEnabled(int kind) const;
         float WolfHeight(int kind) const;
+        int LootResource(ItemKind kind, const EquipmentItem& item) const;
         bool HousePlaced(size_t index) const;
         bool HouseEntrance(size_t index, Vec2& point) const;
         float RoofHeight(size_t house) const;
