@@ -1,0 +1,213 @@
+{
+  "weapon_guardian_t1": {
+    "kind": "weapon",
+    "variant": 0,
+    "tier": 1,
+    "icon": "Icons/icon_weapon_guardian_t1.png",
+    "ground_glb": "Exports/loot_weapon_guardian_t1_v001.glb",
+    "triangles": 566
+  },
+  "weapon_guardian_t2": {
+    "kind": "weapon",
+    "variant": 0,
+    "tier": 2,
+    "icon": "Icons/icon_weapon_guardian_t2.png",
+    "ground_glb": "Exports/loot_weapon_guardian_t2_v001.glb",
+    "triangles": 606
+  },
+  "weapon_guardian_t3": {
+    "kind": "weapon",
+    "variant": 0,
+    "tier": 3,
+    "icon": "Icons/icon_weapon_guardian_t3.png",
+    "ground_glb": "Exports/loot_weapon_guardian_t3_v001.glb",
+    "triangles": 858
+  },
+  "weapon_guardian_t4": {
+    "kind": "weapon",
+    "variant": 0,
+    "tier": 4,
+    "icon": "Icons/icon_weapon_guardian_t4.png",
+    "ground_glb": "Exports/loot_weapon_guardian_t4_v001.glb",
+    "triangles": 892
+  },
+  "weapon_tracker_t1": {
+    "kind": "weapon",
+    "variant": 1,
+    "tier": 1,
+    "icon": "Icons/icon_weapon_tracker_t1.png",
+    "ground_glb": "Exports/loot_weapon_tracker_t1_v001.glb",
+    "triangles": 366
+  },
+  "weapon_tracker_t2": {
+    "kind": "weapon",
+    "variant": 1,
+    "tier": 2,
+    "icon": "Icons/icon_weapon_tracker_t2.png",
+    "ground_glb": "Exports/loot_weapon_tracker_t2_v001.glb",
+    "triangles": 386
+  },
+  "weapon_tracker_t3": {
+    "kind": "weapon",
+    "variant": 1,
+    "tier": 3,
+    "icon": "Icons/icon_weapon_tracker_t3.png",
+    "ground_glb": "Exports/loot_weapon_tracker_t3_v001.glb",
+    "triangles": 512
+  },
+  "weapon_tracker_t4": {
+    "kind": "weapon",
+    "variant": 1,
+    "tier": 4,
+    "icon": "Icons/icon_weapon_tracker_t4.png",
+    "ground_glb": "Exports/loot_weapon_tracker_t4_v001.glb",
+    "triangles": 572
+  },
+  "weapon_vanguard_t1": {
+    "kind": "weapon",
+    "variant": 2,
+    "tier": 1,
+    "icon": "Icons/icon_weapon_vanguard_t1.png",
+    "ground_glb": "Exports/loot_weapon_vanguard_t1_v001.glb",
+    "triangles": 552
+  },
+  "weapon_vanguard_t2": {
+    "kind": "weapon",
+    "variant": 2,
+    "tier": 2,
+    "icon": "Icons/icon_weapon_vanguard_t2.png",
+    "ground_glb": "Exports/loot_weapon_vanguard_t2_v001.glb",
+    "triangles": 572
+  },
+  "weapon_vanguard_t3": {
+    "kind": "weapon",
+    "variant": 2,
+    "tier": 3,
+    "icon": "Icons/icon_weapon_vanguard_t3.png",
+    "ground_glb": "Exports/loot_weapon_vanguard_t3_v001.glb",
+    "triangles": 698
+  },
+  "weapon_vanguard_t4": {
+    "kind": "weapon",
+    "variant": 2,
+    "tier": 4,
+    "icon": "Icons/icon_weapon_vanguard_t4.png",
+    "ground_glb": "Exports/loot_weapon_vanguard_t4_v001.glb",
+    "triangles": 784
+  },
+  "armor_guardian_t1": {
+    "kind": "armor",
+    "variant": 0,
+    "tier": 1,
+    "icon": "Icons/icon_armor_guardian_t1.png",
+    "ground_glb": "Exports/loot_armor_guardian_t1_v001.glb",
+    "triangles": 1848
+  },
+  "armor_guardian_t2": {
+    "kind": "armor",
+    "variant": 0,
+    "tier": 2,
+    "icon": "Icons/icon_armor_guardian_t2.png",
+    "ground_glb": "Exports/loot_armor_guardian_t2_v001.glb",
+    "triangles": 1868
+  },
+  "armor_guardian_t3": {
+    "kind": "armor",
+    "variant": 0,
+    "tier": 3,
+    "icon": "Icons/icon_armor_guardian_t3.png",
+    "ground_glb": "Exports/loot_armor_guardian_t3_v001.glb",
+    "triangles": 2326
+  },
+  "armor_guardian_t4": {
+    "kind": "armor",
+    "variant": 0,
+    "tier": 4,
+    "icon": "Icons/icon_armor_guardian_t4.png",
+    "ground_glb": "Exports/loot_armor_guardian_t4_v001.glb",
+    "triangles": 2326
+  },
+  "armor_tracker_t1": {
+    "kind": "armor",
+    "variant": 1,
+    "tier": 1,
+    "icon": "Icons/icon_armor_tracker_t1.png",
+    "ground_glb": "Exports/loot_armor_tracker_t1_v001.glb",
+    "triangles": 1816
+  },
+  "armor_tracker_t2": {
+    "kind": "armor",
+    "variant": 1,
+    "tier": 2,
+    "icon": "Icons/icon_armor_tracker_t2.png",
+    "ground_glb": "Exports/loot_armor_tracker_t2_v001.glb",
+    "triangles": 1876
+  },
+  "armor_tracker_t3": {
+    "kind": "armor",
+    "variant": 1,
+    "tier": 3,
+    "icon": "Icons/icon_armor_tracker_t3.png",
+    "ground_glb": "Exports/loot_armor_tracker_t3_v001.glb",
+    "triangles": 2002
+  },
+  "armor_tracker_t4": {
+    "kind": "armor",
+    "variant": 1,
+    "tier": 4,
+    "icon": "Icons/icon_armor_tracker_t4.png",
+    "ground_glb": "Exports/loot_armor_tracker_t4_v001.glb",
+    "triangles": 2002
+  },
+  "armor_vanguard_t1": {
+    "kind": "armor",
+    "variant": 2,
+    "tier": 1,
+    "icon": "Icons/icon_armor_vanguard_t1.png",
+    "ground_glb": "Exports/loot_armor_vanguard_t1_v001.glb",
+    "triangles": 1720
+  },
+  "armor_vanguard_t2": {
+    "kind": "armor",
+    "variant": 2,
+    "tier": 2,
+    "icon": "Icons/icon_armor_vanguard_t2.png",
+    "ground_glb": "Exports/loot_armor_vanguard_t2_v001.glb",
+    "triangles": 1740
+  },
+  "armor_vanguard_t3": {
+    "kind": "armor",
+    "variant": 2,
+    "tier": 3,
+    "icon": "Icons/icon_armor_vanguard_t3.png",
+    "ground_glb": "Exports/loot_armor_vanguard_t3_v001.glb",
+    "triangles": 1890
+  },
+  "armor_vanguard_t4": {
+    "kind": "armor",
+    "variant": 2,
+    "tier": 4,
+    "icon": "Icons/icon_armor_vanguard_t4.png",
+    "ground_glb": "Exports/loot_armor_vanguard_t4_v001.glb",
+    "triangles": 1890
+  },
+  "herb": {
+    "kind": "herb",
+    "icon": "Icons/icon_herb.png"
+  },
+  "coin": {
+    "kind": "coin",
+    "icon": "Icons/icon_coin.png",
+    "model": "Resources/Environment/GameProps_v001/Exports/loot_coin_pile_v001.glb"
+  },
+  "potion": {
+    "kind": "potion",
+    "icon": "Icons/icon_potion.png",
+    "model": "Resources/Environment/GameProps_v001/Exports/loot_potion_v001.glb"
+  },
+  "relic": {
+    "kind": "relic",
+    "icon": "Icons/icon_relic.png",
+    "model": "Resources/Environment/GameProps_v002/Exports/seraph_relic_v001.glb"
+  }
+}
