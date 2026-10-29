@@ -199,7 +199,7 @@ namespace tutorial
                     if (i == SignArrow)
                     {
                         const auto& heights = r.config.At("arrow_heights_m").array;
-                        if (heights.empty() || heights.size() > 4)
+                        if (heights.size() < 2 || heights.size() > 4)
                         {
                             throw std::runtime_error("sign arrow heights");
                         }

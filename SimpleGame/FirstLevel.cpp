@@ -516,7 +516,7 @@ namespace tutorial
         {
             UpdateWorldVisuals(0);
             Notify(
-                L"3D 종류별 표시 전환: 6 적 · 7 나무 · 8 바위 · 9 풀 · 0 길 · - 집 · = 지면 · [ 다리 · ] 야영지 · \\ 전리품 · , 물가 · . 표식 · / 등불 · ; 침엽수 · 작은따옴표 NPC · K 마을 소품 · ` 가림 투명화");
+                L"3D 종류별 표시 전환: 6 적 · 7 나무 · 8 바위 · 9 풀 · 0 길 · - 집 · = 지면 · [ 다리 · ] 야영지 · \\ 전리품 · , 물가 · . 표식 · / 등불 · ; 침엽수 · 작은따옴표 NPC · K 마을 소품 · L 필드 소품 · ` 가림 투명화");
             return;
         }
         if (key == 'v')
@@ -1343,6 +1343,19 @@ namespace tutorial
             size_t index = size_t(&building - villageBuildings.data());
             label(building,
                   worldSet.HousePlaced(index) ? worldSet.RoofHeight(index) * 47.76505f + 12 : 100.f);
+        }
+        for (const auto& sign : worldSet.SignLabels(player.GetPosition()))
+        {
+            sign.owner->Render(renderer,
+                               Project(sign.owner->GetPosition()),
+                               [&]()
+                               {
+                                   Vec2 p = Project(sign.position, sign.height * 47.76505f);
+                                   std::wstring name = VillageDefinitions()[sign.village].name;
+                                   float x = sign.left ? p.x - float(name.size()) * 14 : p.x;
+                                   renderer.Text(x + 1, p.y + 1, name, 14, Color(0x071014));
+                                   renderer.Text(x, p.y, name, 14, Color(0xf2dbaf));
+                               });
         }
         label(herbSite);
         label(relicSite);

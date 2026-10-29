@@ -1,0 +1,405 @@
+#include "WorldSet.h"
+#include "WorldPropGeometry.h"
+#include <algorithm>
+#include <cmath>
+
+namespace tutorial
+{
+    namespace
+    {
+        using namespace worldprop;
+
+        float Squared(Vec2 a, Vec2 b)
+        {
+            Vec2 d = a - b;
+            return d.x * d.x + d.y * d.y;
+        }
+
+        std::uint32_t Hash(std::uint32_t seed, int kind, int tile)
+        {
+            std::uint32_t value =
+                seed ^ (std::uint32_t(kind) * 73856093u) ^ (std::uint32_t(tile) * 19349663u);
+            value = (value ^ (value >> 16)) * 0x7feb352du;
+            value = (value ^ (value >> 15)) * 0x846ca68bu;
+            return value ^ (value >> 16);
+        }
+
+        Vec2 Unit(Vec2 d)
+        {
+            float length = std::sqrt(d.x * d.x + d.y * d.y);
+            return length > .0001f ? d * (1 / length) : Vec2(1, 0);
+        }
+
+        Vec2 NearestRoad(Vec2 p)
+        {
+            Vec2 best;
+            float distance = 1e9f;
+            for (const auto& road : VillageRoads())
+            {
+                Vec2 a = VillageDefinitions()[road.first].centre,
+                     b = VillageDefinitions()[road.second].centre;
+                Vec2 d = b - a, relative = p - a;
+                float t =
+                    (std::max)(0.f, (std::min)(1.f, (relative.x * d.x + relative.y * d.y) / Squared(a, b)));
+                Vec2 q = a + d * t;
+                if (Squared(p, q) < distance)
+                {
+                    distance = Squared(p, q);
+                    best = q;
+                }
+            }
+            return best;
+        }
+    } // namespace
+
+    void WorldSet::BuildFieldProps(LevelMap& map, const std::vector<Vec2>& protectedPoints)
+    {
+        if (!ready || !fieldProps.empty())
+        {
+            return;
+        }
+        auto buildStart = PerformanceProfiler::Clock::now();
+        fieldProps.reserve(128); // Owners of the post and its arrow attachments must stay stable.
+        signLabels.reserve(60);
+
+        struct Placed
+        {
+            int resource;
+            Vec2 point;
+            Footprint box;
+            bool sight;
+        };
+
+        std::vector<Placed> placed;
+        unsigned clearedTrees = 0;
+        const wchar_t* names[] = {L"이정표",
+                                  L"방향 화살표",
+                                  L"돌무더기",
+                                  L"길가 쉼터",
+                                  L"탑 폐허",
+                                  L"돌 원형 제단",
+                                  L"버려진 수레",
+                                  L"사당"};
+        auto valid = [&](int resource, Vec2 p, Footprint box, bool sight)
+        {
+            Footprint collider = TileBounds(box);
+            for (Vec2 point : protectedPoints)
+            {
+                if (collider.Distance(point) < 1.5f)
+                {
+                    return false;
+                }
+            }
+            for (size_t i = 0; i < entranceValid.size(); ++i)
+            {
+                if (entranceValid[i] && collider.Distance(houseEntrances[i]) < 2)
+                {
+                    return false;
+                }
+            }
+            for (const auto& other : placed)
+            {
+                if (collider.Intersects(TileBounds(other.box)) ||
+                    (sight && other.sight && Squared(p, other.point) < 1600))
+                {
+                    return false;
+                }
+            }
+            for (int y = int(collider.centre.y - collider.half.y);
+                 y < int(collider.centre.y + collider.half.y);
+                 ++y)
+            {
+                for (int x = int(collider.centre.x - collider.half.x);
+                     x < int(collider.centre.x + collider.half.x);
+                     ++x)
+                {
+                    Ground tile = map.At(x, y);
+                    if (x < 1 || y < 1 || x >= LevelMap::Width - 1 || y >= LevelMap::Height - 1 ||
+                        map.ProtectedRoad(x, y) || map.HousePlot(x, y) ||
+                        (tile != Ground::Grass && !(sight && tile == Ground::Tree)) ||
+                        (tile == Ground::Grass && !map.Walkable(x, y)))
+                    {
+                        return false;
+                    }
+                }
+            }
+            return resources[resource]->loaded;
+        };
+        auto place = [&](int resource, Vec2 point, int quarter, bool sight)
+        {
+            auto& r = *resources[resource];
+            Footprint box = Bounds(r.config.At("bounds_m"), point, quarter);
+            if (!valid(resource, point, box, sight))
+            {
+                return false;
+            }
+            unsigned removed = 0;
+            if (!map.ReserveFieldProp(box.centre, box.half, sight, removed))
+            {
+                return false;
+            }
+            fieldProps.emplace_back(ActorKind::Prop, point, names[resource - SignPost]);
+            auto& actor = fieldProps.back();
+            float yaw = quarter * skeletal::Pi / 2;
+            actor.SetRotation(yaw);
+            actor.SetRenderHalfExtent(
+                {(r.width + r.depth) * 39 + 120, r.height * 48 + (r.width + r.depth) * 20});
+            Placement item;
+            item.owner = &actor;
+            item.centre = point;
+            item.resource = resource;
+            item.yaw = yaw;
+            placements.push_back(item);
+            placed.push_back({resource, point, box, sight});
+            clearedTrees += removed;
+            PerformanceProfiler::Get().WorldEvent(
+                "{\"event\":\"field_prop_placement\",\"resource\":\"" + std::string(ResourceKey(resource)) +
+                "\",\"x\":" + std::to_string(point.x) + ",\"z\":" + std::to_string(point.y) + ",\"yaw\":" +
+                std::to_string(yaw) + ",\"cleared_tree_tiles\":" + std::to_string(removed) + "}");
+            return true;
+        };
+
+        unsigned posts = 0, arrows = 0;
+        if (resources[SignPost]->loaded && resources[SignArrow]->loaded)
+        {
+            const auto& config = resources[SignArrow]->config;
+            const auto& heights = config.At("arrow_heights_m").array;
+            const auto& maximum = config.At("bounds_m").At("max_xyz_blender").array;
+            for (const auto& site : RoadSignSites())
+            {
+                if (!place(SignPost, site.position, 0, false))
+                {
+                    continue; // Do not move a fixed sign to a seed-dependent substitute site.
+                }
+                ++posts;
+                const Actor* owner = &fieldProps.back();
+                Vec2 a = VillageDefinitions()[site.first].centre,
+                     b = VillageDefinitions()[site.second].centre;
+                Vec2 tangent = Unit(b - a);
+                int destinations[] = {site.first, site.second};
+                for (size_t i = 0; i < (std::min)(size_t(2), heights.size()); ++i)
+                {
+                    Vec2 target = VillageDefinitions()[destinations[i]].centre;
+                    Vec2 relative = target - a;
+                    // Collinear villages use the road bearing; future off-road destinations use their centre.
+                    bool onRoad = std::abs(relative.x * tangent.y - relative.y * tangent.x) < .01f;
+                    Vec2 direction = onRoad ? tangent * (destinations[i] == site.first ? -1.f : 1.f)
+                                            : Unit(target - site.position);
+                    float yaw = std::atan2(-direction.y, direction.x); // GLB +X -> world destination.
+                    Placement board;
+                    board.owner = owner;
+                    board.centre = site.position;
+                    board.resource = SignArrow;
+                    board.yaw = yaw;
+                    board.elevation = heights[i].Number();
+                    placements.push_back(board);
+                    Vec2 tip = direction * (maximum[0].Number() + .12f);
+                    signLabels.push_back({owner,
+                                          tip,
+                                          heights[i].Number() + maximum[2].Number() + .1f,
+                                          destinations[i],
+                                          direction.x - direction.y < 0});
+                    ++arrows;
+                    PerformanceProfiler::Get().WorldEvent(
+                        "{\"event\":\"field_sign_arrow\",\"post_x\":" + std::to_string(site.position.x) +
+                        ",\"post_z\":" + std::to_string(site.position.y) + ",\"destination_id\":\"" +
+                        VillageDefinitions()[destinations[i]].id + "\",\"direction_x\":" +
+                        std::to_string(direction.x) + ",\"direction_z\":" + std::to_string(direction.y) +
+                        ",\"yaw\":" + std::to_string(yaw) +
+                        ",\"height_m\":" + std::to_string(board.elevation) + "}");
+                }
+            }
+        }
+
+        struct Candidate
+        {
+            Vec2 point;
+            int quarter;
+            float score;
+            std::uint32_t tie;
+        };
+
+        auto roadside = [&](int resource, const VillageRoad& road, float along, int serial, float previous)
+        {
+            Vec2 a = VillageDefinitions()[road.first].centre, b = VillageDefinitions()[road.second].centre;
+            Vec2 tangent = Unit(b - a), side(-tangent.y, tangent.x);
+            std::vector<Candidate> candidates;
+            int extent = resource == RestStop ? 8 : 6;
+            for (int shift = -extent; shift <= extent; ++shift)
+            {
+                for (int offset = resource == RestStop ? 5 : 4; offset <= (resource == RestStop ? 11 : 12);
+                     ++offset)
+                {
+                    for (int sign : {-1, 1})
+                    {
+                        float distance = along + shift;
+                        if (previous >= 0 && (distance - previous < 20 || distance - previous > 30))
+                        {
+                            continue;
+                        }
+                        Vec2 p = a + tangent * distance + side * float(offset * sign);
+                        if (VillageAt(p, 32) >= 0)
+                        {
+                            continue;
+                        }
+                        Vec2 facing = NearestRoad(p) - p;
+                        int quarter = int(std::round(std::atan2(-facing.x, -facing.y) / (skeletal::Pi / 2)));
+                        auto tie = Hash(map.Seed(), serial, int(p.y) * LevelMap::Width + int(p.x));
+                        float score = std::abs(float(shift)) * .2f + float(tie & 65535u) / 65535.f * 3 +
+                                      (offset > (resource == RestStop ? 9 : 7) ? 10.f : 0.f);
+                        candidates.push_back({p, quarter, score, tie});
+                    }
+                }
+            }
+            std::sort(candidates.begin(),
+                      candidates.end(),
+                      [](const Candidate& x, const Candidate& y)
+                      {
+                          return x.score != y.score ? x.score < y.score : x.tie < y.tie;
+                      });
+            for (const auto& candidate : candidates)
+            {
+                if (place(resource, candidate.point, candidate.quarter, false))
+                {
+                    Vec2 relative = candidate.point - a;
+                    return relative.x * tangent.x + relative.y * tangent.y;
+                }
+            }
+            return -1.f;
+        };
+        unsigned cairns = 0, rests = 0;
+        bool allRoadCounts = true;
+        for (size_t i = 0; i < VillageRoads().size(); ++i)
+        {
+            unsigned cairnsBefore = cairns;
+            float previous = -1;
+            for (int n = 0; n < 4; ++n)
+            {
+                float result =
+                    roadside(Cairn, VillageRoads()[i], float(36 + n * 24), int(i * 4 + n), previous);
+                if (result >= 0)
+                {
+                    ++cairns;
+                    previous = result;
+                }
+            }
+            bool restPlaced = roadside(RestStop, VillageRoads()[i], 72, 100 + int(i), -1) >= 0;
+            rests += restPlaced;
+            unsigned roadCairns = cairns - cairnsBefore;
+            allRoadCounts = allRoadCounts && roadCairns >= 3 && roadCairns <= 5;
+            PerformanceProfiler::Get().WorldEvent(
+                "{\"event\":\"field_road_props\",\"first_id\":\"" +
+                std::string(VillageDefinitions()[VillageRoads()[i].first].id) + "\",\"second_id\":\"" +
+                VillageDefinitions()[VillageRoads()[i].second].id + "\",\"cairns\":" +
+                std::to_string(roadCairns) + ",\"rest_stop\":" + (restPlaced ? "true" : "false") + "}");
+        }
+
+        unsigned sights = 0;
+        int target = 6 + int(Hash(map.Seed(), RuinedTower, 0) % 5);
+        std::array<std::vector<Candidate>, 4> candidates;
+        for (int type = 0; type < 4; ++type)
+        {
+            int resource = RuinedTower + type;
+            const auto& r = *resources[resource];
+            if (!r.loaded)
+            {
+                continue;
+            }
+            for (int y = 3; y < LevelMap::Height - 3; ++y)
+            {
+                for (int x = 3; x < LevelMap::Width - 3; ++x)
+                {
+                    Vec2 p(x + .5f, y + .5f);
+                    Vec2 road = NearestRoad(p), facing = road - p;
+                    float distance = std::sqrt(Squared(p, road));
+                    if (map.At(x, y) != Ground::Grass || VillageAt(p, 32) >= 0 ||
+                        distance < (resource == AbandonedCart ? 4 : 6) ||
+                        distance > (resource == AbandonedCart ? 8 : 15))
+                    {
+                        continue;
+                    }
+                    int quarter = int(std::round(std::atan2(-facing.x, -facing.y) / (skeletal::Pi / 2)));
+                    auto box = Bounds(r.config.At("bounds_m"), p, quarter);
+                    if (valid(resource, p, box, true))
+                    {
+                        auto tie = Hash(map.Seed(), resource, y * LevelMap::Width + x);
+                        candidates[type].push_back({p, quarter, 0, tie});
+                    }
+                }
+            }
+            std::sort(candidates[type].begin(),
+                      candidates[type].end(),
+                      [](const Candidate& x, const Candidate& y)
+                      {
+                          return x.tie < y.tie;
+                      });
+        }
+        std::array<int, 4> sightCounts{};
+        for (int n = 0; n < target; ++n)
+        {
+            bool done = false;
+            for (int attempt = 0; attempt < 4 && !done; ++attempt)
+            {
+                int type = (n % 4 + attempt) % 4;
+                if (sightCounts[type] >= 3)
+                {
+                    continue;
+                }
+                for (const auto& candidate : candidates[type])
+                {
+                    if (place(RuinedTower + type, candidate.point, candidate.quarter, true))
+                    {
+                        ++sights;
+                        ++sightCounts[type];
+                        done = true;
+                        break;
+                    }
+                }
+            }
+        }
+        size_t spawnBefore = map.SpawnCells().size();
+        map.RefreshSpawnCells();
+        double placementMs =
+            std::chrono::duration<double, std::milli>(PerformanceProfiler::Clock::now() - buildStart).count();
+        std::string typeCounts = "{";
+        for (int type = 0; type < 4; ++type)
+        {
+            typeCounts += (type ? ",\"" : "\"") + std::string(ResourceKey(RuinedTower + type)) +
+                          "\":" + std::to_string(sightCounts[type]);
+        }
+        typeCounts += "}";
+        bool complete =
+            posts == 15 && arrows == 30 && allRoadCounts && rests == 5 && sights == unsigned(target);
+        PerformanceProfiler::Get().WorldEvent(
+            "{\"event\":\"field_props_placement\",\"seed\":" + std::to_string(map.Seed()) +
+            ",\"signposts_placed\":" + std::to_string(posts) +
+            ",\"signposts_expected\":15,\"arrow_boards\":" + std::to_string(arrows) +
+            ",\"cairns\":" + std::to_string(cairns) + ",\"rest_stops\":" + std::to_string(rests) +
+            ",\"sights_target\":" + std::to_string(target) + ",\"sights_placed\":" + std::to_string(sights) +
+            ",\"cleared_tree_tiles\":" + std::to_string(clearedTrees) +
+            ",\"sight_type_counts\":" + typeCounts + ",\"complete\":" + (complete ? "true" : "false") +
+            ",\"placement_cpu_ms\":" + std::to_string(placementMs) + ",\"spawn_candidates_pruned\":" +
+            std::to_string(spawnBefore - map.SpawnCells().size()) + ",\"all_walkable_connected\":" +
+            (map.WalkableCount() == map.ReachableCount() ? "true" : "false") + "}");
+        RebuildChunks();
+    }
+
+    std::vector<WorldSet::SignLabel> WorldSet::SignLabels(Vec2 player) const
+    {
+        std::vector<SignLabel> result;
+        if (!Enabled(FieldProps))
+        {
+            return result;
+        }
+        for (auto label : signLabels)
+        {
+            if (label.owner->IsActive() && label.owner->IsVisible() &&
+                Squared(player, label.owner->GetPosition()) <= 36)
+            {
+                label.position = label.owner->GetPosition() + label.position;
+                result.push_back(label);
+            }
+        }
+        return result;
+    }
+} // namespace tutorial

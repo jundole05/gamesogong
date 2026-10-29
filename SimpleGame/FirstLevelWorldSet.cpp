@@ -29,6 +29,17 @@ namespace tutorial
                 protectedPoints.push_back(shelter.GetPosition() + Vec2(float(x), float(y)));
             }
         }
+        // Keep fixed sign verges free before buildings and village decorations claim their tiles.
+        for (const auto& site : RoadSignSites())
+        {
+            for (int y = -1; y <= 1; ++y)
+            {
+                for (int x = -1; x <= 1; ++x)
+                {
+                    protectedPoints.push_back(site.position + Vec2(float(x), float(y)));
+                }
+            }
+        }
         std::vector<const Actor*> props;
         for (const auto& prop : scenery)
         {
@@ -79,7 +90,49 @@ namespace tutorial
                 standingNpcs.push_back(npc.GetPosition());
             }
         }
+        std::vector<Vec2> fieldProtected = propProtected;
+        for (const Actor* actor : {&shelter, &campfire, &herbSite, &relicSite})
+        {
+            fieldProtected.push_back(actor->GetPosition());
+        }
+        for (const auto& enemy : enemies)
+        {
+            fieldProtected.push_back(enemy.GetPosition());
+            fieldProtected.push_back(enemy.home);
+        }
+        for (const auto& site : RoadSignSites())
+        {
+            for (int y = -1; y <= 1; ++y)
+            {
+                for (int x = -1; x <= 1; ++x)
+                {
+                    propProtected.push_back(site.position + Vec2(float(x), float(y)));
+                }
+            }
+        }
         worldSet.BuildVillageProps(map, standingNpcs, propProtected);
+        if (!legacyRendering)
+        {
+            worldSet.BuildFieldProps(map, fieldProtected);
+            // Do not erase scenery: existing static placements hold stable Actor pointers.
+            for (auto& actor : scenery)
+            {
+                Vec2 p = actor.GetPosition();
+                if (actor.tile == Ground::Tree && map.At(int(p.x), int(p.y)) != Ground::Tree)
+                {
+                    actor.SetActive(false);
+                    actor.SetVisible(false);
+                }
+            }
+        }
+        unsigned blockedEnemies = 0;
+        for (const auto& enemy : enemies)
+        {
+            blockedEnemies += !map.CanStand(enemy.GetPosition()) || !map.CanStand(enemy.home);
+        }
+        PerformanceProfiler::Get().WorldEvent(
+            "{\"event\":\"field_enemy_navigation_validation\",\"checked\":" + std::to_string(enemies.size()) +
+            ",\"blocked_positions_or_homes\":" + std::to_string(blockedEnemies) + "}");
         flow = map.Distances(player.GetPosition(), 24);
         flowTimer = .25f;
         unsigned failed = 0;
@@ -107,7 +160,7 @@ namespace tutorial
             std::string(connected ? "true" : "false") + ",\"failed_npc_or_village_routes\":" +
             std::to_string(failed) + ",\"npc_home_routes_checked\":" + std::to_string(residents.size()) +
             ",\"village_routes_checked\":5}");
-        if (failed || !connected)
+        if (failed || blockedEnemies || !connected)
         {
             Notify(L"마을 경로 검사 실패가 있습니다. 성능 로그의 경로 검사 항목을 확인해 주세요.");
         }

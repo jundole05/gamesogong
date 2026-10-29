@@ -65,7 +65,8 @@ def main():
                          "all_visible_opaque_batches_before": sum(old[k]["primitives"] for k in set(keys)),
                          "all_visible_opaque_batches_after": sum(new[k]["primitives"] for k in set(keys))})
     world = (ROOT / "SimpleGame/WorldSet.cpp").read_text(encoding="utf-8")
-    assert "WorldSet_v018/world_set_manifest_v018.json" in world and '!= "world_set_v018"' in world
+    assert re.search(r"WorldSet_v0(18|19)/world_set_manifest_v0\1\.json", world)
+    assert re.search(r'!= "world_set_v0(?:18|19)"', world)
     assert '"world_set_manifest' in world.replace('\\"', '"')
     assert "VillageBuildings_v001" not in world and "VillageBuildings_v002" not in world
     assert "r.height = bounds.At(\"height\").Number()" in world

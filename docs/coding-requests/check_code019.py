@@ -246,7 +246,7 @@ def fixture(layout, resources, seed):
 def source_contracts():
     source = ROOT / "SimpleGame"
     world = (source / "WorldSet.cpp").read_text(encoding="utf-8")
-    active = re.search(r'WorldSet_v0(17|18)/world_set_manifest_v0\1\.json', world)
+    active = re.search(r'WorldSet_v0(17|18|19)/world_set_manifest_v0\1\.json', world)
     assert active
     assert f'world_set_manifest_v0{active[1]}.json' in (source / 'CopyWorldSet.ps1').read_text()
     first = (source / "FirstLevelWorldSet.cpp").read_text(encoding="utf-8")
