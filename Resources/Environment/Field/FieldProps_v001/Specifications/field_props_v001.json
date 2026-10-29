@@ -1,0 +1,133 @@
+{
+  "sign_post": {
+    "use": "road",
+    "title": "signpost post (arrows added by the game)",
+    "triangles": 142,
+    "materials": [
+      "game_planks_bld_v001",
+      "game_slate_bld_v001",
+      "game_stone_bld_v001"
+    ],
+    "footprint_m": [
+      0.63,
+      0.62
+    ],
+    "height_m": 2.23
+  },
+  "sign_arrow": {
+    "use": "road",
+    "title": "signpost arrow board pointing +X",
+    "triangles": 64,
+    "materials": [
+      "game_planks_bld_v001",
+      "bld_dark_v001",
+      "field_iron_v001"
+    ],
+    "footprint_m": [
+      0.81,
+      0.08
+    ],
+    "height_m": 0.14
+  },
+  "cairn": {
+    "use": "road",
+    "title": "roadside cairn",
+    "triangles": 360,
+    "materials": [
+      "game_stone_bld_v001",
+      "game_needles_bld_v001"
+    ],
+    "footprint_m": [
+      1.55,
+      1.44
+    ],
+    "height_m": 0.87
+  },
+  "rest_stop": {
+    "use": "road",
+    "title": "rest stop: log bench and small roofed well",
+    "triangles": 384,
+    "materials": [
+      "game_bark_bld_v001",
+      "game_planks_bld_v001",
+      "game_stone_bld_v001",
+      "bld_dark_v001",
+      "game_thatch_bld_v001"
+    ],
+    "footprint_m": [
+      2.71,
+      2.52
+    ],
+    "height_m": 1.95
+  },
+  "ruined_tower": {
+    "use": "field",
+    "title": "ruined old tower",
+    "triangles": 504,
+    "materials": [
+      "game_stone_bld_v001",
+      "bld_dark_v001",
+      "game_needles_bld_v001",
+      "game_planks_bld_v001"
+    ],
+    "footprint_m": [
+      6.17,
+      7.18
+    ],
+    "height_m": 7.04
+  },
+  "stone_circle": {
+    "use": "field",
+    "title": "mossy stone circle with an altar",
+    "triangles": 300,
+    "materials": [
+      "game_stone_bld_v001",
+      "game_needles_bld_v001",
+      "game_paper_bld_v001"
+    ],
+    "footprint_m": [
+      6.57,
+      6.53
+    ],
+    "height_m": 2.07
+  },
+  "abandoned_cart": {
+    "use": "field",
+    "title": "abandoned cart and crates",
+    "triangles": 276,
+    "materials": [
+      "game_planks_bld_v001",
+      "game_needles_bld_v001"
+    ],
+    "footprint_m": [
+      3.4,
+      3.23
+    ],
+    "height_m": 1.01
+  },
+  "shrine": {
+    "use": "field",
+    "title": "small wayside shrine",
+    "triangles": 292,
+    "materials": [
+      "game_stone_bld_v001",
+      "game_planks_bld_v001",
+      "bld_dark_v001",
+      "bld_brass_v001",
+      "game_tile_red_bld_v001",
+      "game_rope_bld_v001",
+      "game_paper_bld_v001"
+    ],
+    "footprint_m": [
+      1.7,
+      1.5
+    ],
+    "height_m": 2.4
+  },
+  "sign_arrow_heights_m": [
+    1.75,
+    1.45,
+    1.15,
+    0.85
+  ]
+}
