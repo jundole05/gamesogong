@@ -1,5 +1,9 @@
 #include "FirstLevel.h"
 #include <algorithm>
+#include "ResourceIO.h"
+#include "ManifestJson.h"
+#include <iomanip>
+#include <sstream>
 
 namespace tutorial
 {
@@ -18,19 +22,73 @@ namespace tutorial
 
     void FirstLevel::InitializeInventory()
     {
-        inventoryButtons.clear();
+        inventoryLayout = {{"panel", {130, 70, 1020, 590}},
+                           {"title_ribbon", {460, 48, 360, 56}},
+                           {"close", {1114, 82, 30, 30}},
+                           {"equipment_title", {170, 120, 340, 34}},
+                           {"portrait", {255, 168, 170, 230}},
+                           {"weapon_slot", {158, 220, 84, 84}},
+                           {"armor_slot", {438, 220, 84, 84}},
+                           {"stats_box", {150, 428, 400, 136}},
+                           {"bag_title", {590, 120, 520, 34}},
+                           {"coins", {590, 168, 520, 34}},
+                           {"hints", {170, 580, 940, 46}},
+                           {"tooltip", {760, 226, 330, 312}}};
         for (int i = 0; i < RpgProgress::BagSize; ++i)
         {
-            inventoryButtons.emplace_back(UIAction::Inventory,
-                                          Vec2(624.f + i % 6 * 66, 242.f + i / 6 * 66),
-                                          58,
-                                          L"가방 칸",
-                                          L"");
+            inventoryLayout["bag_" + std::to_string(i)] = {590.f + i % 6 * 88, 214.f + i / 6 * 88, 80, 80};
         }
-        inventoryButtons.emplace_back(UIAction::Inventory, Vec2(240, 268), 64, L"무기", L"");
-        inventoryButtons.emplace_back(UIAction::Inventory, Vec2(508, 268), 64, L"갑옷", L"");
-        inventoryButtons.emplace_back(UIAction::Potion, Vec2(960, 174), 44, L"회복 물약", L"Q");
-        inventoryButtons.emplace_back(UIAction::Inventory, Vec2(1032, 136), 32, L"닫기", L"I / Esc");
+        try
+        {
+            auto json =
+                ManifestJson::Parse(ReadResource("Resources/UI/Inventory_v001/inventory_layout_v001.json"));
+            auto candidate = inventoryLayout;
+            if (json.At("canvas").array.at(0).Number() != 1280 ||
+                json.At("canvas").array.at(1).Number() != 720 || json.At("bag_cells").array.size() != 24)
+            {
+                throw std::runtime_error("inventory canvas");
+            }
+            for (auto& entry : candidate)
+            {
+                const auto& values =
+                    entry.first.find("bag_") == 0 && entry.first != "bag_title"
+                        ? json.At("bag_cells").array.at(size_t(std::stoi(entry.first.substr(4)))).array
+                        : json.At(entry.first).array;
+                if (values.size() != 4)
+                {
+                    throw std::runtime_error("inventory rectangle");
+                }
+                for (int i = 0; i < 4; ++i)
+                {
+                    entry.second[i] = values[i].Number();
+                }
+                auto r = entry.second;
+                if (r[0] < 0 || r[1] < 0 || r[2] <= 0 || r[3] <= 0 || r[0] + r[2] > 1280 || r[1] + r[3] > 720)
+                {
+                    throw std::runtime_error("inventory bounds");
+                }
+            }
+            inventoryLayout = std::move(candidate);
+        }
+        catch (const std::exception&)
+        {
+            PerformanceProfiler::Get().WorldEvent("{\"event\":\"inventory_layout_fallback\"}");
+        }
+        inventoryButtons.clear();
+        auto button =
+            [&](const std::array<float, 4>& r, UIAction action, const wchar_t* title, const wchar_t* key)
+        {
+            inventoryButtons.emplace_back(action, Vec2(r[0], r[1]), r[2], title, key);
+        };
+        for (int i = 0; i < 24; ++i)
+        {
+            button(inventoryLayout.at("bag_" + std::to_string(i)), UIAction::Inventory, L"가방 칸", L"");
+        }
+        button(inventoryLayout.at("weapon_slot"), UIAction::Inventory, L"무기", L"");
+        button(inventoryLayout.at("armor_slot"), UIAction::Inventory, L"갑옷", L"");
+        const auto& coins = inventoryLayout.at("coins");
+        button({coins[0] + 156, coins[1] - 2, 36, 36}, UIAction::Potion, L"회복 물약", L"Q");
+        button(inventoryLayout.at("close"), UIAction::Inventory, L"닫기", L"I / Esc");
     }
 
     void FirstLevel::FinishInventoryClick(int source)
@@ -151,58 +209,125 @@ namespace tutorial
 
     void FirstLevel::DrawInventory(TutorialRenderer& renderer)
     {
-        renderer.Text(220, 136, L"캐릭터 장비", 27, Color(0xf1d39c));
-        renderer.Text(624, 136, L"모험가의 가방", 27, Color(0xf1d39c));
+        const std::string root = "Resources/UI/Inventory_v001/";
+        auto frame = [&](const std::string& image, const std::array<float, 4>& r, float corner)
+        {
+            if (!renderer.NineSlice(root + "Frames/" + image, r[0], r[1], r[2], r[3], corner))
+            {
+                Panel(renderer, r[0], r[1], r[2], r[3]);
+            }
+        };
+        auto title = [&](const std::string& key, const wchar_t* text)
+        {
+            auto r = inventoryLayout.at(key);
+            renderer.Text(r[0], r[1], text, 22, Color(0xf1d39c));
+            renderer.Line({r[0], r[1] + 34}, {r[0] + r[2], r[1] + 34}, 1, Color(0x9c8556));
+        };
+        auto statIcon = [&](const char* name, float x, float y, float size)
+        {
+            if (!renderer.Image(root + "Icons/stat_" + name + ".png", x, y, size, size))
+            {
+                renderer.Ellipse({x + size / 2, y + size / 2}, size * .3f, size * .3f, Color(0xd8c18a));
+            }
+        };
+        auto number = [](int n)
+        {
+            std::wstring s = std::to_wstring(n);
+            for (int i = int(s.size()) - 3; i > 0; i -= 3)
+            {
+                s.insert(size_t(i), L",");
+            }
+            return s;
+        };
+        auto seconds = [](float value)
+        {
+            std::wostringstream out;
+            out << std::fixed << std::setprecision(2) << value << L"초";
+            return out.str();
+        };
+        frame("panel_frame.png", inventoryLayout.at("panel"), 40);
+        auto ribbon = inventoryLayout.at("title_ribbon");
+        if (!renderer.Image(root + "Frames/header_ribbon.png", ribbon[0], ribbon[1], ribbon[2], ribbon[3]))
+        {
+            renderer.Rect(ribbon[0], ribbon[1], ribbon[2], ribbon[3], Color(0x704728));
+        }
+        renderer.Text(ribbon[0] + ribbon[2] / 2, ribbon[1] + 8, L"인벤토리", 26, Color(0xf1d39c), true);
+        title("equipment_title", L"캐릭터 장비");
+        title("bag_title", L"모험가의 가방");
+        auto portrait = inventoryLayout.at("portrait");
+        frame("tooltip_frame.png", portrait, 20);
+        Vec2 feet(portrait[0] + portrait[2] / 2, portrait[1] + portrait[3] - 36);
+        renderer.SoftEllipse(feet, 50, 12, Color(0, .45f));
+        renderer.PushActorTransform(feet, {2.1f, 2.1f}, 0, {});
+        renderer.Character(feet, progress.BodyColor(), 2, 0);
+        renderer.PopActorTransform();
+        renderer.Text(feet.x,
+                      portrait[1] + portrait[3] - 28,
+                      L"레벨 " + std::to_wstring(progress.level) + L" 모험가",
+                      15,
+                      Color(),
+                      true);
+        auto stats = inventoryLayout.at("stats_box");
+        frame("tooltip_frame.png", stats, 20);
+        const char* icons[] = {"attack", "defense", "health", "agility", "strength", "interval"};
+        const wchar_t* labels[] = {L"공격력", L"방어력", L"최대 체력", L"민첩", L"힘", L"공격 간격"};
+        std::wstring values[] = {
+            std::to_wstring(progress.AttackPower()),
+            std::to_wstring(progress.Defense()),
+            std::to_wstring(progress.MaxHealth()),
+            std::to_wstring(progress.agility + progress.Bonus(&EquipmentItem::agility)),
+            std::to_wstring(progress.strength + progress.Bonus(&EquipmentItem::strength)),
+            seconds(progress.AttackInterval())};
+        for (int i = 0; i < 6; ++i)
+        {
+            float x = stats[0] + 20 + i % 2 * 200, y = stats[1] + 16 + i / 2 * 36;
+            statIcon(icons[i], x, y, 26);
+            renderer.Text(x + 34, y + 3, labels[i], 15);
+            renderer.Text(x + 165, y + 3, values[i], 16, Color(0xa7d2b5), true);
+        }
         int count = 0;
         for (const auto& item : progress.bag)
         {
-            if (!item.Empty())
-            {
-                ++count;
-            }
+            count += !item.Empty();
         }
-        renderer.Text(624,
-                      180,
-                      L"금화 " + std::to_wstring(progress.coins) + L"  ·  " + std::to_wstring(count) +
-                          L" / 24칸",
-                      17,
-                      Color(0xc9b585));
-        renderer.Line({600, 144}, {600, 580}, 1, Color(0x53616a));
-        renderer.Rect(318, 220, 176, 232, Color(0x0b1924));
-        renderer.SoftEllipse({406, 425}, 64, 16, Color(0x000000, .5f));
-        renderer.PushActorTransform({406, 424}, {2.7f, 2.7f}, 0, {});
-        renderer.Character({406, 424}, progress.BodyColor(), 2, 0);
-        renderer.PopActorTransform();
-        renderer.Text(406, 460, L"레벨 " + std::to_wstring(progress.level) + L" 모험가", 18, Color(), true);
-        renderer.Text(220,
-                      506,
-                      L"공격력 " + std::to_wstring(progress.AttackPower()) + L"    방어력 " +
-                          std::to_wstring(progress.Defense()),
-                      18,
-                      Color(0xa7d2b5));
-        renderer.Text(220,
-                      538,
-                      L"최대 체력 " + std::to_wstring(progress.MaxHealth()) + L"    민첩 " +
-                          std::to_wstring(progress.agility + progress.Bonus(&EquipmentItem::agility)),
-                      17);
-        renderer.Text(624, 520, L"클릭: 장착 · 장착 슬롯 클릭: 해제", 16, Color(0xc9b585));
-        renderer.Text(624, 548, L"드래그: 장비 교체 또는 가방 정리", 16, Color(0xb9c9ce));
-        renderer.Text(220, 578, L"회색 일반 · 초록 고급 · 파랑 희귀 · 보라 영웅", 15, Color(0xb9c9ce));
-        if (noticeTimer > 0)
+        auto coins = inventoryLayout.at("coins");
+        if (!renderer.ItemIcon("coin", coins[0], coins[1], 30, 30))
         {
-            renderer.TextBlock(624, 578, 440, notice, 13, Color(0xf0cb8b));
+            renderer.Ellipse({coins[0] + 15, coins[1] + 15}, 10, 7, Color(0xe6bb54));
         }
-
+        renderer.Text(coins[0] + 40, coins[1] + 3, number(progress.coins), 17, Color(0xf1d39c));
+        renderer.Text(coins[0] + 198,
+                      coins[1] + 3,
+                      L"× " + std::to_wstring(progress.potions),
+                      17,
+                      Color(0xe5b8bd));
+        renderer.Text(coins[0] + coins[2] - 80, coins[1] + 5, std::to_wstring(count) + L" / 24칸", 15);
+        auto hints = inventoryLayout.at("hints");
+        renderer.Text(hints[0],
+                      hints[1],
+                      L"클릭: 장착·해제    드래그: 교체·정리    Q: 물약    I / Esc: 닫기",
+                      15);
+        const wchar_t* grades[] = {L"일반", L"고급", L"희귀", L"영웅"};
+        for (int i = 0; i < 4; ++i)
+        {
+            float x = hints[0] + i * 96;
+            renderer.Rect(x,
+                          hints[1] + 30,
+                          12,
+                          12,
+                          Color(EquipmentItem::Create(ItemKind::Weapon, i + 1, 0).BorderColor()));
+            renderer.Text(x + 18, hints[1] + 26, grades[i], 14);
+        }
         int hovered = -1;
         auto itemAt = [&](int index) -> const EquipmentItem*
         {
-            if (index < WeaponSlot)
+            if (index < 24)
             {
                 return &progress.bag[index];
             }
             if (index <= ArmorSlot)
             {
-                return &progress.equipped[index - WeaponSlot];
+                return &progress.equipped[index - 24];
             }
             return nullptr;
         };
@@ -216,11 +341,13 @@ namespace tutorial
                 hovered = i;
             }
             bool compatible = false;
-            if (inventoryDragging && pressedInventory >= 0 && pressedInventory < WeaponSlot &&
-                i >= WeaponSlot && i <= ArmorSlot)
+            if (inventoryDragging && pressedInventory >= 0 && pressedInventory <= ArmorSlot)
             {
-                const auto& held = progress.bag[pressedInventory];
-                compatible = !held.Empty() && held.Slot() == i - WeaponSlot;
+                auto* held = itemAt(pressedInventory);
+                compatible = held && !held->Empty() &&
+                             (i < 24 ? (pressedInventory < 24 || progress.bag[i].Empty() ||
+                                        progress.bag[i].Slot() == held->Slot())
+                                     : i <= ArmorSlot && i - 24 == held->Slot());
             }
             button.Render(
                 renderer,
@@ -228,54 +355,61 @@ namespace tutorial
                 [&]()
                 {
                     float size = button.size;
-                    unsigned border = item && !item->Empty() ? item->BorderColor() : 0x485a65;
-                    renderer.Rect(0, 0, size, size, Color(hover || compatible ? 0xf3d58b : border));
-                    renderer.Rect(2, 2, size - 4, size - 4, Color(0x0a151e));
-                    if (item && !item->Empty())
+                    if (i == CloseSlot)
                     {
-                        DrawEquipmentIcon(renderer, *item, size);
+                        renderer.Ellipse({size / 2, size / 2}, size / 2, size / 2, Color(0x39291b));
+                        renderer.Text(size / 2, -2, L"×", 26, Color(0xf1d39c), true);
+                        return;
                     }
-                    else if (i == WeaponSlot || i == ArmorSlot)
+                    if (i == PotionSlot)
                     {
-                        DrawActionIcon(renderer,
-                                       i == WeaponSlot ? UIAction::Attack : UIAction::Vitality,
-                                       size);
-                        renderer.Rect(3, 3, size - 6, size - 6, Color(0x071016, .7f));
-                    }
-                    else if (i == PotionSlot)
-                    {
-                        DrawActionIcon(renderer, UIAction::Potion, size);
-                        if (!ActionEnabled(UIAction::Potion))
+                        if (!renderer.ItemIcon("potion", 0, 0, size, size))
                         {
-                            renderer.Rect(2, 2, size - 4, size - 4, Color(0x071016, .6f));
+                            DrawActionIcon(renderer, UIAction::Potion, size);
                         }
-                        renderer
-                            .Text(size - 9, size - 21, std::to_wstring(progress.potions), 14, Color(), true);
+                        return;
                     }
-                    else if (i == CloseSlot)
+                    int tier = item && !item->Empty() ? item->tier : 0;
+                    std::string texture = "slot_t" + std::to_string(tier) + ".png";
+                    if ((i == WeaponSlot || i == ArmorSlot) && !tier)
                     {
-                        renderer.Text(size * .5f, 0, L"×", 28, Color(0xf1d39c), true);
+                        texture = i == WeaponSlot ? "slot_weapon_empty.png" : "slot_armor_empty.png";
                     }
-                    renderer.Line({2, 2}, {size - 2, 2}, 1, Color(border));
-                    if (hover)
+                    if (!renderer.Image(root + "Frames/" + texture, 0, 0, size, size))
                     {
-                        renderer.Rect(3, 3, size - 6, size - 6, Color(0xffffff, .08f));
+                        renderer.Rect(0, 0, size, size, Color(tier ? item->BorderColor() : 0x485a65));
+                        renderer.Rect(3, 3, size - 6, size - 6, Color(0x0a151e));
+                    }
+                    if (tier)
+                    {
+                        renderer.PushActorTransform({}, {1, 1}, 0, {6, 6});
+                        DrawEquipmentIcon(renderer, *item, size - 12);
+                        renderer.PopActorTransform();
+                        for (int j = 0; j < tier; ++j)
+                        {
+                            renderer.Rect(7 + j * 7, size - 10, 4, 4, Color(item->BorderColor()));
+                        }
+                    }
+                    if (hover || compatible)
+                    {
+                        if (!renderer.Image(root + "Frames/slot_hover.png", 0, 0, size, size))
+                        {
+                            renderer.Rect(3, 3, size - 6, size - 6, Color(0xffffff, .1f));
+                        }
                     }
                     if (i == WeaponSlot || i == ArmorSlot)
                     {
-                        renderer.Text(size * .5f, size + 6, button.GetName(), 15, Color(0xc9b585), true);
+                        renderer.Text(size / 2, size + 6, button.GetName(), 15, Color(0xc9b585), true);
                     }
                 });
         }
-
         if (pointerValid && inventoryDragging && pressedInventory >= 0 && pressedInventory <= ArmorSlot)
         {
-            const auto* held = itemAt(pressedInventory);
+            auto* held = itemAt(pressedInventory);
             if (held && !held->Empty())
             {
-                renderer.PushActorTransform({}, {1, 1}, 0, pointer - Vec2(29, 29));
-                renderer.Rect(0, 0, 58, 58, Color(held->BorderColor(), .9f));
-                DrawEquipmentIcon(renderer, *held, 58);
+                renderer.PushActorTransform({}, {1, 1}, 0, pointer - Vec2(32, 32));
+                DrawEquipmentIcon(renderer, *held, 64);
                 renderer.PopActorTransform();
             }
             return;
@@ -284,71 +418,89 @@ namespace tutorial
         {
             return;
         }
-        const auto* item = itemAt(hovered);
-        float x = (std::min)(pointer.x + 18, 932.f);
-        float y = (std::min)(pointer.y + 18, 316.f);
+        auto* item = itemAt(hovered);
+        auto tip = inventoryLayout.at("tooltip");
+        Vec2 origin = inventoryButtons[hovered].GetPosition();
+        float size = inventoryButtons[hovered].size;
+        float x = origin.x + size + 12;
+        if (x + tip[2] > 1272)
+        {
+            x = origin.x - tip[2] - 12;
+        }
+        x = (std::max)(8.f, (std::min)(1280 - tip[2] - 8, x));
+        float y = (std::max)(8.f, (std::min)(720 - tip[3] - 8, origin.y));
+        tip[0] = x;
+        tip[1] = y;
+        frame("tooltip_frame.png", tip, 20);
         if (!item || item->Empty())
         {
-            Panel(renderer, x, y, 300, 80);
-            renderer.Text(x + 12, y + 10, inventoryButtons[hovered].GetName(), 18, Color(0xf1d39c));
-            renderer.Text(x + 12,
-                          y + 40,
-                          hovered == PotionSlot  ? L"클릭 / Q · 최대 체력 50% 회복"
-                          : hovered == CloseSlot ? L"클릭 / I / Esc"
-                                                 : L"장비를 놓을 수 있는 슬롯",
-                          15);
+            renderer.Text(x + 20, y + 20, inventoryButtons[hovered].GetName(), 22, Color(0xf1d39c));
+            renderer.TextBlock(x + 20,
+                               y + 62,
+                               290,
+                               hovered == PotionSlot  ? L"클릭 / Q · 최대 체력 50% 회복"
+                               : hovered == CloseSlot ? L"클릭 / I / Esc"
+                                                      : L"장비를 놓을 수 있는 슬롯",
+                               15);
             return;
         }
-        Panel(renderer, x, y, 324, 284);
-        renderer.Text(x + 12, y + 10, item->Name(), 18, Color(item->BorderColor()));
-        renderer.Text(x + 12, y + 40, item->Slot() == 0 ? L"무기 · 검" : L"방어구 · 갑옷", 15);
-        renderer.Text(x + 12,
-                      y + 66,
-                      L"공격력 +" + std::to_wstring(item->attack) + L"    방어력 +" +
-                          std::to_wstring(item->defense),
-                      16,
-                      Color(0xa7d2b5));
-        renderer.Text(x + 12,
-                      y + 94,
-                      L"힘 +" + std::to_wstring(item->strength) + L"  체력 +" +
-                          std::to_wstring(item->vitality) + L"  민첩 +" + std::to_wstring(item->agility),
-                      16);
+        renderer.Image(root + "Frames/slot_t" + std::to_string(item->tier) + ".png", x + 18, y + 18, 64, 64);
+        renderer.PushActorTransform({}, {1, 1}, 0, {x + 22, y + 22});
+        DrawEquipmentIcon(renderer, *item, 56);
+        renderer.PopActorTransform();
+        renderer.Text(x + 96, y + 18, item->Name(), 16, Color(item->BorderColor()));
+        renderer.Text(x + 96, y + 44, item->kind == ItemKind::Weapon ? L"무기 · 검" : L"방어구 · 갑옷", 15);
+        const wchar_t* families[] = {L"체력 계열", L"민첩 계열", L"힘 계열"};
+        renderer.Text(x + 96, y + 66, families[item->variant], 15);
+        int bonuses[] = {item->attack, item->defense, item->vitality, item->agility, item->strength};
+        int used = 0;
+        const wchar_t* bonusLabels[] = {L"공격력", L"방어력", L"체력", L"민첩", L"힘"};
+        for (int i = 0; i < 5; ++i)
+        {
+            if (!bonuses[i])
+            {
+                continue;
+            }
+            float sx = x + 20 + used % 2 * 148, sy = y + 104 + used / 2 * 22;
+            statIcon(icons[i], sx, sy, 16);
+            renderer.Text(sx + 22, sy, bonusLabels[i], 13);
+            renderer.Text(sx + 96, sy, Signed(bonuses[i]), 13, Color(0xa7d2b5));
+            ++used;
+        }
+        renderer.Line({x + 18, y + 170}, {x + tip[2] - 18, y + 170}, 1, Color(0x766540));
+        renderer.Text(x + 20, y + 178, hovered < 24 ? L"장착 시 변화" : L"해제 시 변화", 15, Color(0xf1d39c));
         RpgProgress preview = progress;
-        if (hovered < WeaponSlot)
+        if (hovered < 24)
         {
             preview.Equip(hovered);
         }
         else
         {
-            preview.equipped[hovered - WeaponSlot] = EquipmentItem();
+            preview.equipped[hovered - 24] = EquipmentItem();
         }
-        renderer.Text(x + 12,
-                      y + 130,
-                      hovered < WeaponSlot ? L"장착 시 변화" : L"해제 시 변화",
-                      16,
-                      Color(0xf1d39c));
-        renderer.Text(x + 12,
-                      y + 158,
-                      L"공격력 " + Signed(preview.AttackPower() - progress.AttackPower()) + L"  방어력 " +
-                          Signed(preview.Defense() - progress.Defense()),
-                      15);
-        renderer.Text(
-            x + 12,
-            y + 184,
-            L"최대 체력 " + Signed(preview.MaxHealth() - progress.MaxHealth()) + L"  민첩 " +
-                Signed(preview.Bonus(&EquipmentItem::agility) - progress.Bonus(&EquipmentItem::agility)),
-            15);
-        renderer.Text(
-            x + 12,
-            y + 214,
-            L"공격 간격 " +
-                Signed(int(preview.AttackInterval() * 1000) - int(progress.AttackInterval() * 1000)) + L"ms",
-            15);
-        renderer.Text(x + 12,
-                      y + 250,
-                      hovered < WeaponSlot ? L"클릭 또는 해당 장비 슬롯에 드래그"
-                                           : L"클릭 또는 가방으로 드래그하여 해제",
-                      15,
+        int changes[] = {preview.AttackPower() - progress.AttackPower(),
+                         preview.MaxHealth() - progress.MaxHealth(),
+                         preview.Defense() - progress.Defense(),
+                         preview.Bonus(&EquipmentItem::agility) - progress.Bonus(&EquipmentItem::agility),
+                         preview.Bonus(&EquipmentItem::strength) - progress.Bonus(&EquipmentItem::strength),
+                         int(std::round((preview.AttackInterval() - progress.AttackInterval()) * 1000))};
+        const wchar_t* deltaLabels[] = {L"공격력", L"최대 체력", L"방어력", L"민첩", L"힘", L"공격 간격"};
+        for (int i = 0; i < 6; ++i)
+        {
+            float sx = x + 20 + i % 2 * 148, sy = y + 202 + i / 2 * 22;
+            int d = changes[i];
+            renderer.Text(sx, sy, deltaLabels[i], 13);
+            std::wstring text = d ? (d > 0 ? L"▲ " : L"▼ ") + std::to_wstring(std::abs(d)) : L"＝";
+            if (d && i == 5)
+            {
+                text += L"ms";
+            }
+            renderer.Text(sx + 88, sy, text, 13, Color(d > 0 ? 0x65bf82 : d < 0 ? 0xe56b68 : 0xaeb8be));
+        }
+        renderer.Text(x + 20,
+                      y + 280,
+                      hovered < 24 ? L"클릭 / 장비 칸으로 끌어 장착" : L"클릭 / 가방으로 끌어 해제",
+                      13,
                       Color(0xc9b585));
     }
 } // namespace tutorial

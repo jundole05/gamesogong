@@ -137,6 +137,7 @@ namespace tutorial
         std::vector<ActionButton> statButtons;
         // Inventory hit targets share the same screen Actor and logical coordinates as rendering.
         std::vector<ActionButton> inventoryButtons;
+        std::map<std::string, std::array<float, 4>> inventoryLayout;
         int pressedInventory = -1;
         Vec2 inventoryPress;
         bool inventoryDragging = false;

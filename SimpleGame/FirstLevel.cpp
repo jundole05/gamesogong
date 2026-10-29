@@ -1586,8 +1586,11 @@ namespace tutorial
             return;
         }
 
-        renderer.Rect(0, 0, 1280, 720, Color(0x08141f, .72f));
-        Panel(renderer, 180, 112, 920, 500);
+        renderer.Rect(0, 0, 1280, 720, Color(0x08141f, screen == Screen::Inventory ? .60f : .72f));
+        if (screen != Screen::Inventory)
+        {
+            Panel(renderer, 180, 112, 920, 500);
+        }
         if (screen == Screen::Intro)
         {
             renderer.Text(224, 145, L"에르마린 · 여울목에서 시작하는 삶", 32, Color(0xf1d39c));
