@@ -26,7 +26,8 @@ namespace tutorial
     bool LevelMap::Walkable(int x, int y) const
     {
         Ground tile = At(x, y);
-        if (houseCollision && HousePlot(x, y))
+        if ((houseCollision && HousePlot(x, y)) ||
+            (x >= 0 && y >= 0 && x < Width && y < Height && propPlots[y * Width + x]))
         {
             return false;
         }
@@ -41,6 +42,7 @@ namespace tutorial
     void LevelMap::ClearHousePlots(bool collision)
     {
         housePlots.assign(CellCount, 0);
+        propPlots.assign(CellCount, 0);
         houseCollision = collision;
     }
 
@@ -145,6 +147,66 @@ namespace tutorial
                 for (int x = x0; x <= x1; ++x)
                 {
                     housePlots[y * Width + x] = 0;
+                }
+            }
+            return false;
+        }
+        reachableCount = reachable;
+        walkableCount = walkable;
+        return true;
+    }
+
+    bool LevelMap::ReserveProp(Vec2 centre, Vec2 halfSize)
+    {
+        int x0 = int(std::floor(centre.x - halfSize.x)), x1 = int(std::ceil(centre.x + halfSize.x)) - 1;
+        int y0 = int(std::floor(centre.y - halfSize.y)), y1 = int(std::ceil(centre.y + halfSize.y)) - 1;
+        if (x0 < 1 || y0 < 1 || x1 >= Width - 1 || y1 >= Height - 1)
+        {
+            return false;
+        }
+        int land = 0;
+        for (int y = y0; y <= y1; ++y)
+        {
+            for (int x = x0; x <= x1; ++x)
+            {
+                Ground tile = At(x, y);
+                if (HousePlot(x, y) || propPlots[y * Width + x] ||
+                    (tile != Ground::Grass && tile != Ground::Water) ||
+                    (tile != Ground::Water && ProtectedRoad(x, y)))
+                {
+                    return false;
+                }
+                land += tile != Ground::Water;
+            }
+        }
+        for (int y = y0; y <= y1; ++y)
+        {
+            for (int x = x0; x <= x1; ++x)
+            {
+                propPlots[y * Width + x] = 1;
+            }
+        }
+        if (!land)
+        {
+            return true; // Water remains water; no walkability changed.
+        }
+        auto distance = Distances(Camp());
+        int reachable = 0, walkable = 0;
+        for (int y = 0; y < Height; ++y)
+        {
+            for (int x = 0; x < Width; ++x)
+            {
+                walkable += Walkable(x, y);
+                reachable += distance[y * Width + x] >= 0;
+            }
+        }
+        if (reachable != walkable)
+        {
+            for (int y = y0; y <= y1; ++y)
+            {
+                for (int x = x0; x <= x1; ++x)
+                {
+                    propPlots[y * Width + x] = 0;
                 }
             }
             return false;

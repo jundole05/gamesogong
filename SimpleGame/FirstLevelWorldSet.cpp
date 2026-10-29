@@ -63,6 +63,23 @@ namespace tutorial
             }
         }
         ResolveNpcSpacing();
+        // NPC positions are final. Only prop candidates may move from this point on.
+        std::vector<Vec2> standingNpcs{keeper.GetPosition()};
+        std::vector<Vec2> propProtected{player.GetPosition(), keeper.GetPosition()};
+        for (const auto& npc : residents)
+        {
+            if (npc.health <= 0 || !npc.IsActive())
+            {
+                continue;
+            }
+            propProtected.push_back(npc.GetPosition());
+            propProtected.push_back(npc.home);
+            if (npc.staysAtHome || (!npc.walking && npc.route.empty()))
+            {
+                standingNpcs.push_back(npc.GetPosition());
+            }
+        }
+        worldSet.BuildVillageProps(map, standingNpcs, propProtected);
         flow = map.Distances(player.GetPosition(), 24);
         flowTimer = .25f;
         unsigned failed = 0;

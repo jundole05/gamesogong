@@ -43,6 +43,7 @@ namespace tutorial
                           Vec2 halfSize,
                           const std::vector<Vec2>& protectedPoints,
                           bool allowWater = false);
+        bool ReserveProp(Vec2 centre, Vec2 halfSize);
         bool ProtectedRoad(int x, int y) const;
         bool FixedWater(int x, int y) const;
 
@@ -60,6 +61,7 @@ namespace tutorial
         int reachableCount = 0;
         int walkableCount = 0;
         std::vector<unsigned char> housePlots = std::vector<unsigned char>(CellCount, 0);
+        std::vector<unsigned char> propPlots = std::vector<unsigned char>(CellCount, 0);
         bool houseCollision = true;
 
         void Carve(int x, int y);

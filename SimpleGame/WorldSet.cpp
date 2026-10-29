@@ -898,6 +898,11 @@ namespace tutorial
             ",\"house_collision\":" + (HouseCollisionEnabled ? "true" : "false") + "}");
     }
 
+    const char* WorldSet::ResourceKey(int resource)
+    {
+        return ResourceKeys[resource];
+    }
+
     void WorldSet::RebuildChunks()
     {
         chunks.assign(ChunkColumns * ChunkRows, {});

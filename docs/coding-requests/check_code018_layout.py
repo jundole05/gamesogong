@@ -46,7 +46,7 @@ def rounded(value):
     return math.floor(value + .5) if value >= 0 else math.ceil(value - .5)
 
 
-def fixture():
+def fixture(details=False):
     manifest = json.loads((ROOT / "Resources/Game/WorldSet_v016/world_set_manifest_v016.json").read_text())
     previous = json.loads((ROOT / "Resources/Game/WorldSet_v015/world_set_manifest_v015.json").read_text())
     resources = manifest["resources"]
@@ -165,7 +165,8 @@ def fixture():
                             assert entrances
                             if v:
                                 protected.append(min(entrances)[1])
-                            result = {"village": v, "slot": slot, "key": key, "origin": p, "quarter": quarter}
+                            result = {"village": v, "slot": slot, "key": key, "origin": p, "quarter": quarter,
+                                      "entrance": min(entrances)[1], "box": (cx, cy, hx, hy)}
                             break
                         if result:
                             break
@@ -184,15 +185,15 @@ def fixture():
     world = (ROOT / "SimpleGame/WorldSet.cpp").read_text(encoding="utf-8")
     header = (ROOT / "SimpleGame/WorldSet.h").read_text(encoding="utf-8")
     keys = re.findall(r'"([^"\n]+)"', world[world.index("ResourceKeys[]"):world.index("constexpr int ChunkSize")])
-    assert len(keys) == 37 and len(set(keys)) == 37
+    assert len(keys) >= 37 and len(set(keys)) == len(keys)
     enums = re.findall(r"\b(?:Pine|Amber|Mist|Ember)(?:HouseA|HouseB|Landmark)\b",
                        header[header.index("enum ResourceIndex"):header.index("void UpdateNpc")])
     rows = re.findall(r"\{((?:(?:Pine|Amber|Mist|Ember)\w+,?\s*){6})\}", world)
     assert len(rows) == 4 and len(enums) == 12
-    index = dict(zip(enums, keys[25:]))
+    index = dict(zip(enums, keys[25:37]))
     assert [[index[entry.strip()] for entry in row.split(",")] for row in rows] == MODELS
-    assert "world_set_manifest_v016.json" in world
-    assert "world_set_manifest_v016.json" in (ROOT / "SimpleGame/CopyWorldSet.ps1").read_text()
+    assert re.search(r"world_set_manifest_v0(?:16|17)\.json", world)
+    assert re.search(r"world_set_manifest_v0(?:16|17)\.json", (ROOT / "SimpleGame/CopyWorldSet.ps1").read_text())
     for name in ("FirstLevel.cpp", "FirstLevelWorld.cpp"):
         assert "RoofHeight()" not in (ROOT / "SimpleGame" / name).read_text(encoding="utf-8")
     assert "!BuildingResource(house.resource)" in world
@@ -200,7 +201,7 @@ def fixture():
     assert "half, protectedEntrances, overWater" in world
     asset = (ROOT / "SimpleGame/SkinnedAsset.cpp").read_text(encoding="utf-8")
     assert "primitive.normalTexture >= 0 && !tangent" in asset and "GenerateTangents(primitive)" in asset
-    return results
+    return {"houses": results, "blocked": blocked, "homes": homes} if details else results
 
 
 if __name__ == "__main__":

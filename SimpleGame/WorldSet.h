@@ -324,6 +324,7 @@ namespace tutorial
         std::array<float, 3> wolfScale{{1, 1, 1}};
         std::array<std::array<float, 4>, 3> wolfTint{};
         std::wstring ResourcePath(const ManifestJson& config) const;
+        static const char* ResourceKey(int resource);
         void RebuildChunks();
         void DrawBatch(int resource,
                        int primitive,

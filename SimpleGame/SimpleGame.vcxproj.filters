@@ -135,6 +135,7 @@
     <ClCompile Include="WorldPlayer.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="WorldSet.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="WorldSetAnimation.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="WorldSetVillageProps.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="FirstLevelWorldSet.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="Test3DScene.cpp">
       <Filter>소스 파일</Filter>
