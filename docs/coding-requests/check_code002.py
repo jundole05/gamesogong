@@ -43,7 +43,21 @@ for key, resource in manifest['resources'].items():
             count = glb['accessors'][attrs['POSITION']]['count']
             indices = read(primitive['indices'])
             assert len(indices) % 3 == 0 and max(i[0] for i in indices) < count
-            assert 'TANGENT' in attrs and 'TEXCOORD_0' in attrs
+            material = glb['materials'][primitive['material']] if 'material' in primitive else {}
+            pbr = material.get('pbrMetallicRoughness', {})
+            textures = [entry for entry in (pbr.get('baseColorTexture'),
+                                            pbr.get('metallicRoughnessTexture'),
+                                            material.get('normalTexture')) if entry is not None]
+            # Match the runtime loader: untextured PBR meshes do not require tangents.
+            if textures:
+                assert 'TEXCOORD_0' in attrs
+                assert all(texture.get('texCoord', 0) == 0 for texture in textures)
+            if 'normalTexture' in material:
+                assert 'TANGENT' in attrs
+            for semantic, kind in [('TEXCOORD_0', 'VEC2'), ('TANGENT', 'VEC4')]:
+                if semantic in attrs:
+                    attribute = glb['accessors'][attrs[semantic]]
+                    assert attribute['type'] == kind and attribute['count'] == count
             if 'skin' in node:
                 joints = len(glb['skins'][node['skin']]['joints'])
                 assert joints <= 56
