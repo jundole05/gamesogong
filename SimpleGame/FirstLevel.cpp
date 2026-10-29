@@ -1341,7 +1341,8 @@ namespace tutorial
         for (const auto& building : villageBuildings)
         {
             size_t index = size_t(&building - villageBuildings.data());
-            label(building, worldSet.HousePlaced(index) ? worldSet.RoofHeight() * 47.76505f + 12 : 100.f);
+            label(building,
+                  worldSet.HousePlaced(index) ? worldSet.RoofHeight(index) * 47.76505f + 12 : 100.f);
         }
         label(herbSite);
         label(relicSite);

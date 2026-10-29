@@ -39,8 +39,19 @@ namespace tutorial
         static Vec2 Camp();
         void ClearHousePlots(bool collision);
         bool HousePlot(int x, int y) const;
-        bool ReserveHouse(Vec2 centre, Vec2 halfSize, const std::vector<Vec2>& protectedPoints);
+        bool ReserveHouse(Vec2 centre,
+                          Vec2 halfSize,
+                          const std::vector<Vec2>& protectedPoints,
+                          bool allowWater = false);
         bool ProtectedRoad(int x, int y) const;
+        bool FixedWater(int x, int y) const;
+
+        static Vec2 AmberLake()
+        {
+            return {310.5f, 33.5f};
+        }
+
+        static constexpr int SeaLeft = 124, SeaRight = 180, SeaStart = 180;
 
     private:
         std::vector<Ground> cells = std::vector<Ground>(CellCount);

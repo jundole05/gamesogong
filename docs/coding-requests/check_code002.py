@@ -53,7 +53,8 @@ for key, resource in manifest['resources'].items():
                 assert 'TEXCOORD_0' in attrs
                 assert all(texture.get('texCoord', 0) == 0 for texture in textures)
             if 'normalTexture' in material:
-                assert 'TANGENT' in attrs
+                # CODE-018: Asset::Load generates missing tangents from NORMAL/UV0.
+                assert 'NORMAL' in attrs and 'TEXCOORD_0' in attrs
             for semantic, kind in [('TEXCOORD_0', 'VEC2'), ('TANGENT', 'VEC4')]:
                 if semantic in attrs:
                     attribute = glb['accessors'][attrs[semantic]]

@@ -59,6 +59,51 @@ namespace skeletal
                 Require(std::isfinite(output[i]), "유한하지 않은 속성 값입니다.");
             }
         }
+
+        // Some static GLBs omit TANGENT. Derive a frame from their indexed UV0 triangles once at load.
+        // Existing exported tangents (including skinned characters) are kept unchanged.
+        void GenerateTangents(Primitive& primitive)
+        {
+            std::vector<Vec3> tangents(primitive.vertices.size()), bitangents(primitive.vertices.size());
+            for (size_t i = 0; i < primitive.indices.size(); i += 3)
+            {
+                const auto& a = primitive.vertices[primitive.indices[i]];
+                const auto& b = primitive.vertices[primitive.indices[i + 1]];
+                const auto& c = primitive.vertices[primitive.indices[i + 2]];
+                Vec3 e1 = b.position - a.position, e2 = c.position - a.position;
+                float u1 = b.uv[0] - a.uv[0], v1 = b.uv[1] - a.uv[1];
+                float u2 = c.uv[0] - a.uv[0], v2 = c.uv[1] - a.uv[1];
+                float determinant = u1 * v2 - u2 * v1;
+                if (std::abs(determinant) < 1e-8f)
+                {
+                    continue;
+                }
+                Vec3 tangent = (e1 * v2 - e2 * v1) * (1 / determinant);
+                Vec3 bitangent = (e2 * u1 - e1 * u2) * (1 / determinant);
+                for (size_t k = i; k < i + 3; ++k)
+                {
+                    auto index = primitive.indices[k];
+                    tangents[index] = tangents[index] + tangent;
+                    bitangents[index] = bitangents[index] + bitangent;
+                }
+            }
+            for (size_t i = 0; i < primitive.vertices.size(); ++i)
+            {
+                auto& vertex = primitive.vertices[i];
+                Vec3 normal = Normalize(vertex.normal);
+                Vec3 tangent = tangents[i] - normal * Dot(normal, tangents[i]);
+                if (Dot(tangent, tangent) < 1e-12f)
+                {
+                    Vec3 axis = std::abs(normal.y) < .9f ? Vec3(0, 1, 0) : Vec3(1, 0, 0);
+                    tangent = Cross(axis, normal);
+                }
+                tangent = Normalize(tangent);
+                vertex.tangent[0] = tangent.x;
+                vertex.tangent[1] = tangent.y;
+                vertex.tangent[2] = tangent.z;
+                vertex.tangent[3] = Dot(Cross(normal, tangent), bitangents[i]) < 0 ? -1.f : 1.f;
+            }
+        }
     } // namespace
 
     bool Asset::Load(const std::wstring& path, std::wstring& error)
@@ -359,7 +404,10 @@ namespace skeletal
                         primitive.mrTexture = textureIndex(pbr.metallic_roughness_texture);
                         primitive.normalTexture = textureIndex(material.normal_texture);
                         primitive.normalScale = material.normal_texture.scale;
-                        Require(primitive.normalTexture < 0 || tangent, "노멀 텍스처에 탄젠트가 필요합니다.");
+                        if (primitive.normalTexture >= 0 && !tangent)
+                        {
+                            GenerateTangents(primitive);
+                        }
                     }
                     triangles += count / 3;
                     primitives.push_back(std::move(primitive));

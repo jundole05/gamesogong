@@ -1114,7 +1114,7 @@ namespace tutorial
                 }
                 if (worldSet.HousePlaced(index))
                 {
-                    p.y -= worldSet.RoofHeight() * 47.76505f - 86;
+                    p.y -= worldSet.RoofHeight(size_t(index)) * 47.76505f - 86;
                 }
                 renderer.Line(p + Vec2(-50, -86), p + Vec2(50, -86), 2, Color(0xd9be86));
                 for (int lantern = -1; lantern <= 1; ++lantern)

@@ -62,6 +62,18 @@ namespace tutorial
             ShoreIn,
             Reed,
             Conifer,
+            PineHouseA,
+            PineHouseB,
+            PineLandmark,
+            AmberHouseA,
+            AmberHouseB,
+            AmberLandmark,
+            MistHouseA,
+            MistHouseB,
+            MistLandmark,
+            EmberHouseA,
+            EmberHouseB,
+            EmberLandmark,
             ResourceCount
         };
 
@@ -131,7 +143,8 @@ namespace tutorial
         float WolfHeight(int kind) const;
         bool HousePlaced(size_t index) const;
         bool HouseEntrance(size_t index, Vec2& point) const;
-        float RoofHeight() const;
+        float RoofHeight(size_t house) const;
+        static bool BuildingResource(int resource);
         std::uint64_t BufferBytes() const;
         void VisitDecorationActors(const ActorVisitor& visitor);
         bool ready = false;
@@ -206,6 +219,7 @@ namespace tutorial
         std::vector<Actor> decorations;
         std::vector<std::vector<size_t>> chunks;
         std::vector<bool> housePlaced;
+        std::vector<int> houseResources;
         std::vector<Vec2> houseEntrances;
         std::vector<bool> entranceValid;
         std::array<std::vector<skeletal::MeshInstance>, ResourceCount> visible;

@@ -120,11 +120,13 @@ namespace tutorial
             }
             const wchar_t* buildings[] =
                 {L"공동 회관", L"진료소", L"교역소", L"공방", L"여행자 숙소", L"창고"};
+            const wchar_t* landmarks[] = {L"", L"큰 나무 신전", L"물레방아", L"등대", L"성채"};
             for (int i = 0; i < 6; ++i)
             {
                 villageBuildings.emplace_back(ActorKind::Prop,
                                               definition.centre + Vec2(i % 2 ? 8.f : -8.f, -8.f + i / 2 * 8),
-                                              std::wstring(definition.name) + L" " + buildings[i]);
+                                              std::wstring(definition.name) + L" " +
+                                                  (i == 0 ? landmarks[village] : buildings[i]));
             }
         }
         for (std::size_t i = 0; i < residents.size(); ++i)

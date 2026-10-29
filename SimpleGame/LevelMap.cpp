@@ -61,7 +61,24 @@ namespace tutorial
         return false;
     }
 
-    bool LevelMap::ReserveHouse(Vec2 centre, Vec2 halfSize, const std::vector<Vec2>& protectedPoints)
+    bool LevelMap::FixedWater(int x, int y) const
+    {
+        if (x < 0 || y < 0 || x >= Width || y >= Height)
+        {
+            return false;
+        }
+        if (x >= SeaLeft && x <= SeaRight && y >= SeaStart)
+        {
+            return true;
+        }
+        Vec2 d = Vec2(x + .5f, y + .5f) - AmberLake();
+        return d.x * d.x + d.y * d.y < 64 && !ProtectedRoad(x, y);
+    }
+
+    bool LevelMap::ReserveHouse(Vec2 centre,
+                                Vec2 halfSize,
+                                const std::vector<Vec2>& protectedPoints,
+                                bool allowWater)
     {
         int x0 = int(std::floor(centre.x - halfSize.x)), x1 = int(std::ceil(centre.x + halfSize.x)) - 1;
         int y0 = int(std::floor(centre.y - halfSize.y)), y1 = int(std::ceil(centre.y + halfSize.y)) - 1;
@@ -84,7 +101,8 @@ namespace tutorial
         {
             for (int x = x0; x <= x1; ++x)
             {
-                if (ProtectedRoad(x, y) || !Walkable(x, y) || At(x, y) == Ground::Bridge)
+                if (ProtectedRoad(x, y) || (!Walkable(x, y) && !(allowWater && At(x, y) == Ground::Water)) ||
+                    At(x, y) == Ground::Bridge)
                 {
                     return false;
                 }
@@ -236,6 +254,10 @@ namespace tutorial
             return;
         }
 
+        if (FixedWater(x, y))
+        {
+            return;
+        }
         Ground& tile = cells[y * Width + x];
         tile = tile == Ground::Water || tile == Ground::Bridge ? Ground::Bridge : Ground::Path;
     }
@@ -341,18 +363,30 @@ namespace tutorial
                 {
                     tile = random() % 4 == 0 ? Ground::Rock : Ground::Tree;
                 }
-                for (const auto& village : VillageDefinitions())
+                for (size_t villageIndex = 0; villageIndex < VillageDefinitions().size(); ++villageIndex)
                 {
+                    const auto& village = VillageDefinitions()[villageIndex];
+                    float district = villageIndex == 0 ? 14.f : 28.f;
                     if (x > 0 && y > 0 && x < Width - 1 && y < Height - 1 &&
-                        std::abs(x + .5f - village.centre.x) <= 14 &&
-                        std::abs(y + .5f - village.centre.y) <= 14)
+                        std::abs(x + .5f - village.centre.x) <= district &&
+                        std::abs(y + .5f - village.centre.y) <= district)
                     {
                         tile = ProtectedRoad(x, y) ? Ground::Path : Ground::Grass;
                     }
                 }
             }
         }
-        // Five connected road links. Straight, three-tile lanes keep travel time predictable.
+        for (int y = 0; y < Height; ++y)
+        {
+            for (int x = 0; x < Width; ++x)
+            {
+                if (FixedWater(x, y))
+                {
+                    cells[y * Width + x] = Ground::Water;
+                }
+            }
+        }
+        // Five connected road links. Fixed lake/sea cells cannot turn into bridges.
         for (int x = 1; x < Width - 1; ++x)
         {
             for (int lane = -1; lane <= 1; ++lane)
@@ -412,10 +446,46 @@ namespace tutorial
                 {
                     continue;
                 }
-                for (int cy = y; cy != 18; cy += cy < 18 ? 1 : -1)
+                // Connect an isolated component to reachable land without crossing identity water.
+                int start = y * Width + x, goal = -1;
+                std::vector<int> parent(CellCount, -1);
+                std::queue<int> search;
+                parent[start] = start;
+                search.push(start);
+                while (!search.empty() && goal < 0)
                 {
-                    Carve(x, cy);
-                    seedCell(x, cy);
+                    int at = search.front();
+                    search.pop();
+                    for (Vec2 d : {Vec2(1, 0), Vec2(-1, 0), Vec2(0, 1), Vec2(0, -1)})
+                    {
+                        int nx = at % Width + int(d.x), ny = at / Width + int(d.y);
+                        if (nx < 1 || ny < 1 || nx >= Width - 1 || ny >= Height - 1 || FixedWater(nx, ny))
+                        {
+                            continue;
+                        }
+                        int next = ny * Width + nx;
+                        if (parent[next] >= 0)
+                        {
+                            continue;
+                        }
+                        parent[next] = at;
+                        if (reached[next])
+                        {
+                            goal = next;
+                            break;
+                        }
+                        search.push(next);
+                    }
+                }
+                if (goal >= 0)
+                {
+                    for (int at = goal; at != start; at = parent[at])
+                    {
+                        Carve(at % Width, at / Width);
+                        seedCell(at % Width, at / Width);
+                    }
+                    Carve(x, y);
+                    seedCell(x, y);
                 }
                 flood();
             }
@@ -438,13 +508,32 @@ namespace tutorial
                                                std::abs(x - 152),
                                                std::abs(x - 296),
                                                x >= 140 ? std::abs(y - 162) : Height});
-                if (VillageAt({x + .5f, y + .5f}, 22) < 0 && roadDistance < 24 && Walkable(x + 1, y) &&
+                // Themed footprints can extend beyond the old 22-tile spawn exclusion.
+                Vec2 point(x + .5f, y + .5f);
+                float spawnExclusion = NearestVillage(point) == 0 ? 22.f : 42.f;
+                if (VillageAt(point, spawnExclusion) < 0 && roadDistance < 24 && Walkable(x + 1, y) &&
                     Walkable(x, y + 1))
                 {
                     spawnCells.push_back({x + .5f, y + .5f});
                 }
             }
         }
+        unsigned fixedWater = 0, invalidWater = 0;
+        for (int y = 0; y < Height; ++y)
+        {
+            for (int x = 0; x < Width; ++x)
+            {
+                if (FixedWater(x, y))
+                {
+                    ++fixedWater;
+                    invalidWater += At(x, y) != Ground::Water || Walkable(x, y);
+                }
+            }
+        }
+        PerformanceProfiler::Get().WorldEvent(
+            "{\"event\":\"fixed_water_layout\",\"seed\":" + std::to_string(seed) + ",\"water_tiles\":" +
+            std::to_string(fixedWater) + ",\"invalid_water_tiles\":" + std::to_string(invalidWater) +
+            ",\"all_walkable_connected\":" + (reachableCount == walkableCount ? "true" : "false") + "}");
         std::shuffle(spawnCells.begin(), spawnCells.end(), random);
     }
 

@@ -8,12 +8,43 @@ namespace tutorial
 {
     namespace
     {
-        const char* ResourceKeys[] = {
-            "wolf",         "tree_broadleaf",   "rock_fieldstone", "grass_clump",       "soil_tile_2m",
-            "cottage_4x4",  "cottage_4x6",      "grass_ground_2m", "bridge_deck_1m",    "bridge_rail_1m",
-            "camp_tent",    "campfire",         "loot_coin_pile",  "loot_potion",       "loot_armour",
-            "loot_weapon",  "herb_marker",      "seraph_relic",    "festival_lanterns", "shore_edge_a",
-            "shore_edge_b", "shore_corner_out", "shore_corner_in", "reed_clump",        "tree_conifer"};
+        const char* ResourceKeys[] = {"wolf",
+                                      "tree_broadleaf",
+                                      "rock_fieldstone",
+                                      "grass_clump",
+                                      "soil_tile_2m",
+                                      "cottage_4x4",
+                                      "cottage_4x6",
+                                      "grass_ground_2m",
+                                      "bridge_deck_1m",
+                                      "bridge_rail_1m",
+                                      "camp_tent",
+                                      "campfire",
+                                      "loot_coin_pile",
+                                      "loot_potion",
+                                      "loot_armour",
+                                      "loot_weapon",
+                                      "herb_marker",
+                                      "seraph_relic",
+                                      "festival_lanterns",
+                                      "shore_edge_a",
+                                      "shore_edge_b",
+                                      "shore_corner_out",
+                                      "shore_corner_in",
+                                      "reed_clump",
+                                      "tree_conifer",
+                                      "bld_pine_house_a",
+                                      "bld_pine_house_b",
+                                      "bld_pine_landmark",
+                                      "bld_amber_house_a",
+                                      "bld_amber_house_b",
+                                      "bld_amber_landmark",
+                                      "bld_mist_house_a",
+                                      "bld_mist_house_b",
+                                      "bld_mist_landmark",
+                                      "bld_ember_house_a",
+                                      "bld_ember_house_b",
+                                      "bld_ember_landmark"};
         constexpr int ChunkSize = 16, ChunkColumns = (LevelMap::Width + 15) / 16,
                       ChunkRows = (LevelMap::Height + 15) / 16;
 
@@ -67,7 +98,7 @@ namespace tutorial
             }
             root.assign(executable, size);
             root.resize(root.find_last_of(L"\\/"));
-            std::wstring file = root + L"/Resources/Game/WorldSet_v015/world_set_manifest_v015.json";
+            std::wstring file = root + L"/Resources/Game/WorldSet_v016/world_set_manifest_v016.json";
             HANDLE handle = CreateFileW(file.c_str(),
                                         GENERIC_READ,
                                         FILE_SHARE_READ,
@@ -93,7 +124,7 @@ namespace tutorial
                 throw std::runtime_error("manifest read");
             }
             manifest = ManifestJson::Parse(source);
-            if (manifest.At("version").String() != "world_set_v015")
+            if (manifest.At("version").String() != "world_set_v016")
             {
                 throw std::runtime_error("manifest version");
             }
@@ -110,6 +141,13 @@ namespace tutorial
                 if (r.width <= 0 || r.depth <= 0 || r.height < 0)
                 {
                     throw std::runtime_error("manifest bounds");
+                }
+                if (i >= PineHouseA && i <= EmberLandmark &&
+                    (r.config.At("village").Number() != (i - PineHouseA) / 3 + 1 ||
+                     r.config.At("role").String() != ((i - PineHouseA) % 3 == 2 ? "landmark" : "house")))
+                {
+                    error += Wide(ResourceKeys[i]) + L": 마을 또는 건물 역할이 맞지 않습니다.\n";
+                    continue;
                 }
                 if (i >= Tree && i <= Grass)
                 {
@@ -248,6 +286,17 @@ namespace tutorial
             }
             return false;
         }
+        if (category == House)
+        {
+            for (int i = 0; i < ResourceCount; ++i)
+            {
+                if (BuildingResource(i) && resources[i]->loaded)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
         for (int i = 0; i < ResourceCount; ++i)
         {
             if (Category(i) == category && !resources[i]->loaded)
@@ -284,7 +333,8 @@ namespace tutorial
 
     bool WorldSet::HousePlaced(size_t index) const
     {
-        return Enabled(House) && index < housePlaced.size() && housePlaced[index];
+        return Enabled(House) && index < housePlaced.size() && housePlaced[index] &&
+               houseResources[index] >= 0 && resources[houseResources[index]]->loaded;
     }
 
     bool WorldSet::HouseEntrance(size_t index, Vec2& point) const
@@ -297,9 +347,14 @@ namespace tutorial
         return true;
     }
 
-    float WorldSet::RoofHeight() const
+    float WorldSet::RoofHeight(size_t house) const
     {
-        return ready ? resources[House]->config.At("bounds_m").At("max_xyz_blender").array.at(2).Number() : 0;
+        return HousePlaced(house) ? resources[houseResources[house]]
+                                        ->config.At("bounds_m")
+                                        .At("max_xyz_blender")
+                                        .array.at(2)
+                                        .Number()
+                                  : 0;
     }
 
     float WorldSet::WolfHeight(int kind) const
@@ -366,24 +421,84 @@ namespace tutorial
         {
             return float(random() >> 8) / 16777216.f;
         };
+        static_assert(sizeof(ResourceKeys) / sizeof(*ResourceKeys) == ResourceCount, "resource keys");
+        std::vector<Vec2> protectedEntrances = protectedPoints;
         unsigned placed = 0;
-        for (size_t index = 0; index < buildings.size() && resources[House]->loaded && resources[6]->loaded;
-             ++index)
+        houseResources.assign(buildings.size(), -1);
+        houseEntrances.assign(buildings.size(), {});
+        entranceValid.assign(buildings.size(), false);
+        std::array<int, 5> villageSlots{};
+        // Columns: landmark, clinic, trade, workshop, inn, storehouse.
+        const int villageModels[4][6] = {
+            {PineLandmark, PineHouseA, PineHouseB, PineHouseA, PineHouseB, PineHouseA},
+            {AmberLandmark, AmberHouseA, AmberHouseB, AmberHouseA, AmberHouseA, AmberHouseB},
+            {MistLandmark, MistHouseA, MistHouseB, MistHouseA, MistHouseA, MistHouseB},
+            {EmberLandmark, EmberHouseA, EmberHouseB, EmberHouseA, EmberHouseB, EmberHouseB}};
+        auto rotate = [](Vec2 point, float yaw)
+        {
+            float c = std::cos(yaw), sn = std::sin(yaw);
+            return Vec2(c * point.x - sn * point.y, -sn * point.x - c * point.y);
+        };
+        auto water = [&](Vec2 point)
+        {
+            return map.At(int(std::floor(point.x)), int(std::floor(point.y))) == Ground::Water;
+        };
+        for (size_t index = 0; index < buildings.size(); ++index)
         {
             auto& building = buildings[index];
             Vec2 original = building.GetPosition();
+            int village = NearestVillage(original), slot = villageSlots[village]++;
             std::wstring name = building.GetName();
-            bool large = (name.find(L"빵집") != std::wstring::npos &&
-                          resources[6]->config.At("replaces").String().find("bakery") != std::string::npos) ||
-                         (name.find(L"여행자 숙소") != std::wstring::npos &&
-                          resources[6]->config.At("replaces").String().find("inn") != std::string::npos);
-            int village = NearestVillage(original);
-            // Prefer the named assembly, then the manifest's smaller alternative if space is tight.
-            for (int variant = 0; variant < (large ? 2 : 1) && !housePlaced[index]; ++variant)
+            bool large =
+                name.find(L"빵집") != std::wstring::npos || name.find(L"여행자 숙소") != std::wstring::npos;
+            int primary = village == 0 ? (large ? 6 : House) : villageModels[village - 1][slot % 6];
+            std::vector<int> choices{primary};
+            if (village == 0)
             {
-                int resource = large && variant == 0 ? 6 : 5;
+                if (large)
+                {
+                    choices.push_back(House);
+                }
+            }
+            else
+            {
+                int base = PineHouseA + (village - 1) * 3;
+                for (int alternate : {base, base + 1})
+                {
+                    if (std::find(choices.begin(), choices.end(), alternate) == choices.end())
+                    {
+                        choices.push_back(alternate);
+                    }
+                }
+                if (slot == 0)
+                {
+                    original = VillageDefinitions()[village].centre + Vec2(10, 10);
+                }
+                if (village == 2)
+                {
+                    const Vec2 offsets[] = {{-9, 0}, {-5, -8}, {9, 0}, {4, 8}, {3, -8}, {-4, 8}};
+                    original = LevelMap::AmberLake() + offsets[slot % 6];
+                }
+                if (village == 3)
+                {
+                    const float offsets[] = {6, -18, -8, 17, -26, 26};
+                    original = {VillageDefinitions()[village].centre.x + offsets[slot % 6],
+                                float(LevelMap::SeaStart) - (slot == 0 ? 2.5f : 5.5f)};
+                }
+            }
+            for (int resource : choices)
+            {
+                if (housePlaced[index] || !resources[resource]->loaded)
+                {
+                    continue;
+                }
                 const auto& r = *resources[resource];
-                for (int radius = 0; radius <= 18 && !housePlaced[index]; ++radius)
+                bool themed = resource >= PineHouseA;
+                int limit = village == 0 ? 18 : 32;
+                const auto& bounds = r.config.At("bounds_m");
+                const auto& minimum = bounds.At("min_xyz_blender").array;
+                const auto& maximum = bounds.At("max_xyz_blender").array;
+                for (int radius = 0; radius <= limit && !housePlaced[index]; ++radius)
                 {
                     for (int dy = -radius; dy <= radius && !housePlaced[index]; ++dy)
                     {
@@ -394,69 +509,137 @@ namespace tutorial
                                 continue;
                             }
                             Vec2 centre = original + Vec2(float(dx), float(dy));
-                            if (VillageAt(centre, 18) != village)
+                            if (VillageAt(centre, float(limit)) != village)
                             {
                                 continue;
                             }
                             Vec2 direction = VillageDefinitions()[village].centre - centre;
+                            if (village == 2)
+                            {
+                                direction = centre - LevelMap::AmberLake(); // Door toward land.
+                            }
+                            if (village == 3)
+                            {
+                                direction = {0, 1}; // Harbour fronts/dock toward the sea.
+                            }
                             int preferred =
                                 int(std::round(std::atan2(-direction.x, -direction.y) / (skeletal::Pi / 2)));
-                            for (int turn = 0; turn < 2; ++turn)
+                            if (resource == AmberLandmark)
+                            {
+                                Vec2 d = LevelMap::AmberLake() - centre;
+                                preferred =
+                                    int(std::round(std::atan2(-d.y, d.x) / (skeletal::Pi / 2))); // +X wheel.
+                            }
+                            for (int turn = 0; turn < (village == 0 ? 2 : 4); ++turn)
                             {
                                 int quarter = preferred + turn;
+                                if ((village == 2 || village == 3) && turn != 0)
+                                {
+                                    continue;
+                                }
                                 float yaw = quarter * skeletal::Pi / 2;
-                                Vec2 half = (quarter % 2) != 0 ? Vec2(r.depth / 2, r.width / 2)
-                                                               : Vec2(r.width / 2, r.depth / 2);
-                                if (!map.ReserveHouse(centre, half, protectedPoints))
+                                Vec2 half = quarter % 2 ? Vec2(r.depth / 2, r.width / 2)
+                                                        : Vec2(r.width / 2, r.depth / 2);
+                                Vec2 offset = themed
+                                                  ? rotate({(minimum[0].Number() + maximum[0].Number()) / 2,
+                                                            (minimum[1].Number() + maximum[1].Number()) / 2},
+                                                           yaw)
+                                                  : Vec2();
+                                float front = themed ? maximum[1].Number() + 1.5f : r.depth / 2 + .9f;
+                                if (resource == MistLandmark)
+                                {
+                                    front = minimum[1].Number() - 1.5f; // Land side of the dock.
+                                }
+                                Vec2 door = centre + rotate({0, front}, yaw);
+                                if (themed && !map.CanStand(door))
+                                {
+                                    continue;
+                                }
+                                if (resource == AmberLandmark &&
+                                    !water(centre + rotate({maximum[0].Number(), 0}, yaw)))
+                                {
+                                    continue;
+                                }
+                                if ((resource == AmberHouseA || resource == AmberHouseB) &&
+                                    !water(centre + rotate({0, minimum[1].Number() - .2f}, yaw)))
+                                {
+                                    continue;
+                                }
+                                if (resource == MistLandmark &&
+                                    !water(centre + rotate({0, maximum[1].Number()}, yaw)))
+                                {
+                                    continue;
+                                }
+                                if ((resource == MistHouseA || resource == MistHouseB) &&
+                                    !water(centre + rotate({0, maximum[1].Number() + 3.5f}, yaw)))
+                                {
+                                    continue;
+                                }
+                                bool overWater = village == 2 || resource == MistLandmark;
+                                if (!map.ReserveHouse(centre + offset, half, protectedEntrances, overWater))
                                 {
                                     continue;
                                 }
                                 building.SetPosition(centre);
+                                building.SetRenderHalfExtent(
+                                    {(r.width + r.depth) * 39,
+                                     r.height * 47.76505f + (r.width + r.depth) * 19.5f + 24});
                                 housePlaced[index] = true;
+                                houseResources[index] = resource;
                                 ++placed;
                                 Placement item;
                                 item.owner = &building;
                                 item.centre = centre;
                                 item.resource = resource;
                                 item.yaw = yaw;
-                                Color tint(VillageDefinitions()[village].tint);
-                                item.tint = {{tint.r, tint.g, tint.b, 1}};
+                                if (village == 0)
+                                {
+                                    Color tint(VillageDefinitions()[village].tint);
+                                    item.tint = {{tint.r, tint.g, tint.b, 1}};
+                                }
                                 placements.push_back(item);
+                                float best = 1e9f;
+                                for (int y = -4; y <= 4; ++y)
+                                {
+                                    for (int x = -4; x <= 4; ++x)
+                                    {
+                                        Vec2 point(std::floor(door.x) + .5f + x,
+                                                   std::floor(door.y) + .5f + y);
+                                        if (!map.CanStand(point))
+                                        {
+                                            continue;
+                                        }
+                                        float score = Distance(door, point);
+                                        if (score < best)
+                                        {
+                                            best = score;
+                                            houseEntrances[index] = point;
+                                            entranceValid[index] = true;
+                                        }
+                                    }
+                                }
+                                if (entranceValid[index] && village != 0)
+                                {
+                                    protectedEntrances.push_back(houseEntrances[index]);
+                                }
+                                PerformanceProfiler::Get().WorldEvent(
+                                    "{\"event\":\"village_building_placement\",\"village\":" +
+                                    std::to_string(village) + ",\"slot\":" + std::to_string(slot) +
+                                    ",\"resource\":\"" + ResourceKeys[resource] +
+                                    "\",\"x\":" + std::to_string(centre.x) +
+                                    ",\"z\":" + std::to_string(centre.y) + ",\"yaw\":" + std::to_string(yaw) +
+                                    ",\"alternate\":" + (resource == primary ? "false" : "true") + "}");
                                 break;
                             }
                         }
                     }
                 }
             }
-        }
-        houseEntrances.assign(buildings.size(), {});
-        entranceValid.assign(buildings.size(), false);
-        for (const auto& item : placements)
-        {
-            if (item.resource == House || item.resource == 6)
+            if (!housePlaced[index])
             {
-                size_t index = size_t(item.owner - buildings.data());
-                float distance = resources[item.resource]->depth / 2 + .9f;
-                Vec2 door = item.centre + Vec2(-std::sin(item.yaw), -std::cos(item.yaw)) * distance;
-                float best = 1e9f;
-                for (int y = -4; y <= 4; ++y)
-                {
-                    for (int x = -4; x <= 4; ++x)
-                    {
-                        Vec2 point(std::floor(door.x) + .5f + x, std::floor(door.y) + .5f + y);
-                        if (!map.CanStand(point))
-                        {
-                            continue;
-                        }
-                        float score = Distance(door, point);
-                        if (score < best)
-                        {
-                            best = score;
-                            houseEntrances[index] = point;
-                            entranceValid[index] = true;
-                        }
-                    }
-                }
+                PerformanceProfiler::Get().WorldEvent(
+                    "{\"event\":\"village_building_unplaced\",\"village\":" + std::to_string(village) +
+                    ",\"slot\":" + std::to_string(slot) + "}");
             }
         }
         for (const Actor* actor : scenery)
@@ -635,7 +818,7 @@ namespace tutorial
         unsigned skipped = 0;
         for (const auto& house : placements)
         {
-            if ((house.resource != House && house.resource != 6) || NearestVillage(house.centre) != 0)
+            if (!BuildingResource(house.resource) || NearestVillage(house.centre) != 0)
             {
                 continue;
             }
@@ -699,10 +882,10 @@ namespace tutorial
         occlusionCamera = camera;
         cameraMatrix = skeletal::WorldCamera(camera.x, camera.y);
         eye = {camera.x + 100, 81.64966f, camera.y + 100};
-        int x0 = (std::max)(0, int(camera.x - 42) / ChunkSize),
-            x1 = (std::min)(ChunkColumns - 1, int(camera.x + 42) / ChunkSize);
-        int y0 = (std::max)(0, int(camera.y - 42) / ChunkSize),
-            y1 = (std::min)(ChunkRows - 1, int(camera.y + 42) / ChunkSize);
+        int x0 = (std::max)(0, int(camera.x - 64) / ChunkSize),
+            x1 = (std::min)(ChunkColumns - 1, int(camera.x + 64) / ChunkSize);
+        int y0 = (std::max)(0, int(camera.y - 64) / ChunkSize),
+            y1 = (std::min)(ChunkRows - 1, int(camera.y + 64) / ChunkSize);
         for (int cy = y0; cy <= y1; ++cy)
         {
             for (int cx = x0; cx <= x1; ++cx)
@@ -715,12 +898,12 @@ namespace tutorial
                     {
                         continue;
                     }
-                    if (!Enabled(category) || (p.owner && !p.owner->IsVisible()))
+                    const auto& r = *resources[p.resource];
+                    if (!r.loaded || !Enabled(category) || (p.owner && !p.owner->IsVisible()))
                     {
                         continue;
                     }
                     Vec2 centre = (p.owner ? p.owner->GetPosition() : p.centre) + p.jitter;
-                    const auto& r = *resources[p.resource];
                     Vec2 relative = centre - camera;
                     float sx = 640 + (relative.x - relative.y) * 39,
                           sy = 365 + (relative.x + relative.y) * 19.5f;
@@ -798,7 +981,7 @@ namespace tutorial
         std::vector<Batch> batches;
         for (int i = 1; i < ResourceCount; ++i)
         {
-            if (i != Soil && i != GroundMesh && Enabled(Category(i)))
+            if (i != Soil && i != GroundMesh && resources[i]->loaded && Enabled(Category(i)))
             {
                 for (size_t p = 0; p < resources[i]->asset.primitives.size(); ++p)
                 {
@@ -846,6 +1029,10 @@ namespace tutorial
 {
     int WorldSet::Category(int resource)
     {
+        if (BuildingResource(resource))
+        {
+            return House;
+        }
         if (resource <= 6)
         {
             return (std::min)(resource, 5);
@@ -879,6 +1066,11 @@ namespace tutorial
             return Shore;
         }
         return Conifers;
+    }
+
+    bool WorldSet::BuildingResource(int resource)
+    {
+        return resource == House || resource == 6 || (resource >= PineHouseA && resource <= EmberLandmark);
     }
 
     skeletal::Vec3 WorldSet::FlameAnchor() const
@@ -1020,8 +1212,8 @@ namespace tutorial
                                 float yaw,
                                 skeletal::MeshInstance& instance)
     {
-        if (!(resource == House || resource == 6 || resource == Tree || resource == Conifer ||
-              resource == Tent || resource == Lantern))
+        if (!(BuildingResource(resource) || resource == Tree || resource == Conifer || resource == Tent ||
+              resource == Lantern))
         {
             return false;
         }
@@ -1070,7 +1262,19 @@ namespace tutorial
                 else
                 {
                     // Transform the camera-directed segment into the rotated footprint's local frame.
-                    Vec2 offset = target.position - centre;
+                    Vec2 footprintCentre = centre;
+                    if (resource >= PineHouseA && resource <= EmberLandmark)
+                    {
+                        const auto& bounds = r.config.At("bounds_m");
+                        float x = (bounds.At("min_xyz_blender").array[0].Number() +
+                                   bounds.At("max_xyz_blender").array[0].Number()) /
+                                  2;
+                        float y = (bounds.At("min_xyz_blender").array[1].Number() +
+                                   bounds.At("max_xyz_blender").array[1].Number()) /
+                                  2;
+                        footprintCentre = centre + Vec2(c * x - s * y, -s * x - c * y) * scale;
+                    }
+                    Vec2 offset = target.position - footprintCentre;
                     float origin[2] = {c * offset.x - s * offset.y, s * offset.x + c * offset.y};
                     float rayLength = r.height * scale * OccluderRayMetresPerHeight;
                     float direction[2] = {(c - s) * .70710678f * rayLength, (s + c) * .70710678f * rayLength};
