@@ -123,7 +123,8 @@ namespace tutorial
                                       "world_lanterns_triangles",
                                       "world_conifers_triangles",
                                       "world_npc_triangles",
-                                      "occluders_faded"};
+                                      "occluders_faded",
+                                      "world_npc_pose_updates"};
 
         double Percentile(std::vector<double> samples, double percentile)
         {

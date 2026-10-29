@@ -6,6 +6,7 @@
 
 namespace tutorial
 {
+    enum class Profession;
     constexpr float OccluderFadeAlpha = .35f, OccluderFadeOutSeconds = .15f, OccluderFadeInSeconds = .3f;
     // Ground displacement per unit of height: 47.76505 / (19.5 * sqrt(2)).
     constexpr float OccluderRayMetresPerHeight = 1.7320508f;
@@ -64,6 +65,8 @@ namespace tutorial
         };
 
         void UpdateNpc(const std::string& story,
+                       Profession profession,
+                       std::uint32_t seed,
                        ActorId id,
                        Vec2 position,
                        Vec2 heading,
@@ -146,6 +149,7 @@ namespace tutorial
             int clips[6] = {};
             float walk = 1.1f, run = 2.87f, hold = 1.6f;
             int handNode = -1, wornNode = -1;
+            bool canAttack = true;
             skeletal::NodeVisibility restingVisibility, attackingVisibility;
             std::array<float, 4> silhouette{{0, 0, 0, 0}};
         };
@@ -164,7 +168,10 @@ namespace tutorial
         std::map<std::string, std::unique_ptr<NpcAsset>> npcAssets;
         std::map<ActorId, NpcState> npcStates;
         void LoadNpcs(std::wstring& error);
-        void LoadNpcAsset(const char* key, std::wstring& error);
+        void LoadNpcAsset(const char* key,
+                          std::wstring& error,
+                          const char* profession = nullptr,
+                          const char* variant = nullptr);
         void UpdateNpcInstance(const char* key,
                                ActorId id,
                                Vec2 position,

@@ -213,6 +213,8 @@ namespace tutorial
             bool visible =
                 (npc.IsVisible() || npc.health <= 0) && p.x > -160 && p.x < 1440 && p.y > -160 && p.y < 880;
             worldSet.UpdateNpc(npc.storyId,
+                               npc.job,
+                               map.Seed(),
                                npc.GetId(),
                                npc.GetPosition(),
                                npc.heading,

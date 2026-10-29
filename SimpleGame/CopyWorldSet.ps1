@@ -4,10 +4,10 @@ param([Parameter(Mandatory=$true)][string]$Repository,
 $ErrorActionPreference = 'Stop'
 $repositoryRoot = [IO.Path]::GetFullPath($Repository)
 $outputRoot = [IO.Path]::GetFullPath($OutputDirectory)
-$manifestRelative = 'Resources/Game/WorldSet_v013/world_set_manifest_v013.json'
+$manifestRelative = 'Resources/Game/WorldSet_v014/world_set_manifest_v014.json'
 $manifestPath = Join-Path $repositoryRoot $manifestRelative
 $manifest = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
-if ($manifest.version -ne 'world_set_v013') { throw 'Unsupported world-set manifest version.' }
+if ($manifest.version -ne 'world_set_v014') { throw 'Unsupported world-set manifest version.' }
 $assetPaths = @($manifestRelative) + @($manifest.resources.PSObject.Properties | ForEach-Object { $_.Value.glb })
 foreach ($relative in ($assetPaths | Select-Object -Unique)) {
     if (-not $relative.StartsWith('Resources/') -or $relative.Contains('..') -or $relative.Contains(':') -or $relative.Contains('\')) {

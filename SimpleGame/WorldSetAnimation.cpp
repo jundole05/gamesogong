@@ -1,4 +1,5 @@
 #include "WorldSet.h"
+#include "OpenWorldState.h"
 #include <sstream>
 
 namespace tutorial
@@ -171,6 +172,46 @@ namespace tutorial
 {
     namespace
     {
+        struct ResidentProfession
+        {
+            Profession job;
+            const char* name;
+            const char* key;
+        };
+
+        const ResidentProfession ResidentProfessions[] = {
+            {Profession::Mayor, "Mayor", "mayor"},
+            {Profession::Investigator, "Investigator", "investigator"},
+            {Profession::Hunter, "Hunter", "hunter"},
+            {Profession::Healer, "Healer", "healer"},
+            {Profession::Merchant, "Merchant", "merchant"},
+            {Profession::Child, "Child", "child"},
+            {Profession::Artisan, "Artisan", "artisan"},
+            {Profession::Raider, "Raider", "raider"}};
+
+        // fnv1a32-fmix32-v1: explicit little-endian seed bytes and UTF-8 ID bytes.
+        // Do not replace this with std::hash: saved world appearances must be portable.
+        unsigned ResidentVariant(std::uint32_t seed, const std::string& story)
+        {
+            std::uint32_t hash = 2166136261u;
+            for (unsigned shift = 0; shift < 32; shift += 8)
+            {
+                hash ^= (seed >> shift) & 0xffu;
+                hash *= 16777619u;
+            }
+            for (unsigned char byte : story)
+            {
+                hash ^= byte;
+                hash *= 16777619u;
+            }
+            hash ^= hash >> 16;
+            hash *= 0x85ebca6bu;
+            hash ^= hash >> 13;
+            hash *= 0xc2b2ae35u;
+            hash ^= hash >> 16;
+            return hash % 2;
+        }
+
         const std::pair<const char*, const char*> NpcBindings[] = {{"NPC_MIRA", "npc_mira"},
                                                                    {"NPC_YENA", "npc_yena"},
                                                                    {"NPC_LEON", "npc_leon"},
@@ -181,7 +222,7 @@ namespace tutorial
                                                                    {"NPC_TRADER_A", "npc_hamin"},
                                                                    {"NPC_RAIDER_A", "npc_rak"},
                                                                    {"NPC_NARI", "npc_nari"}};
-    }
+    } // namespace
 
     void WorldSet::LoadNpcs(std::wstring& error)
     {
@@ -191,9 +232,20 @@ namespace tutorial
         }
         // The keeper is a separate Actor, not a resident or a story binding.
         LoadNpcAsset("npc_keeper", error);
+        for (const auto& profession : ResidentProfessions)
+        {
+            for (const char* variant : {"a", "b"})
+            {
+                std::string key = "res_" + std::string(profession.key) + "_" + variant;
+                LoadNpcAsset(key.c_str(), error, profession.name, variant);
+            }
+        }
     }
 
-    void WorldSet::LoadNpcAsset(const char* key, std::wstring& error)
+    void WorldSet::LoadNpcAsset(const char* key,
+                                std::wstring& error,
+                                const char* profession,
+                                const char* variant)
     {
         if (npcAssets.count(key))
         {
@@ -204,6 +256,12 @@ namespace tutorial
         try
         {
             r.config = manifest.At("resources").At(key);
+            if (profession && (r.config.At("profession").String() != profession ||
+                               r.config.At("variant").String() != variant))
+            {
+                throw std::runtime_error("resident profession or variant mismatch");
+            }
+            asset->canAttack = !profession || std::string(profession) != "Child";
             std::wstring issue;
             if (!r.asset.Load(ResourcePath(r.config), issue))
             {
@@ -217,6 +275,11 @@ namespace tutorial
             const char* roles[] = {"idle", "walk", "run", "attack", "hit", "death"};
             for (int i = 0; i < 6; ++i)
             {
+                if (i == 3 && !asset->canAttack)
+                {
+                    asset->clips[i] = -1;
+                    continue;
+                }
                 const auto& entry = r.config.At("clip_map").At(roles[i]);
                 std::string name =
                     entry.type == ManifestJson::Type::String ? entry.String() : entry.At("clip").String();
@@ -295,6 +358,9 @@ namespace tutorial
                 throw std::runtime_error("NPC GPU load");
             }
             r.loaded = true;
+            PerformanceProfiler::Get().WorldEvent(
+                "{\"event\":\"npc_asset_loaded\",\"resource\":\"" + std::string(key) +
+                "\",\"primitives\":" + std::to_string(r.asset.primitives.size()) + "}");
         }
         catch (const std::exception&)
         {
@@ -307,6 +373,8 @@ namespace tutorial
     }
 
     void WorldSet::UpdateNpc(const std::string& story,
+                             Profession profession,
+                             std::uint32_t seed,
                              ActorId id,
                              Vec2 position,
                              Vec2 heading,
@@ -315,7 +383,7 @@ namespace tutorial
                              float dt,
                              bool visible)
     {
-        const char* key = nullptr;
+        std::string key;
         for (const auto& b : NpcBindings)
         {
             if (story == b.first)
@@ -323,11 +391,44 @@ namespace tutorial
                 key = b.second;
             }
         }
-        if (!ready || !key)
+        if (!ready)
         {
             return;
         }
-        UpdateNpcInstance(key, id, position, heading, health, attackPhase, dt, visible);
+        const char* variant = nullptr;
+        if (key.empty())
+        {
+            for (const auto& role : ResidentProfessions)
+            {
+                if (profession == role.job)
+                {
+                    variant = ResidentVariant(seed, story) ? "b" : "a";
+                    key = "res_" + std::string(role.key) + "_" + variant;
+                    break;
+                }
+            }
+        }
+        if (key.empty())
+        {
+            return;
+        }
+        auto previous = npcStates.find(id);
+        bool assigned = previous == npcStates.end() || previous->second.key != key;
+        UpdateNpcInstance(key.c_str(),
+                          id,
+                          position,
+                          heading,
+                          health,
+                          profession == Profession::Child ? -1 : attackPhase,
+                          dt,
+                          visible);
+        if (variant && assigned && npcStates.count(id))
+        {
+            PerformanceProfiler::Get().WorldEvent("{\"event\":\"npc_variant_assigned\",\"story_id\":\"" +
+                                                  story + "\",\"map_seed\":" + std::to_string(seed) +
+                                                  ",\"resource\":\"" + key + "\",\"variant\":\"" + variant +
+                                                  "\",\"hash_algorithm\":\"fnv1a32-fmix32-v1\"}");
+        }
     }
 
     void WorldSet::UpdateKeeper(ActorId id, Vec2 position, Vec2 heading, float dt, bool visible)
@@ -352,12 +453,17 @@ namespace tutorial
         auto found = npcAssets.find(key);
         if (found == npcAssets.end() || !found->second->data.loaded)
         {
+            npcStates.erase(id);
             return;
         }
         auto& a = *found->second;
+        if (!a.canAttack)
+        {
+            attackPhase = -1;
+        }
         auto& asset = a.data.asset;
         auto& s = npcStates[id];
-        if (!s.initialized || (health > 0 && s.health <= 0))
+        if (!s.initialized || s.key != key || (health > 0 && s.health <= 0))
         {
             s = NpcState();
             s.key = key;
@@ -409,6 +515,7 @@ namespace tutorial
             return;
         }
         ProfileScope scope(PerfStage::NpcPose);
+        PerformanceProfiler::Get().Count(PerfCounter::NpcPoseUpdates);
         int next = idleOnly                                                 ? 0
                    : health <= 0                                            ? 5
                    : attackPhase >= 0                                       ? 3

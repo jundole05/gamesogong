@@ -130,6 +130,7 @@ namespace tutorial
         ConifersTriangles,
         NpcsTriangles,
         OccludersFaded,
+        NpcPoseUpdates,
 
         Count
     };
