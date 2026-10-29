@@ -1,7 +1,9 @@
 """Themed buildings for the four other villages: two houses and a landmark each.
 
 Run headless (one run builds, exports and previews all twelve):
-  blender -b --factory-startup --python tools/blender/make_village_buildings.py -- <out_dir> [key ...]
+  blender -b --factory-startup --python tools/blender/make_village_buildings.py -- <out_dir> [detail] [key ...]
+  ("detail" builds v002: roof courses and ridge caps, eave boards, framed windows with
+  shutters, door frames with hinges and a step, wall corners and base courses)
 
 Villages and themes (village 0, Riverford, keeps the cottage kit):
   Pinewatch   (솔바람 초소)  nature: tree houses, a rope bridge between tree platforms,
@@ -32,6 +34,7 @@ import make_game_props as v1  # noqa: E402
 import npc_archery  # noqa: E402
 
 VERSION = "v001"
+DETAIL = False  # v002: roof courses, eave boards, window frames and shutters, door trim, wall corners
 
 
 def wool(dark, light):
@@ -61,6 +64,8 @@ def mat(key):
             MATS[key] = v1.constant_material("bld_dark_" + VERSION, "#1e1a17", 0.7)
         elif key == "lamp":
             MATS[key] = v1.constant_material("bld_lamp_" + VERSION, "#ffe08a", 0.3)
+        elif key == "iron_band":
+            MATS[key] = v1.constant_material("bld_iron_" + VERSION, "#2e2f33", 0.5, 0.6)
         elif key == "brass":
             MATS[key] = v1.constant_material("bld_brass_" + VERSION, "#b8903e", 0.4, 0.8)
         else:
@@ -122,13 +127,52 @@ def gable(key, w, d, z0, rise, centre=(0, 0), ridge="x", over=0.35, thick=0.12):
     vs = [[bm.verts.new((cx + p[0], cy + p[1], p[2])) for p in row] for row in rows]
     bm.faces.new([vs[0][0], vs[1][0], vs[1][1], vs[0][1]])
     bm.faces.new([vs[0][1], vs[1][1], vs[1][2], vs[0][2]])
+    if DETAIL:  # slopes face up so the thickness goes under them and the courses stay on top
+        bm.normal_update()
+        for f in bm.faces:
+            if f.normal.z < 0:
+                f.normal_flip()
     o = add(v1.new_object("roof", bm, mat(key)))
     sol = o.modifiers.new("s", "SOLIDIFY")
-    sol.thickness = thick
+    sol.thickness = thick * (2.0 if DETAIL and key == "thatch" else 1.0)
     sol.offset = -1
     bpy.context.view_layer.objects.active = o
     bpy.ops.object.modifier_apply(modifier=sol.name)
+    if DETAIL:
+        roof_detail(key, w, d, z0, rise, centre, ridge, over)
     return o
+
+
+def roof_detail(key, w, d, z0, rise, centre, ridge, over):
+    """Courses of tiles / slates / thatch along each slope, a ridge cap and eave boards."""
+    cx, cy = centre
+    run = (d if ridge == "x" else w) / 2 + over
+    length = (w if ridge == "x" else d) + 2 * over
+    a = math.atan2(rise, run)
+    slope = math.hypot(run, rise)
+    thatch = key == "thatch"
+    step = 0.32 if thatch else 0.24
+    n = max(2, int(slope / step))
+    for side in (-1, 1):
+        for i in range(n):
+            t = (i + 0.5) / n
+            h = run * (1 - t)
+            z = z0 + rise * t + (0.05 if thatch else 0.03) / math.cos(a)
+            lift = 0.035 if not thatch else 0.06
+            if ridge == "x":
+                box(key, (length + (0.06 * ((i % 2) * 2 - 1) if thatch else 0), step * 0.75, lift * 2),
+                    (cx, cy + side * h, z), rot=(-side * a, 0, 0))
+            else:
+                box(key, (step * 0.75, length, lift * 2), (cx + side * h, cy, z), rot=(0, side * a, 0))
+        if ridge == "x":
+            box("planks" if not thatch else "thatch", (length, 0.08, 0.2), (cx, cy + side * run, z0 - 0.05))
+        else:
+            box("planks" if not thatch else "thatch", (0.08, length, 0.2), (cx + side * run, cy, z0 - 0.05))
+    r = 0.16 if thatch else 0.09
+    if ridge == "x":
+        cyl(key, r, (cx - length / 2, cy, z0 + rise + 0.03), (cx + length / 2, cy, z0 + rise + 0.03), 8)
+    else:
+        cyl(key, r, (cx, cy - length / 2, z0 + rise + 0.03), (cx, cy + length / 2, z0 + rise + 0.03), 8)
 
 
 def gable_wall(key, w, z0, rise, y, cx=0.0, axis="x"):
@@ -148,15 +192,57 @@ def gable_wall(key, w, z0, rise, y, cx=0.0, axis="x"):
     return o
 
 
+def wall(key, size, centre, yaw=0.0):
+    """Main wall block; with DETAIL, corner quoins or posts and a base course."""
+    o = box(key, size, centre, yaw)
+    if not DETAIL:
+        return o
+    w, d, h = size
+    cx, cy, cz = centre
+    z0 = cz - h / 2
+    timber = key in ("planks", "bark")
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            px, py = cx + sx * (w / 2), cy + sy * (d / 2)
+            if timber:
+                box("bark", (0.2, 0.2, h + 0.04), (px, py, cz))
+            else:
+                for i, z in enumerate(np.arange(z0 + 0.2, z0 + h - 0.1, 0.42)):
+                    long_x = i % 2 == 0
+                    box("stone", (0.42 if long_x else 0.26, 0.26 if long_x else 0.42, 0.36),
+                        (px - sx * (0.08 if long_x else 0.0), py - sy * (0.0 if long_x else 0.08), z))
+    if z0 < 0.3:  # base course on walls that stand on the ground
+        box("stone" if not timber else "planks", (w + 0.12, d + 0.12, 0.3), (cx, cy, z0 + 0.15))
+    return o
+
+
 def door(x, y, w=0.95, h=1.95, z=0.0, key="dark"):
     box(key, (w, 0.08, h), (x, y + 0.04, z + h / 2))
     box("planks", (w + 0.2, 0.1, 0.14), (x, y + 0.05, z + h + 0.07))
+    if DETAIL:
+        for sx in (-1, 1):
+            box("planks", (0.12, 0.14, h), (x + sx * (w / 2 + 0.06), y + 0.07, z + h / 2))
+        for hz in (0.25, 0.75):
+            box("iron_band", (w * 0.7, 0.1, 0.06), (x - w * 0.12, y + 0.09, z + h * hz))
+        blob("brass", (x + w * 0.32, y + 0.12, z + h * 0.5), (0.04, 0.04, 0.04), 1)
+        if z < 0.05:
+            box("stone", (w + 0.5, 0.45, 0.12), (x, y + 0.3, 0.06))
 
 
 def window(x, y, z, w=0.7, h=0.8, face="y"):
     if face == "y":
         box("dark", (w, 0.06, h), (x, y + 0.03, z))
         box("planks", (w + 0.16, 0.1, 0.08), (x, y + 0.05, z - h / 2 - 0.04))
+        if DETAIL:
+            box("planks", (w + 0.16, 0.1, 0.07), (x, y + 0.06, z + h / 2 + 0.03))
+            for sx in (-1, 1):
+                box("planks", (0.07, 0.1, h), (x + sx * (w / 2 + 0.035), y + 0.06, z))
+                box("planks", (w / 2, 0.05, h + 0.04), (x + sx * (w * 0.75 + 0.1), y + 0.04, z))
+                for k in (-0.25, 0.0, 0.25):
+                    box("dark", (w / 2 - 0.08, 0.06, 0.02), (x + sx * (w * 0.75 + 0.1), y + 0.065, z + k * h))
+            box("planks", (w, 0.08, 0.04), (x, y + 0.06, z))
+            box("planks", (0.04, 0.08, h), (x, y + 0.06, z))
+            box("planks", (w + 0.3, 0.2, 0.06), (x, y + 0.1, z - h / 2 - 0.09))
     else:
         box("dark", (0.06, w, h), (y + 0.03 * (1 if y > 0 else -1), x, z))
 
@@ -203,8 +289,8 @@ def rope_bridge(a, b, sag, width=1.0):
 # ---------------------------------------------------------------- Emberhollow: medieval
 
 def med_house():
-    box("stone", (5.0, 4.0, 2.6), (0, 0, 1.3))
-    box("plaster_cream", (5.4, 4.4, 2.2), (0, 0, 3.7))
+    wall("stone", (5.0, 4.0, 2.6), (0, 0, 1.3))
+    wall("plaster_cream", (5.4, 4.4, 2.2), (0, 0, 3.7))
     for x in (-2.62, -0.9, 0.9, 2.62):
         for y in (-2.22, 2.22):
             box("planks", (0.18, 0.18, 2.2), (x, y, 3.7))
@@ -226,7 +312,7 @@ def med_house():
 
 def med_townhouse():
     box("stone", (4.0, 5.0, 1.0), (0, 0, 0.5))
-    box("plaster_white", (4.0, 5.0, 5.6), (0, 0, 3.8))
+    wall("plaster_white", (4.0, 5.0, 5.6), (0, 0, 3.8))
     for x in (-2.0, 0, 2.0):
         box("planks", (0.18, 0.18, 5.6), (x, 2.52, 3.8))
     for z in (1.05, 2.9, 4.75, 6.55):
@@ -244,7 +330,7 @@ def med_townhouse():
 
 
 def med_keep():
-    box("stone", (6.0, 6.0, 10.0), (0, 0, 5.0))
+    wall("stone", (6.0, 6.0, 10.0), (0, 0, 5.0))
     for i in range(8):
         for side in range(4):
             t = -2.6 + i * 0.74
@@ -287,7 +373,7 @@ def platform(cx, cy, z, r, rail=True):
 def tree_house():
     trunk(0, 0, 0.6, 8.5)
     platform(0, 0, 3.6, 2.6)
-    box("planks", (2.6, 2.4, 2.0), (0, -0.4, 4.6))
+    wall("planks", (2.6, 2.4, 2.0), (0, -0.4, 4.6))
     gable("thatch", 2.6, 2.4, 5.6, 1.2, (0, -0.4), ridge="x", over=0.3)
     for x in (-1.3, 1.3):
         gable_wall("planks", 2.4, 5.6, 1.2, x, cx=-0.4, axis="y")
@@ -302,7 +388,7 @@ def tree_bridge():
         trunk(x, 0, 0.45, 7.0)
         platform(x, 0, 3.2, 1.6, rail=False)
         canopy(x, 0, 7.2, 1.9)
-    box("planks", (1.8, 1.8, 1.7), (4.5, -0.3, 4.05))
+    wall("planks", (1.8, 1.8, 1.7), (4.5, -0.3, 4.05))
     gable("thatch", 1.8, 1.8, 4.9, 0.9, (4.5, -0.3), ridge="x", over=0.25)
     rope_bridge((-3.0, 0, 3.2), (3.0, 0, 3.2), 0.55)
     ladder(-4.5, 1.7, 0.0, 3.2)
@@ -339,7 +425,7 @@ def stilts(w, d, z, nx=3, ny=3):
 def lake_house():
     stilts(6.0, 5.0, 1.2)
     box("planks", (6.0, 5.0, 0.2), (0, 0, 1.2))
-    box("planks", (4.0, 3.4, 2.4), (0, -0.5, 2.5))
+    wall("planks", (4.0, 3.4, 2.4), (0, -0.5, 2.5))
     gable("thatch", 4.0, 3.4, 3.7, 1.8, (0, -0.5), ridge="x", over=0.45)
     for x in (-2.0, 2.0):
         gable_wall("planks", 3.4, 3.7, 1.8, x, cx=-0.5, axis="y")
@@ -368,7 +454,7 @@ def boathouse():
 
 def water_mill():
     box("stone", (5.4, 5.0, 1.2), (0, 0, 0.6))
-    box("planks", (5.0, 4.6, 3.2), (0, 0, 2.8))
+    wall("planks", (5.0, 4.6, 3.2), (0, 0, 2.8))
     gable("thatch", 5.0, 4.6, 4.4, 2.2, ridge="x", over=0.45)
     for x in (-2.5, 2.5):
         gable_wall("planks", 4.6, 4.4, 2.2, x, axis="y")
@@ -389,7 +475,7 @@ def water_mill():
 # ---------------------------------------------------------------- Mistharbor: harbour
 
 def fisher_house():
-    box("plaster_white", (5.0, 4.0, 2.8), (0, 0, 1.4))
+    wall("plaster_white", (5.0, 4.0, 2.8), (0, 0, 1.4))
     gable("roof_blue", 5.0, 4.0, 2.8, 1.9, ridge="x", over=0.4)
     for x in (-2.5, 2.5):
         gable_wall("plaster_white", 4.0, 2.8, 1.9, x, axis="y")
@@ -405,7 +491,7 @@ def fisher_house():
 
 
 def warehouse():
-    box("planks", (8.0, 5.0, 4.0), (0, 0, 2.0))
+    wall("planks", (8.0, 5.0, 4.0), (0, 0, 2.0))
     gable("tile_red", 8.0, 5.0, 4.0, 2.0, ridge="x", over=0.4)
     for x in (-4.0, 4.0):
         gable_wall("planks", 5.0, 4.0, 2.0, x, axis="y")
@@ -497,6 +583,10 @@ def main():
     global OUT
     args = sys.argv[sys.argv.index("--") + 1:]
     OUT = os.path.abspath(args[0])
+    global DETAIL, VERSION
+    if "detail" in args:
+        args.remove("detail")
+        DETAIL, VERSION = True, "v002"
     keys = args[1:] or list(BUILDINGS)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     import render_lodw_assembly as ra  # noqa: E402
