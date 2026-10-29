@@ -490,6 +490,66 @@ namespace tutorial
                 flood();
             }
         }
+        // Thin only interior trees after navigation repair. Do not consume the map RNG or alter rocks.
+        unsigned fieldTreesBefore = 0, isolatedKept = 0;
+        std::vector<int> removedTrees;
+        for (int y = 1; y < Height - 1; ++y)
+        {
+            for (int x = 1; x < Width - 1; ++x)
+            {
+                int at = y * Width + x;
+                if (cells[at] != Ground::Tree)
+                {
+                    continue;
+                }
+                ++fieldTreesBefore;
+                std::uint32_t hash = seed ^ (std::uint32_t(x) * 73856093u) ^ (std::uint32_t(y) * 19349663u);
+                hash = (hash ^ (hash >> 16)) * 0x7feb352du;
+                hash = (hash ^ (hash >> 15)) * 0x846ca68bu;
+                hash ^= hash >> 16;
+                if (hash % 3 != 0)
+                {
+                    cells[at] = Ground::Grass;
+                    removedTrees.push_back(at);
+                }
+            }
+        }
+        // Newly opened ground must join existing land. Restore any isolated pocket, preserving all rocks.
+        for (int at : removedTrees)
+        {
+            if (reached[at - 1] || reached[at + 1] || reached[at - Width] || reached[at + Width])
+            {
+                seedCell(at % Width, at / Width);
+            }
+        }
+        flood();
+        for (int at : removedTrees)
+        {
+            if (!reached[at])
+            {
+                cells[at] = Ground::Tree;
+                ++isolatedKept;
+            }
+        }
+        unsigned fieldTrees = fieldTreesBefore - unsigned(removedTrees.size()) + isolatedKept;
+        unsigned borderTrees = 0, rocks = 0;
+        for (int y = 0; y < Height; ++y)
+        {
+            for (int x = 0; x < Width; ++x)
+            {
+                rocks += At(x, y) == Ground::Rock;
+                if (x == 0 || y == 0 || x == Width - 1 || y == Height - 1)
+                {
+                    borderTrees += At(x, y) == Ground::Tree;
+                }
+            }
+        }
+        PerformanceProfiler::Get().WorldEvent(
+            "{\"event\":\"field_tree_tiles\",\"seed\":" + std::to_string(seed) +
+            ",\"before\":" + std::to_string(fieldTreesBefore) + ",\"after\":" + std::to_string(fieldTrees) +
+            ",\"removed\":" + std::to_string(fieldTreesBefore - fieldTrees) + ",\"isolated_kept\":" +
+            std::to_string(isolatedKept) + ",\"border_tree_tiles\":" + std::to_string(borderTrees) +
+            ",\"rock_tiles\":" + std::to_string(rocks) + "}");
         reachableCount = walkableCount = 0;
         for (int y = 1; y < Height - 1; ++y)
         {
