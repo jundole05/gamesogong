@@ -16,7 +16,7 @@ namespace tutorial
     constexpr float MonsterRespawnSeconds = 10.f;
     constexpr float MonsterDeathSeconds = 1.8f; // 0 restores immediate hiding.
     constexpr float EnemyWindupSeconds = .72f;
-    // Faint warning silhouette where houses or trees hide a living wolf. Alpha 0 disables it.
+    // Faint warning silhouette where houses or trees hide a living enemy. Alpha 0 disables it.
     constexpr std::array<float, 4> WolfSilhouette{{1.f, .48f, .36f, .3f}};
 
     class WorldSet
