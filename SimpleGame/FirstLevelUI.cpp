@@ -320,6 +320,17 @@ namespace tutorial
 
     void FirstLevel::DrawActionIcon(TutorialRenderer& renderer, UIAction action, float size)
     {
+        if (action == UIAction::Attack)
+        {
+            auto item = progress.equipped[0].Empty() ? EquipmentItem::Create(ItemKind::Weapon, 1, 0)
+                                                     : progress.equipped[0];
+            DrawEquipmentIcon(renderer, item, size);
+            return;
+        }
+        if (action == UIAction::Potion && renderer.ItemIcon("potion", 0, 0, size, size))
+        {
+            return;
+        }
         float scale = size / 58;
         auto p = [&](float x, float y)
         {

@@ -1508,7 +1508,16 @@ namespace tutorial
                       L"미배분 포인트 " + std::to_wstring(progress.points) + L"   물약 " +
                           std::to_wstring(progress.potions),
                       16);
-        renderer.Text(955, 135, L"반복 사냥 · 자동 재등장 · E 전리품", 14, Color(0xa6bdb6));
+        if (!renderer.ItemIcon("coin", 955, 132, 24, 24))
+        {
+            renderer.Ellipse({967, 144}, 8, 6, Color(0xe6bb54));
+        }
+        renderer.Text(983, 135, std::to_wstring(progress.coins), 14, Color(0xe9d19e));
+        if (!renderer.ItemIcon("potion", 1083, 132, 24, 24))
+        {
+            renderer.Ellipse({1095, 144}, 7, 9, Color(0xd15e67));
+        }
+        renderer.Text(1111, 135, std::to_wstring(progress.potions), 14);
 
         Panel(renderer, 1048, 444, 208, 202);
         renderer.Text(1062, 455, L"사냥터 지도 · 노란 점은 전리품", 12);

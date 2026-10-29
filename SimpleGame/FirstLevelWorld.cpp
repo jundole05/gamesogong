@@ -1175,9 +1175,14 @@ namespace tutorial
         renderer.Text(390,
                       62,
                       L"P 주민 공격 " + std::wstring(world.pkEnabled ? L"켜짐" : L"꺼짐") + L"  약탈 " +
-                          std::to_wstring(world.playerRaidIndex) + L"  약초 " + std::to_wstring(world.herbs) +
-                          L"  B 세계 수첩",
+                          std::to_wstring(world.playerRaidIndex),
                       16);
+        if (!renderer.ItemIcon("herb", 738, 60, 22, 22))
+        {
+            renderer.Ellipse({749, 71}, 7, 4, Color(0x70b785));
+        }
+        renderer.Text(768, 62, std::to_wstring(world.herbs), 16);
+        renderer.Text(810, 62, L"B 세계 수첩", 16);
         if (world.journalOpen && screen == Screen::Play)
         {
             Panel(renderer, 100, 182, 935, 363);

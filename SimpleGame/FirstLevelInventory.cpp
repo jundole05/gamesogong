@@ -174,7 +174,22 @@ namespace tutorial
 
     void FirstLevel::DrawEquipmentIcon(TutorialRenderer& renderer, const EquipmentItem& item, float size)
     {
-        DrawActionIcon(renderer, item.kind == ItemKind::Weapon ? UIAction::Attack : UIAction::Vitality, size);
+        if (renderer.ItemIcon(item.IconKey(), 0, 0, size, size))
+        {
+            return;
+        }
+        renderer.Rect(3, 3, size - 6, size - 6, Color(0x142331));
+        if (item.kind == ItemKind::Weapon)
+        {
+            float k = size / 58;
+            renderer.Quad({17 * k, 42 * k},
+                          {39 * k, 12 * k},
+                          {45 * k, 9 * k},
+                          {43 * k, 17 * k},
+                          Color(0xb1c2cd));
+            renderer.Line({13 * k, 38 * k}, {24 * k, 47 * k}, 4 * k, Color(0xd0ad6a));
+            renderer.Line({13 * k, 48 * k}, {19 * k, 40 * k}, 5 * k, Color(0x73533b));
+        }
         float s = size / 58;
         if (item.kind == ItemKind::Armor)
         {

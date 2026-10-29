@@ -32,6 +32,18 @@ namespace tutorial
             return kind == ItemKind::Weapon ? 0 : 1;
         }
 
+        std::string IconKey() const
+        {
+            if (Empty())
+            {
+                return {};
+            }
+            const char* variants[] = {"guardian", "tracker", "vanguard"};
+            return std::string(kind == ItemKind::Weapon ? "weapon_" : "armor_") +
+                   variants[(std::max)(0, (std::min)(2, variant))] + "_t" +
+                   std::to_string((std::max)(1, (std::min)(4, tier)));
+        }
+
         unsigned BorderColor() const
         {
             const unsigned colors[] = {0x44525c, 0xb5b8ad, 0x65bf82, 0x679fe7, 0xb47be2};
