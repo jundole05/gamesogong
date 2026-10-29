@@ -5,6 +5,7 @@
 #include "Actor.h"
 #include "CharacterAppearance.h"
 #include "TextureAtlas.h"
+#include "GameFont.h"
 #include "PerformanceProfiler.h"
 #include <functional>
 #include <array>
@@ -111,12 +112,21 @@ namespace tutorial
                   int size = 18,
                   Color color = Color(0xece5d2),
                   bool centred = false);
+        Vec2 MeasureText(const std::wstring& text, int size);
+        void TextFit(float x,
+                     float y,
+                     float width,
+                     float height,
+                     const std::wstring& text,
+                     int size = 18,
+                     Color color = Color(0xece5d2));
         void TextBlock(float x,
                        float y,
                        int maxWidth,
                        const std::wstring& text,
                        int size = 18,
-                       Color color = Color(0xece5d2));
+                       Color color = Color(0xece5d2),
+                       int maxHeight = -1);
 
     private:
         struct UIImage
@@ -129,6 +139,9 @@ namespace tutorial
         std::map<std::string, UIImage> uiImages;
         std::map<std::string, std::array<int, 4>> itemCells;
         bool itemCellsLoaded = false;
+        GameFont gameFont;
+        bool screenText = false;
+        std::map<std::pair<int, std::wstring>, Vec2> textMetrics;
         bool overlayOnlyMode = false;
         bool transparentEffect = false;
         bool groundEffects = false;
@@ -179,7 +192,7 @@ namespace tutorial
         std::vector<Vertex> vertices;
         std::vector<DrawBatch> renderQueue;
         TextureAtlas spriteAtlas;
-        TextureAtlas textAtlas;
+        TextureAtlas textAtlas{true};
         AtlasRegion whiteRegion, activeRegion;
         std::size_t streamCapacity = 0;
 

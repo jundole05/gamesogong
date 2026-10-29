@@ -310,7 +310,7 @@ namespace tutorial
         {
             renderer.Ellipse({coins[0] + 15, coins[1] + 15}, 10, 7, Color(0xe6bb54));
         }
-        renderer.Text(coins[0] + 40, coins[1] + 3, number(progress.coins), 17, Color(0xf1d39c));
+        renderer.TextFit(coins[0] + 40, coins[1] + 3, 108, 28, number(progress.coins), 17, Color(0xf1d39c));
         renderer.Text(coins[0] + 198,
                       coins[1] + 3,
                       L"× " + std::to_wstring(progress.potions),
@@ -463,7 +463,7 @@ namespace tutorial
         renderer.PushActorTransform({}, {1, 1}, 0, {x + 22, y + 22});
         DrawEquipmentIcon(renderer, *item, 56);
         renderer.PopActorTransform();
-        renderer.Text(x + 96, y + 18, item->Name(), 16, Color(item->BorderColor()));
+        renderer.TextFit(x + 96, y + 18, tip[2] - 116, 24, item->Name(), 16, Color(item->BorderColor()));
         renderer.Text(x + 96, y + 44, item->kind == ItemKind::Weapon ? L"무기 · 검" : L"방어구 · 갑옷", 15);
         const wchar_t* families[] = {L"체력 계열", L"민첩 계열", L"힘 계열"};
         renderer.Text(x + 96, y + 66, families[item->variant], 15);

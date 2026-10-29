@@ -175,6 +175,7 @@
     <ClInclude Include="WorldSet.h" />
     <ClInclude Include="WorldPropGeometry.h" />
     <ClInclude Include="ResourceIO.h" />
+    <ClInclude Include="GameFont.h" />
     <ClInclude Include="ManifestJson.h" />
     <ClInclude Include="Test3DAsset.h" />
     <ClInclude Include="Test3DMath.h" />
@@ -261,6 +262,8 @@
     <ClCompile Include="WorldSetVillageProps.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions></ClCompile>
     <ClCompile Include="WorldSetFieldProps.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions></ClCompile>
     <ClCompile Include="TutorialRendererImages.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions></ClCompile>
+    <ClCompile Include="TutorialRendererText.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions></ClCompile>
+    <ClCompile Include="GameFont.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions></ClCompile>
     <ClCompile Include="FirstLevelWorldSet.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions></ClCompile>
     <ClCompile Include="Test3DScene.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>

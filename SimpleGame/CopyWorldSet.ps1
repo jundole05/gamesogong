@@ -15,6 +15,12 @@ if (Test-Path -LiteralPath $uiRoot -PathType Container) {
         $_.FullName.Substring($repositoryRoot.TrimEnd('\','/').Length + 1).Replace('\','/')
     })
 }
+$fontsRoot = Join-Path $repositoryRoot 'Resources/Fonts'
+if (Test-Path -LiteralPath $fontsRoot -PathType Container) {
+    $assetPaths += @(Get-ChildItem -LiteralPath $fontsRoot -Recurse -File | ForEach-Object {
+        $_.FullName.Substring($repositoryRoot.TrimEnd('\','/').Length + 1).Replace('\','/')
+    })
+}
 foreach ($relative in ($assetPaths | Select-Object -Unique)) {
     if (-not $relative.StartsWith('Resources/') -or $relative.Contains('..') -or $relative.Contains(':') -or $relative.Contains('\')) {
         throw "Invalid resource path: $relative"

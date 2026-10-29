@@ -1352,7 +1352,7 @@ namespace tutorial
                                {
                                    Vec2 p = Project(sign.position, sign.height * 47.76505f);
                                    std::wstring name = VillageDefinitions()[sign.village].name;
-                                   float x = sign.left ? p.x - float(name.size()) * 14 : p.x;
+                                   float x = sign.left ? p.x - renderer.MeasureText(name, 14).x : p.x;
                                    renderer.Text(x + 1, p.y + 1, name, 14, Color(0x071014));
                                    renderer.Text(x, p.y, name, 14, Color(0xf2dbaf));
                                });
@@ -1477,8 +1477,8 @@ namespace tutorial
         renderer.Ellipse(badge + Vec2(1, 2), 17, 17, Color(0x000509, .7f), 40);
         renderer.Ellipse(badge, 16, 16, Color(0xbda564), 40);
         renderer.Ellipse(badge, 13, 13, Color(0x182226), 40);
-        renderer.Text(badge.x + 1, badge.y - 10, std::to_wstring(progress.level), 17, Color(0x020506), true);
-        renderer.Text(badge.x, badge.y - 11, std::to_wstring(progress.level), 17, Color(0xf5db70), true);
+        renderer.Text(badge.x + 1, badge.y - 10, std::to_wstring(progress.level), 16, Color(0x020506), true);
+        renderer.Text(badge.x, badge.y - 11, std::to_wstring(progress.level), 16, Color(0xf5db70), true);
     }
 
     void FirstLevel::Interface(TutorialRenderer& renderer)
@@ -1492,22 +1492,28 @@ namespace tutorial
                            });
 
         Panel(renderer, 938, 22, 318, 156);
-        renderer.Text(955,
-                      35,
-                      progress.level >= 5 && allocatedPoint ? L"성장 목표 달성 · 계속 사냥 가능"
-                                                            : L"성장 목표 · 레벨 5와 능력치 배분",
-                      17,
-                      Color(0xe9d19e));
-        renderer.Text(955,
-                      69,
-                      L"처치 " + std::to_wstring(progress.kills) + L"   누적 경험치 " +
-                          std::to_wstring(progress.totalExperience),
-                      16);
-        renderer.Text(955,
-                      99,
-                      L"미배분 포인트 " + std::to_wstring(progress.points) + L"   물약 " +
-                          std::to_wstring(progress.potions),
-                      16);
+        renderer.TextFit(955,
+                         35,
+                         284,
+                         28,
+                         progress.level >= 5 && allocatedPoint ? L"성장 목표 달성 · 계속 사냥 가능"
+                                                               : L"성장 목표 · 레벨 5와 능력치 배분",
+                         17,
+                         Color(0xe9d19e));
+        renderer.TextFit(955,
+                         69,
+                         284,
+                         28,
+                         L"처치 " + std::to_wstring(progress.kills) + L"   누적 경험치 " +
+                             std::to_wstring(progress.totalExperience),
+                         16);
+        renderer.TextFit(955,
+                         99,
+                         284,
+                         28,
+                         L"미배분 포인트 " + std::to_wstring(progress.points) + L"   물약 " +
+                             std::to_wstring(progress.potions),
+                         16);
         if (!renderer.ItemIcon("coin", 955, 132, 24, 24))
         {
             renderer.Ellipse({967, 144}, 8, 6, Color(0xe6bb54));
@@ -1587,7 +1593,7 @@ namespace tutorial
         if (noticeTimer > 0)
         {
             Panel(renderer, 452, 549, 577, 75);
-            renderer.TextBlock(468, 561, 544, notice, 16);
+            renderer.TextBlock(468, 561, 544, notice, 16, Color(0xece5d2), 54);
         }
 
         if (screen == Screen::Play)
@@ -1610,13 +1616,17 @@ namespace tutorial
                 308,
                 810,
                 L"WASD로 이동합니다. 하단 아이콘을 클릭하거나 표시된 단축키로 공격·회피·줍기·물약을 사용하세요. 작은 메뉴 아이콘에 마우스를 올리면 제목과 단축키가 나타납니다.",
-                19);
+                19,
+                Color(0xece5d2),
+                78);
             renderer.TextBlock(
                 224,
                 398,
                 810,
                 L"E 대화·채집·줍기, 1~4 대화 선택, B 세계 수첩, P 주민 공격 전환. 하루는 3분입니다. 약초 길과 축제는 참여하지 않아도 진행됩니다. Esc로 세계를 일시정지합니다.",
-                18);
+                18,
+                Color(0xece5d2),
+                66);
             renderer.Text(224, 476, renderer.CacheSummary(), 16, Color(0x9db7ae));
             renderer.Text(224, 542, L"Enter  여울목으로 들어가기", 24, Color(0xf1d39c));
         }
@@ -1645,7 +1655,9 @@ namespace tutorial
                 451,
                 810,
                 L"월드 시계·관계·사건·성장은 실행 중 유지됩니다. 종료 시 초기화됩니다. 저장/불러오기는 아직 지원하지 않습니다. 모델 캐시는 다음 실행에도 남습니다.",
-                18);
+                18,
+                Color(0xece5d2),
+                78);
             renderer.Text(224, 542, L"Esc 사냥 계속하기", 23, Color(0xf1d39c));
         }
     }

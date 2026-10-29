@@ -194,8 +194,8 @@ def fixture(details=False, resource_override=None):
     assert len(rows) == 4 and len(enums) == 12
     index = dict(zip(enums, keys[25:37]))
     assert [[index[entry.strip()] for entry in row.split(",")] for row in rows] == MODELS
-    assert re.search(r"world_set_manifest_v0(?:16|17|18|19)\.json", world)
-    assert re.search(r"world_set_manifest_v0(?:16|17|18|19)\.json", (ROOT / "SimpleGame/CopyWorldSet.ps1").read_text())
+    assert re.search(r"world_set_manifest_v0(?:16|17|18|19|20)\.json", world)
+    assert re.search(r"world_set_manifest_v0(?:16|17|18|19|20)\.json", (ROOT / "SimpleGame/CopyWorldSet.ps1").read_text())
     for name in ("FirstLevel.cpp", "FirstLevelWorld.cpp"):
         assert "RoofHeight()" not in (ROOT / "SimpleGame" / name).read_text(encoding="utf-8")
     assert "!BuildingResource(house.resource)" in world

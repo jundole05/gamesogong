@@ -17,7 +17,10 @@ namespace tutorial
     class TextureAtlas
     {
     public:
-        TextureAtlas() = default;
+        explicit TextureAtlas(bool nearest = false) : nearest(nearest)
+        {
+        }
+
         TextureAtlas(const TextureAtlas&) = delete;
         TextureAtlas& operator=(const TextureAtlas&) = delete;
         AtlasRegion Add(int width, int height, const unsigned char* pixels);
@@ -33,6 +36,7 @@ namespace tutorial
             int x = 0, y = 0, rowHeight = 0;
         };
 
+        bool nearest = false;
         std::vector<Page> pages;
     };
 } // namespace tutorial

@@ -1367,13 +1367,13 @@ namespace tutorial
         if (noticeTime > 0 && !speaking)
         {
             Panel(r, 110, 580, 890, 38);
-            r.Text(125, 588, notice, 15);
+            r.TextFit(125, 588, 860, 24, notice, 15);
         }
         if (speaking)
         {
             Panel(r, 100, 457, 945, 185);
             r.Text(126, 473, dialogue.speaker, 21, Color(0xf3d19a));
-            r.TextBlock(126, 517, 890, dialogue.lines[page], 18);
+            r.TextBlock(126, 517, 890, dialogue.lines[page], 18, Color(0xece5d2), 68);
             bool choose = dialogue.action == 4 && page == static_cast<int>(dialogue.lines.size()) - 1;
             r.Text(126,
                    591,
@@ -1396,12 +1396,16 @@ namespace tutorial
                             318,
                             770,
                             L"휴전 27년. 아르켈과 바르카가 함께 사는 국경 마을에 그림자병이 돌아온다.",
-                            18);
+                            18,
+                            Color(0xece5d2),
+                            44);
                 r.TextBlock(253,
                             369,
                             770,
                             L"당신은 여울목에서 자란 여행자. 두 목소리를 듣고 숲의 잔해를 잠재워야 한다.",
-                            18);
+                            18,
+                            Color(0xece5d2),
+                            44);
                 r.Text(253, 421, L"이동 · 대화 · 회피 · 전투 · 정화    약 3~5분", 18, Color(0xa8c7bd));
                 r.Text(253, 502, L"Enter  여정 시작", 23, Color(0xf1d29b));
             }
@@ -1414,12 +1418,14 @@ namespace tutorial
                     L"공명기를 중심으로 안정시켰습니다. 사하의 문양이 숲을 보호했습니다.",
                     L"봉인 문양을 중심으로 정화했습니다. 레온의 공명기가 폭주를 막았습니다.",
                     L"공명기와 봉인 문양을 연결했습니다. 두 진영은 공동 관리에 동의했습니다."};
-                r.TextBlock(253, 292, 770, results[choice], 18, Color(0xa9cbbb));
+                r.TextBlock(253, 292, 770, results[choice], 18, Color(0xa9cbbb), 52);
                 r.TextBlock(253,
                             352,
                             770,
                             L"상처가 사라진 것은 아닙니다. 그래도 서로의 이름을 부르기 시작했습니다.",
-                            18);
+                            18,
+                            Color(0xece5d2),
+                            34);
                 r.Text(253,
                        393,
                        L"플레이 시간 " + std::to_wstring(total / 60) + L"분 " + std::to_wstring(total % 60) +
@@ -1436,23 +1442,29 @@ namespace tutorial
                             770,
                             L"아르켈 연방  :  질서와 마법 기술. 번영 뒤에는 차별과 전쟁의 책임이 남았다.",
                             17,
-                            Color(0x9ec5e0));
+                            Color(0x9ec5e0),
+                            46);
                 r.TextBlock(253,
                             331,
                             770,
                             L"바르카 연맹  :  자연과 공동체. 깊은 유대 곁에는 불신과 복수심이 남았다.",
                             17,
-                            Color(0xe8b28f));
+                            Color(0xe8b28f),
+                            46);
                 r.TextBlock(253,
                             385,
                             770,
                             L"세라프의 잔해는 생명을 키웠다. 양쪽의 무분별한 사용은 그림자병을 낳았다.",
-                            17);
+                            17,
+                            Color(0xece5d2),
+                            46);
                 r.TextBlock(253,
                             439,
                             770,
                             L"상처를 잊지 않아도 함께 살아갈 수 있는가. 당신의 여정이 답을 찾아간다.",
-                            17);
+                            17,
+                            Color(0xece5d2),
+                            46);
                 r.Text(253, 502, L"Tab 수첩 닫기", 21, Color(0xf1d29b));
             }
             else

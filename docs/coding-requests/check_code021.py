@@ -265,8 +265,8 @@ def fixture(resources, seed):
 def source_contracts():
     source = ROOT / 'SimpleGame'
     world = (source / 'WorldSet.cpp').read_text(encoding='utf-8')
-    assert 'WorldSet_v019/world_set_manifest_v019.json' in world
-    assert 'world_set_manifest_v019.json' in (source / 'CopyWorldSet.ps1').read_text()
+    assert re.search(r'WorldSet_v0(19|20)/world_set_manifest_v0\1\.json', world)
+    assert re.search(r'world_set_manifest_v0(?:19|20)\.json', (source / 'CopyWorldSet.ps1').read_text())
     first = (source / 'FirstLevelWorldSet.cpp').read_text(encoding='utf-8')
     assert first.index('RoadSignSites()') < first.index('worldSet.Build(map,')
     assert first.index('ResolveNpcSpacing();') < first.index('worldSet.BuildVillageProps(') < first.index('worldSet.BuildFieldProps(') < first.index('flow = map.Distances(')

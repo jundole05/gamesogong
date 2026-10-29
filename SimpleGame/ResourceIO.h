@@ -32,7 +32,7 @@ namespace tutorial
         {
             return {};
         }
-        std::ifstream input(path, std::ios::binary);
+        std::ifstream input(path.c_str(), std::ios::binary);
         if (!input)
         {
             return {};

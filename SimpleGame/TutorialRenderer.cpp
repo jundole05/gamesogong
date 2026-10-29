@@ -34,6 +34,7 @@ namespace tutorial
 
     bool TutorialRenderer::Initialize(bool overlayOnly)
     {
+        gameFont.Initialize();
         overlayOnlyMode = overlayOnly;
         const char* vs =
             "#version 330 core\n"
@@ -217,6 +218,8 @@ namespace tutorial
         renderQueue.clear();
         labels.clear();
         wrapped.clear();
+        textMetrics.clear();
+        gameFont.Shutdown();
         sprites.clear();
         models.clear();
         playerPortrait = {};
@@ -897,16 +900,20 @@ namespace tutorial
 
     void TutorialRenderer::Push(Vec2 p, Vec2 uv, Color c, float material)
     {
-        for (auto it = actorTransforms.rbegin(); it != actorTransforms.rend(); ++it)
+        if (!screenText)
         {
-            Vec2 local = p - it->pivot;
-            local = {local.x * it->scale.x, local.y * it->scale.y};
-            p = it->pivot + it->offset +
-                Vec2(local.x * it->cosine - local.y * it->sine, local.x * it->sine + local.y * it->cosine);
-        }
-        if (capturingTerrain)
-        {
-            p = p - terrainCaptureOffset;
+            for (auto it = actorTransforms.rbegin(); it != actorTransforms.rend(); ++it)
+            {
+                Vec2 local = p - it->pivot;
+                local = {local.x * it->scale.x, local.y * it->scale.y};
+                p = it->pivot + it->offset +
+                    Vec2(local.x * it->cosine - local.y * it->sine,
+                         local.x * it->sine + local.y * it->cosine);
+            }
+            if (capturingTerrain)
+            {
+                p = p - terrainCaptureOffset;
+            }
         }
         if (material == 0)
         {
@@ -1234,20 +1241,17 @@ namespace tutorial
         {
             return result;
         }
-        HFONT font = CreateFontW(-size,
-                                 0,
-                                 0,
-                                 0,
-                                 FW_MEDIUM,
-                                 FALSE,
-                                 FALSE,
-                                 FALSE,
-                                 DEFAULT_CHARSET,
-                                 OUT_DEFAULT_PRECIS,
-                                 CLIP_DEFAULT_PRECIS,
-                                 ANTIALIASED_QUALITY,
-                                 DEFAULT_PITCH,
-                                 L"Malgun Gothic");
+        HFONT font = gameFont.Create(size);
+        if (!font)
+        {
+            DeleteDC(dc);
+            return result;
+        }
+        if (!font)
+        {
+            DeleteDC(dc);
+            return result;
+        }
         HGDIOBJ oldFont = SelectObject(dc, font);
         SIZE extent = {};
         GetTextExtentPoint32W(dc, text.c_str(), static_cast<int>(text.size()), &extent);
@@ -1277,6 +1281,31 @@ namespace tutorial
                 pixels[i] = pixels[i + 1] = pixels[i + 2] = 255;
                 pixels[i + 3] = (std::max)(src[i], (std::max)(src[i + 1], src[i + 2]));
             }
+            int top = result.height, bottom = -1;
+            for (int row = 0; row < result.height; ++row)
+            {
+                for (int col = 0; col < result.width; ++col)
+                {
+                    if (pixels[(row * result.width + col) * 4 + 3])
+                    {
+                        top = (std::min)(top, row);
+                        bottom = (std::max)(bottom, row);
+                    }
+                }
+            }
+            if (bottom >= top)
+            {
+                int cropped = (std::max)(size, bottom - top + 1) + 2;
+                std::vector<unsigned char> compact(size_t(result.width) * cropped * 4);
+                for (int row = top; row <= bottom; ++row)
+                {
+                    std::copy_n(pixels.data() + size_t(row) * result.width * 4,
+                                size_t(result.width) * 4,
+                                compact.data() + size_t(row - top + 1) * result.width * 4);
+                }
+                result.height = cropped;
+                pixels = std::move(compact);
+            }
             result.region = textAtlas.Add(result.width, result.height, pixels.data());
             SelectObject(dc, oldBitmap);
         }
@@ -1293,131 +1322,4 @@ namespace tutorial
         return result;
     }
 
-    void TutorialRenderer::Text(float x,
-                                float y,
-                                const std::wstring& text,
-                                int size,
-                                Color color,
-                                bool centred)
-    {
-        auto key = std::make_pair(size, text);
-        auto found = labels.find(key);
-        if (found == labels.end())
-        {
-            PerformanceProfiler::Get().Count(PerfCounter::TextCacheMisses);
-            // Texture storage cannot be recycled while queued commands still refer to it.
-            if (labels.size() >= 512 || textAtlas.PageCount() >= 4)
-            {
-                Flush();
-                textAtlas.Clear();
-                labels.clear();
-                Texture(whiteRegion);
-                PerformanceProfiler::Get().Count(PerfCounter::TextCacheResets);
-            }
-            found = labels.emplace(key, MakeLabel(text, size)).first;
-        }
-        else
-        {
-            PerformanceProfiler::Get().Count(PerfCounter::TextCacheHits);
-        }
-        const Label& l = found->second;
-        if (!l.region.texture)
-        {
-            return;
-        }
-        Texture(l.region);
-        if (centred)
-        {
-            x -= l.width * .5f;
-        }
-        Vec2 a(x, y), b(x + l.width, y), c(x + l.width, y + l.height), d(x, y + l.height);
-        Push(a, {0, 0}, color);
-        Push(b, {1, 0}, color);
-        Push(c, {1, 1}, color);
-        Push(a, {0, 0}, color);
-        Push(c, {1, 1}, color);
-        Push(d, {0, 1}, color);
-    }
-
-    void TutorialRenderer::TextBlock(float x,
-                                     float y,
-                                     int maxWidth,
-                                     const std::wstring& text,
-                                     int size,
-                                     Color color)
-    {
-        auto key = std::make_pair(size, std::to_wstring(maxWidth) + L":" + text);
-        auto found = wrapped.find(key);
-        if (found == wrapped.end())
-        {
-            ProfileScope scope(PerfStage::TextLayout);
-            std::vector<std::wstring> lines;
-            HDC dc = CreateCompatibleDC(nullptr);
-            if (!dc)
-            {
-                Text(x, y, text, size, color);
-                return;
-            }
-            HFONT font = CreateFontW(-size,
-                                     0,
-                                     0,
-                                     0,
-                                     FW_MEDIUM,
-                                     FALSE,
-                                     FALSE,
-                                     FALSE,
-                                     DEFAULT_CHARSET,
-                                     OUT_DEFAULT_PRECIS,
-                                     CLIP_DEFAULT_PRECIS,
-                                     ANTIALIASED_QUALITY,
-                                     DEFAULT_PITCH,
-                                     L"Malgun Gothic");
-            HGDIOBJ old = SelectObject(dc, font);
-            size_t offset = 0;
-            while (offset < text.size())
-            {
-                int count = 0;
-                SIZE extent = {};
-                GetTextExtentExPointW(dc,
-                                      text.c_str() + offset,
-                                      static_cast<int>(text.size() - offset),
-                                      maxWidth,
-                                      &count,
-                                      nullptr,
-                                      &extent);
-                count = (std::max)(1, count);
-                if (offset + count < text.size())
-                {
-                    int space = count - 1;
-                    while (space > count / 2 && text[offset + space] != L' ')
-                    {
-                        --space;
-                    }
-                    if (text[offset + space] == L' ')
-                    {
-                        count = space;
-                    }
-                }
-                lines.push_back(text.substr(offset, count));
-                offset += count;
-                while (offset < text.size() && text[offset] == L' ')
-                {
-                    ++offset;
-                }
-            }
-            SelectObject(dc, old);
-            DeleteObject(font);
-            DeleteDC(dc);
-            if (wrapped.size() > 256)
-            {
-                wrapped.clear();
-            }
-            found = wrapped.emplace(key, std::move(lines)).first;
-        }
-        for (const auto& line : found->second)
-        {
-            Text(x, y, line, size, color);
-            y += size + 9;
-        }
-    }
 } // namespace tutorial

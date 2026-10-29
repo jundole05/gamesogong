@@ -1164,9 +1164,11 @@ namespace tutorial
         }
         static const wchar_t* segments[] = {L"새벽", L"아침", L"낮", L"저녁", L"밤"};
         Panel(renderer, 376, 22, 548, 88);
-        renderer.Text(
+        renderer.TextFit(
             390,
             32,
+            520,
+            28,
             L"회복력 27년 · " + std::to_wstring(world.day) + L"일 " + segments[world.segment] +
                 (VillageAt(player.GetPosition()) >= 0
                      ? L" · " + std::wstring(VillageDefinitions()[VillageAt(player.GetPosition())].name)
@@ -1210,14 +1212,16 @@ namespace tutorial
         if (npc && npc->health > 0 && screen == Screen::Play)
         {
             Panel(renderer, 100, 340, 920, 208);
-            renderer.TextBlock(118, 352, 880, conversation, 18);
-            renderer.Text(118,
-                          414,
-                          std::wstring(JobName(npc->job)) + L" · " + npc->activity + L"  체력 " +
-                              std::to_wstring(npc->health) + L"  금화 " + std::to_wstring(npc->wealth) +
-                              L"  깨달음 " + std::to_wstring(npc->insight) + L"  신뢰 " +
-                              std::to_wstring(npc->trust),
-                          15);
+            renderer.TextBlock(118, 352, 880, conversation, 18, Color(0xece5d2), 54);
+            renderer.TextFit(118,
+                             414,
+                             880,
+                             28,
+                             std::wstring(JobName(npc->job)) + L" · " + npc->activity + L"  체력 " +
+                                 std::to_wstring(npc->health) + L"  금화 " + std::to_wstring(npc->wealth) +
+                                 L"  깨달음 " + std::to_wstring(npc->insight) + L"  신뢰 " +
+                                 std::to_wstring(npc->trust),
+                             15);
             std::wstring choices = L"1 이야기 / 약초 약속   2 관측 전달   3 공동 표식 제안   4 닫기";
             if (npc->job == Profession::Merchant)
             {
@@ -1232,7 +1236,7 @@ namespace tutorial
             {
                 choices = L"1 마을 사정   2 이야기   3 보급 기부·축제 재예약 (10금화)   4 닫기";
             }
-            renderer.TextBlock(118, 454, 880, choices, 16);
+            renderer.TextBlock(118, 454, 880, choices, 16, Color(0xece5d2), 52);
             renderer.Text(118, 516, L"대화 중에도 세계는 움직입니다. 상대가 멀어지면 대화가 닫힙니다.", 14);
         }
     }
