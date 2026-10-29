@@ -1,0 +1,323 @@
+{
+  "pine_mushrooms": {
+    "village": "Pinewatch",
+    "title": "mushroom ring",
+    "triangles": 356,
+    "materials": [
+      "game_plaster_cream_bld_v001",
+      "game_tile_red_bld_v001",
+      "game_needles_bld_v001"
+    ],
+    "footprint_m": [
+      1.29,
+      1.25
+    ],
+    "height_m": 0.48,
+    "below_ground_m": 0.04
+  },
+  "pine_log_bench": {
+    "village": "Pinewatch",
+    "title": "log bench",
+    "triangles": 128,
+    "materials": [
+      "game_bark_bld_v001",
+      "game_planks_bld_v001"
+    ],
+    "footprint_m": [
+      2.0,
+      0.4
+    ],
+    "height_m": 0.69,
+    "below_ground_m": -0.0
+  },
+  "pine_vine_lantern": {
+    "village": "Pinewatch",
+    "title": "vine lantern post",
+    "triangles": 436,
+    "materials": [
+      "game_bark_bld_v001",
+      "game_needles_bld_v001",
+      "game_rope_bld_v001",
+      "game_paper_bld_v001"
+    ],
+    "footprint_m": [
+      0.71,
+      0.36
+    ],
+    "height_m": 2.2,
+    "below_ground_m": -0.0
+  },
+  "pine_birdhouse": {
+    "village": "Pinewatch",
+    "title": "birdhouse on a pole",
+    "triangles": 96,
+    "materials": [
+      "game_bark_bld_v001",
+      "game_planks_bld_v001",
+      "game_thatch_bld_v001",
+      "bld_dark_v001"
+    ],
+    "footprint_m": [
+      0.48,
+      0.42
+    ],
+    "height_m": 2.31,
+    "below_ground_m": -0.0
+  },
+  "pine_firewood": {
+    "village": "Pinewatch",
+    "title": "firewood stack and chopping stump",
+    "triangles": 392,
+    "materials": [
+      "game_bark_bld_v001",
+      "game_planks_bld_v001",
+      "prop_iron_v001"
+    ],
+    "footprint_m": [
+      1.87,
+      0.9
+    ],
+    "height_m": 0.89,
+    "below_ground_m": 0.0
+  },
+  "amber_reeds": {
+    "village": "Amberfield",
+    "title": "reeds and cattails (water edge)",
+    "triangles": 440,
+    "materials": [
+      "game_needles_bld_v001",
+      "game_planks_bld_v001"
+    ],
+    "footprint_m": [
+      0.91,
+      0.79
+    ],
+    "height_m": 1.44,
+    "below_ground_m": 0.3
+  },
+  "amber_rowboat": {
+    "village": "Amberfield",
+    "title": "rowboat (on water)",
+    "triangles": 180,
+    "materials": [
+      "game_planks_bld_v001",
+      "bld_dark_v001"
+    ],
+    "footprint_m": [
+      1.9,
+      3.0
+    ],
+    "height_m": 0.47,
+    "below_ground_m": 0.33
+  },
+  "amber_stepping_stones": {
+    "village": "Amberfield",
+    "title": "stepping stones (shallow water)",
+    "triangles": 120,
+    "materials": [
+      "game_stone_bld_v001"
+    ],
+    "footprint_m": [
+      1.11,
+      4.09
+    ],
+    "height_m": 0.08,
+    "below_ground_m": 0.18
+  },
+  "amber_fish_rack": {
+    "village": "Amberfield",
+    "title": "fish drying rack",
+    "triangles": 268,
+    "materials": [
+      "game_planks_bld_v001",
+      "game_rope_bld_v001",
+      "game_plaster_white_bld_v001"
+    ],
+    "footprint_m": [
+      2.0,
+      0.58
+    ],
+    "height_m": 1.6,
+    "below_ground_m": 0.0
+  },
+  "amber_hay_bales": {
+    "village": "Amberfield",
+    "title": "hay bales",
+    "triangles": 168,
+    "materials": [
+      "game_thatch_bld_v001",
+      "game_planks_bld_v001"
+    ],
+    "footprint_m": [
+      2.42,
+      0.79
+    ],
+    "height_m": 1.27,
+    "below_ground_m": 0.07
+  },
+  "mist_sailboat": {
+    "village": "Mistharbor",
+    "title": "sailboat (on the sea)",
+    "triangles": 172,
+    "materials": [
+      "game_planks_bld_v001",
+      "game_plaster_white_bld_v001",
+      "game_rope_bld_v001"
+    ],
+    "footprint_m": [
+      1.8,
+      5.2
+    ],
+    "height_m": 5.0,
+    "below_ground_m": 0.56
+  },
+  "mist_net_rack": {
+    "village": "Mistharbor",
+    "title": "net drying rack",
+    "triangles": 460,
+    "materials": [
+      "game_planks_bld_v001",
+      "game_rope_bld_v001",
+      "game_tile_red_bld_v001"
+    ],
+    "footprint_m": [
+      2.6,
+      0.17
+    ],
+    "height_m": 1.9,
+    "below_ground_m": -0.0
+  },
+  "mist_rope_coils": {
+    "village": "Mistharbor",
+    "title": "rope coils and barrel",
+    "triangles": 1766,
+    "materials": [
+      "game_rope_bld_v001",
+      "game_planks_bld_v001"
+    ],
+    "footprint_m": [
+      1.88,
+      0.81
+    ],
+    "height_m": 0.55,
+    "below_ground_m": -0.0
+  },
+  "mist_buoys": {
+    "village": "Mistharbor",
+    "title": "buoys (on the sea)",
+    "triangles": 348,
+    "materials": [
+      "game_tile_red_bld_v001",
+      "prop_iron_v001",
+      "bld_lamp_v001",
+      "game_plaster_white_bld_v001"
+    ],
+    "footprint_m": [
+      2.15,
+      1.24
+    ],
+    "height_m": 1.21,
+    "below_ground_m": 0.29
+  },
+  "mist_mooring_post": {
+    "village": "Mistharbor",
+    "title": "mooring post with a gull",
+    "triangles": 418,
+    "materials": [
+      "game_planks_bld_v001",
+      "game_rope_bld_v001",
+      "game_plaster_white_bld_v001",
+      "bld_lamp_v001",
+      "game_slate_bld_v001"
+    ],
+    "footprint_m": [
+      0.4,
+      0.42
+    ],
+    "height_m": 1.3,
+    "below_ground_m": 0.6
+  },
+  "ember_well": {
+    "village": "Emberhollow",
+    "title": "well",
+    "triangles": 264,
+    "materials": [
+      "game_stone_bld_v001",
+      "bld_dark_v001",
+      "game_planks_bld_v001",
+      "game_slate_bld_v001",
+      "game_rope_bld_v001"
+    ],
+    "footprint_m": [
+      2.1,
+      1.7
+    ],
+    "height_m": 2.7,
+    "below_ground_m": -0.0
+  },
+  "ember_forge": {
+    "village": "Emberhollow",
+    "title": "forge and anvil",
+    "triangles": 206,
+    "materials": [
+      "game_stone_bld_v001",
+      "bld_lamp_v001",
+      "game_planks_bld_v001",
+      "prop_iron_v001",
+      "bld_dark_v001"
+    ],
+    "footprint_m": [
+      2.52,
+      1.7
+    ],
+    "height_m": 2.9,
+    "below_ground_m": -0.0
+  },
+  "ember_banner": {
+    "village": "Emberhollow",
+    "title": "banner pole",
+    "triangles": 106,
+    "materials": [
+      "game_planks_bld_v001",
+      "game_tile_red_bld_v001",
+      "bld_brass_v001",
+      "game_stone_bld_v001"
+    ],
+    "footprint_m": [
+      1.0,
+      0.53
+    ],
+    "height_m": 3.58,
+    "below_ground_m": 0.07
+  },
+  "ember_stone_wall": {
+    "village": "Emberhollow",
+    "title": "stone wall section",
+    "triangles": 384,
+    "materials": [
+      "game_stone_bld_v001"
+    ],
+    "footprint_m": [
+      4.1,
+      0.6
+    ],
+    "height_m": 1.32,
+    "below_ground_m": -0.0
+  },
+  "ember_cart": {
+    "village": "Emberhollow",
+    "title": "hand cart",
+    "triangles": 228,
+    "materials": [
+      "game_planks_bld_v001",
+      "prop_iron_v001",
+      "game_thatch_bld_v001"
+    ],
+    "footprint_m": [
+      1.6,
+      2.93
+    ],
+    "height_m": 1.3,
+    "below_ground_m": 0.0
+  }
+}
