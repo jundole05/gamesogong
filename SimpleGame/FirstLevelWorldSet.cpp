@@ -1,4 +1,5 @@
 #include "FirstLevel.h"
+#include <cmath>
 
 namespace tutorial
 {
@@ -194,7 +195,8 @@ namespace tutorial
         }
         Vec2 keeperScreen = Project(keeper.GetPosition());
         Vec2 keeperHeading = campfire.GetPosition() - keeper.GetPosition();
-        float keeperHeadingLength = Length(keeperHeading);
+        float keeperHeadingLength =
+            std::sqrt(keeperHeading.x * keeperHeading.x + keeperHeading.y * keeperHeading.y);
         if (keeperHeadingLength > .001f)
         {
             keeperHeading = keeperHeading * (1.f / keeperHeadingLength);
