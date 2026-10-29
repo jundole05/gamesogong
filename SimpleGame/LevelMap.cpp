@@ -347,7 +347,7 @@ namespace tutorial
                         std::abs(x + .5f - village.centre.x) <= 14 &&
                         std::abs(y + .5f - village.centre.y) <= 14)
                     {
-                        tile = Ground::Path;
+                        tile = ProtectedRoad(x, y) ? Ground::Path : Ground::Grass;
                     }
                 }
             }

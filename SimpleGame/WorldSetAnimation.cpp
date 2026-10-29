@@ -401,6 +401,18 @@ namespace tutorial
                                                                    {"NPC_NARI", "npc_nari"}};
     } // namespace
 
+    bool WorldSet::NamedNpc(const std::string& story)
+    {
+        for (const auto& binding : NpcBindings)
+        {
+            if (story == binding.first)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
     void WorldSet::LoadNpcs(std::wstring& error)
     {
         for (const auto& binding : NpcBindings)

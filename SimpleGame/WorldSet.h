@@ -76,6 +76,7 @@ namespace tutorial
                        float dt,
                        bool visible);
         void UpdateKeeper(ActorId id, Vec2 position, Vec2 heading, float dt, bool visible);
+        static bool NamedNpc(const std::string& story);
         bool NpcDraw(ActorId id, Vec2 position, skeletal::MeshDraw& draw);
         bool NpcMesh(ActorId id) const;
         bool NpcWeaponAttack(ActorId id) const;

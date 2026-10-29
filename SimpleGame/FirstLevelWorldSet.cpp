@@ -1,4 +1,5 @@
 #include "FirstLevel.h"
+#include <algorithm>
 #include <cmath>
 
 namespace tutorial
@@ -61,93 +62,7 @@ namespace tutorial
                 }
             }
         }
-        auto* nari = ResidentById("NPC_NARI");
-        auto* yena = ResidentById("NPC_YENA");
-        if (nari && yena)
-        {
-            const Vec2 proposed(9.f, 21.5f);
-            Vec2 chosen = nari->home;
-            float best = 1e9f;
-            auto distance = [](Vec2 a, Vec2 b)
-            {
-                Vec2 d = a - b;
-                return std::sqrt(d.x * d.x + d.y * d.y);
-            };
-            for (int iy = -20; iy <= 20; ++iy)
-            {
-                for (int ix = -20; ix <= 20; ++ix)
-                {
-                    Vec2 candidate = proposed + Vec2(ix * .5f, iy * .5f);
-                    if (!map.CanStand(candidate) || VillageAt(candidate) != 0)
-                    {
-                        continue;
-                    }
-                    bool safe = true;
-                    for (const auto& other : residents)
-                    {
-                        if (other.GetId() == nari->GetId())
-                        {
-                            continue;
-                        }
-                        for (Vec2 point : {other.home, other.GetPosition()})
-                        {
-                            Vec2 d = candidate - point;
-                            if (std::abs(d.x - d.y) / 1.41421356f < 1.5f &&
-                                std::abs(d.x + d.y) / 1.41421356f < 2.f)
-                            {
-                                safe = false;
-                            }
-                        }
-                    }
-                    for (size_t i = 0; i < villageBuildings.size(); ++i)
-                    {
-                        Vec2 entrance;
-                        if (worldSet.HouseEntrance(i, entrance) && distance(candidate, entrance) < 1.2f)
-                        {
-                            safe = false;
-                        }
-                    }
-                    for (const Actor* prop : {&shelter, &campfire, &keeper, &herbSite, &relicSite})
-                    {
-                        if (distance(candidate, prop->GetPosition()) < (prop == &shelter ? 3.f : 1.2f))
-                        {
-                            safe = false;
-                        }
-                    }
-                    if (!safe || map.FindPath(LevelMap::Camp(), candidate).empty())
-                    {
-                        continue;
-                    }
-                    float score = distance(candidate, proposed);
-                    if (score < best)
-                    {
-                        best = score;
-                        chosen = candidate;
-                    }
-                }
-            }
-            bool found = best < 1e9f;
-            if (found)
-            {
-                nari->home = chosen;
-                nari->SetPosition(chosen);
-                nari->destination = chosen;
-                nari->route.clear();
-                nari->routeIndex = 0;
-            }
-            else
-            {
-                Notify(L"나리의 안전한 배치 후보를 찾지 못했습니다. 배치 로그를 확인해 주세요.");
-            }
-            Vec2 delta = chosen - yena->GetPosition();
-            PerformanceProfiler::Get().WorldEvent(
-                "{\"event\":\"nari_placement\",\"valid\":" + std::string(found ? "true" : "false") +
-                ",\"x\":" + std::to_string(chosen.x) + ",\"z\":" + std::to_string(chosen.y) +
-                ",\"yena_entrance_x\":" + std::to_string(yena->GetPosition().x) +
-                ",\"yena_entrance_z\":" + std::to_string(yena->GetPosition().y) +
-                ",\"screen_horizontal_m\":" + std::to_string(std::abs(delta.x - delta.y) / 1.41421356f) +
-                ",\"screen_vertical_m\":" + std::to_string(std::abs(delta.x + delta.y) / 1.41421356f) + "}");
-        }
+        ResolveNpcSpacing();
         flow = map.Distances(player.GetPosition(), 24);
         flowTimer = .25f;
         unsigned failed = 0;
@@ -185,6 +100,167 @@ namespace tutorial
             flow = map.Distances(player.GetPosition(), 24);
         }
         UpdateWorldVisuals(0);
+    }
+
+    void FirstLevel::ResolveNpcSpacing()
+    {
+        struct Standing
+        {
+            Actor* actor;
+            Resident* resident;
+            std::string id;
+            Vec2 anchor;
+            int village, priority;
+            bool story;
+        };
+
+        std::vector<Standing> standing{{&keeper, nullptr, "CAMP_KEEPER", keeper.GetPosition(), 0, 0, true}};
+        for (auto& npc : residents)
+        {
+            if (npc.health <= 0 || !npc.IsActive() ||
+                (!npc.staysAtHome && (npc.walking || !npc.route.empty())))
+            {
+                continue;
+            }
+            bool story = WorldSet::NamedNpc(npc.storyId);
+            standing.push_back({&npc,
+                                &npc,
+                                npc.storyId,
+                                npc.GetPosition(),
+                                npc.homeVillage,
+                                story             ? 1
+                                : npc.staysAtHome ? 2
+                                                  : 3,
+                                story});
+        }
+        std::stable_sort(standing.begin(),
+                         standing.end(),
+                         [](const Standing& a, const Standing& b)
+                         {
+                             return a.priority < b.priority;
+                         });
+        auto overlaps = [](Vec2 a, Vec2 b)
+        {
+            Vec2 d = a - b;
+            return std::abs(d.x - d.y) / 1.41421356f < 1.5f && std::abs(d.x + d.y) / 1.41421356f < 2.f;
+        };
+        auto squared = [](Vec2 a, Vec2 b)
+        {
+            Vec2 d = a - b;
+            return d.x * d.x + d.y * d.y;
+        };
+        auto tie = [&](const std::string& id, int x, int y)
+        {
+            std::uint32_t value = map.Seed() ^ 2166136261u;
+            for (unsigned char byte : id)
+            {
+                value = (value ^ byte) * 16777619u;
+            }
+            value = (value ^ std::uint32_t(x)) * 16777619u;
+            return (value ^ std::uint32_t(y)) * 16777619u;
+        };
+        auto reachable = map.Distances(LevelMap::Camp());
+        std::vector<Vec2> occupied;
+        unsigned moved = 0, failed = 0;
+        for (auto& item : standing)
+        {
+            auto free = [&](Vec2 point)
+            {
+                for (Vec2 other : occupied)
+                {
+                    if (overlaps(point, other))
+                    {
+                        return false;
+                    }
+                }
+                return true;
+            };
+            Vec2 chosen = item.anchor;
+            if (!map.CanStand(chosen) || !free(chosen))
+            {
+                float best = 1e9f;
+                std::uint32_t bestTie = 0xffffffffu;
+                Vec2 centre = VillageDefinitions()[item.village].centre;
+                for (int y = int(centre.y) - 14; y <= int(centre.y) + 14; ++y)
+                {
+                    for (int x = int(centre.x) - 14; x <= int(centre.x) + 14; ++x)
+                    {
+                        Vec2 point(x + .5f, y + .5f);
+                        float score = squared(point, item.anchor);
+                        if (x < 1 || y < 1 || x >= LevelMap::Width - 1 || y >= LevelMap::Height - 1 ||
+                            (item.story && score > 4.0001f) || map.At(x, y) != Ground::Grass ||
+                            map.ProtectedRoad(x, y) || VillageAt(point) != item.village ||
+                            reachable[y * LevelMap::Width + x] < 0 || !map.CanStand(point) || !free(point))
+                        {
+                            continue;
+                        }
+                        bool safe = true;
+                        for (size_t house = 0; house < villageBuildings.size(); ++house)
+                        {
+                            Vec2 entrance;
+                            if (worldSet.HouseEntrance(house, entrance) && squared(point, entrance) < .64f)
+                            {
+                                safe = false;
+                            }
+                        }
+                        for (const Actor* prop : {&shelter, &campfire, &herbSite, &relicSite})
+                        {
+                            if (squared(point, prop->GetPosition()) < (prop == &shelter ? 9.f : 1.44f))
+                            {
+                                safe = false;
+                            }
+                        }
+                        if (!safe)
+                        {
+                            continue;
+                        }
+                        std::uint32_t order = tie(item.id, x, y);
+                        if (score < best || (score == best && order < bestTie))
+                        {
+                            best = score;
+                            bestTie = order;
+                            chosen = point;
+                        }
+                    }
+                }
+                if (best < 1e9f)
+                {
+                    item.actor->SetPosition(chosen);
+                    if (item.resident)
+                    {
+                        item.resident->home = chosen;
+                        item.resident->destination = chosen;
+                        item.resident->route.clear();
+                        item.resident->routeIndex = 0;
+                    }
+                    ++moved;
+                    PerformanceProfiler::Get().WorldEvent("{\"event\":\"npc_spacing_move\",\"story_id\":\"" +
+                                                          item.id + "\",\"x\":" + std::to_string(chosen.x) +
+                                                          ",\"z\":" + std::to_string(chosen.y) + "}");
+                }
+                else
+                {
+                    ++failed;
+                }
+            }
+            occupied.push_back(chosen);
+        }
+        unsigned pairs = 0;
+        for (size_t i = 0; i < occupied.size(); ++i)
+        {
+            for (size_t j = i + 1; j < occupied.size(); ++j)
+            {
+                pairs += overlaps(occupied[i], occupied[j]) ? 1 : 0;
+            }
+        }
+        PerformanceProfiler::Get().WorldEvent(
+            "{\"event\":\"npc_spacing_moved\",\"seed\":" + std::to_string(map.Seed()) +
+            ",\"checked\":" + std::to_string(standing.size()) + ",\"moved\":" + std::to_string(moved) +
+            ",\"failed\":" + std::to_string(failed) + ",\"overlap_pairs\":" + std::to_string(pairs) + "}");
+        if (pairs || failed)
+        {
+            Notify(L"주민 자리 점검에 남은 겹침 또는 배치 실패가 있습니다. 배치 로그를 확인해 주세요.");
+        }
     }
 
     void FirstLevel::UpdateWorldVisuals(float dt)

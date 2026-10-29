@@ -178,6 +178,7 @@ namespace tutorial
         void InitializeWorld();
         void UpdateWorld(float dt);
         void UpdateResidentMotion(float dt);
+        void ResolveNpcSpacing();
         float EnemyEffectHeight(int kind) const;
         void PlanRoute(Resident& npc, Vec2 destination);
         void InitializeExpandedVillages();
