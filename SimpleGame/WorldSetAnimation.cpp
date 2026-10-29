@@ -4,7 +4,177 @@
 
 namespace tutorial
 {
+    namespace
+    {
+        const char* EnemyKeys[] = {"enemy_slime", "enemy_shadow", "enemy_brute"};
+
+        std::array<float, 4> EnemyTint(const ManifestJson& kind)
+        {
+            const auto& values = kind.At("tint").array;
+            if (values.size() != 3)
+            {
+                throw std::runtime_error("enemy tint size");
+            }
+            std::array<float, 4> tint{{1, 1, 1, 1}};
+            for (int i = 0; i < 3; ++i)
+            {
+                tint[i] = values[i].Number();
+                if (tint[i] < 0 || tint[i] > 1)
+                {
+                    throw std::runtime_error("enemy tint range");
+                }
+            }
+            return tint;
+        }
+    } // namespace
+
+    WorldSet::EnemyAnimation WorldSet::ReadEnemyAnimation(const Resource& resource) const
+    {
+        EnemyAnimation result;
+        const auto& mapping = resource.config.At("clip_map");
+        const char* roles[] = {"idle", "walk", "run", "attack", "hit", "death"};
+        for (int i = 0; i < 6; ++i)
+        {
+            const auto& entry = mapping.At(roles[i]);
+            std::string name =
+                entry.type == ManifestJson::Type::String ? entry.String() : entry.At("clip").String();
+            result.clips[i] = -1;
+            for (size_t j = 0; j < resource.asset.clips.size(); ++j)
+            {
+                if (resource.asset.clips[j].name == name && resource.asset.clips[j].duration > 0)
+                {
+                    result.clips[i] = int(j);
+                }
+            }
+            if (result.clips[i] < 0)
+            {
+                throw std::runtime_error("enemy clip missing");
+            }
+        }
+        result.walk = mapping.At("walk").At("speed_mps").Number();
+        result.run = mapping.At("run").At("speed_mps").Number();
+        result.contact = mapping.At("attack").At("contact_seconds").Number();
+        result.hold = mapping.At("death").At("hold_from_seconds").Number();
+        if (result.walk <= 0 || result.run <= result.walk || result.contact < 0 ||
+            result.contact > EnemyWindupSeconds ||
+            result.contact > resource.asset.clips[result.clips[3]].duration || result.hold <= 0 ||
+            result.hold > resource.asset.clips[result.clips[5]].duration)
+        {
+            throw std::runtime_error("enemy animation parameters");
+        }
+        return result;
+    }
+
+    void WorldSet::LoadEnemies(std::wstring& error)
+    {
+        auto& wolf = *resources[Wolf];
+        if (wolf.loaded)
+        {
+            try
+            {
+                wolfAnimation = ReadEnemyAnimation(wolf);
+                for (int kind = 0; kind < 3; ++kind)
+                {
+                    const auto& variant = wolf.config.At("enemy_kinds").At(std::to_string(kind));
+                    wolfScale[kind] = variant.At("scale").Number();
+                    wolfTint[kind] = EnemyTint(variant);
+                    if (wolfScale[kind] <= 0)
+                    {
+                        throw std::runtime_error("wolf fallback scale");
+                    }
+                }
+            }
+            catch (const std::exception&)
+            {
+                wolf.loaded = false;
+                wolf.renderer.Shutdown();
+                error += L"대체 늑대의 애니메이션 자료를 읽지 못했습니다.\n";
+                PerformanceProfiler::Get().WorldEvent("{\"event\":\"enemy_fallback_load_failed\"}");
+            }
+        }
+        for (int kind = 0; kind < 3; ++kind)
+        {
+            enemyAssets[kind] = std::make_unique<EnemyAsset>();
+            auto& model = *enemyAssets[kind];
+            auto& resource = model.data;
+            try
+            {
+                resource.config = manifest.At("resources").At(EnemyKeys[kind]);
+                const auto& entry = resource.config.At("enemy_kind");
+                if (entry.At("kind").Number() != kind)
+                {
+                    throw std::runtime_error("enemy kind mismatch");
+                }
+                model.scale = entry.At("scale").Number();
+                model.tint = EnemyTint(entry);
+                const auto& bounds = resource.config.At("bounds_m");
+                resource.width = bounds.At("width_x").Number();
+                resource.depth = bounds.At("depth_front_back").Number();
+                resource.height = bounds.At("height").Number();
+                if (model.scale <= 0 || resource.width <= 0 || resource.depth <= 0 || resource.height <= 0)
+                {
+                    throw std::runtime_error("enemy bounds or scale");
+                }
+                std::wstring issue;
+                if (!resource.asset.Load(ResourcePath(resource.config), issue))
+                {
+                    throw std::runtime_error("enemy GLB load");
+                }
+                if (resource.asset.triangles != size_t(resource.config.At("triangles").Number()) ||
+                    resource.asset.primitives.size() != size_t(resource.config.At("primitives").Number()) ||
+                    resource.asset.skins.empty())
+                {
+                    throw std::runtime_error("enemy mesh counts or skin");
+                }
+                model.animation = ReadEnemyAnimation(resource);
+                resource.asset.BindPose(resource.bind);
+                if (!resource.renderer.Initialize(resource.asset, issue))
+                {
+                    throw std::runtime_error("enemy GPU load");
+                }
+                resource.loaded = true;
+                PerformanceProfiler::Get().WorldEvent(
+                    "{\"event\":\"enemy_asset_loaded\",\"enemy_kind\":" + std::to_string(kind) +
+                    ",\"resource\":\"" + EnemyKeys[kind] + "\"}");
+            }
+            catch (const std::exception&)
+            {
+                resource.loaded = false;
+                resource.renderer.Shutdown();
+                error += L"일부 적 모델을 읽지 못해 대체 외형을 사용합니다.\n";
+                PerformanceProfiler::Get().WorldEvent(
+                    "{\"event\":\"enemy_asset_load_failed\",\"enemy_kind\":" + std::to_string(kind) +
+                    ",\"resource\":\"" + EnemyKeys[kind] + "\",\"fallback\":\"" +
+                    (wolf.loaded ? "wolf" : "2d") + "\"}");
+            }
+        }
+    }
+
+    WorldSet::EnemyVisual WorldSet::EnemyResource(int kind) const
+    {
+        if (!renderEnabled || kind < 0 || kind >= 3)
+        {
+            return {};
+        }
+        if (enemyAssets[kind] && enemyAssets[kind]->data.loaded)
+        {
+            auto& model = *enemyAssets[kind];
+            return {&model.data, &model.animation, model.scale, model.tint};
+        }
+        if (resources[Wolf] && resources[Wolf]->loaded)
+        {
+            return {resources[Wolf].get(), &wolfAnimation, wolfScale[kind], wolfTint[kind]};
+        }
+        return {};
+    }
+
+    bool WorldSet::EnemyMeshEnabled(int kind) const
+    {
+        return Enabled(Wolf) && EnemyResource(kind).resource;
+    }
+
     void WorldSet::UpdateWolf(ActorId id,
+                              int kind,
                               Vec2 position,
                               Vec2 target,
                               float windup,
@@ -12,16 +182,21 @@ namespace tutorial
                               float dt,
                               bool visible)
     {
-        if (!ready || !resources[Wolf]->loaded)
+        auto visual = EnemyResource(kind);
+        if (!ready || !visual.resource)
         {
+            wolves.erase(id);
             return;
         }
         auto& state = wolves[id];
-        const auto& asset = resources[Wolf]->asset;
-        if (!state.initialized || (health > 0 && state.health <= 0))
+        const auto& asset = visual.resource->asset;
+        const auto& animation = *visual.animation;
+        const auto& clips = animation.clips;
+        if (!state.initialized || state.source != &asset || (health > 0 && state.health <= 0))
         {
             state = WolfState();
             state.initialized = true;
+            state.source = &asset;
             state.position = position;
             state.health = health;
         }
@@ -39,8 +214,8 @@ namespace tutorial
             state.attack += dt;
         }
         state.windup = windup > 0;
-        float attackDelay = .72f - contact;
-        bool attacking = state.attack >= 0 && state.attack < attackDelay + asset.clips[wolfClips[3]].duration;
+        float attackDelay = EnemyWindupSeconds - animation.contact;
+        bool attacking = state.attack >= 0 && state.attack < attackDelay + asset.clips[clips[3]].duration;
         if (health > 0 && health < state.health && !attacking)
         {
             state.hit = 0;
@@ -66,9 +241,9 @@ namespace tutorial
         }
         state.health = health;
         state.position = position;
-        float mix = (std::max)(0.f, (std::min)(1.f, (speed - walkSpeed) / (runSpeed - walkSpeed)));
-        float cycle =
-            asset.clips[wolfClips[1]].duration * (1 - mix) + asset.clips[wolfClips[2]].duration * mix;
+        float mix =
+            (std::max)(0.f, (std::min)(1.f, (speed - animation.walk) / (animation.run - animation.walk)));
+        float cycle = asset.clips[clips[1]].duration * (1 - mix) + asset.clips[clips[2]].duration * mix;
         state.phase += dt / cycle;
         state.phase -= std::floor(state.phase);
         // Advance clocks for every entity, but never calculate offscreen skeletons.
@@ -78,11 +253,11 @@ namespace tutorial
             return;
         }
         ProfileScope scope(PerfStage::WolfPose);
-        int next = health <= 0                                                                      ? 5
-                   : attacking && state.attack >= attackDelay                                       ? 3
-                   : state.hit >= 0 && state.hit < asset.clips[wolfClips[4]].duration && !attacking ? 4
-                   : speed > .02f                                                                   ? 1
-                                                                                                    : 0;
+        int next = health <= 0                                                                  ? 5
+                   : attacking && state.attack >= attackDelay                                   ? 3
+                   : state.hit >= 0 && state.hit < asset.clips[clips[4]].duration && !attacking ? 4
+                   : speed > .02f                                                               ? 1
+                                                                                                : 0;
         if (next != state.state || !state.poseReady)
         {
             state.previous = state.pose.local;
@@ -92,8 +267,8 @@ namespace tutorial
         using namespace skeletal;
         if (next == 1)
         {
-            asset.Sample(wolfClips[1], state.phase, state.target);
-            asset.Sample(wolfClips[2], state.phase, state.second);
+            asset.Sample(clips[1], state.phase, state.target);
+            asset.Sample(clips[2], state.phase, state.second);
             for (size_t i = 0; i < state.target.size(); ++i)
             {
                 state.target[i].translation =
@@ -104,14 +279,11 @@ namespace tutorial
         }
         else
         {
-            float seconds = next == 5   ? state.death
+            float seconds = next == 5   ? (std::min)(state.death, animation.hold)
                             : next == 4 ? state.hit
                             : next == 3 ? state.attack - attackDelay
                                         : state.age;
-            asset.Sample(wolfClips[next],
-                         seconds / asset.clips[wolfClips[next]].duration,
-                         state.target,
-                         next == 0);
+            asset.Sample(clips[next], seconds / asset.clips[clips[next]].duration, state.target, next == 0);
         }
         state.blend = (std::min)(.2f, state.blend + dt);
         state.pose.local = state.target;
@@ -132,7 +304,7 @@ namespace tutorial
 
     bool WorldSet::WolfDraw(ActorId id, Vec2 position, int kind, float flash, skeletal::MeshDraw& draw) const
     {
-        if (!Enabled(Wolf) || kind < 0 || kind > 2)
+        if (!EnemyMeshEnabled(kind))
         {
             return false;
         }
@@ -142,15 +314,20 @@ namespace tutorial
             return false;
         }
         const auto& state = found->second;
-        auto& resource = *resources[Wolf];
-        float scale = wolfScale[kind];
+        auto visual = EnemyResource(kind);
+        auto& resource = *visual.resource;
+        if (state.source != &resource.asset)
+        {
+            return false;
+        }
+        float scale = visual.scale;
         draw = {&resource.renderer,
                 &resource.asset,
                 &state.pose,
                 skeletal::TRS({position.x, 0, position.y},
                               {0, std::sin(state.yaw / 2), 0, std::cos(state.yaw / 2)},
                               {scale, scale, scale})};
-        draw.tint = wolfTint[kind];
+        draw.tint = visual.tint;
         draw.category = Wolf;
         if (state.death < 0)
         {

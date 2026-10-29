@@ -67,7 +67,7 @@ namespace tutorial
             }
             root.assign(executable, size);
             root.resize(root.find_last_of(L"\\/"));
-            std::wstring file = root + L"/Resources/Game/WorldSet_v014/world_set_manifest_v014.json";
+            std::wstring file = root + L"/Resources/Game/WorldSet_v015/world_set_manifest_v015.json";
             HANDLE handle = CreateFileW(file.c_str(),
                                         GENERIC_READ,
                                         FILE_SHARE_READ,
@@ -93,7 +93,7 @@ namespace tutorial
                 throw std::runtime_error("manifest read");
             }
             manifest = ManifestJson::Parse(source);
-            if (manifest.At("version").String() != "world_set_v014")
+            if (manifest.At("version").String() != "world_set_v015")
             {
                 throw std::runtime_error("manifest version");
             }
@@ -168,50 +168,9 @@ namespace tutorial
                 }
                 r.loaded = true;
             }
-            auto& wolf = *resources[Wolf];
-            if (wolf.loaded && !layoutOnly)
+            if (!layoutOnly)
             {
-                const auto& mapping = wolf.config.At("clip_map");
-                const char* roles[] = {"idle", "walk", "run", "attack", "hit", "death"};
-                for (int i = 0; i < 6; ++i)
-                {
-                    const auto& entry = mapping.At(roles[i]);
-                    std::string name =
-                        entry.type == ManifestJson::Type::String ? entry.String() : entry.At("clip").String();
-                    wolfClips[i] = -1;
-                    for (size_t j = 0; j < wolf.asset.clips.size(); ++j)
-                    {
-                        if (wolf.asset.clips[j].name == name)
-                        {
-                            wolfClips[i] = int(j);
-                        }
-                    }
-                    if (wolfClips[i] < 0)
-                    {
-                        throw std::runtime_error("manifest wolf clip missing");
-                    }
-                }
-                walkSpeed = mapping.At("walk").At("speed_mps").Number();
-                runSpeed = mapping.At("run").At("speed_mps").Number();
-                contact = mapping.At("attack").At("contact_seconds").Number();
-                if (walkSpeed <= 0 || runSpeed <= walkSpeed || contact < 0 || contact > .72f)
-                {
-                    throw std::runtime_error("manifest gait");
-                }
-                for (int i = 0; i < 3; ++i)
-                {
-                    const auto& kind = wolf.config.At("enemy_kinds").At(std::to_string(i));
-                    wolfScale[i] = kind.At("scale").Number();
-                    if (wolfScale[i] <= 0 || kind.At("tint").array.size() != 3)
-                    {
-                        throw std::runtime_error("manifest wolf variant");
-                    }
-                    wolfTint[i] = {{1, 1, 1, 1}};
-                    for (int c = 0; c < 3; ++c)
-                    {
-                        wolfTint[i][c] = kind.At("tint").array[c].Number();
-                    }
-                }
+                LoadEnemies(error);
             }
             for (int i = 0; i < ResourceCount; ++i)
             {
@@ -244,6 +203,14 @@ namespace tutorial
         decorations.clear();
         wolves.clear();
         chunks.clear();
+        for (auto& enemy : enemyAssets)
+        {
+            if (enemy)
+            {
+                enemy->data.renderer.Shutdown();
+            }
+        }
+        enemyAssets = {};
         for (auto& r : resources)
         {
             if (r)
@@ -268,6 +235,17 @@ namespace tutorial
         }
         if (category == Conifers && !enabled[Tree])
         {
+            return false;
+        }
+        if (category == Wolf)
+        {
+            for (int kind = 0; kind < 3; ++kind)
+            {
+                if (EnemyResource(kind).resource)
+                {
+                    return true;
+                }
+            }
             return false;
         }
         for (int i = 0; i < ResourceCount; ++i)
@@ -326,7 +304,8 @@ namespace tutorial
 
     float WorldSet::WolfHeight(int kind) const
     {
-        return Enabled(Wolf) ? resources[Wolf]->height * wolfScale[kind] : 1.4f;
+        auto visual = EnemyResource(kind);
+        return EnemyMeshEnabled(kind) ? visual.resource->height * visual.scale : 1.4f;
     }
 
     std::uint64_t WorldSet::BufferBytes() const
@@ -342,6 +321,13 @@ namespace tutorial
         for (const auto& entry : npcAssets)
         {
             bytes += entry.second->data.renderer.BufferBytes();
+        }
+        for (const auto& enemy : enemyAssets)
+        {
+            if (enemy)
+            {
+                bytes += enemy->data.renderer.BufferBytes();
+            }
         }
         return bytes;
     }

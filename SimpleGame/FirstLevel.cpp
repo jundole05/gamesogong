@@ -371,7 +371,8 @@ namespace tutorial
             int damage = progress.AttackPower();
             enemy.health -= damage;
             enemy.flash = .18f;
-            effects.push_back({enemy.GetPosition(), std::to_wstring(damage), 0xffd493, .8f});
+            effects.push_back(
+                {enemy.GetPosition(), std::to_wstring(damage), 0xffd493, .8f, EnemyEffectHeight(enemy.kind)});
             if (enemy.health <= 0)
             {
                 Defeat(enemy);
@@ -383,13 +384,18 @@ namespace tutorial
     {
         enemy.health = 0;
         enemy.deathElapsed = 0;
-        enemy.SetVisible(!legacyRendering && worldSet.Enabled(WorldSet::Wolf) && MonsterDeathSeconds > 0);
+        enemy.SetVisible(!legacyRendering && worldSet.EnemyMeshEnabled(enemy.kind) &&
+                         MonsterDeathSeconds > 0);
         enemy.windup = 0;
         enemy.respawn = MonsterRespawnSeconds;
         ++progress.kills;
         int experience = 20 + enemy.level * 5 + enemy.kind * 5;
         bool levelUp = progress.GainExperience(experience);
-        effects.push_back({enemy.GetPosition(), L"경험치 +" + std::to_wstring(experience), 0x95dab4, 1.5f});
+        effects.push_back({enemy.GetPosition(),
+                           L"경험치 +" + std::to_wstring(experience),
+                           0x95dab4,
+                           1.5f,
+                           EnemyEffectHeight(enemy.kind)});
         loot.push_back({enemy.GetPosition(), ItemKind::Coin, 4 + enemy.level * 2});
 
         if (progress.kills % 3 == 0)
@@ -640,7 +646,7 @@ namespace tutorial
             if (enemy.health <= 0)
             {
                 enemy.deathElapsed = enemy.deathElapsed < 0 ? 0 : enemy.deathElapsed + dt;
-                enemy.SetVisible(!legacyRendering && worldSet.Enabled(WorldSet::Wolf) &&
+                enemy.SetVisible(!legacyRendering && worldSet.EnemyMeshEnabled(enemy.kind) &&
                                  enemy.deathElapsed < MonsterDeathSeconds);
                 enemy.respawn -= dt;
                 if (enemy.respawn <= 0)
@@ -683,7 +689,7 @@ namespace tutorial
                 ClearLine(enemy.GetPosition(), player.GetPosition()))
             {
                 enemy.aim = player.GetPosition();
-                enemy.windup = .72f;
+                enemy.windup = EnemyWindupSeconds;
                 continue;
             }
             if (distance < .9f)
@@ -1002,7 +1008,7 @@ namespace tutorial
                              {
                                  Vec2 p = Project(enemy.aim);
                                  renderer.Ellipse(p, 68, 34, Color(0xed7869, .22f));
-                                 float charge = 1 - enemy.windup / .72f;
+                                 float charge = 1 - enemy.windup / EnemyWindupSeconds;
                                  renderer.Ellipse(p, 68 * charge, 34 * charge, Color(0xffab7a, .4f));
                              });
             }
@@ -1089,7 +1095,7 @@ namespace tutorial
         for (int i = 0; i < static_cast<int>(enemies.size()); ++i)
         {
             const auto& enemy = enemies[i];
-            if (enemy.health > 0 || (worldSet.Enabled(WorldSet::Wolf) && enemy.IsVisible()))
+            if (enemy.health > 0 || (worldSet.EnemyMeshEnabled(enemy.kind) && enemy.IsVisible()))
             {
                 drawItems.push_back({&enemy, 5, i});
                 enemy.Render(renderer,
@@ -1239,11 +1245,11 @@ namespace tutorial
                     }
                     else if (item.kind == 5)
                     {
-                        if (worldSet.Enabled(WorldSet::Wolf))
+                        const auto& enemy = enemies[item.index];
+                        if (worldSet.EnemyMeshEnabled(enemy.kind))
                         {
                             return;
                         }
-                        const auto& enemy = enemies[item.index];
                         float pulse = std::sin(time * 5 + item.index) * .04f;
                         float elite = enemy.kind == 2 ? 1.22f : 1;
                         renderer.Model(enemy.kind == 0 ? ModelKind::Slime : ModelKind::Shadow,
@@ -1345,7 +1351,8 @@ namespace tutorial
                           Project(effect.GetPosition()),
                           [&]()
                           {
-                              Vec2 p = Project(effect.GetPosition(), 83 + (1.5f - effect.GetLifetime()) * 22);
+                              Vec2 p = Project(effect.GetPosition(),
+                                               effect.anchorHeight + (1.5f - effect.GetLifetime()) * 22);
                               renderer.Text(p.x - 30,
                                             p.y,
                                             effect.GetName(),
@@ -1775,7 +1782,7 @@ namespace tutorial
                                  [&]()
                                  {
                                      Vec2 p = Project(enemy.GetPosition());
-                                     float bar = worldSet.Enabled(WorldSet::Wolf)
+                                     float bar = worldSet.EnemyMeshEnabled(enemy.kind)
                                                      ? worldSet.WolfHeight(enemy.kind) * 47.76505f + 8
                                                      : 67;
                                      renderer.Rect(p.x - 22, p.y - bar, 44, 4, Color(0x253c43));

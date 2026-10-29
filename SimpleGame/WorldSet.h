@@ -15,6 +15,7 @@ namespace tutorial
     constexpr bool HouseCollisionEnabled = true;
     constexpr float MonsterRespawnSeconds = 10.f;
     constexpr float MonsterDeathSeconds = 1.8f; // 0 restores immediate hiding.
+    constexpr float EnemyWindupSeconds = .72f;
     // Faint warning silhouette where houses or trees hide a living wolf. Alpha 0 disables it.
     constexpr std::array<float, 4> WolfSilhouette{{1.f, .48f, .36f, .3f}};
 
@@ -117,6 +118,7 @@ namespace tutorial
         void OpaquePass();
         void AppendTransparent(std::vector<WorldTransparentDraw>& draws);
         void UpdateWolf(ActorId id,
+                        int kind,
                         Vec2 position,
                         Vec2 target,
                         float windup,
@@ -124,6 +126,7 @@ namespace tutorial
                         float dt,
                         bool visible);
         bool WolfDraw(ActorId id, Vec2 position, int kind, float flash, skeletal::MeshDraw& draw) const;
+        bool EnemyMeshEnabled(int kind) const;
         float WolfHeight(int kind) const;
         bool HousePlaced(size_t index) const;
         bool HouseEntrance(size_t index, Vec2& point) const;
@@ -239,6 +242,7 @@ namespace tutorial
 
         struct WolfState
         {
+            const skeletal::Asset* source = nullptr;
             Vec2 position;
             int health = -1, state = -1;
             float phase = 0, age = 0, attack = -1, hit = -1, death = -1, yaw = 0, blend = .2f;
@@ -248,10 +252,36 @@ namespace tutorial
         };
 
         std::map<ActorId, WolfState> wolves;
-        int wolfClips[6] = {};
-        float walkSpeed = .65f, runSpeed = 2, contact = .4333f;
+
+        struct EnemyAnimation
+        {
+            int clips[6] = {};
+            float walk = .65f, run = 2, contact = .4333f, hold = 1.4f;
+        };
+
+        struct EnemyAsset
+        {
+            Resource data;
+            EnemyAnimation animation;
+            float scale = 1;
+            std::array<float, 4> tint{{1, 1, 1, 1}};
+        };
+
+        struct EnemyVisual
+        {
+            Resource* resource = nullptr;
+            const EnemyAnimation* animation = nullptr;
+            float scale = 1;
+            std::array<float, 4> tint{{1, 1, 1, 1}};
+        };
+
+        std::array<std::unique_ptr<EnemyAsset>, 3> enemyAssets;
+        EnemyAnimation wolfAnimation;
+        void LoadEnemies(std::wstring& error);
+        EnemyAnimation ReadEnemyAnimation(const Resource& resource) const;
+        EnemyVisual EnemyResource(int kind) const;
         std::array<float, 3> wolfScale{{1, 1, 1}};
-        std::array<std::array<float, 4>, 3> wolfTint;
+        std::array<std::array<float, 4>, 3> wolfTint{};
         std::wstring ResourcePath(const ManifestJson& config) const;
         void DrawBatch(int resource,
                        int primitive,

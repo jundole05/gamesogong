@@ -79,13 +79,14 @@ namespace tutorial
 
         struct Effect : Actor
         {
-            Effect(Vec2 position, std::wstring label, unsigned color, float life)
-                : Actor(ActorKind::Effect, position, std::move(label)), color(color)
+            Effect(Vec2 position, std::wstring label, unsigned color, float life, float height = 83)
+                : Actor(ActorKind::Effect, position, std::move(label)), color(color), anchorHeight(height)
             {
                 SetLifetime(life);
             }
 
             unsigned color;
+            float anchorHeight;
         };
 
         enum class Screen
@@ -177,6 +178,7 @@ namespace tutorial
         void InitializeWorld();
         void UpdateWorld(float dt);
         void UpdateResidentMotion(float dt);
+        float EnemyEffectHeight(int kind) const;
         void PlanRoute(Resident& npc, Vec2 destination);
         void InitializeExpandedVillages();
         void UpdateVillageNetwork(float dt);

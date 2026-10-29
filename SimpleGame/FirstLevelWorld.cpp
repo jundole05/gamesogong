@@ -228,12 +228,13 @@ namespace tutorial
                 {
                     npc.health -= 6;
                 }
-                effects.push_back({enemy.GetPosition(), L"사냥", 0xf4d090, .6f});
+                effects.push_back(
+                    {enemy.GetPosition(), L"사냥", 0xf4d090, .6f, EnemyEffectHeight(enemy.kind)});
                 if (enemy.health <= 0)
                 {
                     enemy.health = 0;
                     enemy.deathElapsed = 0;
-                    enemy.SetVisible(!legacyRendering && worldSet.Enabled(WorldSet::Wolf) &&
+                    enemy.SetVisible(!legacyRendering && worldSet.EnemyMeshEnabled(enemy.kind) &&
                                      MonsterDeathSeconds > 0);
                     enemy.windup = 0;
                     enemy.respawn = MonsterRespawnSeconds;

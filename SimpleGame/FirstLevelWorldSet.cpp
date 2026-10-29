@@ -229,6 +229,7 @@ namespace tutorial
             bool visible = enemy.IsVisible() && screenPosition.x > -160 && screenPosition.x < 1440 &&
                            screenPosition.y > -160 && screenPosition.y < 880;
             worldSet.UpdateWolf(enemy.GetId(),
+                                enemy.kind,
                                 enemy.GetPosition(),
                                 enemy.windup > 0 ? enemy.aim : player.GetPosition(),
                                 enemy.windup,
@@ -236,5 +237,10 @@ namespace tutorial
                                 dt,
                                 visible);
         }
+    }
+
+    float FirstLevel::EnemyEffectHeight(int kind) const
+    {
+        return worldSet.EnemyMeshEnabled(kind) ? worldSet.WolfHeight(kind) * 47.76505f + 12 : 83;
     }
 } // namespace tutorial
