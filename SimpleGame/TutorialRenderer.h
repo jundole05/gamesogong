@@ -96,6 +96,15 @@ namespace tutorial
         void PlayerPortrait(Vec2 centre, float radius);
         void Model(ModelKind kind, Vec2 feet, Vec2 scale = Vec2(1, 1), Color tint = Color());
         std::wstring CacheSummary() const;
+        bool Image(const std::string& name, float x, float y, float w, float h, Color tint = Color());
+        bool ImageRegion(const std::string& name,
+                         Vec2 source,
+                         Vec2 extent,
+                         Vec2 position,
+                         Vec2 size,
+                         Color tint = Color());
+        bool NineSlice(const std::string& name, float x, float y, float w, float h, float corner);
+        bool ItemIcon(const std::string& key, float x, float y, float w, float h);
         void Text(float x,
                   float y,
                   const std::wstring& text,
@@ -110,6 +119,16 @@ namespace tutorial
                        Color color = Color(0xece5d2));
 
     private:
+        struct UIImage
+        {
+            AtlasRegion region;
+            int width = 0, height = 0;
+        };
+
+        UIImage& LoadUIImage(const std::string& name);
+        std::map<std::string, UIImage> uiImages;
+        std::map<std::string, std::array<int, 4>> itemCells;
+        bool itemCellsLoaded = false;
         bool overlayOnlyMode = false;
         bool transparentEffect = false;
         bool groundEffects = false;

@@ -220,6 +220,9 @@ namespace tutorial
         sprites.clear();
         models.clear();
         playerPortrait = {};
+        uiImages.clear();
+        itemCells.clear();
+        itemCellsLoaded = false;
         spriteAtlas.Clear();
         textAtlas.Clear();
         for (auto& frame : gpuFrames)

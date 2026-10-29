@@ -1,0 +1,137 @@
+#include "TutorialRenderer.h"
+#include "ManifestJson.h"
+#include "ResourceIO.h"
+
+namespace tutorial
+{
+    TutorialRenderer::UIImage& TutorialRenderer::LoadUIImage(const std::string& name)
+    {
+        auto entry = uiImages.emplace(name, UIImage{});
+        if (!entry.second)
+        {
+            return entry.first->second;
+        }
+        auto& image = entry.first->second;
+        auto bytes = ReadResource(name);
+        std::vector<unsigned char> pixels;
+        if (!bytes.empty() && skeletal::DecodePNG(std::vector<unsigned char>(bytes.begin(), bytes.end()),
+                                                  image.width,
+                                                  image.height,
+                                                  pixels))
+        {
+            image.region = spriteAtlas.Add(image.width, image.height, pixels.data());
+        }
+        PerformanceProfiler::Get().WorldEvent("{\"event\":\"ui_image_load\",\"path\":\"" + name +
+                                              "\",\"loaded\":" + (image.region.texture ? "true" : "false") +
+                                              "}");
+        return image;
+    }
+
+    bool TutorialRenderer::ImageRegion(const std::string& name,
+                                       Vec2 source,
+                                       Vec2 extent,
+                                       Vec2 p,
+                                       Vec2 size,
+                                       Color tint)
+    {
+        auto& image = LoadUIImage(name);
+        if (!image.region.texture || source.x < 0 || source.y < 0 || extent.x <= 0 || extent.y <= 0 ||
+            source.x + extent.x > image.width || source.y + extent.y > image.height || size.x <= 0 ||
+            size.y <= 0)
+        {
+            return false;
+        }
+        AtlasRegion region = image.region;
+        region.origin = region.origin +
+                        Vec2(region.span.x * source.x / image.width, region.span.y * source.y / image.height);
+        region.span = {region.span.x * extent.x / image.width, region.span.y * extent.y / image.height};
+        auto previous = activeRegion;
+        Texture(region);
+        Push(p, {0, 0}, tint);
+        Push(p + Vec2(size.x, 0), {1, 0}, tint);
+        Push(p + size, {1, 1}, tint);
+        Push(p, {0, 0}, tint);
+        Push(p + size, {1, 1}, tint);
+        Push(p + Vec2(0, size.y), {0, 1}, tint);
+        Texture(previous);
+        return true;
+    }
+
+    bool TutorialRenderer::Image(const std::string& name, float x, float y, float w, float h, Color tint)
+    {
+        auto& image = LoadUIImage(name);
+        return ImageRegion(name, {}, {float(image.width), float(image.height)}, {x, y}, {w, h}, tint);
+    }
+
+    bool TutorialRenderer::NineSlice(const std::string& name,
+                                     float x,
+                                     float y,
+                                     float w,
+                                     float h,
+                                     float corner)
+    {
+        auto& image = LoadUIImage(name);
+        if (!image.region.texture || corner <= 0 || corner * 2 > image.width || corner * 2 > image.height ||
+            w <= 0 || h <= 0)
+        {
+            return false;
+        }
+        float dx = (std::min)(corner, w / 2), dy = (std::min)(corner, h / 2);
+        float sx[] = {0, corner, float(image.width) - corner, float(image.width)};
+        float sy[] = {0, corner, float(image.height) - corner, float(image.height)};
+        float tx[] = {x, x + dx, x + w - dx, x + w}, ty[] = {y, y + dy, y + h - dy, y + h};
+        for (int j = 0; j < 3; ++j)
+        {
+            for (int i = 0; i < 3; ++i)
+            {
+                ImageRegion(name,
+                            {sx[i], sy[j]},
+                            {sx[i + 1] - sx[i], sy[j + 1] - sy[j]},
+                            {tx[i], ty[j]},
+                            {tx[i + 1] - tx[i], ty[j + 1] - ty[j]});
+            }
+        }
+        return true;
+    }
+
+    bool TutorialRenderer::ItemIcon(const std::string& key, float x, float y, float w, float h)
+    {
+        if (!itemCellsLoaded)
+        {
+            itemCellsLoaded = true;
+            try
+            {
+                auto json = ManifestJson::Parse(
+                    ReadResource("Resources/UI/Inventory_v001/Atlas/items_atlas_v001.json"));
+                for (const auto& entry : json.At("cells").object)
+                {
+                    if (entry.second.array.size() != 4)
+                    {
+                        continue;
+                    }
+                    std::array<int, 4> rect{};
+                    for (int i = 0; i < 4; ++i)
+                    {
+                        rect[i] = int(entry.second.array[i].Number());
+                    }
+                    itemCells.emplace(entry.first, rect);
+                }
+            }
+            catch (const std::exception&)
+            {
+                itemCells.clear();
+            }
+        }
+        auto found = itemCells.find(key);
+        if (found == itemCells.end())
+        {
+            return false;
+        }
+        const auto& r = found->second;
+        return ImageRegion("Resources/UI/Inventory_v001/Atlas/items_atlas_v001.png",
+                           {float(r[0]), float(r[1])},
+                           {float(r[2]), float(r[3])},
+                           {x, y},
+                           {w, h});
+    }
+} // namespace tutorial

@@ -9,6 +9,12 @@ $manifestPath = Join-Path $repositoryRoot $manifestRelative
 $manifest = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
 if ($manifest.version -ne 'world_set_v019') { throw 'Unsupported world-set manifest version.' }
 $assetPaths = @($manifestRelative) + @($manifest.resources.PSObject.Properties | ForEach-Object { $_.Value.glb })
+$uiRoot = Join-Path $repositoryRoot 'Resources/UI'
+if (Test-Path -LiteralPath $uiRoot -PathType Container) {
+    $assetPaths += @(Get-ChildItem -LiteralPath $uiRoot -Recurse -File | ForEach-Object {
+        $_.FullName.Substring($repositoryRoot.TrimEnd('\','/').Length + 1).Replace('\','/')
+    })
+}
 foreach ($relative in ($assetPaths | Select-Object -Unique)) {
     if (-not $relative.StartsWith('Resources/') -or $relative.Contains('..') -or $relative.Contains(':') -or $relative.Contains('\')) {
         throw "Invalid resource path: $relative"

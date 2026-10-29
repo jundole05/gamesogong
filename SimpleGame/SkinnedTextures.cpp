@@ -58,6 +58,29 @@ namespace skeletal
         }
     } // namespace
 
+    bool DecodePNG(const std::vector<unsigned char>& png,
+                   int& width,
+                   int& height,
+                   std::vector<unsigned char>& pixels)
+    {
+        HRESULT com = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+        ComPtr<IWICImagingFactory> factory;
+        UINT w = 0, h = 0;
+        bool ok = SUCCEEDED(CoCreateInstance(CLSID_WICImagingFactory,
+                                             nullptr,
+                                             CLSCTX_INPROC_SERVER,
+                                             IID_PPV_ARGS(factory.GetAddressOf()))) &&
+                  Decode(factory.Get(), EmbeddedImage{png}, w, h, pixels);
+        factory.Reset();
+        if (SUCCEEDED(com))
+        {
+            CoUninitialize();
+        }
+        width = int(w);
+        height = int(h);
+        return ok;
+    }
+
     bool TextureSet::Initialize(const Asset& asset, std::wstring& error)
     {
         Shutdown();

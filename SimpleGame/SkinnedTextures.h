@@ -5,6 +5,11 @@
 
 namespace skeletal
 {
+    bool DecodePNG(const std::vector<unsigned char>& png,
+                   int& width,
+                   int& height,
+                   std::vector<unsigned char>& pixels);
+
     // One set per loaded GLB, shared by every test character. No persistent disk cache.
     class TextureSet
     {
