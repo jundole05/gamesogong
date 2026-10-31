@@ -50,7 +50,8 @@ namespace tutorial
                                    float height,
                                    const std::wstring& text,
                                    int size,
-                                   Color color)
+                                   Color color,
+                                   bool rightAligned)
     {
         if (width <= 0 || height <= 0)
         {
@@ -81,6 +82,10 @@ namespace tutorial
         }
         if (MeasureText(shown, size).x <= width && size + 2 <= height)
         {
+            if (rightAligned)
+            {
+                x += width - MeasureText(shown, size).x;
+            }
             Text(x, y, shown, size, color);
         }
     }

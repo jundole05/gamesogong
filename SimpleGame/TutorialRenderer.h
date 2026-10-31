@@ -119,7 +119,8 @@ namespace tutorial
                      float height,
                      const std::wstring& text,
                      int size = 18,
-                     Color color = Color(0xece5d2));
+                     Color color = Color(0xece5d2),
+                     bool rightAligned = false);
         void TextBlock(float x,
                        float y,
                        int maxWidth,

@@ -293,12 +293,14 @@ namespace tutorial
             std::to_wstring(progress.agility + progress.Bonus(&EquipmentItem::agility)),
             std::to_wstring(progress.strength + progress.Bonus(&EquipmentItem::strength)),
             seconds(progress.AttackInterval())};
+        const float statColumnWidth = (stats[2] - 40) / 2;
         for (int i = 0; i < 6; ++i)
         {
-            float x = stats[0] + 20 + i % 2 * 200, y = stats[1] + 16 + i / 2 * 36;
-            statIcon(icons[i], x, y, 26);
-            renderer.Text(x + 34, y + 3, labels[i], 15);
-            renderer.Text(x + 165, y + 3, values[i], 16, Color(0xa7d2b5), true);
+            float x = stats[0] + 20 + i % 2 * statColumnWidth, y = stats[1] + 16 + i / 2 * 36;
+            const float valueRight = x + statColumnWidth - 16;
+            statIcon(icons[i], x, y, 20);
+            renderer.TextFit(x + 26, y + 3, statColumnWidth - 112, 24, labels[i], 15);
+            renderer.TextFit(valueRight - 62, y + 3, 62, 24, values[i], 16, Color(0xa7d2b5), true);
         }
         int count = 0;
         for (const auto& item : progress.bag)
@@ -311,12 +313,22 @@ namespace tutorial
             renderer.Ellipse({coins[0] + 15, coins[1] + 15}, 10, 7, Color(0xe6bb54));
         }
         renderer.TextFit(coins[0] + 40, coins[1] + 3, 108, 28, number(progress.coins), 17, Color(0xf1d39c));
-        renderer.Text(coins[0] + 198,
-                      coins[1] + 3,
-                      L"× " + std::to_wstring(progress.potions),
-                      17,
-                      Color(0xe5b8bd));
-        renderer.Text(coins[0] + coins[2] - 80, coins[1] + 5, std::to_wstring(count) + L" / 24칸", 15);
+        renderer.TextFit(coins[0] + 198,
+                         coins[1] + 3,
+                         coins[2] - 294,
+                         28,
+                         L"× " + std::to_wstring(progress.potions),
+                         17,
+                         Color(0xe5b8bd),
+                         true);
+        renderer.TextFit(coins[0] + coins[2] - 80,
+                         coins[1] + 5,
+                         80,
+                         24,
+                         std::to_wstring(count) + L" / 24칸",
+                         15,
+                         Color(),
+                         true);
         auto hints = inventoryLayout.at("hints");
         renderer.Text(hints[0],
                       hints[1],
@@ -476,10 +488,12 @@ namespace tutorial
             {
                 continue;
             }
-            float sx = x + 20 + used % 2 * 148, sy = y + 104 + used / 2 * 22;
+            float columnWidth = (tip[2] - 40) / 2;
+            float sx = x + 20 + used % 2 * columnWidth, sy = y + 104 + used / 2 * 22;
             statIcon(icons[i], sx, sy, 16);
-            renderer.Text(sx + 22, sy, bonusLabels[i], 13);
-            renderer.Text(sx + 96, sy, Signed(bonuses[i]), 13, Color(0xa7d2b5));
+            renderer.TextFit(sx + 22, sy, 56, 20, bonusLabels[i], 13);
+            renderer
+                .TextFit(sx + 86, sy, columnWidth - 94, 20, Signed(bonuses[i]), 13, Color(0xa7d2b5), true);
             ++used;
         }
         renderer.Line({x + 18, y + 170}, {x + tip[2] - 18, y + 170}, 1, Color(0x766540));
@@ -502,15 +516,25 @@ namespace tutorial
         const wchar_t* deltaLabels[] = {L"공격력", L"최대 체력", L"방어력", L"민첩", L"힘", L"공격 간격"};
         for (int i = 0; i < 6; ++i)
         {
-            float sx = x + 20 + i % 2 * 148, sy = y + 202 + i / 2 * 22;
+            float columnWidth = (tip[2] - 40) / 2;
+            float sx = x + 20 + i % 2 * columnWidth, sy = y + 202 + i / 2 * 22;
             int d = changes[i];
-            renderer.Text(sx, sy, deltaLabels[i], 13);
+            renderer.TextFit(sx, sy, columnWidth - 78, 20, deltaLabels[i], 13);
             std::wstring text = d ? (d > 0 ? L"▲ " : L"▼ ") + std::to_wstring(std::abs(d)) : L"＝";
             if (d && i == 5)
             {
                 text += L"ms";
             }
-            renderer.Text(sx + 88, sy, text, 13, Color(d > 0 ? 0x65bf82 : d < 0 ? 0xe56b68 : 0xaeb8be));
+            renderer.TextFit(sx + columnWidth - 70,
+                             sy,
+                             62,
+                             20,
+                             text,
+                             13,
+                             Color(d > 0   ? 0x65bf82
+                                   : d < 0 ? 0xe56b68
+                                           : 0xaeb8be),
+                             true);
         }
         renderer.Text(x + 20,
                       y + 280,
