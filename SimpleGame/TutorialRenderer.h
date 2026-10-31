@@ -98,6 +98,8 @@ namespace tutorial
         void Model(ModelKind kind, Vec2 feet, Vec2 scale = Vec2(1, 1), Color tint = Color());
         std::wstring CacheSummary() const;
         bool Image(const std::string& name, float x, float y, float w, float h, Color tint = Color());
+        bool ImageFit(const std::string& name, float x, float y, float w, float h);
+        bool ImageCircle(const std::string& name, Vec2 centre, float radius);
         bool ImageRegion(const std::string& name,
                          Vec2 source,
                          Vec2 extent,

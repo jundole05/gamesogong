@@ -1125,6 +1125,10 @@ namespace tutorial
 
     void TutorialRenderer::PlayerPortrait(Vec2 centre, float radius)
     {
+        if (ImageCircle("Resources/UI/Portrait_v001/player_portrait_head_v001.png", centre, radius))
+        {
+            return;
+        }
         Texture(LoadPlayerPortrait());
         Vec2 a = centre - Vec2(radius, radius), b = centre + Vec2(radius, -radius);
         Vec2 c = centre + Vec2(radius, radius), d = centre + Vec2(-radius, radius);

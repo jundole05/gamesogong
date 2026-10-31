@@ -63,6 +63,44 @@ namespace tutorial
         return ImageRegion(name, {}, {float(image.width), float(image.height)}, {x, y}, {w, h}, tint);
     }
 
+    bool TutorialRenderer::ImageFit(const std::string& name, float x, float y, float w, float h)
+    {
+        auto& image = LoadUIImage(name);
+        if (!image.region.texture || image.width <= 0 || image.height <= 0 || w <= 0 || h <= 0)
+        {
+            return false;
+        }
+        float scale = (std::min)(w / image.width, h / image.height);
+        float width = image.width * scale, height = image.height * scale;
+        return Image(name, x + (w - width) / 2, y + (h - height) / 2, width, height);
+    }
+
+    bool TutorialRenderer::ImageCircle(const std::string& name, Vec2 centre, float radius)
+    {
+        auto& image = LoadUIImage(name);
+        if (!image.region.texture || image.width <= 0 || image.height <= 0 || radius <= 0)
+        {
+            return false;
+        }
+        float side = float((std::min)(image.width, image.height));
+        Vec2 span(side / image.width, side / image.height);
+        auto uv = [&](Vec2 p)
+        {
+            return Vec2(.5f + p.x * span.x / 2, .5f + p.y * span.y / 2);
+        };
+        auto previous = activeRegion;
+        Texture(image.region);
+        const auto& points = Circle(64);
+        for (size_t i = 1; i < points.size(); ++i)
+        {
+            Push(centre, {.5f, .5f}, Color());
+            Push(centre + points[i - 1] * radius, uv(points[i - 1]), Color());
+            Push(centre + points[i] * radius, uv(points[i]), Color());
+        }
+        Texture(previous);
+        return true;
+    }
+
     bool TutorialRenderer::NineSlice(const std::string& name,
                                      float x,
                                      float y,

@@ -272,10 +272,17 @@ namespace tutorial
         auto portrait = inventoryLayout.at("portrait");
         frame("tooltip_frame.png", portrait, 20);
         Vec2 feet(portrait[0] + portrait[2] / 2, portrait[1] + portrait[3] - 36);
-        renderer.SoftEllipse(feet, 50, 12, Color(0, .45f));
-        renderer.PushActorTransform(feet, {2.1f, 2.1f}, 0, {});
-        renderer.Character(feet, progress.BodyColor(), 2, 0);
-        renderer.PopActorTransform();
+        renderer.SoftEllipse(feet, 40, 5, Color(0, .45f));
+        if (!renderer.ImageFit("Resources/UI/Portrait_v001/player_portrait_full_v001.png",
+                               portrait[0] + 12,
+                               portrait[1] + 12,
+                               portrait[2] - 24,
+                               portrait[3] - 56))
+        {
+            renderer.PushActorTransform(feet, {2.1f, 2.1f}, 0, {});
+            renderer.Character(feet, progress.BodyColor(), 2, 0);
+            renderer.PopActorTransform();
+        }
         renderer.Text(feet.x,
                       portrait[1] + portrait[3] - 28,
                       L"레벨 " + std::to_wstring(progress.level) + L" 모험가",

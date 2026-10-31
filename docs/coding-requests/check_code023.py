@@ -1,7 +1,10 @@
 """Read-only layout/GDI audit. Does not build or execute the game."""
 import ctypes as c
 import json
+import hashlib
+import math
 from pathlib import Path
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -73,10 +76,45 @@ def main():
     finally:
         g.DeleteDC(dc)
         assert g.RemoveFontResourceExW(font_path, 16, None)
+    portrait = ROOT / 'Resources/UI/Portrait_v001'
+    images = []
+    for name in ('full', 'head'):
+        with Image.open(portrait / f'player_portrait_{name}_v001.png') as im:
+            im.verify()
+        with Image.open(portrait / f'player_portrait_{name}_v001.png') as im:
+            assert im.mode == 'RGBA' and im.getchannel('A').getextrema() == (0, 255)
+            assert im.getpixel((0, 0))[3] == 0 and im.getpixel((im.width - 1, 0))[3] == 0
+            if name == 'full':
+                assert im.width >= 340 and im.height >= 460
+                bounds = im.getchannel('A').getbbox()
+                assert bounds[1] > 0 and bounds[3] < im.height
+                x, y, w, h = layout['portrait']
+                scale = min((w - 24) / im.width, (h - 56) / im.height)
+                assert im.width * scale <= w - 24 and im.height * scale <= h - 56
+                assert y + 12 + im.height * scale < y + h - 36 - 5
+            else:
+                assert im.width == im.height and im.width >= 256
+            images.append({'image': name, 'size': im.size, 'mode': im.mode})
+    for name, digest in [('player_concept_codex.png', '2dfe41c31e573f0e31ac9f2fd755ef0968a51ca785ddc86ce918e9ac56af7475'),
+                         ('player_3d_outfit_lodw_v010.png', 'e050425c4e1c5a401033ff0d1b5f3efa07fe4d7ed793fe299170063055a4928b')]:
+        assert hashlib.sha256((portrait / 'Reference' / name).read_bytes()).hexdigest() == digest
+    renderer = (ROOT / 'SimpleGame/TutorialRenderer.cpp').read_text(encoding='utf8')
+    ui = (ROOT / 'SimpleGame/TutorialRendererImages.cpp').read_text(encoding='utf8')
+    assert 'if (!renderer.ImageFit(' in inventory and 'renderer.Character(feet' in inventory
+    player = renderer.split('void TutorialRenderer::PlayerPortrait(')[1].split('void TutorialRenderer::')[0]
+    assert player.index('ImageCircle(') < player.index('Texture(LoadPlayerPortrait())')
+    assert 'w / image.width, h / image.height' in ui and 'Circle(64)' in ui
+    for i in range(65):
+        point = (math.cos(i * math.tau / 64), math.sin(i * math.tau / 64))
+        assert abs(math.hypot(*point) - 1) < 1e-12
+        assert all(0 <= .5 + p / 2 <= 1 for p in point)
+    assert 'Resources/UI' in (ROOT / 'SimpleGame/CopyWorldSet.ps1').read_text()
     print(json.dumps({'result': 'passed', 'stat_right_edges': [334, 514], 'numeric_cases': checks,
                       'fonts': ['Galmuri11 Regular', 'Malgun Gothic'],
-                      'scope': 'independent GDI width/layout checks and source contracts',
-                      'not_run': ['C++ build', 'game', 'visual clipping', 'click/drag regression']}, indent=2))
+                      'portraits': images, 'reference_files_unchanged': 2,
+                      'scope': 'independent GDI/layout/PNG checks and source contracts',
+                      'not_run': ['C++ build', 'game', 'visual clipping', 'click/drag regression',
+                                  'GPU alpha/circle rendering', 'missing PNG fallback']}, indent=2))
 
 
 if __name__ == '__main__':
