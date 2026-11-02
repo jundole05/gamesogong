@@ -155,6 +155,7 @@ namespace tutorial
         void ActivateAction(UIAction action);
         bool ActionEnabled(UIAction action) const;
         void Dodge();
+        void DebugTeleportToVillage(int index);
         void DrawActionBar(TutorialRenderer& renderer);
         void DrawStats(TutorialRenderer& renderer);
         void DrawActionIcon(TutorialRenderer& renderer, UIAction action, float size);

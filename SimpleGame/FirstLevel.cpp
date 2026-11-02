@@ -12,6 +12,7 @@ namespace tutorial
     namespace
     {
         constexpr float Pi = 3.14159265f;
+        constexpr bool DebugVillageTeleportEnabled = true;
 
         float Length(Vec2 value)
         {
@@ -484,6 +485,63 @@ namespace tutorial
         }
     }
 
+    void FirstLevel::DebugTeleportToVillage(int index)
+    {
+        if (index < 0 || index >= int(VillageDefinitions().size()))
+        {
+            return;
+        }
+        const auto& village = VillageDefinitions()[index];
+        auto connected = map.Distances(LevelMap::Camp());
+        Vec2 destination;
+        float nearest = 1e12f;
+        for (int y = int(village.centre.y) - 12; y <= int(village.centre.y) + 12; ++y)
+        {
+            for (int x = int(village.centre.x) - 12; x <= int(village.centre.x) + 12; ++x)
+            {
+                Vec2 candidate(x + .5f, y + .5f);
+                if (x < 0 || y < 0 || x >= LevelMap::Width || y >= LevelMap::Height ||
+                    connected[y * LevelMap::Width + x] < 0 || !map.CanStand(candidate) ||
+                    VillageAt(candidate) != index)
+                {
+                    continue;
+                }
+                bool occupied =
+                    std::any_of(residents.begin(),
+                                residents.end(),
+                                [&](const Resident& npc)
+                                {
+                                    return npc.health > 0 && Length(npc.GetPosition() - candidate) < .8f;
+                                });
+                float distance = Length(candidate - village.centre);
+                if (!occupied && distance < nearest)
+                {
+                    destination = candidate;
+                    nearest = distance;
+                }
+            }
+        }
+        if (nearest == 1e12f)
+        {
+            Notify(L"디버그 순간이동: 마을 근처에 안전한 도착 위치가 없습니다.");
+            return;
+        }
+        player.SetPosition(destination);
+        camera = destination;
+        dash = slash = 0;
+        playerAttack = AttackAnimation();
+        player3D.ResetPose(facing);
+        flow = map.Distances(destination, 24);
+        flowTimer = .25f;
+        world.region = RegionAt(destination);
+        ClearInput();
+        keys['1' + index] = true; // Consume keyboard repeat until this number key is released.
+        UpdateWorldVisuals(0);
+        Notify(L"디버그 순간이동: " + std::wstring(village.name));
+        PerformanceProfiler::Get().WorldEvent("{\"event\":\"debug_village_teleport\",\"village\":\"" +
+                                              std::string(village.id) + "\"}");
+    }
+
     void FirstLevel::KeyDown(unsigned char raw)
     {
         unsigned char key = static_cast<unsigned char>(std::tolower(raw));
@@ -541,6 +599,12 @@ namespace tutorial
             if (!talkingTo.empty() && key >= '1' && key <= '4')
             {
                 WorldChoice(key - '0');
+                return;
+            }
+            if (DebugVillageTeleportEnabled && talkingTo.empty() && !world.journalOpen && key >= '1' &&
+                key <= '5')
+            {
+                DebugTeleportToVillage(key - '1');
                 return;
             }
         }
