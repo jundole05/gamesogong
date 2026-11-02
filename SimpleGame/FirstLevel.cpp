@@ -313,40 +313,20 @@ namespace tutorial
     void FirstLevel::Attack()
     {
         if (health <= 0 || !player.IsActive() || screen != Screen::Play || attackCooldown > 0 || dash > 0 ||
-            playerAttack.active)
+            playerAttack.active || !pointerValid)
         {
             return;
         }
 
+        // Invert Project's ground-plane axes; camera offset cancels against the player's screen position.
+        Vec2 offset = pointer - Project(player.GetPosition());
+        Vec2 direction = Unit({offset.x / 39 + offset.y / 19.5f, offset.y / 19.5f - offset.x / 39});
+        if (Length(direction) > .001f)
+        {
+            facing = direction;
+        }
         attackCooldown = progress.AttackInterval();
         playerAttack.Start(AttackWeapon::Sword, (std::min)(.4f, progress.AttackInterval()));
-        Enemy* target = nullptr;
-        float nearest = 1.9f;
-        for (auto& enemy : enemies)
-        {
-            float distance = Length(enemy.GetPosition() - player.GetPosition());
-            if (enemy.IsActive() && enemy.health > 0 && distance < nearest &&
-                ClearLine(player.GetPosition(), enemy.GetPosition()))
-            {
-                target = &enemy;
-                nearest = distance;
-            }
-        }
-
-        if (target)
-        {
-            facing = Unit(target->GetPosition() - player.GetPosition());
-        }
-        for (const auto& npc : residents)
-        {
-            float distance = Length(npc.GetPosition() - player.GetPosition());
-            if (npc.health > 0 && (world.pkEnabled || npc.job == Profession::Raider) && distance < nearest &&
-                ClearLine(player.GetPosition(), npc.GetPosition()))
-            {
-                facing = Unit(npc.GetPosition() - player.GetPosition());
-                nearest = distance;
-            }
-        }
     }
 
     void FirstLevel::ResolvePlayerAttack()
@@ -617,10 +597,6 @@ namespace tutorial
         {
             ActivateAction(UIAction::Potion);
         }
-        if (key == 'j')
-        {
-            ActivateAction(UIAction::Attack);
-        }
         if (key == ' ')
         {
             ActivateAction(UIAction::Dodge);
@@ -801,10 +777,6 @@ namespace tutorial
                          direction * (progress.MoveSpeed() * dt * (playerAttack.active ? .5f : 1.f))));
         }
 
-        if (keys['j'])
-        {
-            Attack();
-        }
         camera = camera + (player.GetPosition() - camera) * (1 - std::exp(-6 * dt));
         flowTimer -= dt;
         if (flowTimer <= 0)

@@ -10,7 +10,7 @@ namespace tutorial
         statusFrame.SetScale({.75f, .75f});
         actionBar.ResetState({});
         actionButtons.clear();
-        actionButtons.emplace_back(UIAction::Attack, Vec2(388, 640), 58, L"일반공격", L"J");
+        actionButtons.emplace_back(UIAction::Attack, Vec2(388, 640), 58, L"일반공격", L"좌클릭");
         actionButtons.emplace_back(UIAction::Dodge, Vec2(454, 640), 58, L"회피", L"Space");
         actionButtons.emplace_back(UIAction::Pickup, Vec2(520, 640), 58, L"줍기 · 대화", L"E");
         actionButtons.emplace_back(UIAction::Potion, Vec2(586, 640), 58, L"물약", L"Q");
@@ -529,7 +529,9 @@ namespace tutorial
                     }
                     if (size > 40)
                     {
-                        float keyWidth = button.action == UIAction::Dodge ? 36.f : 18.f;
+                        float keyWidth =
+                            (std::min)(size - 4,
+                                       (std::max)(18.f, renderer.MeasureText(button.key, 11).x + 6));
                         renderer.Rect(size - keyWidth - 2, 2, keyWidth, 17, Color(0x101820, .92f));
                         renderer.Text(size - keyWidth * .5f - 2,
                                       1,
