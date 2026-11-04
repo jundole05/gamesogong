@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Preserve upstream release bytes so source-lock hashes survive checkout on any PC.
+/SimpleGame/Dependencies/glfw/** -text
+/SimpleGame/Dependencies/glew/** -text

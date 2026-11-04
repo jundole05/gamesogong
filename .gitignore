@@ -22,3 +22,8 @@ monitoring/world-state*.tmp
 # Blender backup files
 *.blend1
 __pycache__/
+
+# Out-of-source CMake builds and machine-local presets.
+/build/
+/out/
+/CMakeUserPresets.json

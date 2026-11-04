@@ -31,6 +31,7 @@ namespace
     GLFWwindow* window = nullptr;
     bool legacyRendering = false, testMode = false, ready = false, focused = false;
     int framebufferWidth = 1280, framebufferHeight = 720;
+    int swapInterval = 0;
     std::array<unsigned char, GLFW_KEY_LAST + 1> pressedKeys{};
     using Clock = std::chrono::steady_clock;
     Clock::time_point previous;
@@ -304,8 +305,23 @@ int main(int argc, char** argv)
     {
         std::string argument = argv[i];
         bool seedArgument = argument.compare(0, 13, "--world-seed=") == 0;
-        if (seedArgument || argument == "--tutorial" || argument == "--test-3d" || argument == "--render-2d")
+        bool swapArgument = argument.compare(0, 16, "--swap-interval=") == 0;
+        if (seedArgument || swapArgument || argument == "--tutorial" || argument == "--test-3d" ||
+            argument == "--render-2d")
         {
+            if (swapArgument)
+            {
+                auto value = argument.substr(16);
+                if (value != "0" && value != "1")
+                {
+                    MessageBoxW(nullptr,
+                                L"수직 동기화 간격은 0 또는 1로 입력해 주세요.",
+                                L"실행 인수 오류",
+                                MB_OK | MB_ICONERROR);
+                    return 1;
+                }
+                swapInterval = value[0] - '0';
+            }
             if (seedArgument)
             {
                 std::uint32_t seed = 0;
@@ -390,7 +406,7 @@ int main(int argc, char** argv)
     glfwSetWindowPos(window, 70, 50);
     glfwMakeContextCurrent(window);
     // Keep the 16ms world scheduler; do not add a second VSync frame cap to the 3D benchmark.
-    glfwSwapInterval(0);
+    glfwSwapInterval(swapInterval);
     glewExperimental = GL_TRUE;
     GLenum status = glewInit();
     if (status != GLEW_OK || !GLEW_VERSION_3_3)
@@ -443,6 +459,11 @@ int main(int argc, char** argv)
     glfwGetFramebufferSize(window, &framebufferWidth, &framebufferHeight);
     Resize(window, framebufferWidth, framebufferHeight);
     glfwSetFramebufferSizeCallback(window, Resize);
+    glfwSetWindowRefreshCallback(window,
+                                 [](GLFWwindow*)
+                                 {
+                                     Display();
+                                 });
     glfwSetKeyCallback(window, Key);
     glfwSetCursorPosCallback(window, PointerMotion);
     glfwSetCursorEnterCallback(window, PointerEntry);
@@ -454,7 +475,8 @@ int main(int argc, char** argv)
     profiler.WorldEvent(
         "{\"event\":\"window_backend\",\"backend\":\"glfw\",\"version\":\"" + std::to_string(major) + "." +
         std::to_string(minor) + "." + std::to_string(revision) +
-        "\",\"swap_interval\":0,\"world_interval_ms\":16,\"test_uncapped\":" + (testMode ? "true" : "false") +
+        "\",\"requested_swap_interval\":" + std::to_string(swapInterval) +
+        ",\"world_interval_ms\":16,\"test_uncapped\":" + (testMode && swapInterval == 0 ? "true" : "false") +
         ",\"framebuffer_width\":" + std::to_string(framebufferWidth) +
         ",\"framebuffer_height\":" + std::to_string(framebufferHeight) + "}");
     profiler.FinishStartup();
@@ -467,7 +489,7 @@ int main(int argc, char** argv)
         {
             break;
         }
-        if (framebufferWidth <= 0 || framebufferHeight <= 0)
+        if (framebufferWidth <= 0 || framebufferHeight <= 0 || glfwGetWindowAttrib(window, GLFW_ICONIFIED))
         {
             ClearInput();
             previous = Clock::now();

@@ -295,6 +295,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="CopyWorldSet.ps1" />
+    <None Include="CopyRuntimeAssets.ps1" />
     <None Include="Shaders\SolidRect.fs" />
     <None Include="Shaders\SolidRect.vs" />
   </ItemGroup>
@@ -306,32 +307,8 @@
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
-  <Target Name="CopySkeletalTestAsset" AfterTargets="Build"
-          Condition="Exists('$(ProjectDir)..\Resources\Characters\Human\Animations\Locomotion_v001\hum_adult_walk_run_test_v001.glb')">
-    <Copy SourceFiles="$(ProjectDir)..\Resources\Characters\Human\Animations\Locomotion_v001\hum_adult_walk_run_test_v001.glb"
-          DestinationFiles="$(OutDir)Resources\Characters\Human\Animations\Locomotion_v001\hum_adult_walk_run_test_v001.glb"
-          SkipUnchangedFiles="true" />
-  </Target>
-  <Target Name="CopySkeletalComparisonAssets" AfterTargets="Build">
-
-    <Copy SourceFiles="$(ProjectDir)..\Resources\Characters\Human\GameParts_v007\Exports\hum_adult_game_worn_test_v007.glb"
-          DestinationFiles="$(OutDir)Resources\Characters\Human\GameParts_v007\Exports\hum_adult_game_worn_test_v007.glb"
-          SkipUnchangedFiles="true" />
-    <Copy SourceFiles="$(ProjectDir)..\Resources\Characters\Human\GameParts_v007\Exports\hum_adult_game_body_test_v007.glb"
-          DestinationFiles="$(OutDir)Resources\Characters\Human\GameParts_v007\Exports\hum_adult_game_body_test_v007.glb"
-          SkipUnchangedFiles="true" />
-    <Copy SourceFiles="$(ProjectDir)..\Resources\Characters\Human\GameParts_v006\Exports\hum_adult_game_hands_test_v006.glb"
-          DestinationFiles="$(OutDir)Resources\Characters\Human\GameParts_v006\Exports\hum_adult_game_hands_test_v006.glb"
-          SkipUnchangedFiles="true" />
-    <Copy SourceFiles="$(ProjectDir)..\Resources\Characters\Human\Accessories\HighDetailHairShoes_v002\Exports\hum_adult_hd_accessories_test_v002.glb"
-          DestinationFiles="$(OutDir)Resources\Characters\Human\Accessories\HighDetailHairShoes_v002\Exports\hum_adult_hd_accessories_test_v002.glb"
-          SkipUnchangedFiles="true" />
-    <Copy SourceFiles="$(ProjectDir)..\Resources\Characters\Human\ProductionHigh_v003\TestExports\hum_adult_production_preview_test_v003.glb"
-          DestinationFiles="$(OutDir)Resources\Characters\Human\ProductionHigh_v003\TestExports\hum_adult_production_preview_test_v003.glb"
-          SkipUnchangedFiles="true" />
-  </Target>
   <Target Name="CopyWorldSetAssets" AfterTargets="Build">
-    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)CopyWorldSet.ps1&quot; -Repository &quot;$(ProjectDir)..&quot; -OutputDirectory &quot;$(TargetDir).&quot;" />
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)CopyRuntimeAssets.ps1&quot; -Repository &quot;$(ProjectDir)..&quot; -OutputDirectory &quot;$(TargetDir).&quot;" />
   </Target>
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

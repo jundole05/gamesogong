@@ -7,9 +7,16 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 
+def default_snapshot(directory):
+    local = directory / "world-state.json"
+    if local.is_file() or (directory.parent / "SimpleGame.exe").is_file():
+        return local
+    return directory.parent / "x64/Debug/monitoring/world-state.json"
+
+
 def main():
     parser = argparse.ArgumentParser(description="에르마린 로컬 모니터")
-    parser.add_argument("--snapshot", type=Path, default=Path(__file__).resolve().parent.parent / "x64/Debug/monitoring/world-state.json")
+    parser.add_argument("--snapshot", type=Path, default=default_snapshot(Path(__file__).resolve().parent))
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
     html = Path(__file__).with_name("index.html").read_bytes()
