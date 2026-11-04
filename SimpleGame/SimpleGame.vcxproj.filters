@@ -56,6 +56,7 @@
     <ClInclude Include="WorldPropGeometry.h" />
     <ClInclude Include="ResourceIO.h" />
     <ClInclude Include="GameFont.h" />
+    <ClInclude Include="WindowInput.h" />
     <ClInclude Include="ManifestJson.h" />
     <ClInclude Include="Test3DAsset.h">
       <Filter>헤더 파일</Filter>

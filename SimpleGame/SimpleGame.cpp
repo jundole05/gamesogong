@@ -6,9 +6,8 @@ This program is distributed WITHOUT ANY WARRANTY.
 */
 #include "stdafx.h"
 #include "Dependencies/glew.h"
-#include "Dependencies/freeglut.h"
+#include "WindowInput.h"
 #include "TutorialRenderer.h"
-
 #include "FirstLevel.h"
 #include "WorldMonitor.h"
 #include "PerformanceProfiler.h"
@@ -16,6 +15,8 @@ This program is distributed WITHOUT ANY WARRANTY.
 #include <windows.h>
 #include <chrono>
 #include <algorithm>
+#include <array>
+#include <cmath>
 #include <memory>
 
 #pragma comment(lib, "opengl32.lib")
@@ -24,15 +25,16 @@ This program is distributed WITHOUT ANY WARRANTY.
 namespace
 {
     tutorial::TutorialRenderer renderer;
-
     tutorial::FirstLevel firstLevel;
-    bool legacyRendering = false;
     tutorial::WorldMonitor monitor;
     std::unique_ptr<test3d::Scene> skeletalTest;
-    bool testMode = false;
-    bool ready = false;
+    GLFWwindow* window = nullptr;
+    bool legacyRendering = false, testMode = false, ready = false, focused = false;
+    int framebufferWidth = 1280, framebufferHeight = 720;
+    std::array<unsigned char, GLFW_KEY_LAST + 1> pressedKeys{};
     using Clock = std::chrono::steady_clock;
     Clock::time_point previous;
+    constexpr auto WorldInterval = std::chrono::milliseconds(16);
 
     bool ParseWorldSeed(const std::string& text, std::uint32_t& seed)
     {
@@ -57,33 +59,53 @@ namespace
         return true;
     }
 
-    void Display()
+    void ClearInput()
     {
-        if (ready)
+        pressedKeys.fill(0);
+        if (testMode && skeletalTest)
         {
-            auto& profiler = tutorial::PerformanceProfiler::Get();
-            profiler.BeginFrame();
-            {
-                tutorial::ProfileScope renderScope(tutorial::PerfStage::Render);
-                if (testMode)
-                {
-                    skeletalTest->Draw(renderer);
-                }
-                else
-                {
-                    firstLevel.Draw(renderer);
-                }
-            }
-            {
-                tutorial::ProfileScope presentScope(tutorial::PerfStage::Present);
-                glutSwapBuffers();
-            }
-            profiler.EndFrame();
+            skeletalTest->ClearInput();
+        }
+        else
+        {
+            firstLevel.ClearInput();
         }
     }
 
-    void Resize(int w, int h)
+    void Display()
     {
+        if (!ready || framebufferWidth <= 0 || framebufferHeight <= 0)
+        {
+            return;
+        }
+        auto& profiler = tutorial::PerformanceProfiler::Get();
+        profiler.BeginFrame();
+        {
+            tutorial::ProfileScope scope(tutorial::PerfStage::Render);
+            if (testMode)
+            {
+                skeletalTest->Draw(renderer);
+            }
+            else
+            {
+                firstLevel.Draw(renderer);
+            }
+        }
+        {
+            tutorial::ProfileScope scope(tutorial::PerfStage::Present);
+            glfwSwapBuffers(window);
+        }
+        profiler.EndFrame();
+    }
+
+    void Resize(GLFWwindow*, int w, int h)
+    {
+        framebufferWidth = w;
+        framebufferHeight = h;
+        if (!ready)
+        {
+            return;
+        }
         renderer.Resize(w, h);
         if (testMode)
         {
@@ -92,47 +114,77 @@ namespace
         firstLevel.PointerLeave();
     }
 
-    void KeyDown(unsigned char k, int, int)
+    bool CanvasPointer(double x, double y, tutorial::Vec2& position)
     {
-        tutorial::PerformanceProfiler::Get().Count(tutorial::PerfCounter::InputEvents);
-        if (testMode)
+        int w = 0, h = 0;
+        glfwGetWindowSize(window, &w, &h);
+        if (w <= 0 || h <= 0 || framebufferWidth <= 0 || framebufferHeight <= 0)
         {
-            if (k == 27)
+            return false;
+        }
+        // GLFW cursor coordinates are window units; the renderer expects framebuffer pixels.
+        return renderer.PointerToCanvas(int(std::floor(x * framebufferWidth / w)),
+                                        int(std::floor(y * framebufferHeight / h)),
+                                        position);
+    }
+
+    void Key(GLFWwindow*, int key, int, int action, int modifiers)
+    {
+        if (!ready || action == GLFW_REPEAT || key < 0 || key > GLFW_KEY_LAST)
+        {
+            return;
+        }
+        tutorial::PerformanceProfiler::Get().Count(tutorial::PerfCounter::InputEvents);
+        if (action == GLFW_RELEASE)
+        {
+            // Use the press-time byte even if Shift was released first.
+            unsigned char code = pressedKeys[key];
+            pressedKeys[key] = 0;
+            if (!code)
             {
-                glutLeaveMainLoop();
+                return;
+            }
+            if (testMode)
+            {
+                skeletalTest->KeyUp(code);
             }
             else
             {
-                skeletalTest->KeyDown(k);
+                firstLevel.KeyUp(code);
+            }
+            return;
+        }
+        unsigned char code = platform::GameKey(key, modifiers);
+        if (!code || pressedKeys[key])
+        {
+            return;
+        }
+        pressedKeys[key] = code;
+        if (testMode)
+        {
+            if (code == 27)
+            {
+                glfwSetWindowShouldClose(window, GLFW_TRUE);
+            }
+            else
+            {
+                skeletalTest->KeyDown(code);
             }
         }
         else
         {
-            firstLevel.KeyDown(k);
+            firstLevel.KeyDown(code);
         }
     }
 
-    void KeyUp(unsigned char k, int, int)
+    void PointerMotion(GLFWwindow*, double x, double y)
     {
-        tutorial::PerformanceProfiler::Get().Count(tutorial::PerfCounter::InputEvents);
-        if (testMode)
-        {
-            skeletalTest->KeyUp(k);
-        }
-        else
-        {
-            firstLevel.KeyUp(k);
-        }
-    }
-
-    void PointerMotion(int x, int y)
-    {
-        if (testMode)
+        if (!ready || testMode)
         {
             return;
         }
         tutorial::Vec2 position;
-        if (renderer.PointerToCanvas(x, y, position))
+        if (CanvasPointer(x, y, position))
         {
             firstLevel.PointerMove(position);
         }
@@ -142,75 +194,88 @@ namespace
         }
     }
 
-    void PointerEntry(int state)
+    void PointerEntry(GLFWwindow*, int entered)
     {
-        if (state == GLUT_LEFT)
+        if (!entered)
         {
             firstLevel.PointerLeave();
         }
     }
 
-    void Mouse(int button, int state, int x, int y)
+    void Mouse(GLFWwindow*, int button, int action, int)
     {
-        if (testMode)
+        if (!ready || testMode || button != GLFW_MOUSE_BUTTON_LEFT)
         {
             return;
         }
         tutorial::PerformanceProfiler::Get().Count(tutorial::PerfCounter::InputEvents);
-        if (button == GLUT_LEFT_BUTTON)
+        double x = 0, y = 0;
+        glfwGetCursorPos(window, &x, &y);
+        tutorial::Vec2 position;
+        bool inside = CanvasPointer(x, y, position);
+        if (action == GLFW_RELEASE)
         {
-            tutorial::Vec2 position;
-            if (state == GLUT_UP)
+            if (inside)
             {
-                if (renderer.PointerToCanvas(x, y, position))
-                {
-                    firstLevel.PointerMove(position);
-                }
-                else
-                {
-                    firstLevel.PointerLeave();
-                }
-                firstLevel.PointerUp();
-            }
-            else if (renderer.PointerToCanvas(x, y, position))
-            {
-                firstLevel.PointerDown(position);
-            }
-        }
-    }
-
-    void Close()
-    {
-        if (ready)
-        {
-            renderer.DrainGPUQueries();
-            if (testMode)
-            {
-                skeletalTest->Shutdown();
+                firstLevel.PointerMove(position);
             }
             else
             {
-                monitor.Publish(firstLevel, false, true, false);
-                firstLevel.ShutdownRendering();
+                firstLevel.PointerLeave();
             }
-            renderer.Shutdown();
-            tutorial::PerformanceProfiler::Get().Shutdown();
-            ready = false;
+            firstLevel.PointerUp();
+        }
+        else if (action == GLFW_PRESS && inside)
+        {
+            firstLevel.PointerDown(position);
         }
     }
 
-    void Tick(int)
+    void Focus(GLFWwindow*, int active)
+    {
+        focused = active == GLFW_TRUE;
+        ClearInput();
+        previous = Clock::now();
+    }
+
+    void Close()
     {
         if (!ready)
         {
             return;
         }
+        // The GLFW context is still current during all GL and GDI resource cleanup.
+        renderer.DrainGPUQueries();
+        if (testMode)
+        {
+            skeletalTest->Shutdown();
+        }
+        else
+        {
+            monitor.Publish(firstLevel, false, true, false);
+            firstLevel.ShutdownRendering();
+        }
+        renderer.Shutdown();
+        tutorial::PerformanceProfiler::Get().Shutdown();
+        ready = false;
+    }
+
+    void DestroyWindow()
+    {
+        if (window)
+        {
+            glfwDestroyWindow(window);
+        }
+        window = nullptr;
+        glfwTerminate();
+    }
+
+    void Tick()
+    {
         auto now = Clock::now();
         float dt = std::chrono::duration<float>(now - previous).count();
         previous = now;
-        DWORD process = 0;
-        GetWindowThreadProcessId(GetForegroundWindow(), &process);
-        if (process == GetCurrentProcessId())
+        if (focused)
         {
             tutorial::PerformanceProfiler::Get().Count(tutorial::PerfCounter::Updates);
             if (testMode)
@@ -224,26 +289,12 @@ namespace
         }
         else
         {
-            if (testMode)
-            {
-                skeletalTest->ClearInput();
-            }
-            else
-            {
-                firstLevel.ClearInput();
-            }
+            ClearInput();
         }
-        glutPostRedisplay();
         if (!testMode)
         {
-            monitor.Publish(firstLevel, process == GetCurrentProcessId());
-            glutTimerFunc(16, Tick, 0);
+            monitor.Publish(firstLevel, focused);
         }
-    }
-
-    void TestIdle()
-    {
-        Tick(0);
     }
 } // namespace
 
@@ -286,19 +337,60 @@ int main(int argc, char** argv)
         }
     }
 
-    tutorial::PerformanceProfiler::Get().Initialize(testMode ? "skeletal_3d_test" : "open_world");
+    auto& profiler = tutorial::PerformanceProfiler::Get();
+    profiler.Initialize(testMode ? "skeletal_3d_test" : "open_world");
+    // Keep the existing Windows DPI policy and GDI font rasterization scale.
     SetProcessDPIAware();
-    glutInit(&argc, argv);
-    glutInitContextVersion(3, 3);
-    glutInitContextProfile(GLUT_CORE_PROFILE);
-    glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA | (testMode ? GLUT_DEPTH : 0));
-    glutInitWindowSize(1280, 720);
-    glutInitWindowPosition(70, 50);
-    glutSetOption(GLUT_ACTION_ON_WINDOW_CLOSE, GLUT_ACTION_GLUTMAINLOOP_RETURNS);
-    glutCreateWindow("Ermarin");
-    // FreeGLUT's title API is ANSI; replace it via Win32 to preserve Korean text.
-    SetWindowTextW(GetActiveWindow(),
-                   testMode ? L"에르마린 — 3D 스켈레탈 시험" : L"에르마린의 잔광 — 여울목 열린 세계");
+    glfwSetErrorCallback(
+        [](int code, const char* description)
+        {
+            tutorial::PerformanceProfiler::Get().WorldEvent(
+                "{\"event\":\"glfw_error\",\"code\":" + std::to_string(code) + "}");
+            OutputDebugStringA(description);
+            OutputDebugStringA("\n");
+        });
+    if (!glfwInit())
+    {
+        MessageBoxW(nullptr,
+                    L"GLFW를 초기화하지 못했습니다. 그래픽 드라이버와 실행 환경을 확인해 주세요.",
+                    L"창 초기화 실패",
+                    MB_OK | MB_ICONERROR);
+        profiler.Shutdown();
+        return 1;
+    }
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+    glfwWindowHint(GLFW_DOUBLEBUFFER, GLFW_TRUE);
+    glfwWindowHint(GLFW_RED_BITS, 8);
+    glfwWindowHint(GLFW_GREEN_BITS, 8);
+    glfwWindowHint(GLFW_BLUE_BITS, 8);
+    glfwWindowHint(GLFW_ALPHA_BITS, 0);
+    glfwWindowHint(GLFW_DEPTH_BITS, testMode ? 24 : 0);
+    glfwWindowHint(GLFW_STENCIL_BITS, 0);
+    glfwWindowHint(GLFW_SAMPLES, 0);
+    glfwWindowHint(GLFW_SRGB_CAPABLE, GLFW_FALSE);
+    glfwWindowHint(GLFW_SCALE_TO_MONITOR, GLFW_FALSE);
+    window =
+        glfwCreateWindow(1280,
+                         720,
+                         testMode ? u8"에르마린 — 3D 스켈레탈 시험" : u8"에르마린의 잔광 — 여울목 열린 세계",
+                         nullptr,
+                         nullptr);
+    if (!window)
+    {
+        MessageBoxW(nullptr,
+                    L"OpenGL 3.3 코어 창을 생성하지 못했습니다. 그래픽 드라이버를 확인해 주세요.",
+                    L"그래픽 초기화 실패",
+                    MB_OK | MB_ICONERROR);
+        profiler.Shutdown();
+        DestroyWindow();
+        return 1;
+    }
+    glfwSetWindowPos(window, 70, 50);
+    glfwMakeContextCurrent(window);
+    // Keep the 16ms world scheduler; do not add a second VSync frame cap to the 3D benchmark.
+    glfwSwapInterval(0);
     glewExperimental = GL_TRUE;
     GLenum status = glewInit();
     if (status != GLEW_OK || !GLEW_VERSION_3_3)
@@ -307,6 +399,8 @@ int main(int argc, char** argv)
                     L"이 프로토타입은 OpenGL 3.3 이상을 지원하는 그래픽 드라이버가 필요합니다.",
                     L"그래픽 초기화 실패",
                     MB_OK | MB_ICONERROR);
+        profiler.Shutdown();
+        DestroyWindow();
         return 1;
     }
     while (glGetError() != GL_NO_ERROR)
@@ -318,8 +412,12 @@ int main(int argc, char** argv)
                     L"셰이더를 초기화하지 못했습니다. Visual Studio 출력 창의 그래픽 오류를 확인해 주세요.",
                     L"렌더러 초기화 실패",
                     MB_OK | MB_ICONERROR);
+        renderer.Shutdown();
+        profiler.Shutdown();
+        DestroyWindow();
         return 1;
     }
+    focused = glfwGetWindowAttrib(window, GLFW_FOCUSED) == GLFW_TRUE;
     if (testMode)
     {
         std::wstring error;
@@ -328,42 +426,74 @@ int main(int argc, char** argv)
         {
             skeletalTest->Shutdown();
             renderer.Shutdown();
-            tutorial::PerformanceProfiler::Get().Shutdown();
+            profiler.Shutdown();
             MessageBoxW(nullptr, error.c_str(), L"3D 시험 초기화 실패", MB_OK | MB_ICONERROR);
+            DestroyWindow();
             return 1;
         }
-        skeletalTest->Resize(1280, 720);
     }
     else
     {
         renderer.PrepareLevelAssets();
         firstLevel.Reset();
         firstLevel.InitializeRendering(legacyRendering);
-        monitor.Publish(firstLevel, true, true);
+        monitor.Publish(firstLevel, focused, true);
     }
     ready = true;
-    renderer.Resize(1280, 720);
-    tutorial::PerformanceProfiler::Get().FinishStartup();
+    glfwGetFramebufferSize(window, &framebufferWidth, &framebufferHeight);
+    Resize(window, framebufferWidth, framebufferHeight);
+    glfwSetFramebufferSizeCallback(window, Resize);
+    glfwSetKeyCallback(window, Key);
+    glfwSetCursorPosCallback(window, PointerMotion);
+    glfwSetCursorEnterCallback(window, PointerEntry);
+    glfwSetMouseButtonCallback(window, Mouse);
+    glfwSetWindowFocusCallback(window, Focus);
+    glfwSetInputMode(window, GLFW_LOCK_KEY_MODS, GLFW_TRUE);
+    int major = 0, minor = 0, revision = 0;
+    glfwGetVersion(&major, &minor, &revision);
+    profiler.WorldEvent(
+        "{\"event\":\"window_backend\",\"backend\":\"glfw\",\"version\":\"" + std::to_string(major) + "." +
+        std::to_string(minor) + "." + std::to_string(revision) +
+        "\",\"swap_interval\":0,\"world_interval_ms\":16,\"test_uncapped\":" + (testMode ? "true" : "false") +
+        ",\"framebuffer_width\":" + std::to_string(framebufferWidth) +
+        ",\"framebuffer_height\":" + std::to_string(framebufferHeight) + "}");
+    profiler.FinishStartup();
     previous = Clock::now();
-    glutIgnoreKeyRepeat(1);
-    glutDisplayFunc(Display);
-    glutReshapeFunc(Resize);
-    glutKeyboardFunc(KeyDown);
-    glutKeyboardUpFunc(KeyUp);
-    glutMouseFunc(Mouse);
-    glutPassiveMotionFunc(PointerMotion);
-    glutMotionFunc(PointerMotion);
-    glutEntryFunc(PointerEntry);
-    glutCloseFunc(Close);
-    if (testMode)
+    auto nextFrame = previous + WorldInterval;
+    while (!glfwWindowShouldClose(window))
     {
-        glutIdleFunc(TestIdle);
+        glfwPollEvents();
+        if (glfwWindowShouldClose(window))
+        {
+            break;
+        }
+        if (framebufferWidth <= 0 || framebufferHeight <= 0)
+        {
+            ClearInput();
+            previous = Clock::now();
+            if (!testMode)
+            {
+                monitor.Publish(firstLevel, false);
+            }
+            glfwWaitEventsTimeout(.05);
+            continue;
+        }
+        auto now = Clock::now();
+        if (!testMode && now < nextFrame)
+        {
+            glfwWaitEventsTimeout(std::chrono::duration<double>(nextFrame - now).count());
+            continue;
+        }
+        Tick();
+        // The old timer scheduled 16ms after Update, before Present; retain that ordering.
+        nextFrame = Clock::now() + WorldInterval;
+        Display();
+        if (testMode && !focused)
+        {
+            glfwWaitEventsTimeout(.016);
+        }
     }
-    else
-    {
-        glutTimerFunc(16, Tick, 0);
-    }
-    glutMainLoop();
     Close();
+    DestroyWindow();
     return 0;
 }
