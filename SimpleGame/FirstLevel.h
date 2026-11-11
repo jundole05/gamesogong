@@ -11,6 +11,8 @@
 
 namespace tutorial
 {
+    struct ManifestJson;
+
     class FirstLevel
     {
     public:
@@ -147,6 +149,52 @@ namespace tutorial
         float swingStop = 0;
         float shakeTime = 0, shakeDuration = 0, shakePixels = 0;
         Vec2 shakeCanvasPerPixel{1, 1};
+
+        enum class DamageKind
+        {
+            Normal,
+            Critical,
+            Player,
+            Heal,
+            Dodge
+        };
+
+        struct DamageGlyph
+        {
+            Vec2 origin, size;
+            float advance;
+        };
+
+        struct DamageFont
+        {
+            std::string file;
+            std::map<char, DamageGlyph> glyphs;
+        };
+
+        struct DamageWord
+        {
+            std::string file;
+            Vec2 size;
+        };
+
+        struct DamageNumber : Actor
+        {
+            DamageNumber(const Actor& actor, DamageKind kind, int amount, float height, size_t lane);
+            ActorId target;
+            DamageKind kind;
+            std::string digits;
+            float height;
+            size_t lane;
+        };
+
+        void InitializeDamageNumbers(TutorialRenderer& renderer, const ManifestJson& manifest);
+        void AddDamageNumber(const Actor& actor, DamageKind kind, int amount, float height);
+        void DrawDamageNumbers(TutorialRenderer& renderer);
+        void UpdateDamageNumbers(float dt);
+        std::array<DamageFont, 4> damageFonts;
+        DamageWord criticalWord, dodgeWord;
+        std::vector<DamageNumber> damageNumbers;
+        float dodgeProtection = 0;
 
         enum class Screen
         {

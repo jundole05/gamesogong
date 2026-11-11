@@ -239,7 +239,12 @@ namespace tutorial
                 {
                     continue;
                 }
-                enemy.health -= 22;
+                int damage = (std::min)(enemy.health, 22);
+                enemy.health -= damage;
+                AddDamageNumber(enemy,
+                                enemy.health <= 0 ? DamageKind::Critical : DamageKind::Normal,
+                                damage,
+                                EnemyEffectHeight(enemy.kind));
                 PlayWorldSound("hit_flesh", enemy.GetPosition());
                 enemy.reaction.Flash();
                 enemy.reaction.Push(enemy.GetPosition() - npc.GetPosition(), enemy.kind == 2 ? .175f : .35f);
@@ -247,13 +252,16 @@ namespace tutorial
                 // Retain close-range retaliation only when the creature can actually reach the hunter.
                 if (Distance(npc.GetPosition(), enemy.GetPosition()) < 1.8f)
                 {
-                    npc.health -= 6;
+                    int retaliation = (std::min)(npc.health, 6);
+                    npc.health -= retaliation;
+                    AddDamageNumber(npc,
+                                    npc.health <= 0 ? DamageKind::Critical : DamageKind::Normal,
+                                    retaliation,
+                                    worldSet.NpcLabelHeight(npc.GetId(), 92));
                     npc.reaction.Flash();
                     npc.reaction.Push(npc.GetPosition() - enemy.GetPosition(), .35f);
                     AddImpact(npc.GetPosition(), 1.08f, "burst_chip");
                 }
-                effects.push_back(
-                    {enemy.GetPosition(), L"사냥", 0xf4d090, .6f, EnemyEffectHeight(enemy.kind)});
                 if (enemy.health <= 0)
                 {
                     enemy.health = 0;
@@ -277,18 +285,23 @@ namespace tutorial
         {
             if (health <= 0 || invulnerable > 0)
             {
+                if (health > 0 && dodgeProtection > 0)
+                {
+                    AddDamageNumber(player, DamageKind::Dodge, 0, 87);
+                }
                 return;
             }
             int stolen = (std::min)(5, progress.coins);
             progress.coins -= stolen;
             npc.wealth += stolen;
-            health -= 9;
+            int damage = (std::min)(health, 9);
+            health -= damage;
             PlayerTookHit(npc.GetPosition());
             GameAudio().Play("player_hurt");
             recentCombat = 4.f;
             invulnerable = .8f;
             npc.resentment = 100;
-            effects.push_back({player.GetPosition(), L"-9", 0xf8958d, .7f});
+            AddDamageNumber(player, DamageKind::Player, damage, 87);
             Notify(L"약탈자의 습격! PK를 켜지 않아도 약탈자에게 반격할 수 있습니다.");
         }
         else
@@ -303,7 +316,12 @@ namespace tutorial
                 int stolen = (std::min)(8, victim.wealth);
                 victim.wealth -= stolen;
                 npc.wealth += stolen;
-                victim.health = (std::max)(0, victim.health - 12);
+                int damage = (std::min)(victim.health, 12);
+                victim.health -= damage;
+                AddDamageNumber(victim,
+                                victim.health <= 0 ? DamageKind::Critical : DamageKind::Normal,
+                                damage,
+                                worldSet.NpcLabelHeight(victim.GetId(), 92));
                 victim.reaction.Flash();
                 victim.reaction.Push(victim.GetPosition() - npc.GetPosition(), .35f);
                 AddImpact(victim.GetPosition(),
@@ -311,7 +329,12 @@ namespace tutorial
                           victim.job == Profession::Raider ? "burst_spark" : "burst_chip");
                 PlayWorldSound(victim.job == Profession::Raider ? "hit_armour" : "hit_flesh",
                                victim.GetPosition());
-                npc.health -= 8;
+                int retaliation = (std::min)(npc.health, 8);
+                npc.health -= retaliation;
+                AddDamageNumber(npc,
+                                npc.health <= 0 ? DamageKind::Critical : DamageKind::Normal,
+                                retaliation,
+                                worldSet.NpcLabelHeight(npc.GetId(), 92));
                 npc.reaction.Flash();
                 npc.reaction.Push(npc.GetPosition() - victim.GetPosition(), .35f);
                 AddImpact(npc.GetPosition(), 1.08f, "burst_spark");
@@ -319,7 +342,6 @@ namespace tutorial
                 village.safety = Clamp(village.safety - 1);
                 SyncStoryVillage(false);
                 victim.fear = Clamp(victim.fear + 5);
-                effects.push_back({victim.GetPosition(), L"-12", 0xf8958d, .7f});
                 RecordWorld("NPC_RAID",
                             victim.GetName() + L"의 교역 물자가 약탈당했습니다.",
                             NearestVillage(victim.GetPosition()),
@@ -720,14 +742,18 @@ namespace tutorial
             {
                 continue;
             }
-            npc.health = (std::max)(0, npc.health - progress.AttackPower());
+            int damage = (std::min)(npc.health, progress.AttackPower());
+            npc.health -= damage;
+            AddDamageNumber(npc,
+                            npc.health == 0 ? DamageKind::Critical : DamageKind::Normal,
+                            damage,
+                            worldSet.NpcLabelHeight(npc.GetId(), 92));
             PlayerLandedHit(npc.reaction, npc.health == 0);
             AddImpact(npc.GetPosition(), 1.08f, npc.job == Profession::Raider ? "burst_spark" : "burst_chip");
             PlayWorldSound(npc.job == Profession::Raider ? "hit_armour" : "hit_flesh", npc.GetPosition());
             recentCombat = 4.f;
             npc.resentment = Clamp(npc.resentment + 20);
             npc.trust = (std::max)(-100, npc.trust - 20);
-            effects.push_back({npc.GetPosition(), L"피격", 0xff9999, .7f});
             if (npc.job != Profession::Raider)
             {
                 world.playerRaidIndex = Clamp(world.playerRaidIndex + 10);

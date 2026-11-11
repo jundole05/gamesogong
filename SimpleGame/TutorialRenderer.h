@@ -105,7 +105,7 @@ namespace tutorial
         void Model(ModelKind kind, Vec2 feet, Vec2 scale = Vec2(1, 1), Color tint = Color(), float flash = 0);
         std::wstring CacheSummary() const;
         bool Image(const std::string& name, float x, float y, float w, float h, Color tint = Color());
-        void PrepareImage(const std::string& name);
+        Vec2 PrepareImage(const std::string& name);
         bool ImageQuad(const std::string& name,
                        Vec2 source,
                        Vec2 extent,

@@ -132,7 +132,8 @@ namespace tutorial
         dash = .20f;
         AddHitFx("dodge_dust", player.GetPosition());
         GameAudio().Play("dodge");
-        invulnerable = (std::max)(invulnerable, .28f);
+        dodgeProtection = .28f;
+        invulnerable = (std::max)(invulnerable, dodgeProtection);
         dashCooldown = progress.DodgeInterval();
     }
 

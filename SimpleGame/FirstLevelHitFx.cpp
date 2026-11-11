@@ -42,7 +42,11 @@ namespace tutorial
                         continue;
                     }
                     sheet.frames = int(frames);
-                    renderer.PrepareImage(sheet.file);
+                    Vec2 imageSize = renderer.PrepareImage(sheet.file);
+                    if (sheet.frameSize.x * sheet.frames > imageSize.x || sheet.frameSize.y > imageSize.y)
+                    {
+                        continue;
+                    }
                     hitFxSheets.emplace(entry.first, std::move(sheet));
                 }
                 catch (const std::exception&)
@@ -50,6 +54,7 @@ namespace tutorial
                     // A malformed sheet uses the procedural effect without hiding the other sheets.
                 }
             }
+            InitializeDamageNumbers(renderer, manifest);
             hurtVignette = manifest.At("screen").At("hurt_vignette").At("file").String();
             renderer.PrepareImage(hurtVignette);
         }

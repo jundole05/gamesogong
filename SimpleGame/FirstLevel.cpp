@@ -70,6 +70,8 @@ namespace tutorial
         loot.clear();
         effects.clear();
         hitFx.clear();
+        damageNumbers.clear();
+        dodgeProtection = 0;
         hurtVignetteTime = 0;
         shakeTime = 0;
         swingStop = 0;
@@ -186,6 +188,10 @@ namespace tutorial
             visitor(actor);
         }
         for (auto& actor : loot)
+        {
+            visitor(actor);
+        }
+        for (auto& actor : damageNumbers)
         {
             visitor(actor);
         }
@@ -382,14 +388,16 @@ namespace tutorial
                 continue;
             }
 
-            int damage = progress.AttackPower();
+            int damage = (std::min)(enemy.health, progress.AttackPower());
             enemy.health -= damage;
             PlayWorldSound("hit_flesh", enemy.GetPosition());
             recentCombat = 4.f;
             PlayerLandedHit(enemy.reaction, enemy.health <= 0, enemy.kind == 2 ? .5f : 1.f);
             AddEnemyImpact(enemy);
-            effects.push_back(
-                {enemy.GetPosition(), std::to_wstring(damage), 0xffd493, .8f, EnemyEffectHeight(enemy.kind)});
+            AddDamageNumber(enemy,
+                            enemy.health <= 0 ? DamageKind::Critical : DamageKind::Normal,
+                            damage,
+                            EnemyEffectHeight(enemy.kind));
             if (enemy.health <= 0)
             {
                 Defeat(enemy);
@@ -419,7 +427,7 @@ namespace tutorial
                            L"경험치 +" + std::to_wstring(experience),
                            0x95dab4,
                            1.5f,
-                           EnemyEffectHeight(enemy.kind)});
+                           EnemyEffectHeight(enemy.kind) - 18});
         loot.push_back({enemy.GetPosition(), ItemKind::Coin, 4 + enemy.level * 2});
 
         if (progress.kills % 3 == 0)
@@ -465,8 +473,9 @@ namespace tutorial
 
         --progress.potions;
         GameAudio().Play("potion_use");
-        health = (std::min)(progress.MaxHealth(), health + progress.MaxHealth() / 2);
-        effects.push_back({player.GetPosition(), L"체력 회복", 0x98d5ab, 1});
+        int recovered = (std::min)(progress.MaxHealth() - health, progress.MaxHealth() / 2);
+        health += recovered;
+        AddDamageNumber(player, DamageKind::Heal, recovered, 87);
     }
 
     void FirstLevel::Interact()
@@ -638,6 +647,7 @@ namespace tutorial
         shakeTime = 0;
         playerReaction = {};
         playerHitPending = false;
+        dodgeProtection = 0;
         dash = 0;
         slashPending = false;
         playerAttack = AttackAnimation();
@@ -838,18 +848,25 @@ namespace tutorial
                 if (enemy.windup <= 0)
                 {
                     if (health > 0 && player.IsActive() && VillageAt(player.GetPosition()) < 0 &&
-                        Length(player.GetPosition() - enemy.aim) < 1.25f && invulnerable <= 0 &&
+                        Length(player.GetPosition() - enemy.aim) < 1.25f &&
                         ClearLine(enemy.GetPosition(), player.GetPosition()))
                     {
-                        int damage =
-                            (std::max)(1, 10 + enemy.level * 2 + enemy.kind * 3 - progress.Defense());
-                        health -= damage;
-                        PlayerTookHit(enemy.GetPosition());
-                        GameAudio().Play("player_hurt");
-                        recentCombat = 4.f;
-                        invulnerable = .55f;
-                        effects.push_back(
-                            {player.GetPosition(), L"-" + std::to_wstring(damage), 0xf8958d, .9f});
+                        if (invulnerable <= 0)
+                        {
+                            int damage =
+                                (std::max)(1, 10 + enemy.level * 2 + enemy.kind * 3 - progress.Defense());
+                            damage = (std::min)(damage, health);
+                            health -= damage;
+                            PlayerTookHit(enemy.GetPosition());
+                            GameAudio().Play("player_hurt");
+                            recentCombat = 4.f;
+                            invulnerable = .55f;
+                            AddDamageNumber(player, DamageKind::Player, damage, 87);
+                        }
+                        else if (dodgeProtection > 0)
+                        {
+                            AddDamageNumber(player, DamageKind::Dodge, 0, 87);
+                        }
                     }
                     enemy.cooldown = 1.25f;
                 }
@@ -1028,6 +1045,7 @@ namespace tutorial
         Vec2 positionBefore = player.GetPosition();
         bool dashBefore = dash > 0;
         UpdateHitFx(dt);
+        UpdateDamageNumbers(dt);
         shakeTime = (std::max)(0.f, shakeTime - dt);
         playerReaction.BeginFrame(dt);
         for (auto& enemy : enemies)
@@ -1073,6 +1091,7 @@ namespace tutorial
             ResolvePlayerAttack();
         }
         invulnerable = (std::max)(0.f, invulnerable - dt);
+        dodgeProtection = (std::max)(0.f, dodgeProtection - dt);
         noticeTimer = (std::max)(0.f, noticeTimer - dt);
         float sx = screen == Screen::Play ? float(keys['d']) - float(keys['a']) : 0;
         float sy = screen == Screen::Play ? float(keys['s']) - float(keys['w']) : 0;
@@ -1158,6 +1177,7 @@ namespace tutorial
             playerReaction = {};
             playerHitPending = false;
             invulnerable = 2;
+            dodgeProtection = 0;
             dash = 0;
             slashPending = false;
             playerAttack = AttackAnimation();
@@ -2163,6 +2183,7 @@ namespace tutorial
                 }
             }
         }
+        DrawDamageNumbers(renderer);
         hud.Render(renderer,
                    {},
                    [&]()

@@ -27,9 +27,10 @@ namespace tutorial
         return image;
     }
 
-    void TutorialRenderer::PrepareImage(const std::string& name)
+    Vec2 TutorialRenderer::PrepareImage(const std::string& name)
     {
-        LoadUIImage(name);
+        auto& image = LoadUIImage(name);
+        return image.region.texture ? Vec2(float(image.width), float(image.height)) : Vec2();
     }
 
     bool TutorialRenderer::ImageRegion(const std::string& name,
