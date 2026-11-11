@@ -28,6 +28,76 @@ namespace tutorial
             OutputDebugStringA(("[audio] " + message + "\n").c_str());
         }
 
+        std::wstring SettingsPath()
+        {
+            auto root = ExecutableDirectory();
+            return root.empty() ? std::wstring{} : root + L"/audio-settings.json";
+        }
+
+        int VolumeStep(float value)
+        {
+            return int(std::lround(std::clamp(value, 0.f, 100.f) / 10.f)) * 10;
+        }
+
+        AudioSettings LoadSettings()
+        {
+            auto path = SettingsPath();
+            if (path.empty())
+            {
+                return {};
+            }
+            std::ifstream input(path.c_str(), std::ios::binary);
+            if (!input)
+            {
+                return {};
+            }
+            try
+            {
+                char bytes[4097];
+                input.read(bytes, sizeof(bytes));
+                auto size = input.gcount();
+                if (input.bad() || size <= 0 || size >= std::streamsize(sizeof(bytes)))
+                {
+                    throw std::runtime_error("invalid settings file size");
+                }
+                auto json = ManifestJson::Parse(std::string(bytes, size_t(size)));
+                const auto& muted = json.At("muted");
+                if (muted.type != ManifestJson::Type::Boolean)
+                {
+                    throw std::runtime_error("invalid mute setting");
+                }
+                return {VolumeStep(json.At("master").Number()),
+                        VolumeStep(json.At("music").Number()),
+                        VolumeStep(json.At("effects").Number()),
+                        muted.boolean};
+            }
+            catch (const std::exception& error)
+            {
+                AudioLog(std::string("using default settings: ") + error.what());
+                return {};
+            }
+        }
+
+        void SaveSettings(const AudioSettings& settings)
+        {
+            auto path = SettingsPath();
+            if (path.empty())
+            {
+                return;
+            }
+            auto temporary = path + L"." + std::to_wstring(GetCurrentProcessId()) + L".tmp";
+            std::ofstream output(temporary.c_str(), std::ios::binary | std::ios::trunc);
+            output << "{\"master\":" << settings.master << ",\"music\":" << settings.music
+                   << ",\"effects\":" << settings.effects
+                   << ",\"muted\":" << (settings.muted ? "true" : "false") << "}\n";
+            output.close();
+            if (!output || !MoveFileExW(temporary.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING))
+            {
+                DeleteFileW(temporary.c_str());
+                AudioLog("could not save audio settings");
+            }
+        }
+
         float LinearGain(float db)
         {
             return std::pow(10.f, std::clamp(db, -80.f, 24.f) / 20.f);
@@ -393,7 +463,7 @@ namespace tutorial
                     }
                 }
                 auto rate = ma_engine_get_sample_rate(&engine.handle);
-                auto fade = ma_uint64(rate) * (wanted == "combat" ? 8 : 20) / 10;
+                auto fade = ma_uint64(rate) * 2;
                 now = ma_engine_get_time_in_pcm_frames(&engine.handle);
                 auto start = now + rate / 20;
                 if (activeMusic && activeMusic->begin <= now)
@@ -560,6 +630,7 @@ namespace tutorial
         }
         try
         {
+            settings = LoadSettings();
             frame.reserve(QueueLimit);
             state = std::make_unique<State>();
             state->desired = settings;
@@ -667,9 +738,14 @@ namespace tutorial
 
     void AudioSystem::SetSettings(AudioSettings value)
     {
-        value.master = std::clamp(value.master, 0, 100);
-        value.music = std::clamp(value.music, 0, 100);
-        value.effects = std::clamp(value.effects, 0, 100);
+        value.master = VolumeStep(float(value.master));
+        value.music = VolumeStep(float(value.music));
+        value.effects = VolumeStep(float(value.effects));
+        if (settings.master == value.master && settings.music == value.music &&
+            settings.effects == value.effects && settings.muted == value.muted)
+        {
+            return;
+        }
         settings = value;
         if (state && state->accepting)
         {
@@ -680,6 +756,7 @@ namespace tutorial
             }
             state->wake.notify_one();
         }
+        SaveSettings(settings);
     }
 
     AudioSystem& GameAudio()

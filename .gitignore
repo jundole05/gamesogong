@@ -27,3 +27,7 @@ __pycache__/
 /build/
 /out/
 /CMakeUserPresets.json
+
+# Local audio settings next to a manually deployed executable.
+audio-settings.json
+audio-settings.json.*.tmp

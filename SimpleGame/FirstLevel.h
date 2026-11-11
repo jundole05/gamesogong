@@ -201,7 +201,11 @@ namespace tutorial
         void PlayFootstep() const;
         bool InspectBuildingEntrance();
         void DropInventoryItem();
-        int audioHover = -1;
+        int audioHover = -1, audioPressed = -1;
+        void ToggleAudioMute();
+        int AudioControlAt(Vec2 position) const;
+        void ApplyAudioControl(int control);
+        void DrawAudioSettings(TutorialRenderer& renderer);
         int musicVillage = -1, musicRoadX = -1, musicRoadY = -1;
         bool musicNearRoad = true;
         float recentCombat = 0, combatMusicHold = 0;

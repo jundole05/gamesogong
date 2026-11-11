@@ -637,6 +637,11 @@ namespace tutorial
             return;
         }
         keys[key] = true;
+        if (key == 'm')
+        {
+            ToggleAudioMute();
+            return;
+        }
         if (!legacyRendering && worldSet.Toggle(key))
         {
             UpdateWorldVisuals(0);
@@ -1879,23 +1884,30 @@ namespace tutorial
         {
             renderer.Text(224, 145, L"야영 수첩 · 잠시 쉬어 가기", 29, Color(0xf1d39c));
             renderer.Text(224, 216, L"C 능력치 배분     I 가방     Q 물약", 23);
-            renderer.Text(224, 269, L"연결된 월드 · 주민과 사건은 지역을 이동해도 유지", 21);
+            renderer.TextBlock(224,
+                               269,
+                               430,
+                               L"연결된 월드 · 주민과 사건은 지역을 이동해도 유지",
+                               18,
+                               Color(0xece5d2),
+                               45);
             renderer.Text(224, 322, L"맵 시드  " + std::to_wstring(map.Seed()), 18);
             renderer.Text(224,
                           361,
                           L"연결된 이동 가능 타일  " + std::to_wstring(map.ReachableCount()) + L" / " +
                               std::to_wstring(map.WalkableCount()),
                           18);
-            renderer.Text(224, 405, renderer.CacheSummary(), 16, Color(0xa8c5b5));
+            renderer.TextFit(224, 405, 430, 26, renderer.CacheSummary(), 16, Color(0xa8c5b5));
             renderer.TextBlock(
                 224,
                 451,
-                810,
+                430,
                 L"월드 시계·관계·사건·성장은 실행 중 유지됩니다. 종료 시 초기화됩니다. 저장/불러오기는 아직 지원하지 않습니다. 모델 캐시는 다음 실행에도 남습니다.",
                 18,
                 Color(0xece5d2),
                 78);
             renderer.Text(224, 542, L"Esc 사냥 계속하기", 23, Color(0xf1d39c));
+            DrawAudioSettings(renderer);
         }
     }
 

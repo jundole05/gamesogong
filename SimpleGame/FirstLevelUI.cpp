@@ -5,6 +5,95 @@
 
 namespace tutorial
 {
+    namespace
+    {
+        struct AudioButtonRect
+        {
+            float x, y, w, h;
+
+            bool Contains(Vec2 p) const
+            {
+                return p.x >= x && p.x < x + w && p.y >= y && p.y < y + h;
+            }
+        };
+
+        constexpr AudioButtonRect AudioButtons[] = {{856, 248, 36, 28},
+                                                    {994, 248, 36, 28},
+                                                    {856, 294, 36, 28},
+                                                    {994, 294, 36, 28},
+                                                    {856, 340, 36, 28},
+                                                    {994, 340, 36, 28},
+                                                    {716, 393, 314, 34}};
+    } // namespace
+
+    int FirstLevel::AudioControlAt(Vec2 position) const
+    {
+        if (screen == Screen::Pause)
+        {
+            for (int i = 0; i < 7; ++i)
+            {
+                if (AudioButtons[i].Contains(position))
+                {
+                    return i;
+                }
+            }
+        }
+        return -1;
+    }
+
+    void FirstLevel::ToggleAudioMute()
+    {
+        auto settings = GameAudio().Settings();
+        settings.muted = !settings.muted;
+        GameAudio().SetSettings(settings);
+        Notify(settings.muted ? L"소리를 껐습니다." : L"소리를 켰습니다.");
+    }
+
+    void FirstLevel::ApplyAudioControl(int control)
+    {
+        GameAudio().Play("ui_click");
+        if (control == 6)
+        {
+            ToggleAudioMute();
+            return;
+        }
+        auto settings = GameAudio().Settings();
+        int* values[] = {&settings.master, &settings.music, &settings.effects};
+        *values[control / 2] += control % 2 ? 10 : -10;
+        GameAudio().SetSettings(settings);
+    }
+
+    void FirstLevel::DrawAudioSettings(TutorialRenderer& renderer)
+    {
+        Panel(renderer, 694, 194, 358, 271);
+        renderer.Text(716, 208, L"소리", 22, Color(0xf1d39c));
+        const auto& settings = GameAudio().Settings();
+        const wchar_t* labels[] = {L"전체", L"음악", L"효과음"};
+        int values[] = {settings.master, settings.music, settings.effects};
+        for (int row = 0; row < 3; ++row)
+        {
+            float y = AudioButtons[row * 2].y + 6;
+            renderer.Text(716, y, labels[row], 16);
+            renderer.Text(943, y, std::to_wstring(values[row]) + L"%", 16, Color(0xf1d39c), true);
+        }
+        for (int i = 0; i < 7; ++i)
+        {
+            const auto& button = AudioButtons[i];
+            bool hover = pointerValid && button.Contains(pointer);
+            renderer.Rect(button.x, button.y, button.w, button.h, Color(hover ? 0xc7a76b : 0x79664c));
+            renderer.Rect(button.x + 1,
+                          button.y + 1,
+                          button.w - 2,
+                          button.h - 2,
+                          Color(audioPressed == i ? 0x142229 : 0x34444e));
+            const wchar_t* text = i == 6  ? (settings.muted ? L"음소거 켜짐 · M" : L"음소거 꺼짐 · M")
+                                  : i % 2 ? L"+"
+                                          : L"-";
+            renderer.Text(button.x + button.w / 2, button.y + 7, text, 16, Color(0xf1d39c), true);
+        }
+        renderer.Text(716, 437, L"볼륨은 10%씩 조절됩니다.", 14, Color(0xb9c9ce));
+    }
+
     void FirstLevel::InitializeActions()
     {
         statusFrame.ResetState({0, -537});
@@ -153,7 +242,8 @@ namespace tutorial
             }
             return -1;
         };
-        int target = -1;
+        int control = AudioControlAt(position);
+        int target = control < 0 ? -1 : 300 + control;
         if (screen == Screen::Inventory)
         {
             target = hovered(inventoryButtons, 200);
@@ -181,7 +271,7 @@ namespace tutorial
     void FirstLevel::PointerLeave()
     {
         pointerValid = false;
-        audioHover = -1;
+        audioHover = audioPressed = -1;
         pressedAction = -1;
         pressedStat = -1;
         pressedInventory = -1;
@@ -199,6 +289,11 @@ namespace tutorial
         pressedStat = -1;
         pressedInventory = -1;
         inventoryDragging = false;
+        audioPressed = AudioControlAt(position);
+        if (audioPressed >= 0)
+        {
+            return;
+        }
         if (screen == Screen::Inventory)
         {
             for (int i = 0; i < int(inventoryButtons.size()); ++i)
@@ -250,6 +345,16 @@ namespace tutorial
     {
         if (health <= 0)
         {
+            return;
+        }
+        int control = audioPressed;
+        audioPressed = -1;
+        if (control >= 0)
+        {
+            if (pointerValid && AudioControlAt(pointer) == control)
+            {
+                ApplyAudioControl(control);
+            }
             return;
         }
         int inventory = pressedInventory;

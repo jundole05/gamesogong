@@ -7,13 +7,8 @@
 
 namespace tutorial
 {
-    inline std::wstring ResourceFile(const std::string& relative)
+    inline std::wstring ExecutableDirectory()
     {
-        if (relative.find("Resources/") != 0 || relative.find("..") != std::string::npos ||
-            relative.find(':') != std::string::npos || relative.find('\\') != std::string::npos)
-        {
-            return {};
-        }
         wchar_t path[32768]{};
         DWORD n = GetModuleFileNameW(nullptr, path, 32768);
         if (!n || n >= 32768)
@@ -21,8 +16,19 @@ namespace tutorial
             return {};
         }
         std::wstring root(path, n);
-        root.resize(root.find_last_of(L"\\/"));
-        return root + L"/" + std::wstring(relative.begin(), relative.end());
+        auto separator = root.find_last_of(L"\\/");
+        return separator == std::wstring::npos ? std::wstring{} : root.substr(0, separator);
+    }
+
+    inline std::wstring ResourceFile(const std::string& relative)
+    {
+        if (relative.find("Resources/") != 0 || relative.find("..") != std::string::npos ||
+            relative.find(':') != std::string::npos || relative.find('\\') != std::string::npos)
+        {
+            return {};
+        }
+        auto root = ExecutableDirectory();
+        return root.empty() ? std::wstring{} : root + L"/" + std::wstring(relative.begin(), relative.end());
     }
 
     inline std::string ReadResource(const std::string& relative)
