@@ -43,6 +43,12 @@ namespace tutorial
         void Shutdown();
         void Resize(int width, int height);
         bool PointerToCanvas(int x, int y, Vec2& position) const;
+
+        Vec2 CanvasPerPixel() const
+        {
+            return {1280.f / viewW, 720.f / viewH};
+        }
+
         void Begin(float time = 0);
         void BeginWorld();
         void FinishWorld(std::vector<skeletal::MeshDraw>& meshes,
@@ -92,10 +98,11 @@ namespace tutorial
                        int frame,
                        float alpha = 1,
                        CharacterAppearance appearance = CharacterAppearance::Adventurer,
-                       float attackPhase = -1);
+                       float attackPhase = -1,
+                       float flash = 0);
         void PrepareLevelAssets();
         void PlayerPortrait(Vec2 centre, float radius);
-        void Model(ModelKind kind, Vec2 feet, Vec2 scale = Vec2(1, 1), Color tint = Color());
+        void Model(ModelKind kind, Vec2 feet, Vec2 scale = Vec2(1, 1), Color tint = Color(), float flash = 0);
         std::wstring CacheSummary() const;
         bool Image(const std::string& name, float x, float y, float w, float h, Color tint = Color());
         void PrepareImage(const std::string& name);

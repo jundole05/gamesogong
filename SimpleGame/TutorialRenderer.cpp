@@ -929,7 +929,7 @@ namespace tutorial
                 p = p - terrainCaptureOffset;
             }
         }
-        if (material == 0)
+        if (material <= 0 && material > -.5f)
         {
             uv = activeRegion.origin + Vec2(uv.x * activeRegion.span.x, uv.y * activeRegion.span.y);
         }
@@ -1025,7 +1025,8 @@ namespace tutorial
                                      int frame,
                                      float alpha,
                                      CharacterAppearance appearance,
-                                     float attackPhase)
+                                     float attackPhase,
+                                     float flash)
     {
         if (worldDepth)
         {
@@ -1038,6 +1039,8 @@ namespace tutorial
             frame = (std::min)(7, int(attackPhase * 8));
         }
         Color tint(0xffffff, alpha);
+        // Reserve (-.5, 0] for textured sprites with a white flash amount.
+        float material = -.5f * flash;
         float u = (frame % 8) / 8.f, v = (direction % 8) / 8.f;
         bool playerSword = attacking && appearance == CharacterAppearance::Adventurer;
         float paddingX = playerSword ? PlayerAttackPaddingX : 0;
@@ -1045,12 +1048,12 @@ namespace tutorial
         float width = 64 + paddingX * 2, height = 80 + paddingY;
         Vec2 a = feet + Vec2(-32 - paddingX, -72 - paddingY);
         Vec2 b = a + Vec2(width, 0), c = a + Vec2(width, height), d = a + Vec2(0, height);
-        Push(a, {u, v}, tint);
-        Push(b, {u + .125f, v}, tint);
-        Push(c, {u + .125f, v + .125f}, tint);
-        Push(a, {u, v}, tint);
-        Push(c, {u + .125f, v + .125f}, tint);
-        Push(d, {u, v + .125f}, tint);
+        Push(a, {u, v}, tint, material);
+        Push(b, {u + .125f, v}, tint, material);
+        Push(c, {u + .125f, v + .125f}, tint, material);
+        Push(a, {u, v}, tint, material);
+        Push(c, {u + .125f, v + .125f}, tint, material);
+        Push(d, {u, v + .125f}, tint, material);
     }
 
     AtlasRegion TutorialRenderer::LoadModel(ModelKind kind)
@@ -1190,23 +1193,25 @@ namespace tutorial
                (modelCache.WriteFailures() > 0 ? L" · 캐시 저장 실패: 폴더 쓰기 권한 확인" : L"");
     }
 
-    void TutorialRenderer::Model(ModelKind kind, Vec2 feet, Vec2 scale, Color tint)
+    void TutorialRenderer::Model(ModelKind kind, Vec2 feet, Vec2 scale, Color tint, float flash)
     {
         if (worldDepth)
         {
             PerformanceProfiler::Get().Count(PerfCounter::Billboards);
         }
         Texture(LoadModel(kind));
+        // Reserve (-.5, 0] for textured sprites with a white flash amount.
+        float material = -.5f * flash;
         Vec2 a = feet + Vec2(-80 * scale.x, -180 * scale.y);
         Vec2 b = a + Vec2(160 * scale.x, 0);
         Vec2 c = a + Vec2(160 * scale.x, 192 * scale.y);
         Vec2 d = a + Vec2(0, 192 * scale.y);
-        Push(a, {0, 0}, tint);
-        Push(b, {1, 0}, tint);
-        Push(c, {1, 1}, tint);
-        Push(a, {0, 0}, tint);
-        Push(c, {1, 1}, tint);
-        Push(d, {0, 1}, tint);
+        Push(a, {0, 0}, tint, material);
+        Push(b, {1, 0}, tint, material);
+        Push(c, {1, 1}, tint, material);
+        Push(a, {0, 0}, tint, material);
+        Push(c, {1, 1}, tint, material);
+        Push(d, {0, 1}, tint, material);
     }
 
     void TutorialRenderer::Triangle(Vec2 a, Vec2 b, Vec2 c, Color color)

@@ -122,10 +122,12 @@ namespace tutorial
         {
             return;
         }
-        if (!player.IsActive() || screen != Screen::Play || dashCooldown > 0 || playerAttack.active)
+        if (!player.IsActive() || screen != Screen::Play || dashCooldown > 0 || playerAttack.active ||
+            playerReaction.IsStopped())
         {
             return;
         }
+        playerReaction.knockbackTime = 0;
         dashDirection = facing;
         dash = .20f;
         AddHitFx("dodge_dust", player.GetPosition());

@@ -339,13 +339,7 @@ namespace tutorial
             draw.silhouette =
                 skeletal::NpcWolfSilhouetteEnabled ? WolfSilhouette : std::array<float, 4>{{0, 0, 0, 0}};
         }
-        if (flash > 0)
-        {
-            for (int c = 0; c < 3; ++c)
-            {
-                draw.tint[c] = draw.tint[c] * .45f + .55f;
-            }
-        }
+        draw.flash = flash;
         return true;
     }
 } // namespace tutorial

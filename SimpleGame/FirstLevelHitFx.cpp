@@ -113,6 +113,55 @@ namespace tutorial
         }
     }
 
+    void FirstLevel::PlayerTookHit(Vec2 from)
+    {
+        playerReaction.Flash();
+        hurtVignetteTime = HurtVignetteSeconds;
+        ShakeCamera(3, .12f);
+        if (dash <= 0)
+        {
+            Vec2 direction = player.GetPosition() - from;
+            if (std::hypot(direction.x, direction.y) <= .001f)
+            {
+                direction = facing * -1.f;
+            }
+            playerReaction.Push(direction, .2f);
+        }
+    }
+
+    void FirstLevel::PlayerLandedHit(HitReaction& target, bool finalBlow, float weight)
+    {
+        // Final blows use the critical presentation because combat has no critical-hit roll.
+        float stop = finalBlow ? .08f : .05f;
+        target.Flash();
+        target.Stop(stop);
+        target.Push(facing, (finalBlow ? .6f : .35f) * weight);
+        swingStop = (std::max)(swingStop, stop);
+    }
+
+    void FirstLevel::ShakeCamera(float pixels, float seconds)
+    {
+        if (shakeTime <= 0 || pixels >= shakePixels)
+        {
+            shakePixels = pixels;
+            shakeDuration = shakeTime = seconds;
+        }
+    }
+
+    Vec2 FirstLevel::ViewCamera() const
+    {
+        if (shakeTime <= 0)
+        {
+            return camera;
+        }
+        float phase = (shakeDuration - shakeTime) * 106.f;
+        float amplitude = shakePixels * shakeTime / shakeDuration;
+        float dx = std::sin(phase) * amplitude * shakeCanvasPerPixel.x;
+        float dy = std::cos(phase) * amplitude * .65f * shakeCanvasPerPixel.y;
+        // Invert Project's two ground-plane axes for a screen-pixel camera offset.
+        return camera - Vec2(dx / 78.f + dy / 39.f, dy / 39.f - dx / 78.f);
+    }
+
     bool FirstLevel::DrawHitFxSheet(TutorialRenderer& renderer,
                                     const char* key,
                                     Vec2 position,
@@ -154,7 +203,9 @@ namespace tutorial
         {
             x = (Project(position + direction) - pivot) * (sheet.sizeMetres.x * .5f);
         }
-        renderer.PushActorTransform(pivot, {1, 1}, 0, {});
+        // Place impacts just in front of the struck model while keeping the drawn centre on its chest.
+        bool impact = std::strcmp(key, "hit_flash") == 0 || std::strncmp(key, "burst_", 6) == 0;
+        renderer.PushActorTransform(pivot + Vec2(0, impact ? 13.f : 0.f), {1, 1}, 0, {});
         renderer.GroundEffects(ground);
         renderer.TransparentEffect(true);
         bool drawn = renderer.ImageQuad(sheet.file,

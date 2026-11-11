@@ -68,6 +68,7 @@ namespace skeletal
                uniform bool soilMode;
                uniform bool tintEnabled;
                uniform vec4 drawTint;
+               uniform vec4 hitOverlay;
                uniform vec4 baseColor;
                uniform float roughness;
                uniform float metallic;
@@ -154,7 +155,8 @@ namespace skeletal
                        vec4 blend = mix(vec4(1), edge, edgeMask);
                        alpha *= min(min(blend.x, blend.y), min(blend.z, blend.w));
                    }
-                   fragment = vec4(pow(max(lit, vec3(0.0)), vec3(1.0 / 2.2)), alpha);
+                   vec3 display = pow(max(lit, vec3(0.0)), vec3(1.0 / 2.2));
+                   fragment = vec4(mix(display, hitOverlay.rgb, hitOverlay.a), alpha);
                }
         )GLSL";
 } // namespace skeletal

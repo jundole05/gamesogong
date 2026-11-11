@@ -355,6 +355,11 @@ namespace tutorial
                                   keeperScreen.x < 1440 && keeperScreen.y > -160 && keeperScreen.y < 880);
         for (const auto& npc : residents)
         {
+            float npcDt = npc.reaction.ActiveDelta(dt);
+            if (dt > 0 && npcDt <= 0)
+            {
+                continue;
+            }
             Vec2 p = Project(npc.GetPosition());
             bool visible =
                 (npc.IsVisible() || npc.health <= 0) && p.x > -160 && p.x < 1440 && p.y > -160 && p.y < 880;
@@ -366,11 +371,16 @@ namespace tutorial
                                npc.heading,
                                npc.health,
                                npc.job != Profession::Child && npc.attack.active ? npc.attack.Phase() : -1,
-                               dt,
+                               npcDt,
                                visible);
         }
         for (const auto& enemy : enemies)
         {
+            float enemyDt = enemy.reaction.ActiveDelta(dt);
+            if (dt > 0 && enemyDt <= 0)
+            {
+                continue;
+            }
             Vec2 screenPosition = Project(enemy.GetPosition());
             bool visible = enemy.IsVisible() && screenPosition.x > -160 && screenPosition.x < 1440 &&
                            screenPosition.y > -160 && screenPosition.y < 880;
@@ -380,7 +390,7 @@ namespace tutorial
                                 enemy.windup > 0 ? enemy.aim : player.GetPosition(),
                                 enemy.windup,
                                 enemy.health,
-                                dt,
+                                enemyDt,
                                 visible);
         }
     }

@@ -42,6 +42,7 @@ namespace skeletal
             Shutdown();
             return false;
         }
+        hitOverlay = glGetUniformLocation(program, "hitOverlay");
         glGenBuffers(1, &instanceBuffer);
         for (const auto& primitive : source.primitives)
         {
@@ -128,6 +129,7 @@ namespace skeletal
             glDeleteProgram(program);
         }
         program = 0;
+        hitOverlay = -1;
         bufferBytes = instanceBytes = 0;
     }
 
@@ -139,7 +141,8 @@ namespace skeletal
                             float brightness,
                             std::array<float, 4> tint,
                             std::array<float, 4> silhouette,
-                            const NodeVisibility* visibility)
+                            const NodeVisibility* visibility,
+                            float flash)
     {
         using namespace tutorial;
         ProfileScope scope(PerfStage::SkeletalRender);
@@ -175,6 +178,7 @@ namespace skeletal
         glUniform1i(uniform("soilMode"), 0);
         glUniform1i(uniform("tintEnabled"), 1);
         glUniform4fv(uniform("drawTint"), 1, tint.data());
+        glUniform4f(hitOverlay, 1, 1, 1, flash);
         glUniformMatrix4fv(uniform("viewProjection"), 1, GL_FALSE, camera.m);
         glUniformMatrix4fv(uniform("instanceTransform"), 1, GL_FALSE, instance.m);
         glUniform3f(uniform("eye"), eye.x, eye.y, eye.z);
@@ -299,6 +303,7 @@ namespace skeletal
             glEnable(GL_CULL_FACE);
         }
         glUniform1i(uniform("instanced"), 1);
+        glUniform4f(hitOverlay, 1, 1, 1, 0);
         glUniform1i(uniform("silhouette"), 0);
         glUniform1i(uniform("instanceColor"), tintMaterial);
         glUniform1i(uniform("skinned"), 0);
@@ -406,7 +411,8 @@ namespace skeletal
                                 brightness,
                                 item.tint,
                                 {{0, 0, 0, 0}},
-                                item.visibility);
+                                item.visibility,
+                                item.flash);
             if (item.category >= 0)
             {
                 std::uint64_t primitives = 0, triangles = 0;

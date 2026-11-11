@@ -57,8 +57,9 @@ namespace tutorial
             float windup = 0;
             float cooldown = 0;
             float respawn = 0;
-            float flash = 0;
+            HitReaction reaction;
             float deathElapsed = -1;
+            float poseTime = 0;
         };
 
         struct Loot : Actor
@@ -122,6 +123,10 @@ namespace tutorial
         void AddHitFx(const char* key, Vec2 position, float height = 0, Vec2 direction = {1, 0});
         void AddImpact(Vec2 position, float height, const char* burst);
         void AddEnemyImpact(const Enemy& enemy);
+        void PlayerTookHit(Vec2 from);
+        void PlayerLandedHit(HitReaction& target, bool finalBlow, float weight = 1);
+        void ShakeCamera(float pixels, float seconds);
+        Vec2 ViewCamera() const;
         const char* EnemyBurst(int kind) const;
         void DrawHitFx(TutorialRenderer& renderer);
         void DrawHurtVignette(TutorialRenderer& renderer);
@@ -137,6 +142,11 @@ namespace tutorial
         std::string hurtVignette;
         float hurtVignetteTime = 0;
         bool slashPending = false;
+        HitReaction playerReaction;
+        bool playerHitPending = false;
+        float swingStop = 0;
+        float shakeTime = 0, shakeDuration = 0, shakePixels = 0;
+        Vec2 shakeCanvasPerPixel{1, 1};
 
         enum class Screen
         {

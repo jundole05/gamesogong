@@ -152,6 +152,10 @@ namespace tutorial
             npc.attack.active = false;
             return;
         }
+        if (npc.reaction.IsStopped())
+        {
+            return;
+        }
         npc.attackTarget = target.GetId();
         npc.attackAim = target.GetPosition();
         Vec2 delta = npc.attackAim - npc.GetPosition();
@@ -174,6 +178,11 @@ namespace tutorial
     {
         for (auto& npc : residents)
         {
+            float npcDt = npc.reaction.ActiveDelta(dt);
+            if (npcDt <= 0)
+            {
+                continue;
+            }
             if (npc.job == Profession::Child || npc.health <= 0 || !npc.IsActive() ||
                 (npc.attack.active && IsChildActor(npc.attackTarget)))
             {
@@ -193,7 +202,7 @@ namespace tutorial
                     }
                 }
             }
-            if (npc.attack.Advance(dt))
+            if (npc.attack.Advance(npcDt))
             {
                 if (npc.attack.weapon == AttackWeapon::Bow)
                 {
@@ -232,12 +241,16 @@ namespace tutorial
                 }
                 enemy.health -= 22;
                 PlayWorldSound("hit_flesh", enemy.GetPosition());
-                enemy.flash = .18f;
+                enemy.reaction.Flash();
+                enemy.reaction.Push(enemy.GetPosition() - npc.GetPosition(), enemy.kind == 2 ? .175f : .35f);
                 AddEnemyImpact(enemy);
                 // Retain close-range retaliation only when the creature can actually reach the hunter.
                 if (Distance(npc.GetPosition(), enemy.GetPosition()) < 1.8f)
                 {
                     npc.health -= 6;
+                    npc.reaction.Flash();
+                    npc.reaction.Push(npc.GetPosition() - enemy.GetPosition(), .35f);
+                    AddImpact(npc.GetPosition(), 1.08f, "burst_chip");
                 }
                 effects.push_back(
                     {enemy.GetPosition(), L"사냥", 0xf4d090, .6f, EnemyEffectHeight(enemy.kind)});
@@ -270,7 +283,7 @@ namespace tutorial
             progress.coins -= stolen;
             npc.wealth += stolen;
             health -= 9;
-            hurtVignetteTime = .45f;
+            PlayerTookHit(npc.GetPosition());
             GameAudio().Play("player_hurt");
             recentCombat = 4.f;
             invulnerable = .8f;
@@ -291,12 +304,17 @@ namespace tutorial
                 victim.wealth -= stolen;
                 npc.wealth += stolen;
                 victim.health = (std::max)(0, victim.health - 12);
+                victim.reaction.Flash();
+                victim.reaction.Push(victim.GetPosition() - npc.GetPosition(), .35f);
                 AddImpact(victim.GetPosition(),
                           1.08f,
                           victim.job == Profession::Raider ? "burst_spark" : "burst_chip");
                 PlayWorldSound(victim.job == Profession::Raider ? "hit_armour" : "hit_flesh",
                                victim.GetPosition());
                 npc.health -= 8;
+                npc.reaction.Flash();
+                npc.reaction.Push(npc.GetPosition() - victim.GetPosition(), .35f);
+                AddImpact(npc.GetPosition(), 1.08f, "burst_spark");
                 auto& village = world.villages[NearestVillage(victim.GetPosition())];
                 village.safety = Clamp(village.safety - 1);
                 SyncStoryVillage(false);
@@ -327,12 +345,22 @@ namespace tutorial
         // Motion is frame-rate based; route planning and world decisions remain low frequency.
         for (auto& npc : residents)
         {
-            npc.walking = false;
-            if (npc.health <= 0 || !npc.IsActive())
+            float npcDt = npc.reaction.ActiveDelta(dt);
+            if (npcDt <= 0 || !npc.IsActive())
             {
                 continue;
             }
-            if (npc.attack.active)
+            npc.walking = false;
+            if (npc.health <= 0)
+            {
+                npc.SetVisible(false);
+            }
+            if (npc.reaction.knockbackTime > 0)
+            {
+                npc.SetPosition(map.Move(npc.GetPosition(), npc.reaction.AdvanceKnockback(npcDt)));
+                continue;
+            }
+            if (npc.health <= 0 || npc.attack.active)
             {
                 continue;
             }
@@ -341,7 +369,7 @@ namespace tutorial
             Vec2 look = npc.heading;
             if (!npc.staysAtHome)
             {
-                float budget = 2.2f * dt;
+                float budget = 2.2f * npcDt;
                 while (budget > 0 && npc.routeIndex < npc.route.size())
                 {
                     Vec2 delta = npc.route[npc.routeIndex] - npc.GetPosition();
@@ -384,7 +412,7 @@ namespace tutorial
             float angle = std::atan2(npc.heading.y, npc.heading.x);
             float difference = std::atan2(std::sin(std::atan2(look.y, look.x) - angle),
                                           std::cos(std::atan2(look.y, look.x) - angle));
-            float turn = 6.f * dt;
+            float turn = 6.f * npcDt;
             angle += (std::max)(-turn, (std::min)(turn, difference));
             npc.heading = {std::cos(angle), std::sin(angle)};
         }
@@ -413,7 +441,7 @@ namespace tutorial
         PerformanceProfiler::Get().Count(PerfCounter::ResidentDecisions, residents.size());
         for (auto& npc : residents)
         {
-            if (npc.health <= 0 || !npc.IsActive())
+            if (npc.health <= 0 || !npc.IsActive() || npc.reaction.IsStopped())
             {
                 continue;
             }
@@ -693,6 +721,7 @@ namespace tutorial
                 continue;
             }
             npc.health = (std::max)(0, npc.health - progress.AttackPower());
+            PlayerLandedHit(npc.reaction, npc.health == 0);
             AddImpact(npc.GetPosition(), 1.08f, npc.job == Profession::Raider ? "burst_spark" : "burst_chip");
             PlayWorldSound(npc.job == Profession::Raider ? "hit_armour" : "hit_flesh", npc.GetPosition());
             recentCombat = 4.f;
@@ -736,7 +765,6 @@ namespace tutorial
             }
             if (npc.health == 0)
             {
-                npc.SetVisible(false);
                 AddHitFx("defeat_dust", npc.GetPosition(), .28f);
                 PlayWorldSound("enemy_defeat", npc.GetPosition());
                 loot.push_back({npc.GetPosition(), ItemKind::Coin, npc.wealth, 600});
@@ -1094,7 +1122,8 @@ namespace tutorial
                                    npc.walking ? int(npc.walkCycle) % 8 : 0,
                                    1,
                                    appearance,
-                                   phase);
+                                   phase,
+                                   npc.reaction.FlashStrength());
             }
             renderer.TransparentEffect(true);
             bool weaponClip = worldSet.NpcWeaponAttack(npc.GetId());
@@ -1129,7 +1158,7 @@ namespace tutorial
                            angle);
             }
             renderer.TransparentEffect(false);
-            if (legacyRendering)
+            if (legacyRendering && npc.health > 0)
             {
                 renderer.Rect(p.x - 20, p.y - 80, 40.f * npc.health / 100, 3, Color(0x91c994));
             }

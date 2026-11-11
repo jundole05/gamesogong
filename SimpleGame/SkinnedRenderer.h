@@ -51,7 +51,8 @@ namespace skeletal
                   float brightness = 1,
                   std::array<float, 4> tint = {{1, 1, 1, 1}},
                   std::array<float, 4> silhouette = {{0, 0, 0, 0}},
-                  const NodeVisibility* visibility = nullptr);
+                  const NodeVisibility* visibility = nullptr,
+                  float flash = 0);
         void DrawInstances(const Asset& asset,
                            const Pose& bind,
                            int primitive,
@@ -82,6 +83,7 @@ namespace skeletal
         std::vector<Geometry> geometry;
         TextureSet textures;
         GLuint program = 0;
+        GLint hitOverlay = -1;
         GLuint instanceBuffer = 0;
         std::uint64_t bufferBytes = 0, instanceBytes = 0;
     };
@@ -96,6 +98,7 @@ namespace skeletal
         int category = -1;
         std::array<float, 4> silhouette{{0, 0, 0, 0}}; // Display-space colour where hidden; alpha 0 disables.
         const NodeVisibility* visibility = nullptr;
+        float flash = 0;
     };
 
     // Draws silhouettes of hidden parts first (needs occluders already in depth), then the meshes.

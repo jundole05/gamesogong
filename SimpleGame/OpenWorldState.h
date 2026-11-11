@@ -51,6 +51,7 @@ namespace tutorial
         bool staysAtHome = false;
         float walkCycle = 0;
         AttackAnimation attack;
+        HitReaction reaction;
         ActorId attackTarget = 0;
         Vec2 attackAim;
         std::wstring activity = L"마을에서 준비";

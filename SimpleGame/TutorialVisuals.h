@@ -43,6 +43,7 @@ namespace tutorial
                                                      if (surface < .5)
                                                      {
                                                          result = texture(tex, texcoord) * tint;
+                                                         result.rgb = mix(result.rgb, vec3(1), max(0., -2. * surface));
                                                          if (alphaCutout && result.a < .01)
                                                          {
                                                              discard;
