@@ -24,6 +24,15 @@ $pairs += @(
     @{ Source = 'SimpleGame/Shaders/SolidRect.vs'; Destination = 'Shaders/SolidRect.vs' },
     @{ Source = 'SimpleGame/Shaders/SolidRect.fs'; Destination = 'Shaders/SolidRect.fs' }
 )
+$audioRoot = Join-Path $repositoryRoot 'Resources/Audio_v001'
+if (Test-Path -LiteralPath $audioRoot -PathType Container) {
+    $pairs += @(Get-ChildItem -LiteralPath $audioRoot -Recurse -File | ForEach-Object {
+        $relative = $_.FullName.Substring($repositoryRoot.TrimEnd('\','/').Length + 1).Replace('\','/')
+        @{ Source = $relative; Destination = $relative }
+    })
+}
+$pairs += @{ Source = 'SimpleGame/Dependencies/miniaudio/LICENSE'; Destination = 'licenses/miniaudio-LICENSE.txt' }
+$pairs += @{ Source = 'SimpleGame/Dependencies/miniaudio/stb_vorbis-LICENSE.txt'; Destination = 'licenses/stb_vorbis-LICENSE.txt' }
 foreach ($pair in $pairs) {
     $source = [IO.Path]::GetFullPath((Join-Path $repositoryRoot $pair.Source))
     $destination = [IO.Path]::GetFullPath((Join-Path $outputRoot $pair.Destination))

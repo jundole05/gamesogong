@@ -50,6 +50,8 @@ add_executable(SimpleGame
     SimpleGame/TutorialRendererImages.cpp
     SimpleGame/TutorialRendererText.cpp
     SimpleGame/GameFont.cpp
+    SimpleGame/GameAudio.cpp
+    SimpleGame/GameAudioBackend.c
     SimpleGame/FirstLevelWorldSet.cpp
     SimpleGame/Test3DScene.cpp
     SimpleGame/SkinnedTextures.cpp

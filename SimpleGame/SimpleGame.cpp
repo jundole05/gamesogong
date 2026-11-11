@@ -9,6 +9,7 @@ This program is distributed WITHOUT ANY WARRANTY.
 #include "WindowInput.h"
 #include "TutorialRenderer.h"
 #include "FirstLevel.h"
+#include "GameAudio.h"
 #include "WorldMonitor.h"
 #include "PerformanceProfiler.h"
 #include "Test3DScene.h"
@@ -254,6 +255,7 @@ namespace
         else
         {
             monitor.Publish(firstLevel, false, true, false);
+            tutorial::GameAudio().Shutdown();
             firstLevel.ShutdownRendering();
         }
         renderer.Shutdown();
@@ -453,6 +455,7 @@ int main(int argc, char** argv)
         renderer.PrepareLevelAssets();
         firstLevel.Reset();
         firstLevel.InitializeRendering(legacyRendering);
+        tutorial::GameAudio().Initialize();
         monitor.Publish(firstLevel, focused, true);
     }
     ready = true;
@@ -507,6 +510,10 @@ int main(int argc, char** argv)
             continue;
         }
         Tick();
+        if (!testMode)
+        {
+            tutorial::GameAudio().EndFrame();
+        }
         // The old timer scheduled 16ms after Update, before Present; retain that ordering.
         nextFrame = Clock::now() + WorldInterval;
         Display();

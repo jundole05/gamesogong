@@ -4,3 +4,4 @@
 # Preserve upstream release bytes so source-lock hashes survive checkout on any PC.
 /SimpleGame/Dependencies/glfw/** -text
 /SimpleGame/Dependencies/glew/** -text
+/SimpleGame/Dependencies/miniaudio/** -text

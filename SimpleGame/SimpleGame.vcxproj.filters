@@ -56,6 +56,8 @@
     <ClInclude Include="WorldPropGeometry.h" />
     <ClInclude Include="ResourceIO.h" />
     <ClInclude Include="GameFont.h" />
+    <ClInclude Include="GameAudio.h" />
+    <ClInclude Include="GameAudioBackend.h" />
     <ClInclude Include="WindowInput.h" />
     <ClInclude Include="ManifestJson.h" />
     <ClInclude Include="Test3DAsset.h">
@@ -144,6 +146,8 @@
     <ClCompile Include="TutorialRendererImages.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="TutorialRendererText.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="GameFont.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="GameAudio.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="GameAudioBackend.c"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="FirstLevelWorldSet.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="Test3DScene.cpp">
       <Filter>소스 파일</Filter>

@@ -25,7 +25,7 @@ def main():
     sources = [entry.attrib['Include'].replace('\\', '/')
                for entry in native.findall('.//m:ClCompile[@Include]', NS)]
     cmake = (ROOT / 'CMakeLists.txt').read_text()
-    cmake_sources = re.findall(r'^\s+SimpleGame/([^\s]+\.cpp)$', cmake, re.M)
+    cmake_sources = re.findall(r'^\s+SimpleGame/([^\s]+\.(?:cpp|c))$', cmake, re.M)
     assert set(sources) == set(cmake_sources) and len(sources) == len(set(sources))
     assert all((ROOT / 'SimpleGame' / name).is_file() for name in sources)
     for link in native.findall('.//m:AdditionalDependencies', NS):
@@ -96,7 +96,7 @@ def main():
     presets = json.loads((ROOT / 'CMakePresets.json').read_text())
     assert len(presets['configurePresets']) == 2 and len(presets['buildPresets']) == 4
     print(json.dumps({'result': 'passed', 'upstream_files_verified': count,
-                      'native_dependency_sources': len(required), 'game_cpp_sources': len(sources),
+                      'native_dependency_sources': len(required), 'game_sources': len(sources),
                       'coordinate_cases': coordinate_cases, 'native_configurations': 4,
                       'scope': 'source/build graph and independent coordinates; NOT a build or performance test',
                       'not_run': ['C/C++ build/link', 'optional C++ key tests', 'GLFW window/driver',
