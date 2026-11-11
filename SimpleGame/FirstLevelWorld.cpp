@@ -1,4 +1,5 @@
 #include "FirstLevel.h"
+#include "GameAudio.h"
 #include "PerformanceProfiler.h"
 #include <algorithm>
 #include <cmath>
@@ -161,6 +162,10 @@ namespace tutorial
         }
         bool bow = npc.job == Profession::Hunter;
         npc.attack.Start(bow ? AttackWeapon::Bow : AttackWeapon::Dagger, bow ? .8f : .5f);
+        if (!bow)
+        {
+            PlayWorldSound("sword_swing", npc.GetPosition());
+        }
         npc.actionTimer = bow ? 1.5f : 3.f;
         npc.walking = false;
     }
@@ -190,6 +195,10 @@ namespace tutorial
             }
             if (npc.attack.Advance(dt))
             {
+                if (npc.attack.weapon == AttackWeapon::Bow)
+                {
+                    PlayWorldSound("sword_swing", npc.GetPosition());
+                }
                 ResolveResidentAttack(npc);
             }
         }
@@ -222,6 +231,7 @@ namespace tutorial
                     continue;
                 }
                 enemy.health -= 22;
+                PlayWorldSound("hit_flesh", enemy.GetPosition());
                 enemy.flash = .18f;
                 // Retain close-range retaliation only when the creature can actually reach the hunter.
                 if (Distance(npc.GetPosition(), enemy.GetPosition()) < 1.8f)
@@ -233,6 +243,7 @@ namespace tutorial
                 if (enemy.health <= 0)
                 {
                     enemy.health = 0;
+                    PlayWorldSound("enemy_defeat", enemy.GetPosition());
                     enemy.deathElapsed = 0;
                     enemy.SetVisible(!legacyRendering && worldSet.EnemyMeshEnabled(enemy.kind) &&
                                      MonsterDeathSeconds > 0);
@@ -258,6 +269,7 @@ namespace tutorial
             progress.coins -= stolen;
             npc.wealth += stolen;
             health -= 9;
+            GameAudio().Play("player_hurt");
             recentCombat = 4.f;
             invulnerable = .8f;
             npc.resentment = 100;
@@ -277,6 +289,8 @@ namespace tutorial
                 victim.wealth -= stolen;
                 npc.wealth += stolen;
                 victim.health = (std::max)(0, victim.health - 12);
+                PlayWorldSound(victim.job == Profession::Raider ? "hit_armour" : "hit_flesh",
+                               victim.GetPosition());
                 npc.health -= 8;
                 auto& village = world.villages[NearestVillage(victim.GetPosition())];
                 village.safety = Clamp(village.safety - 1);
@@ -290,6 +304,7 @@ namespace tutorial
                 if (victim.health == 0)
                 {
                     victim.SetVisible(false);
+                    PlayWorldSound("enemy_defeat", victim.GetPosition());
                     victim.attack.active = false;
                 }
                 else
@@ -672,6 +687,7 @@ namespace tutorial
                 continue;
             }
             npc.health = (std::max)(0, npc.health - progress.AttackPower());
+            PlayWorldSound(npc.job == Profession::Raider ? "hit_armour" : "hit_flesh", npc.GetPosition());
             recentCombat = 4.f;
             npc.resentment = Clamp(npc.resentment + 20);
             npc.trust = (std::max)(-100, npc.trust - 20);
@@ -714,6 +730,7 @@ namespace tutorial
             if (npc.health == 0)
             {
                 npc.SetVisible(false);
+                PlayWorldSound("enemy_defeat", npc.GetPosition());
                 loot.push_back({npc.GetPosition(), ItemKind::Coin, npc.wealth, 600});
                 npc.wealth = 0;
                 auto& village = world.villages[NearestVillage(npc.GetPosition())];
@@ -751,6 +768,7 @@ namespace tutorial
             else
             {
                 world.herbs += 2;
+                GameAudio().Play("pickup_item");
                 herbRegrow = 60;
                 world.memories.insert("evidence_old_marker");
                 RecordWorld("HUNT_TRACKS",
@@ -760,7 +778,10 @@ namespace tutorial
         }
         if (Distance(player.GetPosition(), relicSite.GetPosition()) < 2)
         {
-            world.memories.insert("evidence_residue");
+            if (world.memories.insert("evidence_residue").second)
+            {
+                GameAudio().Play("pickup_item");
+            }
             world.events["EVENT_RELIC_OBSERVATION"] = "observed";
             RecordWorld(
                 "RELIC_OBSERVED",
@@ -783,6 +804,7 @@ namespace tutorial
             talkingTo.clear();
             return false;
         }
+        GameAudio().Play(talkingTo == nearest->storyId ? "dialogue_next" : "dialogue_open");
         talkingTo = nearest->storyId;
         world.playerKnownNews.insert(nearest->knownNews.begin(), nearest->knownNews.end());
         conversation = nearest->GetName() + L": 내 일을 하며 살아가고 있어요. 이야기는 들을 수 있어요.";
@@ -846,6 +868,7 @@ namespace tutorial
             talkingTo.clear();
             return;
         }
+        GameAudio().Play("dialogue_next");
         auto& village = world.villages[npc->homeVillage];
         int& supplyFood = npc->homeVillage == 0 ? world.food : village.food;
         int& supplyMedicine = npc->homeVillage == 0 ? world.medicine : village.medicine;
@@ -860,6 +883,10 @@ namespace tutorial
             if ((npc->storyId == "NPC_YENA" || npc->storyId == "NPC_SAHA") &&
                 world.events["EVENT_HERB_PATH"] == "active")
             {
+                if (!world.promised)
+                {
+                    GameAudio().Play("quest_accept");
+                }
                 world.promised = true;
                 RecordWorld("HERB_PROMISE",
                             L"약초 길을 확인하기로 약속했습니다. 숲길의 표식에서 E로 채집하세요.");
@@ -880,6 +907,7 @@ namespace tutorial
                 }
                 else if (progress.coins < price || supplyMedicine < 2)
                 {
+                    GameAudio().Play("ui_error");
                     Notify(L"금화 또는 마을 치료 물자가 부족합니다.");
                 }
                 else
@@ -950,6 +978,7 @@ namespace tutorial
                 supplyMedicine = Clamp(supplyMedicine + 12);
                 if (!world.memories.count("herbs_delivered"))
                 {
+                    GameAudio().Play("quest_complete");
                     npc->trust += 12;
                     npc->affinity += 8;
                 }
@@ -980,6 +1009,10 @@ namespace tutorial
                 auto* leon = ResidentById("NPC_LEON");
                 if (leon && leon->health > 0 && leon->trust >= 0)
                 {
+                    if (world.pathAccess != "community_rules")
+                    {
+                        GameAudio().Play("quest_complete");
+                    }
                     world.pathAccess = "community_rules";
                     world.tension = (std::min)(world.tension, 40);
                     world.events["EVENT_HERB_PATH"] = "player_resolved";
@@ -994,6 +1027,7 @@ namespace tutorial
             }
             else
             {
+                GameAudio().Play("ui_error");
                 Notify(L"필요한 약초·금화·공유 관측 또는 상대의 동의가 부족합니다.");
             }
         }

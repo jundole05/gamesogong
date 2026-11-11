@@ -23,6 +23,12 @@ namespace tutorial
                     bool hit,
                     bool dead);
         skeletal::MeshDraw DrawItem(Vec2 position);
+
+        bool FootContact() const
+        {
+            return footContact;
+        }
+
         bool ready = false, visible = true, grip = true, debugProjection = false;
         skeletal::MeshRenderer renderer;
 
@@ -34,7 +40,7 @@ namespace tutorial
         int clips[8] = {};
         int state = 0;
         float phase = 0, idleTime = 0, actionTime = 0, blendTime = .2f, yaw = 0;
-        bool wasDodging = false;
+        bool wasDodging = false, footContact = false;
         float moveSpeed = 0, moveSource = 0, moveTarget = 0, moveBlend = .2f;
     };
 } // namespace tutorial

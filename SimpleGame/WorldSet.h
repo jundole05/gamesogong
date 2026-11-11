@@ -218,6 +218,7 @@ namespace tutorial
         int LootResource(ItemKind kind, const EquipmentItem& item) const;
         bool HousePlaced(size_t index) const;
         bool HouseEntrance(size_t index, Vec2& point) const;
+        bool IsDockLanding(Vec2 position) const;
         float RoofHeight(size_t house) const;
         static bool BuildingResource(int resource);
         std::uint64_t BufferBytes() const;

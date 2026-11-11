@@ -642,6 +642,10 @@ namespace tutorial
 
     void AudioSystem::SetMusic(const char* track, bool ducked)
     {
+        if (musicKey != track && std::string_view(track) == "combat")
+        {
+            Play("sword_draw");
+        }
         if (musicKey == track && musicDucked == ducked)
         {
             return;

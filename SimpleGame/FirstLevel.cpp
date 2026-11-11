@@ -285,6 +285,21 @@ namespace tutorial
 
     void FirstLevel::ChangeScreen(Screen next)
     {
+        auto menu = [](Screen value)
+        {
+            return value == Screen::Pause || value == Screen::Inventory || value == Screen::Stats;
+        };
+        if (next != screen)
+        {
+            if (menu(screen))
+            {
+                GameAudio().Play("ui_close");
+            }
+            if (menu(next))
+            {
+                GameAudio().Play("ui_open");
+            }
+        }
         screen = next;
         ClearInput();
     }
@@ -293,6 +308,7 @@ namespace tutorial
     {
         notice = message;
         noticeTimer = 5;
+        GameAudio().Play("notify");
     }
 
     Vec2 FirstLevel::Project(Vec2 position, float elevation) const
@@ -331,6 +347,7 @@ namespace tutorial
         }
         attackCooldown = progress.AttackInterval();
         playerAttack.Start(AttackWeapon::Sword, (std::min)(.4f, progress.AttackInterval()));
+        GameAudio().Play("sword_swing");
     }
 
     void FirstLevel::ResolvePlayerAttack()
@@ -354,6 +371,7 @@ namespace tutorial
 
             int damage = progress.AttackPower();
             enemy.health -= damage;
+            PlayWorldSound("hit_flesh", enemy.GetPosition());
             recentCombat = 4.f;
             enemy.flash = .18f;
             effects.push_back(
@@ -368,6 +386,7 @@ namespace tutorial
     void FirstLevel::Defeat(Enemy& enemy)
     {
         enemy.health = 0;
+        PlayWorldSound("enemy_defeat", enemy.GetPosition());
         enemy.deathElapsed = 0;
         enemy.SetVisible(!legacyRendering && worldSet.EnemyMeshEnabled(enemy.kind) &&
                          MonsterDeathSeconds > 0);
@@ -398,6 +417,7 @@ namespace tutorial
 
         if (levelUp)
         {
+            GameAudio().Play("level_up");
             health = progress.MaxHealth();
             effects.push_back({player.GetPosition(), L"레벨 상승", 0xffe29b, 2});
             Notify(L"레벨 " + std::to_wstring(progress.level) +
@@ -424,6 +444,7 @@ namespace tutorial
         }
 
         --progress.potions;
+        GameAudio().Play("potion_use");
         health = (std::min)(progress.MaxHealth(), health + progress.MaxHealth() / 2);
         effects.push_back({player.GetPosition(), L"체력 회복", 0x98d5ab, 1});
     }
@@ -457,6 +478,9 @@ namespace tutorial
             }
             item.Destroy();
             ++picked;
+            GameAudio().Play(item.kind == ItemKind::Coin     ? "pickup_coin"
+                             : item.kind == ItemKind::Potion ? "pickup_item"
+                                                             : "pickup_weapon");
             if (item.kind == ItemKind::Coin)
             {
                 progress.coins += item.value;
@@ -467,6 +491,10 @@ namespace tutorial
             }
         }
 
+        if (bagFull)
+        {
+            GameAudio().Play("ui_error");
+        }
         if (picked > 0)
         {
             Notify(L"전리품 " + std::to_wstring(picked) +
@@ -483,10 +511,65 @@ namespace tutorial
             health = progress.MaxHealth();
             Notify(L"관리인: 회복을 마쳤어요. 두 진영이 함께 지키는 이 야영지에서 쉬어 가세요.");
         }
-        else
+        else if (!InspectBuildingEntrance())
         {
             Notify(L"빛나는 전리품 가까이에서 E를 누르세요. 야영지에서는 무료로 회복할 수 있습니다.");
         }
+    }
+
+    void FirstLevel::PlayWorldSound(const char* event, Vec2 position) const
+    {
+        float distance = Length(position - camera);
+        if (distance >= 18.f)
+        {
+            return;
+        }
+        float gain = std::clamp((18.f - distance) / 14.f, 0.f, 1.f);
+        float pan = .6f * std::clamp((Project(position).x - 640.f) / 640.f, -1.f, 1.f);
+        GameAudio().Play(event, gain, pan);
+    }
+
+    void FirstLevel::PlayFootstep() const
+    {
+        Vec2 position = player.GetPosition();
+        auto ground = map.At(int(position.x), int(position.y));
+        const char* event = "step_grass";
+        if (ground == Ground::Bridge || worldSet.IsDockLanding(position))
+        {
+            event = "step_wood";
+        }
+        else if (ground == Ground::Path)
+        {
+            event = VillageAt(position) >= 0 ? "step_stone" : "step_dirt";
+        }
+        GameAudio().Play(event);
+    }
+
+    bool FirstLevel::InspectBuildingEntrance()
+    {
+        size_t nearest = villageBuildings.size();
+        float distance = 1.8f;
+        for (size_t i = 0; i < villageBuildings.size(); ++i)
+        {
+            Vec2 entrance;
+            if (!worldSet.HouseEntrance(i, entrance))
+            {
+                continue;
+            }
+            float candidate = Length(entrance - player.GetPosition());
+            if (candidate < distance && ClearLine(player.GetPosition(), entrance))
+            {
+                nearest = i;
+                distance = candidate;
+            }
+        }
+        if (nearest == villageBuildings.size())
+        {
+            return false;
+        }
+        GameAudio().Play("door");
+        Notify(villageBuildings[nearest].GetName() + L" 입구입니다.");
+        return true;
     }
 
     void FirstLevel::DebugTeleportToVillage(int index)
@@ -646,6 +729,10 @@ namespace tutorial
             {
                 ActivateAction(UIAction::Potion);
             }
+            if (key == 127)
+            {
+                DropInventoryItem();
+            }
             return;
         }
         if (screen == Screen::Pause)
@@ -714,6 +801,7 @@ namespace tutorial
                         int damage =
                             (std::max)(1, 10 + enemy.level * 2 + enemy.kind * 3 - progress.Defense());
                         health -= damage;
+                        GameAudio().Play("player_hurt");
                         recentCombat = 4.f;
                         invulnerable = .55f;
                         effects.push_back(
@@ -904,6 +992,7 @@ namespace tutorial
                 talkingTo.clear();
             }
         }
+        float previousTime = time;
         time += dt;
         // Permanent terrain and residents do not have expiring lifetimes.
         for (auto& item : loot)
@@ -973,6 +1062,15 @@ namespace tutorial
                         dashBefore || dash > 0,
                         health < healthBefore,
                         health <= 0);
+        if (moving && actualSpeed > .15f && health > 0 && !dashBefore && dash <= 0 && !playerAttack.active)
+        {
+            bool use3D = !legacyRendering && player3D.ready && player3D.visible;
+            bool contact = use3D ? player3D.FootContact() : int(previousTime * 3) != int(time * 3);
+            if (contact)
+            {
+                PlayFootstep();
+            }
+        }
         if (player.IsActive() && health <= 0 && deathTime >= PlayerDeathSeconds)
         {
             deathTime = -1;

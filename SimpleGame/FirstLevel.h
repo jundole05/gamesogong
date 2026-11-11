@@ -197,6 +197,11 @@ namespace tutorial
         void UpdateResidentAttacks(float dt);
         void ResolveResidentAttack(Resident& npc);
         void ResolvePlayerAttack();
+        void PlayWorldSound(const char* event, Vec2 position) const;
+        void PlayFootstep() const;
+        bool InspectBuildingEntrance();
+        void DropInventoryItem();
+        int audioHover = -1;
         int musicVillage = -1, musicRoadX = -1, musicRoadY = -1;
         bool musicNearRoad = true;
         float recentCombat = 0, combatMusicHold = 0;

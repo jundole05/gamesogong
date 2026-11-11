@@ -1,4 +1,5 @@
 #include "FirstLevel.h"
+#include "GameAudio.h"
 #include <algorithm>
 #include "ResourceIO.h"
 #include "ManifestJson.h"
@@ -109,6 +110,7 @@ namespace tutorial
         {
             return;
         }
+        GameAudio().Play("ui_click");
         if (source == CloseSlot && target == source)
         {
             ChangeScreen(Screen::Play);
@@ -163,12 +165,41 @@ namespace tutorial
         }
         if (changed)
         {
+            GameAudio().Play("equip");
             // Increasing maximum health never heals: repeated swapping cannot create free health.
             health = (std::min)(health, progress.MaxHealth());
         }
         else if (attempted)
         {
+            GameAudio().Play("ui_error");
             Notify(L"장비 종류와 빈 가방 칸을 확인하세요.");
+        }
+    }
+
+    void FirstLevel::DropInventoryItem()
+    {
+        if (!pointerValid || inventoryDragging || !player.IsActive() || !map.CanStand(player.GetPosition()))
+        {
+            return;
+        }
+        for (int i = 0; i < RpgProgress::BagSize && i < int(inventoryButtons.size()); ++i)
+        {
+            if (!inventoryButtons[i].Contains(pointer))
+            {
+                continue;
+            }
+            auto& item = progress.bag[i];
+            if (item.Empty())
+            {
+                GameAudio().Play("ui_error");
+                return;
+            }
+            loot.emplace_back(player.GetPosition(), item.kind, item.tier);
+            loot.back().equipment = item;
+            item = EquipmentItem{};
+            GameAudio().Play("item_drop");
+            Notify(L"장비를 바닥에 놓았습니다. E로 다시 주울 수 있습니다.");
+            return;
         }
     }
 
@@ -339,7 +370,7 @@ namespace tutorial
         auto hints = inventoryLayout.at("hints");
         renderer.Text(hints[0],
                       hints[1],
-                      L"클릭: 장착·해제    드래그: 교체·정리    Q: 물약    I / Esc: 닫기",
+                      L"클릭: 장착·해제    드래그: 정리    삭제 키: 바닥에 놓기    Q: 물약    I / Esc: 닫기",
                       15);
         const wchar_t* grades[] = {L"일반", L"고급", L"희귀", L"영웅"};
         for (int i = 0; i < 4; ++i)

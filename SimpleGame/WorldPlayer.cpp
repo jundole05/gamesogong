@@ -95,6 +95,7 @@ namespace tutorial
                              bool hit,
                              bool dead)
     {
+        footContact = false;
         if (!ready)
         {
             return;
@@ -163,7 +164,10 @@ namespace tutorial
             }
             float duration = asset.clips[clips[low == 0 ? 1 : low]].duration * (1 - mix) +
                              asset.clips[clips[high]].duration * mix;
+            float oldPhase = phase;
             phase += dt / duration * (speed > 6 ? speed / 6 : 1);
+            // Shared locomotion phase: alternating contacts at 0 and 0.5.
+            footContact = int(oldPhase * 2) != int(phase * 2);
             phase -= std::floor(phase);
             asset.Sample(clips[low], low == 0 ? idleTime / 3 : phase, target);
             asset.Sample(clips[high], phase, second);

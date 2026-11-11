@@ -1,4 +1,5 @@
 #include "FirstLevel.h"
+#include "GameAudio.h"
 #include <algorithm>
 #include <cmath>
 
@@ -38,6 +39,7 @@ namespace tutorial
         }
         dashDirection = facing;
         dash = .20f;
+        GameAudio().Play("dodge");
         invulnerable = (std::max)(invulnerable, .28f);
         dashCooldown = progress.DodgeInterval();
     }
@@ -88,6 +90,11 @@ namespace tutorial
         }
         if (!ActionEnabled(action))
         {
+            if (action == UIAction::Potion || action == UIAction::Strength || action == UIAction::Vitality ||
+                action == UIAction::Agility)
+            {
+                GameAudio().Play("ui_error");
+            }
             return;
         }
         switch (action)
@@ -135,6 +142,35 @@ namespace tutorial
     {
         pointer = position;
         pointerValid = true;
+        auto hovered = [&](const std::vector<ActionButton>& buttons, int base)
+        {
+            for (int i = 0; i < int(buttons.size()); ++i)
+            {
+                if (buttons[i].Contains(position))
+                {
+                    return base + i;
+                }
+            }
+            return -1;
+        };
+        int target = -1;
+        if (screen == Screen::Inventory)
+        {
+            target = hovered(inventoryButtons, 200);
+        }
+        if (screen == Screen::Stats)
+        {
+            target = hovered(statButtons, 100);
+        }
+        if (target < 0 && screen != Screen::Intro)
+        {
+            target = hovered(actionButtons, 0);
+        }
+        if (target >= 0 && target != audioHover)
+        {
+            GameAudio().Play("ui_hover");
+        }
+        audioHover = target;
         if (screen == Screen::Inventory && pressedInventory >= 0 && pressedInventory < 26 &&
             (std::abs(position.x - inventoryPress.x) > 6 || std::abs(position.y - inventoryPress.y) > 6))
         {
@@ -145,6 +181,7 @@ namespace tutorial
     void FirstLevel::PointerLeave()
     {
         pointerValid = false;
+        audioHover = -1;
         pressedAction = -1;
         pressedStat = -1;
         pressedInventory = -1;
@@ -229,6 +266,7 @@ namespace tutorial
         if (pointerValid && stat >= 0 && stat < int(statButtons.size()) &&
             statButtons[stat].Contains(pointer))
         {
+            GameAudio().Play("ui_click");
             ActivateAction(statButtons[stat].action);
             return;
         }
@@ -237,6 +275,7 @@ namespace tutorial
         if (pointerValid && index >= 0 && index < int(actionButtons.size()) &&
             actionButtons[index].Contains(pointer))
         {
+            GameAudio().Play("ui_click");
             ActivateAction(actionButtons[index].action);
         }
     }

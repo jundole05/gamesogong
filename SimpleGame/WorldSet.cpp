@@ -486,6 +486,24 @@ namespace tutorial
         return true;
     }
 
+    bool WorldSet::IsDockLanding(Vec2 position) const
+    {
+        for (size_t i = 0; i < houseResources.size(); ++i)
+        {
+            Vec2 entrance;
+            if (houseResources[i] != MistLandmark || !HousePlaced(i) || !HouseEntrance(i, entrance))
+            {
+                continue;
+            }
+            Vec2 delta = position - entrance;
+            if (delta.x * delta.x + delta.y * delta.y < 1.25f * 1.25f)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
     float WorldSet::RoofHeight(size_t house) const
     {
         return HousePlaced(house) ? resources[houseResources[house]]
