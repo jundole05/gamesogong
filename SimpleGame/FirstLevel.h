@@ -128,6 +128,7 @@ namespace tutorial
         void PlayerTookHit(Vec2 from);
         void PlayerLandedHit(HitReaction& target, bool finalBlow, float weight = 1);
         void ShakeCamera(float pixels, float seconds);
+        void UpdateShakeOffset(Vec2 canvasPerPixel);
         Vec2 ViewCamera() const;
         const char* EnemyBurst(int kind) const;
         void DrawHitFx(TutorialRenderer& renderer);
@@ -148,7 +149,7 @@ namespace tutorial
         bool playerHitPending = false;
         float swingStop = 0;
         float shakeTime = 0, shakeDuration = 0, shakePixels = 0;
-        Vec2 shakeCanvasPerPixel{1, 1};
+        Vec2 shakeOffset;
 
         enum class DamageKind
         {
@@ -201,6 +202,7 @@ namespace tutorial
             Intro,
             Play,
             Pause,
+            Settings,
             Stats,
             Inventory
         };
@@ -307,11 +309,22 @@ namespace tutorial
         void PlayFootstep() const;
         bool InspectBuildingEntrance();
         void DropInventoryItem();
-        int audioHover = -1, audioPressed = -1;
+        int uiHover = -1;
+        int settingsPressed = -1;
+        int settingsRow = 0;
         void ToggleAudioMute();
-        int AudioControlAt(Vec2 position) const;
-        void ApplyAudioControl(int control);
-        void DrawAudioSettings(TutorialRenderer& renderer);
+        void OpenSettings();
+        void SettingsKey(unsigned char key);
+        int SettingsControlAt(Vec2 position) const;
+        void ApplySettingsControl(int row, int direction);
+        void DrawSettingsEntry(TutorialRenderer& renderer);
+        void DrawSettings(TutorialRenderer& renderer);
+
+        bool Paused() const
+        {
+            return screen == Screen::Pause || screen == Screen::Settings;
+        }
+
         int musicVillage = -1, musicRoadX = -1, musicRoadY = -1;
         bool musicNearRoad = true;
         float recentCombat = 0, combatMusicHold = 0;

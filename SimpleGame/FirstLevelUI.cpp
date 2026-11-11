@@ -1,5 +1,6 @@
 #include "FirstLevel.h"
 #include "GameAudio.h"
+#include "WindowInput.h"
 #include <algorithm>
 #include <cmath>
 
@@ -7,7 +8,8 @@ namespace tutorial
 {
     namespace
     {
-        struct AudioButtonRect
+
+        struct ControlRect
         {
             float x, y, w, h;
 
@@ -17,25 +19,64 @@ namespace tutorial
             }
         };
 
-        constexpr AudioButtonRect AudioButtons[] = {{856, 248, 36, 28},
-                                                    {994, 248, 36, 28},
-                                                    {856, 294, 36, 28},
-                                                    {994, 294, 36, 28},
-                                                    {856, 340, 36, 28},
-                                                    {994, 340, 36, 28},
-                                                    {716, 393, 314, 34}};
+        enum SettingsRow
+        {
+            Shake,
+            DamageNumbers,
+            MasterVolume,
+            MusicVolume,
+            EffectVolume,
+            Mute,
+            Back,
+            SettingsRowCount
+        };
+
+        constexpr ControlRect SettingsEntry{716, 239, 316, 57};
+        constexpr const char* PanelArt = "Resources/UI/Inventory_v001/Frames/panel_frame.png";
+
+        bool IsVolumeRow(int row)
+        {
+            return row >= MasterVolume && row <= EffectVolume;
+        }
+
+        ControlRect SettingsRowRect(int row)
+        {
+            return {360, 205.f + row * 48.f, 560, 40};
+        }
+
+        ControlRect VolumeButton(int row, int direction)
+        {
+            auto box = SettingsRowRect(row);
+            return {box.x + (direction < 0 ? 343.f : 486.f), box.y + 3, 58, 34};
+        }
     } // namespace
 
-    int FirstLevel::AudioControlAt(Vec2 position) const
+    int FirstLevel::SettingsControlAt(Vec2 position) const
     {
         if (screen == Screen::Pause)
         {
-            for (int i = 0; i < 7; ++i)
+            return SettingsEntry.Contains(position) ? 0 : -1;
+        }
+        if (screen != Screen::Settings)
+        {
+            return -1;
+        }
+        for (int row = 0; row < SettingsRowCount; ++row)
+        {
+            if (IsVolumeRow(row))
             {
-                if (AudioButtons[i].Contains(position))
+                if (VolumeButton(row, -1).Contains(position))
                 {
-                    return i;
+                    return row * 3 + 1;
                 }
+                if (VolumeButton(row, 1).Contains(position))
+                {
+                    return row * 3 + 2;
+                }
+            }
+            else if (SettingsRowRect(row).Contains(position))
+            {
+                return row * 3;
             }
         }
         return -1;
@@ -49,49 +90,157 @@ namespace tutorial
         Notify(settings.muted ? L"소리를 껐습니다." : L"소리를 켰습니다.");
     }
 
-    void FirstLevel::ApplyAudioControl(int control)
+    void FirstLevel::OpenSettings()
     {
-        GameAudio().Play("ui_click");
-        if (control == 6)
+        settingsRow = 0;
+        ChangeScreen(Screen::Settings);
+    }
+
+    void FirstLevel::ApplySettingsControl(int row, int direction)
+    {
+        if (row == Back)
         {
-            ToggleAudioMute();
+            if (direction == 0)
+            {
+                ChangeScreen(Screen::Pause);
+            }
             return;
         }
+        GameAudio().Play("ui_click");
         auto settings = GameAudio().Settings();
-        int* values[] = {&settings.master, &settings.music, &settings.effects};
-        *values[control / 2] += control % 2 ? 10 : -10;
+        if (IsVolumeRow(row))
+        {
+            int* values[] = {&settings.master, &settings.music, &settings.effects};
+            *values[row - MasterVolume] += direction < 0 ? -10 : 10;
+        }
+        else
+        {
+            bool& setting = row == Shake           ? settings.screenShake
+                            : row == DamageNumbers ? settings.damageNumbers
+                                                   : settings.muted;
+            setting = direction == 0 ? !setting : direction > 0;
+        }
+        if (!settings.screenShake)
+        {
+            shakeTime = 0;
+        }
+        if (!settings.damageNumbers)
+        {
+            damageNumbers.clear();
+        }
         GameAudio().SetSettings(settings);
     }
 
-    void FirstLevel::DrawAudioSettings(TutorialRenderer& renderer)
+    void FirstLevel::SettingsKey(unsigned char key)
     {
-        Panel(renderer, 694, 194, 358, 271);
-        renderer.Text(716, 208, L"소리", 22, Color(0xf1d39c));
+        switch (key)
+        {
+        case 27:
+            ChangeScreen(Screen::Pause);
+            break;
+        case platform::KeyUp:
+        case platform::KeyDown:
+        {
+            int step = key == platform::KeyUp ? -1 : 1;
+            settingsRow = (settingsRow + step + SettingsRowCount) % SettingsRowCount;
+            GameAudio().Play("ui_hover");
+            break;
+        }
+        case platform::KeyLeft:
+            ApplySettingsControl(settingsRow, -1);
+            break;
+        case platform::KeyRight:
+            ApplySettingsControl(settingsRow, 1);
+            break;
+        case 13:
+            ApplySettingsControl(settingsRow, 0);
+            break;
+        }
+    }
+
+    void FirstLevel::DrawSettingsEntry(TutorialRenderer& renderer)
+    {
+        const auto& box = SettingsEntry;
+        bool hovered = pointerValid && box.Contains(pointer);
+        renderer.Rect(box.x, box.y, box.w, box.h, Color(hovered ? 0xd6b475 : 0x88775c));
+        renderer.Rect(box.x + 2,
+                      box.y + 2,
+                      box.w - 4,
+                      box.h - 4,
+                      Color(settingsPressed == 0 ? 0x18232b : 0x303f47));
+        renderer.Text(box.x + 16, box.y + 17, L"환경설정", 22, Color(0xf1d39c));
+        renderer.Text(box.x + 239, box.y + 22, L"Enter", 11, Color(0xe7d6b4));
+    }
+
+    void FirstLevel::DrawSettings(TutorialRenderer& renderer)
+    {
+        if (!renderer.NineSlice(PanelArt, 308, 109, 664, 504, 40))
+        {
+            Panel(renderer, 308, 109, 664, 504);
+        }
+        renderer.Text(360, 148, L"환경설정", 33, Color(0xf1d39c));
+
         const auto& settings = GameAudio().Settings();
-        const wchar_t* labels[] = {L"전체", L"음악", L"효과음"};
-        int values[] = {settings.master, settings.music, settings.effects};
-        for (int row = 0; row < 3; ++row)
+        const wchar_t* labels[] = {L"화면 흔들림",
+                                   L"데미지 숫자",
+                                   L"전체 볼륨",
+                                   L"음악 볼륨",
+                                   L"효과음 볼륨",
+                                   L"음소거 · M",
+                                   L"일시정지로 돌아가기"};
+        int volumes[] = {settings.master, settings.music, settings.effects};
+        for (int row = 0; row < SettingsRowCount; ++row)
         {
-            float y = AudioButtons[row * 2].y + 6;
-            renderer.Text(716, y, labels[row], 16);
-            renderer.Text(943, y, std::to_wstring(values[row]) + L"%", 16, Color(0xf1d39c), true);
+            auto box = SettingsRowRect(row);
+            bool selected = settingsRow == row;
+            bool pressed = settingsPressed == row * 3;
+            renderer.Rect(box.x, box.y, box.w, box.h, Color(selected ? 0xd6b475 : 0x74634c));
+            renderer.Rect(box.x + 1,
+                          box.y + 1,
+                          box.w - 2,
+                          box.h - 2,
+                          Color(pressed    ? 0x18232b
+                                : selected ? 0x34434a
+                                           : 0x202e39));
+            renderer.Text(box.x + 15, box.y + 9, labels[row], 22, Color(0xf0e3c4));
+            if (IsVolumeRow(row))
+            {
+                auto drawButton = [&](int direction, const wchar_t* label)
+                {
+                    auto button = VolumeButton(row, direction);
+                    bool hover = pointerValid && button.Contains(pointer);
+                    int control = row * 3 + (direction < 0 ? 1 : 2);
+                    renderer.Rect(button.x, button.y, button.w, button.h, Color(hover ? 0xd6b475 : 0x837154));
+                    renderer.Rect(button.x + 1,
+                                  button.y + 1,
+                                  button.w - 2,
+                                  button.h - 2,
+                                  Color(settingsPressed == control ? 0x15252c : 0x273942));
+                    renderer.Text(button.x + button.w / 2, button.y + 6, label, 22, Color(0xf4dfb6), true);
+                };
+                drawButton(-1, L"-");
+                drawButton(1, L"+");
+                renderer.Text(box.x + 444,
+                              box.y + 9,
+                              std::to_wstring(volumes[row - MasterVolume]) + L"%",
+                              22,
+                              Color(0xf4dfb6),
+                              true);
+            }
+            else if (row != Back)
+            {
+                bool enabled = row == Shake           ? settings.screenShake
+                               : row == DamageNumbers ? settings.damageNumbers
+                                                      : settings.muted;
+                renderer.Text(box.x + 493,
+                              box.y + 9,
+                              enabled ? L"켜짐" : L"꺼짐",
+                              22,
+                              Color(enabled ? 0xb1e1ad : 0xc9b7a8),
+                              true);
+            }
         }
-        for (int i = 0; i < 7; ++i)
-        {
-            const auto& button = AudioButtons[i];
-            bool hover = pointerValid && button.Contains(pointer);
-            renderer.Rect(button.x, button.y, button.w, button.h, Color(hover ? 0xc7a76b : 0x79664c));
-            renderer.Rect(button.x + 1,
-                          button.y + 1,
-                          button.w - 2,
-                          button.h - 2,
-                          Color(audioPressed == i ? 0x142229 : 0x34444e));
-            const wchar_t* text = i == 6  ? (settings.muted ? L"음소거 켜짐 · M" : L"음소거 꺼짐 · M")
-                                  : i % 2 ? L"+"
-                                          : L"-";
-            renderer.Text(button.x + button.w / 2, button.y + 7, text, 16, Color(0xf1d39c), true);
-        }
-        renderer.Text(716, 437, L"볼륨은 10%씩 조절됩니다.", 14, Color(0xb9c9ce));
+        renderer.Text(360, 560, L"↑↓ 선택   ←→ / Enter 변경   Esc 뒤로", 22, Color(0xd8c5a3));
     }
 
     void FirstLevel::InitializeActions()
@@ -143,7 +292,7 @@ namespace tutorial
         {
             return screen == Screen::Stats && (action == UIAction::CloseStats || progress.points > 0);
         }
-        if (screen == Screen::Intro)
+        if (screen == Screen::Intro || screen == Screen::Settings)
         {
             return false;
         }
@@ -246,8 +395,19 @@ namespace tutorial
             }
             return -1;
         };
-        int control = AudioControlAt(position);
+        int control = SettingsControlAt(position);
         int target = control < 0 ? -1 : 300 + control;
+        if (screen == Screen::Settings)
+        {
+            for (int row = 0; row < SettingsRowCount; ++row)
+            {
+                if (SettingsRowRect(row).Contains(position))
+                {
+                    settingsRow = row;
+                    break;
+                }
+            }
+        }
         if (screen == Screen::Inventory)
         {
             target = hovered(inventoryButtons, 200);
@@ -256,15 +416,15 @@ namespace tutorial
         {
             target = hovered(statButtons, 100);
         }
-        if (target < 0 && screen != Screen::Intro)
+        if (target < 0 && screen != Screen::Intro && screen != Screen::Settings)
         {
             target = hovered(actionButtons, 0);
         }
-        if (target >= 0 && target != audioHover)
+        if (target >= 0 && target != uiHover)
         {
             GameAudio().Play("ui_hover");
         }
-        audioHover = target;
+        uiHover = target;
         if (screen == Screen::Inventory && pressedInventory >= 0 && pressedInventory < 26 &&
             (std::abs(position.x - inventoryPress.x) > 6 || std::abs(position.y - inventoryPress.y) > 6))
         {
@@ -275,7 +435,7 @@ namespace tutorial
     void FirstLevel::PointerLeave()
     {
         pointerValid = false;
-        audioHover = audioPressed = -1;
+        uiHover = settingsPressed = -1;
         pressedAction = -1;
         pressedStat = -1;
         pressedInventory = -1;
@@ -293,8 +453,8 @@ namespace tutorial
         pressedStat = -1;
         pressedInventory = -1;
         inventoryDragging = false;
-        audioPressed = AudioControlAt(position);
-        if (audioPressed >= 0)
+        settingsPressed = SettingsControlAt(position);
+        if (settingsPressed >= 0 || screen == Screen::Settings)
         {
             return;
         }
@@ -351,13 +511,21 @@ namespace tutorial
         {
             return;
         }
-        int control = audioPressed;
-        audioPressed = -1;
-        if (control >= 0)
+        int control = settingsPressed;
+        settingsPressed = -1;
+        if (control >= 0 || screen == Screen::Settings)
         {
-            if (pointerValid && AudioControlAt(pointer) == control)
+            if (control >= 0 && pointerValid && SettingsControlAt(pointer) == control)
             {
-                ApplyAudioControl(control);
+                if (screen == Screen::Pause)
+                {
+                    OpenSettings();
+                }
+                else
+                {
+                    int side = control % 3;
+                    ApplySettingsControl(control / 3, side == 1 ? -1 : side == 2 ? 1 : 0);
+                }
             }
             return;
         }

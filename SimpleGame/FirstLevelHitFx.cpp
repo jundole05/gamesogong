@@ -1,4 +1,5 @@
 #include "FirstLevel.h"
+#include "GameAudio.h"
 #include "ManifestJson.h"
 #include "ResourceIO.h"
 #include <algorithm>
@@ -146,25 +147,31 @@ namespace tutorial
 
     void FirstLevel::ShakeCamera(float pixels, float seconds)
     {
-        if (shakeTime <= 0 || pixels >= shakePixels)
+        bool stronger = pixels > shakePixels || (pixels == shakePixels && seconds >= shakeDuration);
+        if (GameAudio().Settings().screenShake && (shakeTime <= 0 || stronger))
         {
             shakePixels = pixels;
             shakeDuration = shakeTime = seconds;
         }
     }
 
+    void FirstLevel::UpdateShakeOffset(Vec2 canvasPerPixel)
+    {
+        shakeOffset = {};
+        if (shakeTime > 0 && !Paused())
+        {
+            float phase = (shakeDuration - shakeTime) * 106.f;
+            float amplitude = shakePixels * shakeTime / shakeDuration;
+            float dx = std::cos(phase) * amplitude * canvasPerPixel.x;
+            float dy = std::sin(phase) * amplitude * .65f * canvasPerPixel.y;
+            // Invert Project's two ground-plane axes once per frame.
+            shakeOffset = Vec2(dx / 78.f + dy / 39.f, dy / 39.f - dx / 78.f) * -1.f;
+        }
+    }
+
     Vec2 FirstLevel::ViewCamera() const
     {
-        if (shakeTime <= 0)
-        {
-            return camera;
-        }
-        float phase = (shakeDuration - shakeTime) * 106.f;
-        float amplitude = shakePixels * shakeTime / shakeDuration;
-        float dx = std::sin(phase) * amplitude * shakeCanvasPerPixel.x;
-        float dy = std::cos(phase) * amplitude * .65f * shakeCanvasPerPixel.y;
-        // Invert Project's two ground-plane axes for a screen-pixel camera offset.
-        return camera - Vec2(dx / 78.f + dy / 39.f, dy / 39.f - dx / 78.f);
+        return shakeTime > 0 ? camera + shakeOffset : camera;
     }
 
     bool FirstLevel::DrawHitFxSheet(TutorialRenderer& renderer,

@@ -39,7 +39,7 @@ namespace tutorial
             return int(std::lround(std::clamp(value, 0.f, 100.f) / 10.f)) * 10;
         }
 
-        AudioSettings LoadSettings()
+        GameSettings LoadSettings()
         {
             auto path = SettingsPath();
             if (path.empty())
@@ -66,10 +66,21 @@ namespace tutorial
                 {
                     throw std::runtime_error("invalid mute setting");
                 }
-                return {VolumeStep(json.At("master").Number()),
-                        VolumeStep(json.At("music").Number()),
-                        VolumeStep(json.At("effects").Number()),
-                        muted.boolean};
+                GameSettings value{VolumeStep(json.At("master").Number()),
+                                   VolumeStep(json.At("music").Number()),
+                                   VolumeStep(json.At("effects").Number()),
+                                   muted.boolean};
+                auto readOptional = [&](const char* key, bool& setting)
+                {
+                    auto found = json.object.find(key);
+                    if (found != json.object.end() && found->second.type == ManifestJson::Type::Boolean)
+                    {
+                        setting = found->second.boolean;
+                    }
+                };
+                readOptional("screen_shake", value.screenShake);
+                readOptional("damage_numbers", value.damageNumbers);
+                return value;
             }
             catch (const std::exception& error)
             {
@@ -78,7 +89,7 @@ namespace tutorial
             }
         }
 
-        void SaveSettings(const AudioSettings& settings)
+        void SaveSettings(const GameSettings& settings)
         {
             auto path = SettingsPath();
             if (path.empty())
@@ -89,12 +100,14 @@ namespace tutorial
             std::ofstream output(temporary.c_str(), std::ios::binary | std::ios::trunc);
             output << "{\"master\":" << settings.master << ",\"music\":" << settings.music
                    << ",\"effects\":" << settings.effects
-                   << ",\"muted\":" << (settings.muted ? "true" : "false") << "}\n";
+                   << ",\"muted\":" << (settings.muted ? "true" : "false")
+                   << ",\"screen_shake\":" << (settings.screenShake ? "true" : "false")
+                   << ",\"damage_numbers\":" << (settings.damageNumbers ? "true" : "false") << "}\n";
             output.close();
             if (!output || !MoveFileExW(temporary.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING))
             {
                 DeleteFileW(temporary.c_str());
-                AudioLog("could not save audio settings");
+                AudioLog("could not save settings");
             }
         }
 
@@ -422,7 +435,7 @@ namespace tutorial
                 }
             }
 
-            void Apply(AudioSettings settings, bool ducked)
+            void Apply(GameSettings settings, bool ducked)
             {
                 float master = settings.muted ? 0.f : settings.master / 100.f;
                 ma_sound_group_set_volume(&musicBus.handle,
@@ -557,7 +570,7 @@ namespace tutorial
         std::condition_variable wake;
         std::thread worker;
         std::vector<Request> inbox;
-        AudioSettings desired;
+        GameSettings desired;
         bool settingsDirty = true, ducked = false;
         std::string wantedMusic;
 
@@ -573,7 +586,7 @@ namespace tutorial
                     std::string music;
                     while (!stopping)
                     {
-                        AudioSettings settings;
+                        GameSettings settings;
                         bool apply = false, duck = false;
                         {
                             std::unique_lock<std::mutex> lock(mutex);
@@ -736,18 +749,20 @@ namespace tutorial
         state->wake.notify_one();
     }
 
-    void AudioSystem::SetSettings(AudioSettings value)
+    void AudioSystem::SetSettings(GameSettings value)
     {
         value.master = VolumeStep(float(value.master));
         value.music = VolumeStep(float(value.music));
         value.effects = VolumeStep(float(value.effects));
-        if (settings.master == value.master && settings.music == value.music &&
-            settings.effects == value.effects && settings.muted == value.muted)
+        bool audioChanged = settings.master != value.master || settings.music != value.music ||
+                            settings.effects != value.effects || settings.muted != value.muted;
+        if (!audioChanged && settings.screenShake == value.screenShake &&
+            settings.damageNumbers == value.damageNumbers)
         {
             return;
         }
         settings = value;
-        if (state && state->accepting)
+        if (audioChanged && state && state->accepting)
         {
             {
                 std::lock_guard<std::mutex> lock(state->mutex);

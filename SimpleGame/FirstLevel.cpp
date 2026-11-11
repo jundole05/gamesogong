@@ -305,7 +305,8 @@ namespace tutorial
     {
         auto menu = [](Screen value)
         {
-            return value == Screen::Pause || value == Screen::Inventory || value == Screen::Stats;
+            return value == Screen::Pause || value == Screen::Settings || value == Screen::Inventory ||
+                   value == Screen::Stats;
         };
         if (next != screen)
         {
@@ -676,6 +677,16 @@ namespace tutorial
             ToggleAudioMute();
             return;
         }
+        if (screen == Screen::Settings)
+        {
+            SettingsKey(key);
+            return;
+        }
+        if (screen == Screen::Pause && key == 13)
+        {
+            OpenSettings();
+            return;
+        }
         if (!legacyRendering && worldSet.Toggle(key))
         {
             UpdateWorldVisuals(0);
@@ -943,8 +954,8 @@ namespace tutorial
             GameAudio().SetMusic("title", false);
             return;
         }
-        bool ducked = screen == Screen::Pause || screen == Screen::Inventory;
-        if (screen != Screen::Pause)
+        bool ducked = Paused() || screen == Screen::Inventory;
+        if (!Paused())
         {
             recentCombat = (std::max)(0.f, recentCombat - dt);
         }
@@ -978,7 +989,7 @@ namespace tutorial
         {
             combatMusicHold = 6.f;
         }
-        else if (screen != Screen::Pause)
+        else if (!Paused())
         {
             combatMusicHold = (std::max)(0.f, combatMusicHold - dt);
         }
@@ -1037,7 +1048,7 @@ namespace tutorial
     void FirstLevel::Update(float dt)
     {
         ProfileScope profileScope(PerfStage::Update);
-        if (screen == Screen::Intro || screen == Screen::Pause)
+        if (screen == Screen::Intro || Paused())
         {
             return;
         }
@@ -1915,7 +1926,7 @@ namespace tutorial
         }
 
         renderer.Rect(0, 0, 1280, 720, Color(0x08141f, screen == Screen::Inventory ? .60f : .72f));
-        if (screen != Screen::Inventory)
+        if (screen != Screen::Inventory && screen != Screen::Settings)
         {
             Panel(renderer, 180, 112, 920, 500);
         }
@@ -1951,6 +1962,10 @@ namespace tutorial
         {
             DrawInventory(renderer);
         }
+        else if (screen == Screen::Settings)
+        {
+            DrawSettings(renderer);
+        }
         else
         {
             renderer.Text(224, 145, L"야영 수첩 · 잠시 쉬어 가기", 29, Color(0xf1d39c));
@@ -1978,7 +1993,7 @@ namespace tutorial
                 Color(0xece5d2),
                 78);
             renderer.Text(224, 542, L"Esc 사냥 계속하기", 23, Color(0xf1d39c));
-            DrawAudioSettings(renderer);
+            DrawSettingsEntry(renderer);
         }
     }
 
@@ -2017,7 +2032,7 @@ namespace tutorial
 
     void FirstLevel::Draw(TutorialRenderer& renderer)
     {
-        shakeCanvasPerPixel = renderer.CanvasPerPixel();
+        UpdateShakeOffset(renderer.CanvasPerPixel());
         Vec2 view = ViewCamera();
         std::vector<WorldSet::OcclusionTarget> targets;
         auto addTarget = [&](const Actor& actor, float height, float width)
@@ -2190,7 +2205,10 @@ namespace tutorial
                    {
                        Interface(renderer);
                        WorldInterface(renderer);
-                       DrawActionBar(renderer);
+                       if (screen != Screen::Settings)
+                       {
+                           DrawActionBar(renderer);
+                       }
                    });
         renderer.End(player3D.renderer.BufferBytes() + worldSet.BufferBytes(),
                      skeletal::TextureSet::SharedPayloadBytes());

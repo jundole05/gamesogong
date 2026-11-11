@@ -6,6 +6,8 @@
 
 namespace platform
 {
+    constexpr unsigned char KeyUp = 1, KeyDown = 2, KeyLeft = 3, KeyRight = 4;
+
     // Keep the game's byte-key contract, including shifted punctuation used by the 3D test.
     inline unsigned char GameKey(int key, int modifiers)
     {
@@ -25,6 +27,14 @@ namespace platform
         }
         switch (key)
         {
+        case GLFW_KEY_UP:
+            return KeyUp;
+        case GLFW_KEY_DOWN:
+            return KeyDown;
+        case GLFW_KEY_LEFT:
+            return KeyLeft;
+        case GLFW_KEY_RIGHT:
+            return KeyRight;
         case GLFW_KEY_ESCAPE:
             return 27;
         case GLFW_KEY_ENTER:

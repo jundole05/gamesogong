@@ -1,4 +1,5 @@
 #include "FirstLevel.h"
+#include "GameAudio.h"
 #include "ManifestJson.h"
 #include <algorithm>
 #include <cmath>
@@ -81,7 +82,7 @@ namespace tutorial
 
     void FirstLevel::AddDamageNumber(const Actor& actor, DamageKind kind, int amount, float height)
     {
-        if (amount <= 0 && kind != DamageKind::Dodge)
+        if (!GameAudio().Settings().damageNumbers || (amount <= 0 && kind != DamageKind::Dodge))
         {
             return;
         }
@@ -117,6 +118,10 @@ namespace tutorial
 
     void FirstLevel::DrawDamageNumbers(TutorialRenderer& renderer)
     {
+        if (!GameAudio().Settings().damageNumbers)
+        {
+            return;
+        }
         static constexpr unsigned fallbackColors[] = {0xffedbc, 0xffce55, 0xff8785, 0x95eab0};
         for (const auto& number : damageNumbers)
         {

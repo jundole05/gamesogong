@@ -6,10 +6,12 @@
 
 namespace tutorial
 {
-    struct AudioSettings
+    struct GameSettings
     {
         int master = 80, music = 60, effects = 80;
         bool muted = false;
+        bool screenShake = true;
+        bool damageNumbers = true;
     };
 
     class AudioSystem
@@ -25,9 +27,9 @@ namespace tutorial
         void Play(const char* event, float gain = 1, float pan = 0);
         void EndFrame();
         void SetMusic(const char* track, bool ducked);
-        void SetSettings(AudioSettings value);
+        void SetSettings(GameSettings value);
 
-        const AudioSettings& Settings() const
+        const GameSettings& Settings() const
         {
             return settings;
         }
@@ -42,7 +44,7 @@ namespace tutorial
         std::unique_ptr<State> state;
         std::vector<Request> frame;
         bool notifyPending = false;
-        AudioSettings settings;
+        GameSettings settings;
         std::string musicKey;
         bool musicDucked = false;
     };

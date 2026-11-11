@@ -1257,7 +1257,7 @@ namespace tutorial
 
     void FirstLevel::WorldInterface(TutorialRenderer& renderer)
     {
-        if (screen == Screen::Intro || screen == Screen::Pause)
+        if (screen == Screen::Intro || Paused())
         {
             return;
         }
