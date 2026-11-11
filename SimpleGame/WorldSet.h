@@ -214,6 +214,7 @@ namespace tutorial
                         bool visible);
         bool WolfDraw(ActorId id, Vec2 position, int kind, float flash, skeletal::MeshDraw& draw) const;
         bool EnemyMeshEnabled(int kind) const;
+        bool EnemyUsesWolf(int kind) const;
         float WolfHeight(int kind) const;
         int LootResource(ItemKind kind, const EquipmentItem& item) const;
         bool HousePlaced(size_t index) const;

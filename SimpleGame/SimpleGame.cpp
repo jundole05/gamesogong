@@ -455,7 +455,7 @@ int main(int argc, char** argv)
     {
         renderer.PrepareLevelAssets();
         firstLevel.Reset();
-        firstLevel.InitializeRendering(legacyRendering);
+        firstLevel.InitializeRendering(legacyRendering, renderer);
         tutorial::GameAudio().Initialize();
         firstLevel.UpdateAudioMusic(0);
         monitor.Publish(firstLevel, focused, true);

@@ -385,6 +385,7 @@ namespace tutorial
             Vertex points[3];
             GLuint texture;
             float depth;
+            bool additive;
         };
 
         std::vector<TriangleItem> opaque, transparent;
@@ -395,9 +396,10 @@ namespace tutorial
                 const auto& a = vertices[i];
                 const auto& b = vertices[i + 1];
                 const auto& c = vertices[i + 2];
-                bool alpha = a.a < .999f || b.a < .999f || c.a < .999f || a.material >= 7 || a.effect;
+                bool alpha = a.a < .999f || b.a < .999f || c.a < .999f || a.material >= 7 || a.effect ||
+                             batch.additive;
                 (alpha ? transparent : opaque)
-                    .push_back({{a, b, c}, batch.texture, (a.depth + b.depth + c.depth) / 3});
+                    .push_back({{a, b, c}, batch.texture, (a.depth + b.depth + c.depth) / 3, batch.additive});
             }
         }
         vertices.clear();
@@ -439,9 +441,10 @@ namespace tutorial
         {
             for (const auto& triangle : items)
             {
-                if (renderQueue.empty() || renderQueue.back().texture != triangle.texture)
+                if (renderQueue.empty() || renderQueue.back().texture != triangle.texture ||
+                    renderQueue.back().additive != triangle.additive)
                 {
-                    renderQueue.push_back({triangle.texture, GLint(vertices.size()), 0});
+                    renderQueue.push_back({triangle.texture, GLint(vertices.size()), 0, triangle.additive});
                 }
                 for (const auto& point : triangle.points)
                 {
@@ -485,9 +488,10 @@ namespace tutorial
             {
                 drawExtra();
             }
-            if (renderQueue.empty() || renderQueue.back().texture != triangle.texture)
+            if (renderQueue.empty() || renderQueue.back().texture != triangle.texture ||
+                renderQueue.back().additive != triangle.additive)
             {
-                renderQueue.push_back({triangle.texture, GLint(vertices.size()), 0});
+                renderQueue.push_back({triangle.texture, GLint(vertices.size()), 0, triangle.additive});
             }
             for (const auto& point : triangle.points)
             {
@@ -682,12 +686,22 @@ namespace tutorial
         profiler.Count(PerfCounter::BufferUploads);
         profiler.Count(PerfCounter::QueueBatches, renderQueue.size());
         // Merge only adjacent compatible commands: alpha/depth ordering must remain unchanged.
+        bool additive = false;
         for (const auto& batch : renderQueue)
         {
+            if (additive != batch.additive)
+            {
+                additive = batch.additive;
+                glBlendFunc(GL_SRC_ALPHA, additive ? GL_ONE : GL_ONE_MINUS_SRC_ALPHA);
+            }
             glBindTexture(GL_TEXTURE_2D, batch.texture);
             PerformanceProfiler::Get().Count(PerfCounter::TextureBinds);
             glDrawArrays(GL_TRIANGLES, batch.first, batch.count);
             RecordDraw(batch.count);
+        }
+        if (additive)
+        {
+            glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
         }
         vertices.clear();
         renderQueue.clear();
@@ -919,9 +933,10 @@ namespace tutorial
         {
             uv = activeRegion.origin + Vec2(uv.x * activeRegion.span.x, uv.y * activeRegion.span.y);
         }
-        if (renderQueue.empty() || renderQueue.back().texture != active)
+        if (renderQueue.empty() || renderQueue.back().texture != active ||
+            renderQueue.back().additive != additiveImage)
         {
-            renderQueue.push_back({active, static_cast<GLint>(vertices.size()), 0});
+            renderQueue.push_back({active, static_cast<GLint>(vertices.size()), 0, additiveImage});
         }
         ++renderQueue.back().count;
         float depth = 0;

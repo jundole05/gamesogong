@@ -128,6 +128,7 @@ namespace tutorial
         }
         dashDirection = facing;
         dash = .20f;
+        AddHitFx("dodge_dust", player.GetPosition());
         GameAudio().Play("dodge");
         invulnerable = (std::max)(invulnerable, .28f);
         dashCooldown = progress.DodgeInterval();

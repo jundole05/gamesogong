@@ -24,9 +24,10 @@ $pairs += @(
     @{ Source = 'SimpleGame/Shaders/SolidRect.vs'; Destination = 'Shaders/SolidRect.vs' },
     @{ Source = 'SimpleGame/Shaders/SolidRect.fs'; Destination = 'Shaders/SolidRect.fs' }
 )
-$audioRoot = Join-Path $repositoryRoot 'Resources/Audio_v001'
-if (Test-Path -LiteralPath $audioRoot -PathType Container) {
-    $pairs += @(Get-ChildItem -LiteralPath $audioRoot -Recurse -File | ForEach-Object {
+foreach ($assetFolder in @('Resources/Audio_v001', 'Resources/Effects/HitFx_v001')) {
+    $assetRoot = Join-Path $repositoryRoot $assetFolder
+    if (-not (Test-Path -LiteralPath $assetRoot -PathType Container)) { continue }
+    $pairs += @(Get-ChildItem -LiteralPath $assetRoot -Recurse -File | ForEach-Object {
         $relative = $_.FullName.Substring($repositoryRoot.TrimEnd('\','/').Length + 1).Replace('\','/')
         @{ Source = $relative; Destination = $relative }
     })

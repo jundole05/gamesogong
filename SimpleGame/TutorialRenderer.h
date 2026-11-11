@@ -98,6 +98,13 @@ namespace tutorial
         void Model(ModelKind kind, Vec2 feet, Vec2 scale = Vec2(1, 1), Color tint = Color());
         std::wstring CacheSummary() const;
         bool Image(const std::string& name, float x, float y, float w, float h, Color tint = Color());
+        void PrepareImage(const std::string& name);
+        bool ImageQuad(const std::string& name,
+                       Vec2 source,
+                       Vec2 extent,
+                       const std::array<Vec2, 4>& corners,
+                       Color tint = Color(),
+                       bool additive = false);
         bool ImageFit(const std::string& name, float x, float y, float w, float h);
         bool ImageCircle(const std::string& name, Vec2 centre, float radius);
         bool ImageRegion(const std::string& name,
@@ -148,6 +155,7 @@ namespace tutorial
         bool overlayOnlyMode = false;
         bool transparentEffect = false;
         bool groundEffects = false;
+        bool additiveImage = false;
         bool worldDepth = false;
         GLuint sceneDepth = 0;
         double passSums[4] = {};
@@ -182,6 +190,7 @@ namespace tutorial
             GLuint texture;
             GLint first;
             GLsizei count;
+            bool additive = false;
         };
 
         struct GPUFrame

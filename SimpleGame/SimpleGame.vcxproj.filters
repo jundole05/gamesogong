@@ -161,6 +161,9 @@
     <ClCompile Include="FirstLevel.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
+    <ClCompile Include="FirstLevelHitFx.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
     <ClCompile Include="FirstLevelWorld.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>

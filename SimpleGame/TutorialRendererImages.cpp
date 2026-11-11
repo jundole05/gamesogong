@@ -27,6 +27,11 @@ namespace tutorial
         return image;
     }
 
+    void TutorialRenderer::PrepareImage(const std::string& name)
+    {
+        LoadUIImage(name);
+    }
+
     bool TutorialRenderer::ImageRegion(const std::string& name,
                                        Vec2 source,
                                        Vec2 extent,
@@ -34,10 +39,23 @@ namespace tutorial
                                        Vec2 size,
                                        Color tint)
     {
+        if (size.x <= 0 || size.y <= 0)
+        {
+            return false;
+        }
+        return ImageQuad(name, source, extent, {p, p + Vec2(size.x, 0), p + size, p + Vec2(0, size.y)}, tint);
+    }
+
+    bool TutorialRenderer::ImageQuad(const std::string& name,
+                                     Vec2 source,
+                                     Vec2 extent,
+                                     const std::array<Vec2, 4>& corners,
+                                     Color tint,
+                                     bool additive)
+    {
         auto& image = LoadUIImage(name);
         if (!image.region.texture || source.x < 0 || source.y < 0 || extent.x <= 0 || extent.y <= 0 ||
-            source.x + extent.x > image.width || source.y + extent.y > image.height || size.x <= 0 ||
-            size.y <= 0)
+            source.x + extent.x > image.width || source.y + extent.y > image.height)
         {
             return false;
         }
@@ -47,12 +65,14 @@ namespace tutorial
         region.span = {region.span.x * extent.x / image.width, region.span.y * extent.y / image.height};
         auto previous = activeRegion;
         Texture(region);
-        Push(p, {0, 0}, tint);
-        Push(p + Vec2(size.x, 0), {1, 0}, tint);
-        Push(p + size, {1, 1}, tint);
-        Push(p, {0, 0}, tint);
-        Push(p + size, {1, 1}, tint);
-        Push(p + Vec2(0, size.y), {0, 1}, tint);
+        additiveImage = additive;
+        Push(corners[0], {0, 0}, tint);
+        Push(corners[1], {1, 0}, tint);
+        Push(corners[2], {1, 1}, tint);
+        Push(corners[0], {0, 0}, tint);
+        Push(corners[2], {1, 1}, tint);
+        Push(corners[3], {0, 1}, tint);
+        additiveImage = false;
         Texture(previous);
         return true;
     }

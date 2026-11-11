@@ -69,7 +69,10 @@ namespace tutorial
         enemies.clear();
         loot.clear();
         effects.clear();
-        attackCooldown = slash = dash = dashCooldown = invulnerable = flowTimer = 0;
+        hitFx.clear();
+        hurtVignetteTime = 0;
+        slashPending = false;
+        attackCooldown = dash = dashCooldown = invulnerable = flowTimer = 0;
         playerAttack = AttackAnimation();
         facing = {1, 0};
         player3D.ResetPose(facing);
@@ -179,6 +182,10 @@ namespace tutorial
             visitor(actor);
         }
         for (auto& actor : loot)
+        {
+            visitor(actor);
+        }
+        for (auto& actor : hitFx)
         {
             visitor(actor);
         }
@@ -347,6 +354,7 @@ namespace tutorial
         }
         attackCooldown = progress.AttackInterval();
         playerAttack.Start(AttackWeapon::Sword, (std::min)(.4f, progress.AttackInterval()));
+        slashPending = true;
         GameAudio().Play("sword_swing");
     }
 
@@ -356,7 +364,6 @@ namespace tutorial
         {
             return;
         }
-        slash = .14f;
         AttackResident();
 
         for (auto& enemy : enemies)
@@ -374,6 +381,7 @@ namespace tutorial
             PlayWorldSound("hit_flesh", enemy.GetPosition());
             recentCombat = 4.f;
             enemy.flash = .18f;
+            AddEnemyImpact(enemy);
             effects.push_back(
                 {enemy.GetPosition(), std::to_wstring(damage), 0xffd493, .8f, EnemyEffectHeight(enemy.kind)});
             if (enemy.health <= 0)
@@ -615,7 +623,8 @@ namespace tutorial
         }
         player.SetPosition(destination);
         camera = destination;
-        dash = slash = 0;
+        dash = 0;
+        slashPending = false;
         playerAttack = AttackAnimation();
         player3D.ResetPose(facing);
         flow = map.Distances(destination, 24);
@@ -806,6 +815,7 @@ namespace tutorial
                         int damage =
                             (std::max)(1, 10 + enemy.level * 2 + enemy.kind * 3 - progress.Defense());
                         health -= damage;
+                        hurtVignetteTime = .45f;
                         GameAudio().Play("player_hurt");
                         recentCombat = 4.f;
                         invulnerable = .55f;
@@ -987,6 +997,7 @@ namespace tutorial
         int healthBefore = health;
         Vec2 positionBefore = player.GetPosition();
         bool dashBefore = dash > 0;
+        UpdateHitFx(dt);
         UpdateWorld(dt);
         SyncStoryVillage(true);
         if (!talkingTo.empty())
@@ -1010,8 +1021,13 @@ namespace tutorial
         }
         attackCooldown = (std::max)(0.f, attackCooldown - dt);
         dashCooldown = (std::max)(0.f, dashCooldown - dt);
-        slash = (std::max)(0.f, slash - dt);
-        if (playerAttack.Advance(dt))
+        bool strike = playerAttack.Advance(dt);
+        if (slashPending && playerAttack.elapsed >= .08f)
+        {
+            slashPending = false;
+            AddHitFx("slash_trail", player.GetPosition() + facing * .55f, 1.08f, facing);
+        }
+        if (strike)
         {
             ResolvePlayerAttack();
         }
@@ -1050,7 +1066,8 @@ namespace tutorial
         if (player.IsActive() && health <= 0)
         {
             moving = false;
-            dash = slash = 0;
+            dash = 0;
+            slashPending = false;
             playerAttack = AttackAnimation();
             ClearInput();
             deathTime = deathTime < 0 ? 0 : deathTime + dt;
@@ -1084,7 +1101,8 @@ namespace tutorial
             player.SetPosition(LevelMap::Camp());
             camera = player.GetPosition();
             invulnerable = 2;
-            dash = slash = 0;
+            dash = 0;
+            slashPending = false;
             playerAttack = AttackAnimation();
             ClearInput();
             Notify(L"야영지에서 회복했습니다. 경험치·장비·획득 아이템은 유지됩니다.");
@@ -1431,15 +1449,6 @@ namespace tutorial
                         float angle = std::atan2((facing.x + facing.y) * .5f, facing.x - facing.y);
                         if (!legacyRendering && player3D.ready && player3D.visible)
                         {
-                            if (slash > 0)
-                            {
-                                EffectQuad(renderer,
-                                           p + Vec2(0, -24),
-                                           {86, 55},
-                                           8,
-                                           Color(0xffd99a, slash / .14f),
-                                           angle);
-                            }
                             return;
                         }
                         int direction = (int(std::floor(angle * 4 / Pi + .5f)) + 8) % 8;
@@ -1475,15 +1484,6 @@ namespace tutorial
                                                     ? 0xd6dbbd
                                                     : progress.equipped[0].BorderColor()));
                         }
-                        if (slash > 0)
-                        {
-                            EffectQuad(renderer,
-                                       p + Vec2(0, -24),
-                                       {86, 55},
-                                       8,
-                                       Color(0xffd99a, slash / .14f),
-                                       angle);
-                        }
                     }
                     else if (item.kind == 5)
                     {
@@ -1513,16 +1513,6 @@ namespace tutorial
                         const auto& drop = loot[item.index];
                         if (worldSet.LootResource(drop.kind, drop.equipment) >= 0)
                         {
-                            if (drop.GetLifetime() < 5 && int(time * 8) % 2 == 0)
-                            {
-                                return;
-                            }
-                            EffectQuad(renderer,
-                                       p + Vec2(0, -8),
-                                       {14, 14},
-                                       9,
-                                       Color(drop.equipment.Empty() ? 0xf5dfa0 : drop.equipment.BorderColor(),
-                                             .35f + .15f * std::sin(time * 4 + item.index)));
                             return;
                         }
                         renderer.Model(
@@ -1911,9 +1901,10 @@ namespace tutorial
         }
     }
 
-    void FirstLevel::InitializeRendering(bool legacy)
+    void FirstLevel::InitializeRendering(bool legacy, TutorialRenderer& renderer)
     {
         legacyRendering = legacy;
+        InitializeHitFx(renderer);
         std::wstring error;
         if (!worldSet.Initialize(error, legacy))
         {
@@ -1988,6 +1979,7 @@ namespace tutorial
         renderer.Begin(time);
         Terrain(renderer);
         Actors(renderer);
+        DrawHitFx(renderer);
         if (!legacyRendering)
         {
             std::vector<skeletal::MeshDraw> meshes;
@@ -2044,6 +2036,7 @@ namespace tutorial
                 std::move(transparent));
         }
         renderer.Composite();
+        DrawHurtVignette(renderer);
         if (player3D.debugProjection)
         {
             auto m = skeletal::WorldCamera(camera.x, camera.y);

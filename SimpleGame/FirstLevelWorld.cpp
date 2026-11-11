@@ -233,6 +233,7 @@ namespace tutorial
                 enemy.health -= 22;
                 PlayWorldSound("hit_flesh", enemy.GetPosition());
                 enemy.flash = .18f;
+                AddEnemyImpact(enemy);
                 // Retain close-range retaliation only when the creature can actually reach the hunter.
                 if (Distance(npc.GetPosition(), enemy.GetPosition()) < 1.8f)
                 {
@@ -269,6 +270,7 @@ namespace tutorial
             progress.coins -= stolen;
             npc.wealth += stolen;
             health -= 9;
+            hurtVignetteTime = .45f;
             GameAudio().Play("player_hurt");
             recentCombat = 4.f;
             invulnerable = .8f;
@@ -289,6 +291,9 @@ namespace tutorial
                 victim.wealth -= stolen;
                 npc.wealth += stolen;
                 victim.health = (std::max)(0, victim.health - 12);
+                AddImpact(victim.GetPosition(),
+                          1.08f,
+                          victim.job == Profession::Raider ? "burst_spark" : "burst_chip");
                 PlayWorldSound(victim.job == Profession::Raider ? "hit_armour" : "hit_flesh",
                                victim.GetPosition());
                 npc.health -= 8;
@@ -304,6 +309,7 @@ namespace tutorial
                 if (victim.health == 0)
                 {
                     victim.SetVisible(false);
+                    AddHitFx("defeat_dust", victim.GetPosition(), .28f);
                     PlayWorldSound("enemy_defeat", victim.GetPosition());
                     victim.attack.active = false;
                 }
@@ -687,6 +693,7 @@ namespace tutorial
                 continue;
             }
             npc.health = (std::max)(0, npc.health - progress.AttackPower());
+            AddImpact(npc.GetPosition(), 1.08f, npc.job == Profession::Raider ? "burst_spark" : "burst_chip");
             PlayWorldSound(npc.job == Profession::Raider ? "hit_armour" : "hit_flesh", npc.GetPosition());
             recentCombat = 4.f;
             npc.resentment = Clamp(npc.resentment + 20);
@@ -730,6 +737,7 @@ namespace tutorial
             if (npc.health == 0)
             {
                 npc.SetVisible(false);
+                AddHitFx("defeat_dust", npc.GetPosition(), .28f);
                 PlayWorldSound("enemy_defeat", npc.GetPosition());
                 loot.push_back({npc.GetPosition(), ItemKind::Coin, npc.wealth, 600});
                 npc.wealth = 0;

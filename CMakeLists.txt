@@ -31,6 +31,7 @@ add_executable(SimpleGame
     SimpleGame/PerformanceProfiler.cpp
     SimpleGame/Actor.cpp
     SimpleGame/FirstLevel.cpp
+    SimpleGame/FirstLevelHitFx.cpp
     SimpleGame/FirstLevelWorld.cpp
     SimpleGame/FirstLevelVillages.cpp
     SimpleGame/FirstLevelUI.cpp

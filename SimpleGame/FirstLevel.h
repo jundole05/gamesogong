@@ -22,7 +22,7 @@ namespace tutorial
             hasFixedWorldSeed = true;
         }
 
-        void InitializeRendering(bool legacy);
+        void InitializeRendering(bool legacy, TutorialRenderer& renderer);
         void ShutdownRendering();
         void Update(float dt);
         void UpdateAudioMusic(float dt);
@@ -89,6 +89,54 @@ namespace tutorial
             unsigned color;
             float anchorHeight;
         };
+
+        struct HitFxSheet
+        {
+            std::string file;
+            Vec2 frameSize;
+            Vec2 sizeMetres{1, 1};
+            int frames = 0;
+            float fps = 0;
+            bool loop = false;
+            bool additive = false;
+            bool billboard = true;
+        };
+
+        struct HitFx : Actor
+        {
+            HitFx(const char* key, Vec2 position, float height, Vec2 direction, float lifetime)
+                : Actor(ActorKind::Effect, position, L"전투 효과"), key(key), height(height),
+                  direction(direction), duration(lifetime)
+            {
+                SetLifetime(lifetime);
+            }
+
+            const char* key;
+            float height;
+            Vec2 direction;
+            float duration;
+        };
+
+        void InitializeHitFx(TutorialRenderer& renderer);
+        void UpdateHitFx(float dt);
+        void AddHitFx(const char* key, Vec2 position, float height = 0, Vec2 direction = {1, 0});
+        void AddImpact(Vec2 position, float height, const char* burst);
+        void AddEnemyImpact(const Enemy& enemy);
+        const char* EnemyBurst(int kind) const;
+        void DrawHitFx(TutorialRenderer& renderer);
+        void DrawHurtVignette(TutorialRenderer& renderer);
+        bool DrawHitFxSheet(TutorialRenderer& renderer,
+                            const char* key,
+                            Vec2 position,
+                            float height,
+                            Vec2 direction,
+                            float elapsed,
+                            Color tint);
+        std::map<std::string, HitFxSheet> hitFxSheets;
+        std::vector<HitFx> hitFx;
+        std::string hurtVignette;
+        float hurtVignetteTime = 0;
+        bool slashPending = false;
 
         enum class Screen
         {
@@ -257,7 +305,6 @@ namespace tutorial
         float time = 0;
         float attackCooldown = 0;
         AttackAnimation playerAttack;
-        float slash = 0;
         float dash = 0;
         float dashCooldown = 0;
         float invulnerable = 0;

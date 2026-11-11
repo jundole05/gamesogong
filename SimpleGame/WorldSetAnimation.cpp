@@ -173,6 +173,11 @@ namespace tutorial
         return Enabled(Wolf) && EnemyResource(kind).resource;
     }
 
+    bool WorldSet::EnemyUsesWolf(int kind) const
+    {
+        return EnemyMeshEnabled(kind) && EnemyResource(kind).resource == resources[Wolf].get();
+    }
+
     void WorldSet::UpdateWolf(ActorId id,
                               int kind,
                               Vec2 position,
