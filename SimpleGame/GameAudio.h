@@ -24,6 +24,7 @@ namespace tutorial
         void Shutdown();
         void Play(const char* event, float gain = 1, float pan = 0);
         void EndFrame();
+        void SetMusic(const char* track, bool ducked);
         void SetSettings(AudioSettings value);
 
         const AudioSettings& Settings() const
@@ -42,6 +43,8 @@ namespace tutorial
         std::vector<Request> frame;
         bool notifyPending = false;
         AudioSettings settings;
+        std::string musicKey;
+        bool musicDucked = false;
     };
 
     AudioSystem& GameAudio();

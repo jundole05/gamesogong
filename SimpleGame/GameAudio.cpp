@@ -131,6 +131,109 @@ namespace tutorial
             float start = 0, end = 0, gain = 1;
         };
 
+        struct MusicPlayback
+        {
+            Group gain;
+            std::array<Sound, 2> streams;
+            ma_uint64 sourceStart = 0, duration = 0, overlap = 0, begin = 0, retireAt = 0;
+            std::array<ma_uint64, 2> ends{};
+            int current = 0;
+
+            bool Prepare(int slot, ma_engine& engine, const MusicEntry& entry)
+            {
+                auto& stream = streams[slot];
+                stream.Reset();
+                auto config = ma_sound_config_init_2(&engine);
+                config.pFilePathW = entry.path.c_str();
+                config.pInitialAttachment = &gain.handle;
+                config.flags =
+                    MA_SOUND_FLAG_STREAM | MA_SOUND_FLAG_NO_PITCH | MA_SOUND_FLAG_NO_SPATIALIZATION;
+                config.initialSeekPointInPCMFrames = sourceStart;
+                auto result = ma_sound_init_ex(&engine, &config, &stream.handle);
+                stream.ready = result == MA_SUCCESS;
+                if (!stream.ready)
+                {
+                    return false;
+                }
+                ma_uint64 length = 0;
+                if (ma_sound_get_length_in_pcm_frames(&stream.handle, &length) == MA_SUCCESS)
+                {
+                    if (length <= sourceStart + 2 * overlap)
+                    {
+                        return false;
+                    }
+                    duration = (std::min)(duration, length - sourceStart);
+                }
+                return true;
+            }
+
+            bool Open(ma_engine& engine, ma_sound_group& parent, const MusicEntry& entry)
+            {
+                if (!gain.Open(engine, &parent))
+                {
+                    return false;
+                }
+                auto rate = ma_engine_get_sample_rate(&engine);
+                sourceStart = ma_uint64(std::llround(entry.start * rate));
+                duration = ma_uint64(std::llround(entry.end * rate)) - sourceStart;
+                overlap = ma_uint64(rate) * 3;
+                ma_sound_group_set_volume(&gain.handle, entry.gain);
+                return Prepare(0, engine, entry) && Prepare(1, engine, entry);
+            }
+
+            void Schedule(int slot, ma_uint64 start, bool fadeIn)
+            {
+                auto& sound = streams[slot].handle;
+                ends[slot] = start + duration;
+                ma_sound_set_start_time_in_pcm_frames(&sound, start);
+                if (fadeIn)
+                {
+                    ma_sound_set_fade_start_in_pcm_frames(&sound, 0, 1, overlap, start);
+                }
+                ma_sound_start(&sound);
+            }
+
+            void Begin(ma_uint64 start, ma_uint64 fade)
+            {
+                begin = start;
+                ma_sound_set_fade_start_in_pcm_frames(&gain.handle, 0, 1, fade, start);
+                Schedule(0, start, false);
+                Schedule(1, ends[0] - overlap, true);
+                ma_sound_set_stop_time_with_fade_in_pcm_frames(&streams[0].handle, ends[0], overlap);
+            }
+
+            void Retire(ma_uint64 start, ma_uint64 fade)
+            {
+                retireAt = start + fade;
+                ma_sound_set_fade_start_in_pcm_frames(&gain.handle, -1, 0, fade, start);
+            }
+
+            bool Advance(ma_engine& engine, const MusicEntry& entry, ma_uint64 now)
+            {
+                if (now < ends[current])
+                {
+                    return true;
+                }
+                int finished = current;
+                current = 1 - current;
+                // The new stream's fade-in has completed; its fader can now schedule the next fade-out.
+                if (!Prepare(finished, engine, entry))
+                {
+                    return false;
+                }
+                auto next = ends[current] - overlap;
+                if (ma_engine_get_time_in_pcm_frames(&engine) >= next)
+                {
+                    return false;
+                }
+                Schedule(finished, next, true);
+                ma_sound_set_stop_time_with_fade_in_pcm_frames(&streams[current].handle,
+                                                               ends[current],
+                                                               overlap);
+                return true;
+            }
+        };
+
         struct Mixer
         {
             Engine engine;
@@ -138,6 +241,9 @@ namespace tutorial
             std::map<std::string, MusicEntry> tracks;
             std::map<std::string, Effect> effects;
             std::array<Voice, VoiceLimit> voices;
+            std::unique_ptr<MusicPlayback> activeMusic;
+            std::vector<std::unique_ptr<MusicPlayback>> retiring;
+            std::string selectedMusic;
             uint64_t serial = 0;
             std::mt19937 random{
                 static_cast<unsigned>(std::chrono::steady_clock::now().time_since_epoch().count())};
@@ -246,11 +352,61 @@ namespace tutorial
                 }
             }
 
-            void Apply(AudioSettings settings)
+            void Apply(AudioSettings settings, bool ducked)
             {
                 float master = settings.muted ? 0.f : settings.master / 100.f;
-                ma_sound_group_set_volume(&musicBus.handle, master * settings.music / 100.f);
+                ma_sound_group_set_volume(&musicBus.handle,
+                                          master * settings.music / 100.f *
+                                              (ducked ? LinearGain(-8.f) : 1.f));
                 ma_sound_group_set_volume(&effectBus.handle, master * settings.effects / 100.f);
+            }
+
+            void UpdateMusic(const std::string& wanted)
+            {
+                auto now = ma_engine_get_time_in_pcm_frames(&engine.handle);
+                retiring.erase(std::remove_if(retiring.begin(),
+                                              retiring.end(),
+                                              [now](const auto& item)
+                                              {
+                                                  return item->retireAt <= now;
+                                              }),
+                               retiring.end());
+                if (activeMusic && !activeMusic->Advance(engine.handle, tracks.at(selectedMusic), now))
+                {
+                    AudioLog(selectedMusic + ": loop stream failed");
+                    activeMusic.reset();
+                }
+                if (wanted == selectedMusic || retiring.size() >= 2)
+                {
+                    return;
+                }
+
+                std::unique_ptr<MusicPlayback> next;
+                auto found = tracks.find(wanted);
+                if (found != tracks.end())
+                {
+                    next = std::make_unique<MusicPlayback>();
+                    if (!next->Open(engine.handle, musicBus.handle, found->second))
+                    {
+                        AudioLog(wanted + ": could not open music stream");
+                        next.reset();
+                    }
+                }
+                auto rate = ma_engine_get_sample_rate(&engine.handle);
+                auto fade = ma_uint64(rate) * (wanted == "combat" ? 8 : 20) / 10;
+                now = ma_engine_get_time_in_pcm_frames(&engine.handle);
+                auto start = now + rate / 20;
+                if (activeMusic && activeMusic->begin <= now)
+                {
+                    activeMusic->Retire(start, fade);
+                    retiring.push_back(std::move(activeMusic));
+                }
+                activeMusic = std::move(next);
+                selectedMusic = wanted;
+                if (activeMusic)
+                {
+                    activeMusic->Begin(start, fade);
+                }
             }
 
             void Play(const std::string& event, float gain, float pan)
@@ -332,7 +488,8 @@ namespace tutorial
         std::thread worker;
         std::vector<Request> inbox;
         AudioSettings desired;
-        bool settingsDirty = true;
+        bool settingsDirty = true, ducked = false;
+        std::string wantedMusic;
 
         void Run()
         {
@@ -343,35 +500,40 @@ namespace tutorial
                 {
                     mixer.Load(stopping);
                     std::vector<Request> requests;
+                    std::string music;
                     while (!stopping)
                     {
                         AudioSettings settings;
-                        bool apply = false;
+                        bool apply = false, duck = false;
                         {
                             std::unique_lock<std::mutex> lock(mutex);
-                            wake.wait(lock,
-                                      [&]
-                                      {
-                                          return stopping || settingsDirty || !inbox.empty();
-                                      });
+                            wake.wait_for(lock,
+                                          std::chrono::milliseconds(15),
+                                          [&]
+                                          {
+                                              return stopping || settingsDirty || !inbox.empty();
+                                          });
                             if (stopping)
                             {
                                 break;
                             }
                             requests.swap(inbox);
                             settings = desired;
+                            music = wantedMusic;
+                            duck = ducked;
                             apply = settingsDirty;
                             settingsDirty = false;
                         }
                         if (apply)
                         {
-                            mixer.Apply(settings);
+                            mixer.Apply(settings, duck);
                         }
                         for (const auto& request : requests)
                         {
                             mixer.Play(request.event, request.gain, request.pan);
                         }
                         requests.clear();
+                        mixer.UpdateMusic(music);
                     }
                 }
             }
@@ -401,6 +563,8 @@ namespace tutorial
             frame.reserve(QueueLimit);
             state = std::make_unique<State>();
             state->desired = settings;
+            state->wantedMusic = musicKey;
+            state->ducked = musicDucked;
             state->worker = std::thread(
                 [s = state.get()]
                 {
@@ -431,6 +595,8 @@ namespace tutorial
         }
         frame.clear();
         notifyPending = false;
+        musicKey.clear();
+        musicDucked = false;
     }
 
     void AudioSystem::Play(const char* event, float gain, float pan)
@@ -472,6 +638,27 @@ namespace tutorial
         }
         frame.clear();
         notifyPending = false;
+    }
+
+    void AudioSystem::SetMusic(const char* track, bool ducked)
+    {
+        if (musicKey == track && musicDucked == ducked)
+        {
+            return;
+        }
+        musicKey = track;
+        musicDucked = ducked;
+        if (!state || !state->accepting)
+        {
+            return;
+        }
+        {
+            std::lock_guard<std::mutex> lock(state->mutex);
+            state->wantedMusic = musicKey;
+            state->ducked = musicDucked;
+            state->settingsDirty = true;
+        }
+        state->wake.notify_one();
     }
 
     void AudioSystem::SetSettings(AudioSettings value)

@@ -1,6 +1,7 @@
 #include "WorldCamera.h"
 #include "stdafx.h"
 #include "FirstLevel.h"
+#include "GameAudio.h"
 #include "PerformanceProfiler.h"
 #include <algorithm>
 #include <chrono>
@@ -51,6 +52,8 @@ namespace tutorial
         GenerateMap();
         InitializeWorld();
         InitializeActions();
+        musicVillage = musicRoadX = musicRoadY = -1;
+        recentCombat = combatMusicHold = 0;
         ChangeScreen(Screen::Intro);
     }
 
@@ -351,6 +354,7 @@ namespace tutorial
 
             int damage = progress.AttackPower();
             enemy.health -= damage;
+            recentCombat = 4.f;
             enemy.flash = .18f;
             effects.push_back(
                 {enemy.GetPosition(), std::to_wstring(damage), 0xffd493, .8f, EnemyEffectHeight(enemy.kind)});
@@ -710,6 +714,7 @@ namespace tutorial
                         int damage =
                             (std::max)(1, 10 + enemy.level * 2 + enemy.kind * 3 - progress.Defense());
                         health -= damage;
+                        recentCombat = 4.f;
                         invulnerable = .55f;
                         effects.push_back(
                             {player.GetPosition(), L"-" + std::to_wstring(damage), 0xf8958d, .9f});
@@ -779,6 +784,104 @@ namespace tutorial
                 enemy.SetPosition(next);
             }
         }
+    }
+
+    void FirstLevel::UpdateAudioMusic(float dt)
+    {
+        if (screen == Screen::Intro)
+        {
+            GameAudio().SetMusic("title", false);
+            return;
+        }
+        bool ducked = screen == Screen::Pause || screen == Screen::Inventory;
+        if (screen != Screen::Pause)
+        {
+            recentCombat = (std::max)(0.f, recentCombat - dt);
+        }
+        auto position = player.GetPosition();
+        bool targeted = false;
+        bool danger = health * 4 <= progress.MaxHealth();
+        bool inSafeVillage = VillageAt(position) >= 0;
+        for (const auto& enemy : enemies)
+        {
+            if (!enemy.IsActive() || enemy.health <= 0)
+            {
+                continue;
+            }
+            Vec2 delta = enemy.GetPosition() - position;
+            float distance2 = delta.x * delta.x + delta.y * delta.y;
+            targeted |= !inSafeVillage && distance2 <= 81.f;
+            danger |= enemy.kind == 2 && distance2 <= 196.f;
+        }
+        for (const auto& npc : residents)
+        {
+            if (!npc.IsActive() || npc.health <= 0 || npc.job != Profession::Raider)
+            {
+                continue;
+            }
+            Vec2 delta = npc.GetPosition() - position;
+            float distance2 = delta.x * delta.x + delta.y * delta.y;
+            targeted |= npc.attack.active && npc.attackTarget == player.GetId();
+            danger |= distance2 <= 100.f;
+        }
+        if ((targeted && health > 0) || recentCombat > 0)
+        {
+            combatMusicHold = 6.f;
+        }
+        else if (screen != Screen::Pause)
+        {
+            combatMusicHold = (std::max)(0.f, combatMusicHold - dt);
+        }
+
+        if (musicVillage < 0 || Length(position - VillageDefinitions()[musicVillage].centre) > 26.f)
+        {
+            musicVillage = VillageAt(position, 22.f);
+        }
+        if (combatMusicHold > 0)
+        {
+            GameAudio().SetMusic("combat", ducked);
+            return;
+        }
+        if (danger)
+        {
+            GameAudio().SetMusic("danger", ducked);
+            return;
+        }
+        if (musicVillage >= 0)
+        {
+            static const char* const villageMusic[] = {"village_riverford",
+                                                       "village_pinewatch",
+                                                       "village_amberfield",
+                                                       "village_mistharbor",
+                                                       "village_emberhollow"};
+            GameAudio().SetMusic(villageMusic[musicVillage], ducked);
+            return;
+        }
+
+        int x = int(position.x), y = int(position.y);
+        if (x != musicRoadX || y != musicRoadY)
+        {
+            musicRoadX = x;
+            musicRoadY = y;
+            musicNearRoad = false;
+            for (int dy = -12; dy <= 12 && !musicNearRoad; ++dy)
+            {
+                for (int dx = -12; dx <= 12; ++dx)
+                {
+                    if (dx * dx + dy * dy > 144)
+                    {
+                        continue;
+                    }
+                    auto ground = map.At(x + dx, y + dy);
+                    if (ground == Ground::Path || ground == Ground::Bridge)
+                    {
+                        musicNearRoad = true;
+                        break;
+                    }
+                }
+            }
+        }
+        GameAudio().SetMusic(musicNearRoad ? "field_day" : "field_quiet", ducked);
     }
 
     void FirstLevel::Update(float dt)

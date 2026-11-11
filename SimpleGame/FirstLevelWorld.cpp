@@ -258,6 +258,7 @@ namespace tutorial
             progress.coins -= stolen;
             npc.wealth += stolen;
             health -= 9;
+            recentCombat = 4.f;
             invulnerable = .8f;
             npc.resentment = 100;
             effects.push_back({player.GetPosition(), L"-9", 0xf8958d, .7f});
@@ -671,6 +672,7 @@ namespace tutorial
                 continue;
             }
             npc.health = (std::max)(0, npc.health - progress.AttackPower());
+            recentCombat = 4.f;
             npc.resentment = Clamp(npc.resentment + 20);
             npc.trust = (std::max)(-100, npc.trust - 20);
             effects.push_back({npc.GetPosition(), L"피격", 0xff9999, .7f});

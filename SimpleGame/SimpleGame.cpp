@@ -288,6 +288,7 @@ namespace
             else
             {
                 firstLevel.Update((std::min)(dt, .05f));
+                firstLevel.UpdateAudioMusic((std::min)(dt, .05f));
             }
         }
         else
@@ -456,6 +457,7 @@ int main(int argc, char** argv)
         firstLevel.Reset();
         firstLevel.InitializeRendering(legacyRendering);
         tutorial::GameAudio().Initialize();
+        firstLevel.UpdateAudioMusic(0);
         monitor.Publish(firstLevel, focused, true);
     }
     ready = true;

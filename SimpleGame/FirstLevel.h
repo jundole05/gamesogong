@@ -25,6 +25,7 @@ namespace tutorial
         void InitializeRendering(bool legacy);
         void ShutdownRendering();
         void Update(float dt);
+        void UpdateAudioMusic(float dt);
         void Draw(TutorialRenderer& renderer);
         void KeyDown(unsigned char key);
         void KeyUp(unsigned char key);
@@ -196,6 +197,9 @@ namespace tutorial
         void UpdateResidentAttacks(float dt);
         void ResolveResidentAttack(Resident& npc);
         void ResolvePlayerAttack();
+        int musicVillage = -1, musicRoadX = -1, musicRoadY = -1;
+        bool musicNearRoad = true;
+        float recentCombat = 0, combatMusicHold = 0;
         void WorldInterface(TutorialRenderer& renderer);
         void DrawWorldActor(TutorialRenderer& renderer, int kind, int index, Vec2 position);
         void RecordWorld(const std::string& id,
