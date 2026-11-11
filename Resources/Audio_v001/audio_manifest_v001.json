@@ -1,0 +1,1003 @@
+{
+  "version": "audio_v001",
+  "music": {
+    "title": {
+      "file": "Resources/Audio_v001/Music/title.mp3",
+      "title": "Teller of the Tales",
+      "composer": "Kevin MacLeod",
+      "use": "시작 화면",
+      "seconds": 212.376,
+      "sound_start_s": 0.027,
+      "sound_end_s": 205.642,
+      "gain_db": 2.81,
+      "peak_db": -3.81,
+      "license": "CC BY 4.0",
+      "sha256": "320b37a09fc37ec5962c975563541bee9bcbf1208b0181789248780286f4c1d4"
+    },
+    "village_riverford": {
+      "file": "Resources/Audio_v001/Music/village_riverford.mp3",
+      "title": "Thatched Villagers",
+      "composer": "Kevin MacLeod",
+      "use": "여울목",
+      "seconds": 245.16,
+      "sound_start_s": 0.022,
+      "sound_end_s": 245.128,
+      "gain_db": -3.88,
+      "peak_db": -0.56,
+      "license": "CC BY 4.0",
+      "sha256": "148094b997a55e6ff8506d063720bc852830d9761f6c9c1d6ab7aea284754ca0"
+    },
+    "village_pinewatch": {
+      "file": "Resources/Audio_v001/Music/village_pinewatch.mp3",
+      "title": "Achaidh Cheide",
+      "composer": "Kevin MacLeod",
+      "use": "솔바람 초소",
+      "seconds": 134.06,
+      "sound_start_s": 0.024,
+      "sound_end_s": 132.714,
+      "gain_db": -0.51,
+      "peak_db": -0.49,
+      "license": "CC BY 4.0",
+      "sha256": "414f949be0390135d637791a278350a5e1149456633e03faa8cc6b2249743c32"
+    },
+    "village_amberfield": {
+      "file": "Resources/Audio_v001/Music/village_amberfield.mp3",
+      "title": "Folk Round",
+      "composer": "Kevin MacLeod",
+      "use": "황금들녘",
+      "seconds": 183.745,
+      "sound_start_s": 0.022,
+      "sound_end_s": 182.361,
+      "gain_db": 3.06,
+      "peak_db": -4.06,
+      "license": "CC BY 4.0",
+      "sha256": "b4e6aa7d67bb05a269b6f916662355358b6e849d29b81f5185f211a31fdb8051"
+    },
+    "village_mistharbor": {
+      "file": "Resources/Audio_v001/Music/village_mistharbor.mp3",
+      "title": "Midnight Tale",
+      "composer": "Kevin MacLeod",
+      "use": "안개나루",
+      "seconds": 161.567,
+      "sound_start_s": 0.451,
+      "sound_end_s": 154.709,
+      "gain_db": 0.5,
+      "peak_db": -2.68,
+      "license": "CC BY 4.0",
+      "sha256": "c2862369ae8ed2ae36468bf87f5a77bfa56b9944fd8ebd9703e99a8bc7a6e863"
+    },
+    "village_emberhollow": {
+      "file": "Resources/Audio_v001/Music/village_emberhollow.mp3",
+      "title": "Master of the Feast",
+      "composer": "Kevin MacLeod",
+      "use": "잿불골",
+      "seconds": 228.258,
+      "sound_start_s": 0.024,
+      "sound_end_s": 223.05,
+      "gain_db": -1.33,
+      "peak_db": 0.33,
+      "license": "CC BY 4.0",
+      "sha256": "7d8c1e5ebfd4c842718fa7c6bd81e8804cd0e743fe1496936f526dd514e65409"
+    },
+    "field_day": {
+      "file": "Resources/Audio_v001/Music/field_day.mp3",
+      "title": "Celtic Impulse",
+      "composer": "Kevin MacLeod",
+      "use": "필드(길과 들판)",
+      "seconds": 158.232,
+      "sound_start_s": 0.022,
+      "sound_end_s": 152.821,
+      "gain_db": -0.57,
+      "peak_db": -0.85,
+      "license": "CC BY 4.0",
+      "sha256": "25db9b02ceb9875234f323cc89d38dcdbff2f0bb232d1dd0f662aa9ca5eddd8f"
+    },
+    "field_quiet": {
+      "file": "Resources/Audio_v001/Music/field_quiet.mp3",
+      "title": "Moorland",
+      "composer": "Kevin MacLeod",
+      "use": "필드(마을과 길에서 먼 곳)",
+      "seconds": 339.069,
+      "sound_start_s": 0.062,
+      "sound_end_s": 335.827,
+      "gain_db": 1.31,
+      "peak_db": -2.31,
+      "license": "CC BY 4.0",
+      "sha256": "753b027e66385be415d4e399cb038aeb887675eb92003f5779d03b266db89d87"
+    },
+    "combat": {
+      "file": "Resources/Audio_v001/Music/combat.mp3",
+      "title": "Five Armies",
+      "composer": "Kevin MacLeod",
+      "use": "전투",
+      "seconds": 155.847,
+      "sound_start_s": 0.035,
+      "sound_end_s": 152.631,
+      "gain_db": -4.79,
+      "peak_db": -0.02,
+      "license": "CC BY 4.0",
+      "sha256": "f56746c90756db04675a80ebd29e22253177a6fcc16f56602da62af9eae8d733"
+    },
+    "danger": {
+      "file": "Resources/Audio_v001/Music/danger.mp3",
+      "title": "Dark Walk",
+      "composer": "Kevin MacLeod",
+      "use": "약탈자·그림자 근처, 체력이 낮을 때",
+      "seconds": 85.838,
+      "sound_start_s": 0.024,
+      "sound_end_s": 80.094,
+      "gain_db": 0.62,
+      "peak_db": -3.05,
+      "license": "CC BY 4.0",
+      "sha256": "9844d103a492b51e02cb89daeabb6da02d0d15f2568f887913690a051a3fdec6"
+    }
+  },
+  "sfx": {
+    "sword_swing": {
+      "use": "검 휘두르기(공격 시작)",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/sword_swing_knifeSlice.ogg",
+          "source": "Kenney rpg-audio/knifeSlice.ogg",
+          "seconds": 0.6,
+          "gain_db": -4.06,
+          "sha256": "4cd96dc630bed9840c15f1dd2306da2cc56a4da26a5d3f1a03c5a7265ac5e54f"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/sword_swing_knifeSlice2.ogg",
+          "source": "Kenney rpg-audio/knifeSlice2.ogg",
+          "seconds": 0.569,
+          "gain_db": -7.37,
+          "sha256": "6c2064d0ef988d1ec3d56868e823ea8823a5cac00f2742560052633529407def"
+        }
+      ],
+      "min_interval_s": 0.0,
+      "pitch_jitter": 0.06,
+      "license": "CC0 1.0"
+    },
+    "sword_draw": {
+      "use": "검 뽑기(전투 시작)",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/sword_draw_drawKnife1.ogg",
+          "source": "Kenney rpg-audio/drawKnife1.ogg",
+          "seconds": 0.4,
+          "gain_db": 14.92,
+          "sha256": "276403e72c3b71c47bc24db3083970c23f8e5551ffa78f436f83483c56f3f0bb"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/sword_draw_drawKnife2.ogg",
+          "source": "Kenney rpg-audio/drawKnife2.ogg",
+          "seconds": 0.446,
+          "gain_db": 13.38,
+          "sha256": "d5df6a4130cbb016f97b4883769a418917b9629cb4c21717030b186e0c73281a"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/sword_draw_drawKnife3.ogg",
+          "source": "Kenney rpg-audio/drawKnife3.ogg",
+          "seconds": 0.477,
+          "gain_db": 1.43,
+          "sha256": "a11ae62fb1a628425769d11a9de394980ad8909c31f4c9a4316f226963e21caf"
+        }
+      ],
+      "min_interval_s": 1.0,
+      "pitch_jitter": 0.06,
+      "license": "CC0 1.0"
+    },
+    "hit_flesh": {
+      "use": "적을 벰(늑대·슬라임·그림자)",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/hit_flesh_impactPunch_medium_000.ogg",
+          "source": "Kenney impact-sounds/impactPunch_medium_000.ogg",
+          "seconds": 0.431,
+          "gain_db": -3.89,
+          "sha256": "486988aa2d6440ffc4c62a0e8ccf3c23673ba84424bd4723378d451b7255eb5c"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/hit_flesh_impactPunch_medium_001.ogg",
+          "source": "Kenney impact-sounds/impactPunch_medium_001.ogg",
+          "seconds": 0.405,
+          "gain_db": -3.86,
+          "sha256": "e71d23abcc3f10d9d6bc9615b2a431fff70b12333a5fcdd9964457564ace4349"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/hit_flesh_impactPunch_medium_002.ogg",
+          "source": "Kenney impact-sounds/impactPunch_medium_002.ogg",
+          "seconds": 0.541,
+          "gain_db": -4.15,
+          "sha256": "6492f9ccbc8d24dcef607bb1b48790b7870961474561f7fe5601e1c73a3018ef"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/hit_flesh_impactPunch_medium_003.ogg",
+          "source": "Kenney impact-sounds/impactPunch_medium_003.ogg",
+          "seconds": 0.455,
+          "gain_db": -4.06,
+          "sha256": "2d7c719c05999e0532f4384e1018e04cd916db715140bf16dee2dff3f820e908"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/hit_flesh_impactPunch_medium_004.ogg",
+          "source": "Kenney impact-sounds/impactPunch_medium_004.ogg",
+          "seconds": 0.543,
+          "gain_db": -4.0,
+          "sha256": "4a256878a3afb994ec9a4399336687748e68c7c136872c08c9c797d8c4e2464a"
+        }
+      ],
+      "min_interval_s": 0.0,
+      "pitch_jitter": 0.06,
+      "license": "CC0 1.0"
+    },
+    "hit_armour": {
+      "use": "갑옷 입은 적을 벰(약탈자)",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/hit_armour_impactPlate_medium_000.ogg",
+          "source": "Kenney impact-sounds/impactPlate_medium_000.ogg",
+          "seconds": 0.609,
+          "gain_db": -5.65,
+          "sha256": "b670d30452983369771081319c268475edaaafe782bf4e8d70bd7eef09d8823c"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/hit_armour_impactPlate_medium_001.ogg",
+          "source": "Kenney impact-sounds/impactPlate_medium_001.ogg",
+          "seconds": 0.616,
+          "gain_db": -5.92,
+          "sha256": "68ba7701b71ef620f498f3038e832157d71ac8db7ad59424545890b250ceb24e"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/hit_armour_impactPlate_medium_002.ogg",
+          "source": "Kenney impact-sounds/impactPlate_medium_002.ogg",
+          "seconds": 0.515,
+          "gain_db": -5.91,
+          "sha256": "68762e1ed49bb59ae6602fad6ce2ebac61958478ddb2668de9106f010cd4b6b0"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/hit_armour_impactPlate_medium_003.ogg",
+          "source": "Kenney impact-sounds/impactPlate_medium_003.ogg",
+          "seconds": 0.654,
+          "gain_db": -5.78,
+          "sha256": "964c5fcfb91e7710e2af25c2243c8b7160756b223b0984bacc9eb25bfeea057b"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/hit_armour_impactPlate_medium_004.ogg",
+          "source": "Kenney impact-sounds/impactPlate_medium_004.ogg",
+          "seconds": 0.534,
+          "gain_db": -5.97,
+          "sha256": "f0e8164081190839caff6c2958361b22780ffba5617f77f2d4ee3a4275b318bf"
+        }
+      ],
+      "min_interval_s": 0.0,
+      "pitch_jitter": 0.06,
+      "license": "CC0 1.0"
+    },
+    "player_hurt": {
+      "use": "플레이어가 맞음",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/player_hurt_impactPunch_heavy_000.ogg",
+          "source": "Kenney impact-sounds/impactPunch_heavy_000.ogg",
+          "seconds": 0.649,
+          "gain_db": -3.03,
+          "sha256": "b33a8f14068aec24ec69ba85e5e87fdc41228975f6a1a3e44a6e7d6fc3d9f8d8"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/player_hurt_impactPunch_heavy_001.ogg",
+          "source": "Kenney impact-sounds/impactPunch_heavy_001.ogg",
+          "seconds": 0.536,
+          "gain_db": -2.82,
+          "sha256": "f92f5cb6ba4ff2766497292ffd90865654317eeca976f5652e0708dbdcdc0dd9"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/player_hurt_impactPunch_heavy_002.ogg",
+          "source": "Kenney impact-sounds/impactPunch_heavy_002.ogg",
+          "seconds": 0.457,
+          "gain_db": -3.03,
+          "sha256": "7993dd4c156b9979ad69f17be5ebe31850b16039a3857f8477141be54dfee1b3"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/player_hurt_impactPunch_heavy_003.ogg",
+          "source": "Kenney impact-sounds/impactPunch_heavy_003.ogg",
+          "seconds": 0.474,
+          "gain_db": -3.11,
+          "sha256": "4ab53b26f4ea575120dcc1348526c9e0db2afc6af7a442aa0489bdead2ca80b6"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/player_hurt_impactPunch_heavy_004.ogg",
+          "source": "Kenney impact-sounds/impactPunch_heavy_004.ogg",
+          "seconds": 0.536,
+          "gain_db": -3.03,
+          "sha256": "f4c0c3eb8ab6517583b8218ed03f28923d1b687379aab4c1d5a6d4c10cf8e500"
+        }
+      ],
+      "min_interval_s": 0.15,
+      "pitch_jitter": 0.06,
+      "license": "CC0 1.0"
+    },
+    "enemy_defeat": {
+      "use": "적 쓰러짐",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/enemy_defeat_impactSoft_heavy_000.ogg",
+          "source": "Kenney impact-sounds/impactSoft_heavy_000.ogg",
+          "seconds": 0.505,
+          "gain_db": -4.08,
+          "sha256": "49e7ca88743fca974bb8676ea138b751cfd8f9033b5e7af8736c2a215d6edbc1"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/enemy_defeat_impactSoft_heavy_001.ogg",
+          "source": "Kenney impact-sounds/impactSoft_heavy_001.ogg",
+          "seconds": 0.572,
+          "gain_db": -4.03,
+          "sha256": "4d0096364ba9e46119d2ff6df493fdc101bd2e1efae061da5e5f77a53b3fdcb6"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/enemy_defeat_impactSoft_heavy_002.ogg",
+          "source": "Kenney impact-sounds/impactSoft_heavy_002.ogg",
+          "seconds": 0.572,
+          "gain_db": -4.12,
+          "sha256": "d130ae541951243d3f6ed963d0057450a445ffe117fbf9a084d34eb1635cb563"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/enemy_defeat_impactSoft_heavy_003.ogg",
+          "source": "Kenney impact-sounds/impactSoft_heavy_003.ogg",
+          "seconds": 0.544,
+          "gain_db": -3.99,
+          "sha256": "d00286a2dc62ee5cb4d42bf56120e7050a855f69e655fc1294410aadd337eba3"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/enemy_defeat_impactSoft_heavy_004.ogg",
+          "source": "Kenney impact-sounds/impactSoft_heavy_004.ogg",
+          "seconds": 0.501,
+          "gain_db": -4.0,
+          "sha256": "e008f0b6b14f62339c8fe9f9b45cbd6317ba4f66604c4899053b8017020a36f0"
+        }
+      ],
+      "min_interval_s": 0.0,
+      "pitch_jitter": 0.06,
+      "license": "CC0 1.0"
+    },
+    "dodge": {
+      "use": "회피(구르기)",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/dodge_cloth1.ogg",
+          "source": "Kenney rpg-audio/cloth1.ogg",
+          "seconds": 0.661,
+          "gain_db": -1.99,
+          "sha256": "ddb93a3671233f95da0e0b10367f082f7eb42fa6caaddcf776410aa8833c747d"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/dodge_cloth2.ogg",
+          "source": "Kenney rpg-audio/cloth2.ogg",
+          "seconds": 0.415,
+          "gain_db": 4.42,
+          "sha256": "8a7451193c38bc05483aec25dd193e163a15d44cf7fff04ac7912573231b0201"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/dodge_cloth3.ogg",
+          "source": "Kenney rpg-audio/cloth3.ogg",
+          "seconds": 0.477,
+          "gain_db": 5.66,
+          "sha256": "a48632d17a4f1416541d261a32a31612e01267144c407fa3ecab3ff410f0085b"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/dodge_cloth4.ogg",
+          "source": "Kenney rpg-audio/cloth4.ogg",
+          "seconds": 0.384,
+          "gain_db": 10.24,
+          "sha256": "e7ab9a6c4466dea874196c61f59bf1da05cfe58748f42fadd695d441a154a99b"
+        }
+      ],
+      "min_interval_s": 0.0,
+      "pitch_jitter": 0.06,
+      "license": "CC0 1.0"
+    },
+    "step_grass": {
+      "use": "발소리: 풀밭",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/step_grass_footstep_grass_000.ogg",
+          "source": "Kenney impact-sounds/footstep_grass_000.ogg",
+          "seconds": 0.778,
+          "gain_db": -15.94,
+          "sha256": "9d49497777405d78d7cf7f2888e28277f3a23192300cfd1d79d54876b20f479f"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/step_grass_footstep_grass_001.ogg",
+          "source": "Kenney impact-sounds/footstep_grass_001.ogg",
+          "seconds": 0.674,
+          "gain_db": -15.81,
+          "sha256": "fb28781bd22b2eefdc14077f1adf5c94d7fe9c3a130194633b55f3e0d39d9f04"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/step_grass_footstep_grass_002.ogg",
+          "source": "Kenney impact-sounds/footstep_grass_002.ogg",
+          "seconds": 0.692,
+          "gain_db": -15.95,
+          "sha256": "73a520139f5be716a403bfe9c80e0e94d1e61d8e9de04a354b336392164b53dc"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/step_grass_footstep_grass_003.ogg",
+          "source": "Kenney impact-sounds/footstep_grass_003.ogg",
+          "seconds": 0.669,
+          "gain_db": -16.07,
+          "sha256": "0546e1d8ab2def714425701a18bd34c5ee2794b12e858e5b595aabcf38a34137"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/step_grass_footstep_grass_004.ogg",
+          "source": "Kenney impact-sounds/footstep_grass_004.ogg",
+          "seconds": 0.59,
+          "gain_db": -15.91,
+          "sha256": "086fd4ab3546a507ea5f5c759a9a10e535c95ade13705c238bc0eeffd7d4e8ba"
+        }
+      ],
+      "min_interval_s": 0.0,
+      "pitch_jitter": 0.06,
+      "license": "CC0 1.0"
+    },
+    "step_dirt": {
+      "use": "발소리: 흙길",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/step_dirt_footstep00.ogg",
+          "source": "Kenney rpg-audio/footstep00.ogg",
+          "seconds": 0.249,
+          "gain_db": -18.43,
+          "sha256": "6fe61ef1fc3bcf0e253bf2eb64759db6cb69e2fe452f4d88cc597ecf78a3d601"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/step_dirt_footstep01.ogg",
+          "source": "Kenney rpg-audio/footstep01.ogg",
+          "seconds": 0.282,
+          "gain_db": -18.99,
+          "sha256": "313472dba31fd0c855376069fa368bb5a198c27251cc8398ef464578b7047a4c"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/step_dirt_footstep02.ogg",
+          "source": "Kenney rpg-audio/footstep02.ogg",
+          "seconds": 0.242,
+          "gain_db": -17.06,
+          "sha256": "2d9575b7dead6e1217ca113991fc5229e9b6d998ea0726ebbb277e7398ab888f"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/step_dirt_footstep03.ogg",
+          "source": "Kenney rpg-audio/footstep03.ogg",
+          "seconds": 0.269,
+          "gain_db": -19.14,
+          "sha256": "a86756b9af9f370455ab47844239bb07fd1bee7a113068c91f0fcd9b72703fae"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/step_dirt_footstep04.ogg",
+          "source": "Kenney rpg-audio/footstep04.ogg",
+          "seconds": 0.323,
+          "gain_db": -13.71,
+          "sha256": "fd264d72a7cd622b82abde202f4ed09fa7de95d34c36473ee938ce66cdf39830"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/step_dirt_footstep05.ogg",
+          "source": "Kenney rpg-audio/footstep05.ogg",
+          "seconds": 0.276,
+          "gain_db": -12.84,
+          "sha256": "817957e1f95d97fd36870064c41673895575cde17bccb245f50364c86ed10198"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/step_dirt_footstep06.ogg",
+          "source": "Kenney rpg-audio/footstep06.ogg",
+          "seconds": 0.242,
+          "gain_db": -15.62,
+          "sha256": "6cabfe7ae95d227a84066c6e17014ac31cc7c89b14ef51d7877e98352d4a64fb"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/step_dirt_footstep07.ogg",
+          "source": "Kenney rpg-audio/footstep07.ogg",
+          "seconds": 0.256,
+          "gain_db": -18.37,
+          "sha256": "42924cdbf998d5b3db180a339fd74afc94c570d594a536687e337ef1bdfdb346"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/step_dirt_footstep08.ogg",
+          "source": "Kenney rpg-audio/footstep08.ogg",
+          "seconds": 0.256,
+          "gain_db": -19.21,
+          "sha256": "668f14dc1254d0d0f33025e9c7dbcdf2c2f00462ed0e07fb8f099c1d711c1337"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/step_dirt_footstep09.ogg",
+          "source": "Kenney rpg-audio/footstep09.ogg",
+          "seconds": 0.215,
+          "gain_db": -11.88,
+          "sha256": "9324ebb9b2c5bcd078dcb523c6518d38a9f34081069d511602c2efb14ce06ce2"
+        }
+      ],
+      "min_interval_s": 0.0,
+      "pitch_jitter": 0.06,
+      "license": "CC0 1.0"
+    },
+    "step_stone": {
+      "use": "발소리: 돌길·광장",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/step_stone_footstep_concrete_000.ogg",
+          "source": "Kenney impact-sounds/footstep_concrete_000.ogg",
+          "seconds": 0.106,
+          "gain_db": -17.07,
+          "sha256": "d7267e183067757c92c169de2a379abea592cfca6b39bb2e8feea15221ad79fe"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/step_stone_footstep_concrete_001.ogg",
+          "source": "Kenney impact-sounds/footstep_concrete_001.ogg",
+          "seconds": 0.108,
+          "gain_db": -16.79,
+          "sha256": "507a75eb19b897087855a3be3cf11a12d7fa37d143ad535eeebe0b8031c7325d"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/step_stone_footstep_concrete_002.ogg",
+          "source": "Kenney impact-sounds/footstep_concrete_002.ogg",
+          "seconds": 0.113,
+          "gain_db": -17.01,
+          "sha256": "b21fa546d74941196b25da8a20b7010abd8c05c4fcf93545d1f344e66a664e13"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/step_stone_footstep_concrete_003.ogg",
+          "source": "Kenney impact-sounds/footstep_concrete_003.ogg",
+          "seconds": 0.11,
+          "gain_db": -16.92,
+          "sha256": "8b513c2f0316324060b9174b8f28df6c2147418c506e6a53b77f18e149a5547b"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/step_stone_footstep_concrete_004.ogg",
+          "source": "Kenney impact-sounds/footstep_concrete_004.ogg",
+          "seconds": 0.114,
+          "gain_db": -17.0,
+          "sha256": "24dd8db2413e5b81ad181e1205c12a1c7801da5f85715d471b92a4b2f632e45e"
+        }
+      ],
+      "min_interval_s": 0.0,
+      "pitch_jitter": 0.06,
+      "license": "CC0 1.0"
+    },
+    "step_wood": {
+      "use": "발소리: 나무 다리·부두",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/step_wood_footstep_wood_000.ogg",
+          "source": "Kenney impact-sounds/footstep_wood_000.ogg",
+          "seconds": 0.25,
+          "gain_db": -17.08,
+          "sha256": "5f1c252942a220d658121bd9417448cd19649ded9fff2ff15f6e50899373ce8e"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/step_wood_footstep_wood_001.ogg",
+          "source": "Kenney impact-sounds/footstep_wood_001.ogg",
+          "seconds": 0.252,
+          "gain_db": -17.0,
+          "sha256": "e4f68e1c9fd55b4dc8ca89ed2bbab6f200171bc54bdc18aa96b80d8e7336f462"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/step_wood_footstep_wood_002.ogg",
+          "source": "Kenney impact-sounds/footstep_wood_002.ogg",
+          "seconds": 0.251,
+          "gain_db": -17.1,
+          "sha256": "9ff095b05cee5eec40b081defe3f0eef7232bb16d4865ce03b9f6dbab875cfdd"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/step_wood_footstep_wood_003.ogg",
+          "source": "Kenney impact-sounds/footstep_wood_003.ogg",
+          "seconds": 0.252,
+          "gain_db": -16.92,
+          "sha256": "2a68a083daa9eda08fed0ea5da5280dfbe0de226196c576be02f95259dd139d9"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/step_wood_footstep_wood_004.ogg",
+          "source": "Kenney impact-sounds/footstep_wood_004.ogg",
+          "seconds": 0.248,
+          "gain_db": -17.04,
+          "sha256": "b33e0854e2b3f6b6492e25c25ef8f90447a332f7c6bb25dd02edced9581d3441"
+        }
+      ],
+      "min_interval_s": 0.0,
+      "pitch_jitter": 0.06,
+      "license": "CC0 1.0"
+    },
+    "pickup_coin": {
+      "use": "금화 줍기",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/pickup_coin_handleCoins.ogg",
+          "source": "Kenney rpg-audio/handleCoins.ogg",
+          "seconds": 0.846,
+          "gain_db": -7.5,
+          "sha256": "8a91f969e932df709df80ee124d86a51389eed9b67f22e5e716bc2bbf60d8dab"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/pickup_coin_handleCoins2.ogg",
+          "source": "Kenney rpg-audio/handleCoins2.ogg",
+          "seconds": 0.338,
+          "gain_db": 4.18,
+          "sha256": "4b857968d64f9ac9336a10ffac6694d7547e1f01566ad6857b30bc8db3ee6c32"
+        }
+      ],
+      "min_interval_s": 0.0,
+      "pitch_jitter": 0.06,
+      "license": "CC0 1.0"
+    },
+    "pickup_item": {
+      "use": "약초·유물·장비 줍기",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/pickup_item_handleSmallLeather.ogg",
+          "source": "Kenney rpg-audio/handleSmallLeather.ogg",
+          "seconds": 0.338,
+          "gain_db": 5.63,
+          "sha256": "ae3cbf695aa0a8b98b5a80a835be5a3ccbd5446a24db2235cd4c3cd6fc92ed96"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/pickup_item_handleSmallLeather2.ogg",
+          "source": "Kenney rpg-audio/handleSmallLeather2.ogg",
+          "seconds": 0.307,
+          "gain_db": 8.32,
+          "sha256": "a66f6db5918ad016c28a9f2768f127a7f39b5fa04481e5a3b4e78ebe2a1c282d"
+        }
+      ],
+      "min_interval_s": 0.0,
+      "pitch_jitter": 0.06,
+      "license": "CC0 1.0"
+    },
+    "pickup_weapon": {
+      "use": "무기 전리품 줍기",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/pickup_weapon_impactMetal_light_000.ogg",
+          "source": "Kenney impact-sounds/impactMetal_light_000.ogg",
+          "seconds": 0.351,
+          "gain_db": -10.04,
+          "sha256": "33b5e6e37c6e9d54e07bf5a89b12c76e879f40c1ea83cdd82714df1d6f9fec6d"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/pickup_weapon_impactMetal_light_001.ogg",
+          "source": "Kenney impact-sounds/impactMetal_light_001.ogg",
+          "seconds": 0.252,
+          "gain_db": -10.05,
+          "sha256": "fba69c467ddd85da7b1d82e259f936b876d9ba6a3d6f1b24bdd10468e46bfe08"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/pickup_weapon_impactMetal_light_002.ogg",
+          "source": "Kenney impact-sounds/impactMetal_light_002.ogg",
+          "seconds": 0.236,
+          "gain_db": -9.62,
+          "sha256": "25a96f90a9a1f88a531e824e126f0519504625e5635e65a72e4f31611428db29"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/pickup_weapon_impactMetal_light_003.ogg",
+          "source": "Kenney impact-sounds/impactMetal_light_003.ogg",
+          "seconds": 0.482,
+          "gain_db": -9.52,
+          "sha256": "92d5db6bfc672d9dc1b4f390b2900504f013187fa36335472554fafefa9050b1"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/pickup_weapon_impactMetal_light_004.ogg",
+          "source": "Kenney impact-sounds/impactMetal_light_004.ogg",
+          "seconds": 0.213,
+          "gain_db": -9.71,
+          "sha256": "9b1c35820fba507081261f19ab5f461f69a5e2627a7d91acdb73ca3cfc997979"
+        }
+      ],
+      "min_interval_s": 0.0,
+      "pitch_jitter": 0.06,
+      "license": "CC0 1.0"
+    },
+    "potion_use": {
+      "use": "물약 마시기",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/potion_use_impactGlass_light_000.ogg",
+          "source": "Kenney impact-sounds/impactGlass_light_000.ogg",
+          "seconds": 0.21,
+          "gain_db": -7.44,
+          "sha256": "d750cf88097d0c3e69920e6e14496e1444e1a9da01aa4cca8f5ec8cb44c57b4f"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/potion_use_impactGlass_light_001.ogg",
+          "source": "Kenney impact-sounds/impactGlass_light_001.ogg",
+          "seconds": 0.21,
+          "gain_db": -8.1,
+          "sha256": "05e513fbd42829060eb37855f8c3866722ec5c39a8937c9bfde518cc609effa2"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/potion_use_impactGlass_light_002.ogg",
+          "source": "Kenney impact-sounds/impactGlass_light_002.ogg",
+          "seconds": 0.21,
+          "gain_db": -7.82,
+          "sha256": "710db7451bb7857b9140dfe6afe4621ea2188ad65eda3919c569d1bb285b933d"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/potion_use_impactGlass_light_003.ogg",
+          "source": "Kenney impact-sounds/impactGlass_light_003.ogg",
+          "seconds": 0.21,
+          "gain_db": -7.92,
+          "sha256": "765290ce32fa108c939a0dbd6fbacbcd05abde622b57b708eb8a64058ef4225a"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/potion_use_impactGlass_light_004.ogg",
+          "source": "Kenney impact-sounds/impactGlass_light_004.ogg",
+          "seconds": 0.21,
+          "gain_db": -8.18,
+          "sha256": "f535b7cb7835400d8d28bcf9e1cf047ce3c0eb7a6456bdb1a4a27acbec1ed2cb"
+        }
+      ],
+      "min_interval_s": 0.3,
+      "pitch_jitter": 0.06,
+      "license": "CC0 1.0"
+    },
+    "equip": {
+      "use": "장비 장착·해제",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/equip_beltHandle1.ogg",
+          "source": "Kenney rpg-audio/beltHandle1.ogg",
+          "seconds": 0.277,
+          "gain_db": -2.67,
+          "sha256": "2ef665bd8b65dbe669f4560be38a6d8f04a162e618b15a49e3e71b58e558aab0"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/equip_beltHandle2.ogg",
+          "source": "Kenney rpg-audio/beltHandle2.ogg",
+          "seconds": 0.477,
+          "gain_db": -2.56,
+          "sha256": "f3b692d5c83263c25bce779805b212dbab515d18a603c695fc6a1e8650cf5366"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/equip_clothBelt.ogg",
+          "source": "Kenney rpg-audio/clothBelt.ogg",
+          "seconds": 0.723,
+          "gain_db": -2.63,
+          "sha256": "f29560a2aea95bbfeb643e1e8f56ec2b6f7e32f32ce4e140645a36db81de3253"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/equip_clothBelt2.ogg",
+          "source": "Kenney rpg-audio/clothBelt2.ogg",
+          "seconds": 0.753,
+          "gain_db": 0.01,
+          "sha256": "d545b1d9f20e6188140aaf551a96f1e82fe0d15f7ca066fac8b065e1231e0038"
+        }
+      ],
+      "min_interval_s": 0.0,
+      "pitch_jitter": 0.06,
+      "license": "CC0 1.0"
+    },
+    "item_drop": {
+      "use": "아이템 버리기",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/item_drop_dropLeather.ogg",
+          "source": "Kenney rpg-audio/dropLeather.ogg",
+          "seconds": 0.415,
+          "gain_db": -0.13,
+          "sha256": "097e1d3b74949b0145fda0519d40b7e0773ab82ec4858727f95be830927e1a45"
+        }
+      ],
+      "min_interval_s": 0.0,
+      "pitch_jitter": 0.06,
+      "license": "CC0 1.0"
+    },
+    "door": {
+      "use": "건물 문(상호작용)",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/door_doorOpen_1.ogg",
+          "source": "Kenney rpg-audio/doorOpen_1.ogg",
+          "seconds": 0.919,
+          "gain_db": -9.1,
+          "sha256": "4ab93bab96522d8eb109ff96dc57cb6765deb02448fe14c10472084be5bb2a0b"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/door_doorOpen_2.ogg",
+          "source": "Kenney rpg-audio/doorOpen_2.ogg",
+          "seconds": 1.413,
+          "gain_db": -9.08,
+          "sha256": "68962fb0458c9bac59dec3adefa9849703c7c89d34712de03dd0075d095e79e9"
+        }
+      ],
+      "min_interval_s": 0.5,
+      "pitch_jitter": 0.06,
+      "license": "CC0 1.0"
+    },
+    "ui_open": {
+      "use": "인벤토리·창 열기",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/ui_open_open_001.ogg",
+          "source": "Kenney interface-sounds/open_001.ogg",
+          "seconds": 0.148,
+          "gain_db": -10.14,
+          "sha256": "a27c6bb0df7da1e6af5dd5937593c98bc58b6e513f42fe6a3254cd6a6949c648"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/ui_open_open_002.ogg",
+          "source": "Kenney interface-sounds/open_002.ogg",
+          "seconds": 0.314,
+          "gain_db": -10.08,
+          "sha256": "24ff224fe2c09c6aed1b41249825382dc74cf324b887ff279d8494912ce2beee"
+        }
+      ],
+      "min_interval_s": 0.0,
+      "pitch_jitter": 0.0,
+      "license": "CC0 1.0"
+    },
+    "ui_close": {
+      "use": "인벤토리·창 닫기",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/ui_close_close_001.ogg",
+          "source": "Kenney interface-sounds/close_001.ogg",
+          "seconds": 0.148,
+          "gain_db": -10.08,
+          "sha256": "44af8249b933e0fd35ec957a638bb1a0b01f85b53fbe9674bf77bd3ca3168ef4"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/ui_close_close_002.ogg",
+          "source": "Kenney interface-sounds/close_002.ogg",
+          "seconds": 0.314,
+          "gain_db": -9.97,
+          "sha256": "bc4279d2bb2bf86592473eab6a8eab55e51b54a8619315000dbd780a83b102d8"
+        }
+      ],
+      "min_interval_s": 0.0,
+      "pitch_jitter": 0.0,
+      "license": "CC0 1.0"
+    },
+    "ui_click": {
+      "use": "버튼·칸 클릭",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/ui_click_click_001.ogg",
+          "source": "Kenney interface-sounds/click_001.ogg",
+          "seconds": 0.1,
+          "gain_db": -11.65,
+          "sha256": "ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/ui_click_click_002.ogg",
+          "source": "Kenney interface-sounds/click_002.ogg",
+          "seconds": 0.01,
+          "gain_db": -12.15,
+          "sha256": "adcd1f4adc35f1b41bc1b5bbefeff7aa44f2f3f0d96d3199b544140c7c1e761c"
+        }
+      ],
+      "min_interval_s": 0.0,
+      "pitch_jitter": 0.0,
+      "license": "CC0 1.0"
+    },
+    "ui_hover": {
+      "use": "마우스 올림(칸이 바뀔 때만)",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/ui_hover_tick_001.ogg",
+          "source": "Kenney interface-sounds/tick_001.ogg",
+          "seconds": 0.023,
+          "gain_db": -22.2,
+          "sha256": "9d057b918024c787bbe6c00beed13a7ef72a3fa0c259add3cef36582792f4230"
+        },
+        {
+          "file": "Resources/Audio_v001/Sfx/ui_hover_tick_002.ogg",
+          "source": "Kenney interface-sounds/tick_002.ogg",
+          "seconds": 0.023,
+          "gain_db": -21.79,
+          "sha256": "869442f54214be902ec7437f79e400dc91c1bfd90d18a6dd2d5b7e41ffbf457b"
+        }
+      ],
+      "min_interval_s": 0.05,
+      "pitch_jitter": 0.0,
+      "license": "CC0 1.0"
+    },
+    "ui_error": {
+      "use": "할 수 없는 동작(가방 가득 참 등)",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/ui_error_error_004.ogg",
+          "source": "Kenney interface-sounds/error_004.ogg",
+          "seconds": 0.103,
+          "gain_db": -11.75,
+          "sha256": "0b574cea597d96507e782ae9764f88482ce49f46e931e57054bf7150047f2d69"
+        }
+      ],
+      "min_interval_s": 0.2,
+      "pitch_jitter": 0.0,
+      "license": "CC0 1.0"
+    },
+    "dialogue_next": {
+      "use": "대화 넘기기",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/dialogue_next_select_002.ogg",
+          "source": "Kenney interface-sounds/select_002.ogg",
+          "seconds": 0.043,
+          "gain_db": -16.03,
+          "sha256": "4cc6ac5341b9b2c86fef80c347de028e9ab9f2e037586ac7d9fa59a403a1c012"
+        }
+      ],
+      "min_interval_s": 0.0,
+      "pitch_jitter": 0.0,
+      "license": "CC0 1.0"
+    },
+    "dialogue_open": {
+      "use": "NPC와 대화 시작",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/dialogue_open_bookOpen.ogg",
+          "source": "Kenney rpg-audio/bookOpen.ogg",
+          "seconds": 0.154,
+          "gain_db": 2.5,
+          "sha256": "953390534377222bee89ac8cd9e60a58fdc037c71a4d7c18c43cd647c7f34ba8"
+        }
+      ],
+      "min_interval_s": 0.0,
+      "pitch_jitter": 0.0,
+      "license": "CC0 1.0"
+    },
+    "quest_accept": {
+      "use": "퀘스트 받기",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/quest_accept_bookFlip2.ogg",
+          "source": "Kenney rpg-audio/bookFlip2.ogg",
+          "seconds": 0.43,
+          "gain_db": -1.26,
+          "sha256": "3409042acbfaebc24c1a6327dc073e36f9250841712e96c5040da566a97df73c"
+        }
+      ],
+      "min_interval_s": 0.0,
+      "pitch_jitter": 0.0,
+      "license": "CC0 1.0"
+    },
+    "quest_complete": {
+      "use": "퀘스트 완료",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/quest_complete_confirmation_002.ogg",
+          "source": "Kenney interface-sounds/confirmation_002.ogg",
+          "seconds": 0.539,
+          "gain_db": -7.04,
+          "sha256": "33b17a9a9a2397c62b285c52c33a907fdffb476909c99e42dde603f6a7a8b12c"
+        }
+      ],
+      "min_interval_s": 0.0,
+      "pitch_jitter": 0.0,
+      "license": "CC0 1.0"
+    },
+    "level_up": {
+      "use": "레벨 업",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/level_up_confirmation_004.ogg",
+          "source": "Kenney interface-sounds/confirmation_004.ogg",
+          "seconds": 0.49,
+          "gain_db": -5.09,
+          "sha256": "568967a3d9f8a8f6af54ea01729c4882284308f2a27d78c07ffd7ee0d6951661"
+        }
+      ],
+      "min_interval_s": 0.0,
+      "pitch_jitter": 0.0,
+      "license": "CC0 1.0"
+    },
+    "notify": {
+      "use": "알림 문구",
+      "variants": [
+        {
+          "file": "Resources/Audio_v001/Sfx/notify_question_001.ogg",
+          "source": "Kenney interface-sounds/question_001.ogg",
+          "seconds": 0.491,
+          "gain_db": -14.1,
+          "sha256": "abb8f9e4eb2071491b0b15f84ee302386b1847609310c1b000ae174639a6cc5a"
+        }
+      ],
+      "min_interval_s": 0.5,
+      "pitch_jitter": 0.0,
+      "license": "CC0 1.0"
+    }
+  },
+  "levels": {
+    "music_rms_db": -20.0,
+    "sfx_peak_db": -3.0
+  }
+}
