@@ -60,6 +60,7 @@
     <ClInclude Include="GameAudioBackend.h" />
     <ClInclude Include="WindowInput.h" />
     <ClInclude Include="ManifestJson.h" />
+    <ClInclude Include="SaveGame.h" />
     <ClInclude Include="Test3DAsset.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
@@ -161,6 +162,7 @@
     <ClCompile Include="FirstLevel.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
+    <ClCompile Include="SaveGame.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="FirstLevelDamage.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
