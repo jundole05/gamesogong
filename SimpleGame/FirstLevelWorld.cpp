@@ -1040,6 +1040,7 @@ namespace tutorial
                 supplyMedicine = Clamp(supplyMedicine + 12);
                 if (!world.memories.count("herbs_delivered"))
                 {
+                    autoSavePending = true;
                     GameAudio().Play("quest_complete");
                     npc->trust += 12;
                     npc->affinity += 8;
@@ -1073,6 +1074,7 @@ namespace tutorial
                 {
                     if (world.pathAccess != "community_rules")
                     {
+                        autoSavePending = true;
                         GameAudio().Play("quest_complete");
                     }
                     world.pathAccess = "community_rules";

@@ -7,6 +7,7 @@
 #include "RpgProgress.h"
 #include "OpenWorldState.h"
 #include "SaveSlots.h"
+#include <chrono>
 #include <random>
 #include <utility>
 
@@ -18,6 +19,7 @@ namespace tutorial
     {
     public:
         void Reset();
+        void SaveOnExit();
 
         void SetWorldSeed(std::uint32_t seed)
         {
@@ -320,6 +322,7 @@ namespace tutorial
         void ApplySettingsControl(int row, int direction);
         void DrawSettingsEntry(TutorialRenderer& renderer);
         void DrawSettings(TutorialRenderer& renderer);
+        void DrawSaveIndicator(TutorialRenderer& renderer);
 
         bool Paused() const
         {
@@ -330,6 +333,15 @@ namespace tutorial
         bool musicNearRoad = true;
         float recentCombat = 0, combatMusicHold = 0;
         float loadGrace = 0;
+
+        struct Threats
+        {
+            bool targeted = false;
+            bool danger = false;
+        };
+
+        Threats PlayerThreats() const;
+        bool InCombat() const;
         void WorldInterface(TutorialRenderer& renderer);
         void DrawWorldActor(TutorialRenderer& renderer, int kind, int index, Vec2 position);
         void RecordWorld(const std::string& id,
@@ -385,6 +397,22 @@ namespace tutorial
         float noticeTimer = 0;
         std::wstring notice;
 
+        enum class SaveBlock
+        {
+            None,
+            Combat,
+            NoLivingPlayer
+        };
+
+        bool sessionActive = false;
+        bool autoSavePending = false;
+        int autoSaveVillage = -1;
+        float saveIndicator = 0;
+        std::chrono::steady_clock::time_point nextAutoSaveAttempt =
+            (std::chrono::steady_clock::time_point::min)();
+        void UpdateAutoSave();
+        bool TryAutoSave(bool endingSession);
+        SaveBlock SaveBlocked() const;
         void ResetSession(std::optional<std::uint32_t> seed = std::nullopt);
         SaveGame CaptureSave() const;
         bool SaveCurrentGame(SaveSlot slot);

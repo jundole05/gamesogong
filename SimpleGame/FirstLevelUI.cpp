@@ -557,6 +557,15 @@ namespace tutorial
         }
     }
 
+    void FirstLevel::DrawSaveIndicator(TutorialRenderer& renderer)
+    {
+        if (saveIndicator > 0)
+        {
+            Panel(renderer, 1090, 664, 166, 38);
+            renderer.Text(1111, 674, L"저장 중…", 16, Color(0xf1d39c));
+        }
+    }
+
     void FirstLevel::DrawStats(TutorialRenderer& renderer)
     {
         renderer.Text(224, 140, L"모험가의 능력치", 28, Color(0xf1d39c));

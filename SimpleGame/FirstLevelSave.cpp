@@ -71,12 +71,63 @@ namespace tutorial
 
     bool FirstLevel::SaveCurrentGame(SaveSlot slot)
     {
-        if (health <= 0)
+        if (SaveBlocked() != SaveBlock::None)
         {
             return false;
         }
         SyncStoryVillage(true);
-        return WriteSaveSlot(slot, CaptureSave());
+        if (!WriteSaveSlot(slot, CaptureSave()))
+        {
+            return false;
+        }
+        saveIndicator = 1;
+        return true;
+    }
+
+    FirstLevel::SaveBlock FirstLevel::SaveBlocked() const
+    {
+        if (!sessionActive || health <= 0 || !player.IsActive())
+        {
+            return SaveBlock::NoLivingPlayer;
+        }
+        return InCombat() ? SaveBlock::Combat : SaveBlock::None;
+    }
+
+    void FirstLevel::UpdateAutoSave()
+    {
+        int village = VillageAt(player.GetPosition());
+        autoSavePending |= village >= 0 && village != autoSaveVillage;
+        autoSaveVillage = village;
+        if (autoSavePending)
+        {
+            TryAutoSave(false);
+        }
+    }
+
+    bool FirstLevel::TryAutoSave(bool endingSession)
+    {
+        using namespace std::chrono;
+        auto now = steady_clock::now();
+        if (!endingSession && now < nextAutoSaveAttempt)
+        {
+            return false;
+        }
+        if (SaveBlocked() != SaveBlock::None)
+        {
+            return false;
+        }
+        bool saved = SaveCurrentGame(SaveSlot::Auto);
+        nextAutoSaveAttempt = steady_clock::now() + seconds(saved ? 30 : 5);
+        if (saved)
+        {
+            autoSavePending = false;
+        }
+        return saved;
+    }
+
+    void FirstLevel::SaveOnExit()
+    {
+        TryAutoSave(true);
     }
 
     bool FirstLevel::LoadGame(SaveSlot slot)
@@ -197,6 +248,7 @@ namespace tutorial
         flow = map.Distances(position, 24);
         flowTimer = .25f;
         loadGrace = 3;
+        autoSaveVillage = VillageAt(position);
         UpdateWorldVisuals(0);
     }
 } // namespace tutorial

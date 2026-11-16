@@ -60,6 +60,9 @@ namespace tutorial
         InitializeActions();
         musicVillage = musicRoadX = musicRoadY = -1;
         recentCombat = combatMusicHold = loadGrace = 0;
+        autoSavePending = false;
+        autoSaveVillage = VillageAt(player.GetPosition());
+        saveIndicator = 0;
     }
 
     void FirstLevel::GenerateMap(std::uint32_t seed)
@@ -325,6 +328,10 @@ namespace tutorial
             }
         }
         screen = next;
+        if (next == Screen::Intro || next == Screen::Play)
+        {
+            sessionActive = next == Screen::Play;
+        }
         ClearInput();
     }
 
@@ -451,6 +458,7 @@ namespace tutorial
 
         if (levelUp)
         {
+            autoSavePending = true;
             GameAudio().Play("level_up");
             health = progress.MaxHealth();
             effects.push_back({player.GetPosition(), L"레벨 상승", 0xffe29b, 2});
@@ -953,21 +961,11 @@ namespace tutorial
         }
     }
 
-    void FirstLevel::UpdateAudioMusic(float dt, bool immediate)
+    FirstLevel::Threats FirstLevel::PlayerThreats() const
     {
-        if (screen == Screen::Intro)
-        {
-            GameAudio().SetMusic("title", false, immediate);
-            return;
-        }
-        bool ducked = Paused() || screen == Screen::Inventory;
-        if (!Paused())
-        {
-            recentCombat = (std::max)(0.f, recentCombat - dt);
-        }
+        Threats threats;
+        threats.danger = health * 4 <= progress.MaxHealth();
         auto position = player.GetPosition();
-        bool targeted = false;
-        bool danger = health * 4 <= progress.MaxHealth();
         bool inSafeVillage = VillageAt(position) >= 0;
         for (const auto& enemy : enemies)
         {
@@ -977,8 +975,8 @@ namespace tutorial
             }
             Vec2 delta = enemy.GetPosition() - position;
             float distance2 = delta.x * delta.x + delta.y * delta.y;
-            targeted |= !inSafeVillage && distance2 <= 81.f;
-            danger |= enemy.kind == 2 && distance2 <= 196.f;
+            threats.targeted |= !inSafeVillage && distance2 <= 81.f;
+            threats.danger |= enemy.kind == 2 && distance2 <= 196.f;
         }
         for (const auto& npc : residents)
         {
@@ -988,10 +986,28 @@ namespace tutorial
             }
             Vec2 delta = npc.GetPosition() - position;
             float distance2 = delta.x * delta.x + delta.y * delta.y;
-            targeted |= npc.attack.active && npc.attackTarget == player.GetId();
-            danger |= distance2 <= 100.f;
+            threats.targeted |= npc.attack.active && npc.attackTarget == player.GetId();
+            threats.danger |= distance2 <= 100.f;
         }
-        if ((loadGrace <= 0 && targeted && health > 0) || recentCombat > 0)
+        threats.targeted = threats.targeted && health > 0 && loadGrace <= 0;
+        return threats;
+    }
+
+    bool FirstLevel::InCombat() const
+    {
+        return recentCombat > 0 || PlayerThreats().targeted;
+    }
+
+    void FirstLevel::UpdateAudioMusic(float dt, bool immediate)
+    {
+        if (!sessionActive)
+        {
+            GameAudio().SetMusic("title", false, immediate);
+            return;
+        }
+        bool ducked = Paused() || screen == Screen::Inventory;
+        auto threats = PlayerThreats();
+        if (threats.targeted || recentCombat > 0)
         {
             combatMusicHold = 6.f;
         }
@@ -1000,6 +1016,7 @@ namespace tutorial
             combatMusicHold = (std::max)(0.f, combatMusicHold - dt);
         }
 
+        auto position = player.GetPosition();
         if (musicVillage < 0 || Length(position - VillageDefinitions()[musicVillage].centre) > 26.f)
         {
             musicVillage = VillageAt(position, 22.f);
@@ -1009,7 +1026,7 @@ namespace tutorial
             GameAudio().SetMusic("combat", ducked, immediate);
             return;
         }
-        if (danger && loadGrace <= 0)
+        if (threats.danger && loadGrace <= 0)
         {
             GameAudio().SetMusic("danger", ducked, immediate);
             return;
@@ -1054,6 +1071,7 @@ namespace tutorial
     void FirstLevel::Update(float dt)
     {
         ProfileScope profileScope(PerfStage::Update);
+        saveIndicator = (std::max)(0.f, saveIndicator - dt);
         if (screen == Screen::Intro || Paused())
         {
             return;
@@ -1061,6 +1079,7 @@ namespace tutorial
         int healthBefore = health;
         Vec2 positionBefore = player.GetPosition();
         bool dashBefore = dash > 0;
+        recentCombat = (std::max)(0.f, recentCombat - dt);
         UpdateHitFx(dt);
         UpdateDamageNumbers(dt);
         shakeTime = (std::max)(0.f, shakeTime - dt);
@@ -1220,6 +1239,7 @@ namespace tutorial
                                          return effect.IsDestroyed();
                                      }),
                       effects.end());
+        UpdateAutoSave();
     }
 
     void FirstLevel::EffectQuad(TutorialRenderer& renderer,
@@ -2216,6 +2236,7 @@ namespace tutorial
                        {
                            DrawActionBar(renderer);
                        }
+                       DrawSaveIndicator(renderer);
                    });
         renderer.End(player3D.renderer.BufferBytes() + worldSet.BufferBytes(),
                      skeletal::TextureSet::SharedPayloadBytes());

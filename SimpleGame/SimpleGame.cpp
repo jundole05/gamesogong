@@ -254,6 +254,7 @@ namespace
         }
         else
         {
+            firstLevel.SaveOnExit();
             monitor.Publish(firstLevel, false, true, false);
             tutorial::GameAudio().Shutdown();
             firstLevel.ShutdownRendering();
