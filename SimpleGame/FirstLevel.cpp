@@ -44,23 +44,28 @@ namespace tutorial
 
     void FirstLevel::Reset()
     {
+        ResetSession();
+        ChangeScreen(Screen::Intro);
+    }
+
+    void FirstLevel::ResetSession(std::optional<std::uint32_t> seed)
+    {
         progress = RpgProgress();
         time = 0;
         allocatedPoint = false;
         auto now = std::chrono::high_resolution_clock::now().time_since_epoch().count();
-        random.seed(hasFixedWorldSeed ? fixedWorldSeed : static_cast<std::uint32_t>(now));
-        GenerateMap();
+        random.seed(seed.value_or(hasFixedWorldSeed ? fixedWorldSeed : static_cast<std::uint32_t>(now)));
+        GenerateMap(seed ? *seed : hasFixedWorldSeed ? fixedWorldSeed : random());
         InitializeWorld();
         InitializeActions();
         musicVillage = musicRoadX = musicRoadY = -1;
-        recentCombat = combatMusicHold = 0;
-        ChangeScreen(Screen::Intro);
+        recentCombat = combatMusicHold = loadGrace = 0;
     }
 
-    void FirstLevel::GenerateMap()
+    void FirstLevel::GenerateMap(std::uint32_t seed)
     {
         ProfileScope profileScope(PerfStage::MapGeneration);
-        map.Generate(hasFixedWorldSeed ? fixedWorldSeed : random());
+        map.Generate(seed);
         player.ResetState(LevelMap::Camp());
         CreateActors();
         camera = player.GetPosition();
@@ -858,7 +863,8 @@ namespace tutorial
                 enemy.windup -= enemyDt;
                 if (enemy.windup <= 0)
                 {
-                    if (health > 0 && player.IsActive() && VillageAt(player.GetPosition()) < 0 &&
+                    if (loadGrace <= 0 && health > 0 && player.IsActive() &&
+                        VillageAt(player.GetPosition()) < 0 &&
                         Length(player.GetPosition() - enemy.aim) < 1.25f &&
                         ClearLine(enemy.GetPosition(), player.GetPosition()))
                     {
@@ -886,8 +892,8 @@ namespace tutorial
 
             float distance = Length(player.GetPosition() - enemy.GetPosition());
             // Safe camp: enemies neither pursue nor begin attacks inside its boundary.
-            if (pushed || health <= 0 || !player.IsActive() || VillageAt(player.GetPosition()) >= 0 ||
-                distance > 9)
+            if (pushed || loadGrace > 0 || health <= 0 || !player.IsActive() ||
+                VillageAt(player.GetPosition()) >= 0 || distance > 9)
             {
                 continue;
             }
@@ -947,11 +953,11 @@ namespace tutorial
         }
     }
 
-    void FirstLevel::UpdateAudioMusic(float dt)
+    void FirstLevel::UpdateAudioMusic(float dt, bool immediate)
     {
         if (screen == Screen::Intro)
         {
-            GameAudio().SetMusic("title", false);
+            GameAudio().SetMusic("title", false, immediate);
             return;
         }
         bool ducked = Paused() || screen == Screen::Inventory;
@@ -985,7 +991,7 @@ namespace tutorial
             targeted |= npc.attack.active && npc.attackTarget == player.GetId();
             danger |= distance2 <= 100.f;
         }
-        if ((targeted && health > 0) || recentCombat > 0)
+        if ((loadGrace <= 0 && targeted && health > 0) || recentCombat > 0)
         {
             combatMusicHold = 6.f;
         }
@@ -1000,12 +1006,12 @@ namespace tutorial
         }
         if (combatMusicHold > 0)
         {
-            GameAudio().SetMusic("combat", ducked);
+            GameAudio().SetMusic("combat", ducked, immediate);
             return;
         }
-        if (danger)
+        if (danger && loadGrace <= 0)
         {
-            GameAudio().SetMusic("danger", ducked);
+            GameAudio().SetMusic("danger", ducked, immediate);
             return;
         }
         if (musicVillage >= 0)
@@ -1015,7 +1021,7 @@ namespace tutorial
                                                        "village_amberfield",
                                                        "village_mistharbor",
                                                        "village_emberhollow"};
-            GameAudio().SetMusic(villageMusic[musicVillage], ducked);
+            GameAudio().SetMusic(villageMusic[musicVillage], ducked, immediate);
             return;
         }
 
@@ -1042,7 +1048,7 @@ namespace tutorial
                 }
             }
         }
-        GameAudio().SetMusic(musicNearRoad ? "field_day" : "field_quiet", ducked);
+        GameAudio().SetMusic(musicNearRoad ? "field_day" : "field_quiet", ducked, immediate);
     }
 
     void FirstLevel::Update(float dt)
@@ -1197,6 +1203,7 @@ namespace tutorial
         }
 
         UpdateWorldVisuals(dt);
+        loadGrace = (std::max)(0.f, loadGrace - dt);
         SyncStoryVillage(true);
         loot.erase(std::remove_if(loot.begin(),
                                   loot.end(),

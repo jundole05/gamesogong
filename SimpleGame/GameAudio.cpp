@@ -279,7 +279,10 @@ namespace tutorial
             void Begin(ma_uint64 start, ma_uint64 fade)
             {
                 begin = start;
-                ma_sound_set_fade_start_in_pcm_frames(&gain.handle, 0, 1, fade, start);
+                if (fade)
+                {
+                    ma_sound_set_fade_start_in_pcm_frames(&gain.handle, 0, 1, fade, start);
+                }
                 Schedule(0, start, false);
                 Schedule(1, ends[0] - overlap, true);
                 ma_sound_set_stop_time_with_fade_in_pcm_frames(&streams[0].handle, ends[0], overlap);
@@ -444,7 +447,7 @@ namespace tutorial
                 ma_sound_group_set_volume(&effectBus.handle, master * settings.effects / 100.f);
             }
 
-            void UpdateMusic(const std::string& wanted)
+            void UpdateMusic(const std::string& wanted, bool immediate)
             {
                 auto now = ma_engine_get_time_in_pcm_frames(&engine.handle);
                 retiring.erase(std::remove_if(retiring.begin(),
@@ -459,7 +462,7 @@ namespace tutorial
                     AudioLog(selectedMusic + ": loop stream failed");
                     activeMusic.reset();
                 }
-                if (wanted == selectedMusic || retiring.size() >= 2)
+                if (!immediate && (wanted == selectedMusic || retiring.size() >= 2))
                 {
                     return;
                 }
@@ -476,10 +479,14 @@ namespace tutorial
                     }
                 }
                 auto rate = ma_engine_get_sample_rate(&engine.handle);
-                auto fade = ma_uint64(rate) * 2;
+                auto fade = immediate ? 0 : ma_uint64(rate) * 2;
                 now = ma_engine_get_time_in_pcm_frames(&engine.handle);
-                auto start = now + rate / 20;
-                if (activeMusic && activeMusic->begin <= now)
+                auto start = immediate ? now : now + rate / 20;
+                if (immediate)
+                {
+                    retiring.clear();
+                }
+                else if (activeMusic && activeMusic->begin <= now)
                 {
                     activeMusic->Retire(start, fade);
                     retiring.push_back(std::move(activeMusic));
@@ -571,7 +578,7 @@ namespace tutorial
         std::thread worker;
         std::vector<Request> inbox;
         GameSettings desired;
-        bool settingsDirty = true, ducked = false;
+        bool settingsDirty = true, ducked = false, immediateMusic = false;
         std::string wantedMusic;
 
         void Run()
@@ -587,7 +594,7 @@ namespace tutorial
                     while (!stopping)
                     {
                         GameSettings settings;
-                        bool apply = false, duck = false;
+                        bool apply = false, duck = false, immediate = false;
                         {
                             std::unique_lock<std::mutex> lock(mutex);
                             wake.wait_for(lock,
@@ -603,6 +610,8 @@ namespace tutorial
                             requests.swap(inbox);
                             settings = desired;
                             music = wantedMusic;
+                            immediate = immediateMusic;
+                            immediateMusic = false;
                             duck = ducked;
                             apply = settingsDirty;
                             settingsDirty = false;
@@ -616,7 +625,7 @@ namespace tutorial
                             mixer.Play(request.event, request.gain, request.pan);
                         }
                         requests.clear();
-                        mixer.UpdateMusic(music);
+                        mixer.UpdateMusic(music, immediate);
                     }
                 }
             }
@@ -724,13 +733,13 @@ namespace tutorial
         notifyPending = false;
     }
 
-    void AudioSystem::SetMusic(const char* track, bool ducked)
+    void AudioSystem::SetMusic(const char* track, bool ducked, bool immediate)
     {
         if (musicKey != track && std::string_view(track) == "combat")
         {
             Play("sword_draw");
         }
-        if (musicKey == track && musicDucked == ducked)
+        if (!immediate && musicKey == track && musicDucked == ducked)
         {
             return;
         }
@@ -743,6 +752,7 @@ namespace tutorial
         {
             std::lock_guard<std::mutex> lock(state->mutex);
             state->wantedMusic = musicKey;
+            state->immediateMusic = immediate;
             state->ducked = musicDucked;
             state->settingsDirty = true;
         }

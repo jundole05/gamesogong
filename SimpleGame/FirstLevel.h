@@ -6,6 +6,7 @@
 #include "Actor.h"
 #include "RpgProgress.h"
 #include "OpenWorldState.h"
+#include "SaveSlots.h"
 #include <random>
 #include <utility>
 
@@ -27,7 +28,7 @@ namespace tutorial
         void InitializeRendering(bool legacy, TutorialRenderer& renderer);
         void ShutdownRendering();
         void Update(float dt);
-        void UpdateAudioMusic(float dt);
+        void UpdateAudioMusic(float dt, bool immediate = false);
         void Draw(TutorialRenderer& renderer);
         void KeyDown(unsigned char key);
         void KeyUp(unsigned char key);
@@ -328,6 +329,7 @@ namespace tutorial
         int musicVillage = -1, musicRoadX = -1, musicRoadY = -1;
         bool musicNearRoad = true;
         float recentCombat = 0, combatMusicHold = 0;
+        float loadGrace = 0;
         void WorldInterface(TutorialRenderer& renderer);
         void DrawWorldActor(TutorialRenderer& renderer, int kind, int index, Vec2 position);
         void RecordWorld(const std::string& id,
@@ -383,7 +385,13 @@ namespace tutorial
         float noticeTimer = 0;
         std::wstring notice;
 
-        void GenerateMap();
+        void ResetSession(std::optional<std::uint32_t> seed = std::nullopt);
+        SaveGame CaptureSave() const;
+        bool SaveCurrentGame(SaveSlot slot);
+        bool LoadGame(SaveSlot slot);
+        void RestoreSave(SaveGame save);
+        Vec2 SafeLoadPosition(Vec2 position, const std::string& region) const;
+        void GenerateMap(std::uint32_t seed);
         void CreateActors();
         void WorldLabels(TutorialRenderer& renderer);
         void Respawn(Enemy& enemy);

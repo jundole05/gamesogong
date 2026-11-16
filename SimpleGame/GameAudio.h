@@ -26,7 +26,7 @@ namespace tutorial
         void Shutdown();
         void Play(const char* event, float gain = 1, float pan = 0);
         void EndFrame();
-        void SetMusic(const char* track, bool ducked);
+        void SetMusic(const char* track, bool ducked, bool immediate = false);
         void SetSettings(GameSettings value);
 
         const GameSettings& Settings() const

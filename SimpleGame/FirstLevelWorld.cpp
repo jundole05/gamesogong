@@ -283,7 +283,7 @@ namespace tutorial
         }
         else if (npc.attackTarget == player.GetId())
         {
-            if (health <= 0 || invulnerable > 0)
+            if (loadGrace > 0 || health <= 0 || invulnerable > 0)
             {
                 if (health > 0 && dodgeProtection > 0)
                 {
@@ -587,7 +587,7 @@ namespace tutorial
                         break;
                     }
                 }
-                if (!npc.attack.active && health > 0 && player.IsActive() &&
+                if (!npc.attack.active && loadGrace <= 0 && health > 0 && player.IsActive() &&
                     Distance(npc.GetPosition(), player.GetPosition()) < 1.6f && invulnerable <= 0 &&
                     ClearLine(npc.GetPosition(), player.GetPosition()))
                 {

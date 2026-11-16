@@ -1,0 +1,202 @@
+#include "FirstLevel.h"
+#include "GameAudio.h"
+#include <chrono>
+
+namespace tutorial
+{
+    namespace
+    {
+        bool InMap(Vec2 position)
+        {
+            return position.x >= 0 && position.y >= 0 && position.x < LevelMap::Width &&
+                   position.y < LevelMap::Height;
+        }
+
+        Vec2 SavedPosition(const std::optional<Vec2>& position, Vec2 fallback)
+        {
+            return position && InMap(*position) ? *position : fallback;
+        }
+
+        Vec2 SavedDirection(Vec2 direction)
+        {
+            float length = std::hypot(direction.x, direction.y);
+            return length > .001f ? direction * (1 / length) : Vec2{1, 0};
+        }
+    } // namespace
+
+    SaveGame FirstLevel::CaptureSave() const
+    {
+        using namespace std::chrono;
+        SaveGame save;
+        save.summary.savedAt = static_cast<std::uint64_t>(
+            duration_cast<milliseconds>(system_clock::now().time_since_epoch()).count());
+        save.summary.level = progress.level;
+        save.summary.region = RegionAt(player.GetPosition());
+        save.summary.day = world.day;
+        save.summary.playSeconds = time;
+        save.worldSeed = map.Seed();
+        save.player = {player.GetPosition(), facing, health};
+        save.progress = progress;
+        save.world = world;
+        save.world.region = save.summary.region;
+        save.world.journalOpen = false;
+        save.herbRegrow = herbRegrow;
+        save.allocatedPoint = allocatedPoint;
+        for (const auto& npc : residents)
+        {
+            auto& entry = save.residents[npc.storyId];
+            entry.position = npc.GetPosition();
+            entry.home = npc.home;
+            entry.destination = npc.destination;
+            entry.heading = npc.heading;
+            entry.health = npc.health;
+            entry.wealth = npc.wealth;
+            entry.goods = npc.goods;
+            entry.insight = npc.insight;
+            entry.raidIndex = npc.raidIndex;
+            entry.affinity = npc.affinity;
+            entry.trust = npc.trust;
+            entry.fear = npc.fear;
+            entry.resentment = npc.resentment;
+            entry.actionTimer = npc.actionTimer;
+            entry.thinkTimer = npc.thinkTimer;
+            entry.visitUntil = npc.visitUntil;
+            entry.activity = npc.activity;
+            entry.homeVillage = npc.homeVillage;
+            entry.destinationVillage = npc.destinationVillage;
+            entry.knownNews = npc.knownNews;
+        }
+        return save;
+    }
+
+    bool FirstLevel::SaveCurrentGame(SaveSlot slot)
+    {
+        if (health <= 0)
+        {
+            return false;
+        }
+        SyncStoryVillage(true);
+        return WriteSaveSlot(slot, CaptureSave());
+    }
+
+    bool FirstLevel::LoadGame(SaveSlot slot)
+    {
+        auto loaded = ReadSaveSlot(slot);
+        if (!loaded)
+        {
+            return false;
+        }
+        RestoreSave(std::move(loaded->game));
+        ChangeScreen(Screen::Play);
+        UpdateAudioMusic(0, true);
+        Notify(loaded->fromBackup ? L"저장을 불러왔습니다. 이전 저장을 사용했습니다."
+                                  : L"저장을 불러왔습니다.");
+        return true;
+    }
+
+    Vec2 FirstLevel::SafeLoadPosition(Vec2 position, const std::string& region) const
+    {
+        if (InMap(position) && map.CanStand(position))
+        {
+            return position;
+        }
+
+        const auto& villages = VillageDefinitions();
+        auto village = std::find_if(villages.begin(),
+                                    villages.end(),
+                                    [&](const VillageDefinition& value)
+                                    {
+                                        return value.id == region;
+                                    });
+        Vec2 centre = village != villages.end() ? village->centre : villages[NearestVillage(position)].centre;
+        Vec2 result = LevelMap::Camp();
+        float nearest = 15 * 15;
+        for (int y = int(centre.y) - 14; y <= int(centre.y) + 14; ++y)
+        {
+            for (int x = int(centre.x) - 14; x <= int(centre.x) + 14; ++x)
+            {
+                Vec2 candidate{x + .5f, y + .5f};
+                Vec2 offset = candidate - centre;
+                float distance = offset.x * offset.x + offset.y * offset.y;
+                if (distance < nearest && VillageAt(candidate) >= 0 && map.CanStand(candidate))
+                {
+                    result = candidate;
+                    nearest = distance;
+                }
+            }
+        }
+        return result;
+    }
+
+    void FirstLevel::RestoreSave(SaveGame save)
+    {
+        ResetSession(save.worldSeed);
+        time = save.summary.playSeconds;
+        progress = save.progress;
+        world = std::move(save.world);
+        herbRegrow = save.herbRegrow;
+        allocatedPoint = save.allocatedPoint;
+        loot.clear();
+        conversation.clear();
+        for (auto& enemy : enemies)
+        {
+            // Reapply the spawn rules with the restored player level.
+            enemy.hasSpawned = false;
+            Respawn(enemy);
+        }
+        for (auto& npc : residents)
+        {
+            auto found = save.residents.find(npc.storyId);
+            if (found == save.residents.end())
+            {
+                continue;
+            }
+            auto& entry = found->second;
+            npc.home = SavedPosition(entry.home, npc.home);
+            npc.destination = SavedPosition(entry.destination, npc.home);
+            npc.SetPosition(SavedPosition(entry.position, npc.GetPosition()));
+            npc.heading = SavedDirection(entry.heading);
+            npc.health = entry.health;
+            npc.SetVisible(npc.health > 0);
+            npc.wealth = entry.wealth;
+            npc.goods = entry.goods;
+            npc.insight = entry.insight;
+            npc.raidIndex = entry.raidIndex;
+            npc.affinity = entry.affinity;
+            npc.trust = entry.trust;
+            npc.fear = entry.fear;
+            npc.resentment = entry.resentment;
+            npc.actionTimer = entry.actionTimer;
+            npc.thinkTimer = entry.thinkTimer;
+            npc.visitUntil = entry.visitUntil;
+            npc.destinationVillage = entry.destinationVillage;
+            npc.knownNews = std::move(entry.knownNews);
+            if (entry.activity)
+            {
+                npc.activity = std::move(*entry.activity);
+            }
+            if (entry.homeVillage)
+            {
+                npc.homeVillage = *entry.homeVillage;
+            }
+            Vec2 remaining = npc.destination - npc.GetPosition();
+            if (npc.health > 0 && !npc.staysAtHome && std::hypot(remaining.x, remaining.y) > .1f)
+            {
+                npc.route = map.FindPath(npc.GetPosition(), npc.destination);
+            }
+        }
+
+        Vec2 position = save.player.position.value_or(LevelMap::Camp());
+        position = SafeLoadPosition(position, world.region);
+        player.SetPosition(position);
+        camera = position;
+        world.region = RegionAt(position);
+        health = save.player.health;
+        facing = SavedDirection(save.player.facing);
+        player3D.ResetPose(facing);
+        flow = map.Distances(position, 24);
+        flowTimer = .25f;
+        loadGrace = 3;
+        UpdateWorldVisuals(0);
+    }
+} // namespace tutorial

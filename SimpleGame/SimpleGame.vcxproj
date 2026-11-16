@@ -189,6 +189,7 @@
     <ClInclude Include="WindowInput.h" />
     <ClInclude Include="ManifestJson.h" />
     <ClInclude Include="SaveGame.h" />
+    <ClInclude Include="SaveSlots.h" />
     <ClInclude Include="Test3DAsset.h" />
     <ClInclude Include="Test3DMath.h" />
     <ClInclude Include="Test3DScene.h" />
@@ -228,6 +229,8 @@
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
     <ClCompile Include="SaveGame.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions></ClCompile>
+    <ClCompile Include="SaveSlots.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="FirstLevelSave.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions></ClCompile>
     <ClCompile Include="FirstLevelDamage.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
