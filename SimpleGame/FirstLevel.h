@@ -558,6 +558,7 @@ namespace tutorial
         void Actors(TutorialRenderer& renderer);
         void Interface(TutorialRenderer& renderer);
         void PlayerStatusFrame(TutorialRenderer& renderer);
+        void DrawMinimap(TutorialRenderer& renderer);
         void Panel(TutorialRenderer& renderer, float x, float y, float width, float height);
         void EffectQuad(TutorialRenderer& renderer,
                         Vec2 centre,

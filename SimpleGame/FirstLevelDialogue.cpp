@@ -289,13 +289,14 @@ namespace tutorial
 
     void FirstLevel::DrawQuestTracker(TutorialRenderer& renderer)
     {
-        if (!renderer.NineSlice(Art("tracker_frame_v001.png"), 938, 22, 318, 156, 20))
+        // Rows: title 32, quests 54 and 78, growth 102, totals 128, purse 148 (frame 22..200).
+        if (!renderer.NineSlice(Art("tracker_frame_v001.png"), 938, 22, 318, 178, 20))
         {
-            Panel(renderer, 938, 22, 318, 156);
+            Panel(renderer, 938, 22, 318, 178);
         }
         renderer.Text(954, 32, L"진행 중인 일", 15, Color(0xf1d39c));
         renderer.TextFit(1100, 33, 140, 18, L"B 수첩", 13, Color(0x9a9c96), true);
-        float y = 56;
+        float y = 54;
         int shown = 0;
         for (const auto& line : QuestLines())
         {
@@ -318,32 +319,29 @@ namespace tutorial
             y += 24;
             ++shown;
         }
-        renderer.Image(Art("Icons/quest_growth_v001.png"), 952, y, 20, 20);
-        renderer.TextFit(978, y + 2, 264, 18, GrowthObjective(), 13, Color(0xc4d6cc));
+        renderer.Image(Art("Icons/quest_growth_v001.png"), 952, 102, 20, 20);
+        renderer.TextFit(978, 104, 264, 18, GrowthObjective(), 13, Color(0xc4d6cc));
+        renderer.Image(Art("divider_v001.png"), 952, 122, 290, 6);
         renderer.TextFit(954,
-                         112,
+                         130,
                          290,
-                         18,
+                         16,
                          L"처치 " + std::to_wstring(progress.kills) + L"   누적 경험치 " +
                              std::to_wstring(progress.totalExperience) + L"   미배분 " +
                              std::to_wstring(progress.points),
-                         13,
+                         12,
                          Color(0x9db7ae));
-        if (!renderer.ItemIcon("coin", 955, 136, 24, 24))
+        auto purse = [&](const char* icon, float x, int value, unsigned fallback, unsigned colour)
         {
-            renderer.Ellipse({967, 148}, 8, 6, Color(0xe6bb54));
-        }
-        renderer.Text(983, 140, std::to_wstring(progress.coins), 14, Color(0xe9d19e));
-        if (!renderer.ItemIcon("potion", 1043, 136, 24, 24))
-        {
-            renderer.Ellipse({1055, 148}, 7, 9, Color(0xd15e67));
-        }
-        renderer.Text(1071, 140, std::to_wstring(progress.potions), 14);
-        if (!renderer.ItemIcon("herb", 1131, 136, 24, 24))
-        {
-            renderer.Ellipse({1143, 148}, 7, 4, Color(0x70b785));
-        }
-        renderer.Text(1159, 140, std::to_wstring(world.herbs), 14);
+            if (!renderer.ItemIcon(icon, x, 150, 24, 24))
+            {
+                renderer.Ellipse({x + 12, 162}, 7, 7, Color(fallback));
+            }
+            renderer.Text(x + 28, 154, std::to_wstring(value), 14, Color(colour));
+        };
+        purse("coin", 955, progress.coins, 0xe6bb54, 0xe9d19e);
+        purse("potion", 1043, progress.potions, 0xd15e67, 0xece5d2);
+        purse("herb", 1131, world.herbs, 0x70b785, 0xece5d2);
     }
 
     void FirstLevel::DrawJournal(TutorialRenderer& renderer)

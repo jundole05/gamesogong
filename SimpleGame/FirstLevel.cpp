@@ -1760,77 +1760,6 @@ namespace tutorial
         }
     }
 
-    void FirstLevel::PlayerStatusFrame(TutorialRenderer& renderer)
-    {
-        // Logical 1280x720 coordinates; portrait overlaps the bar frame like a unit frame.
-        const Vec2 portrait(69, 606);
-        renderer.Rect(98, 565, 325, 81, Color(0x050a0e, .65f));
-        renderer.Rect(96, 562, 325, 81, Color(0x121c23, .97f));
-        renderer.Rect(98, 564, 321, 2, Color(0x9d8960));
-        renderer.Rect(419, 564, 2, 77, Color(0x4d4940));
-        renderer.Rect(98, 640, 321, 3, Color(0x363b3c));
-        renderer.Text(124, 565, player.GetName(), 16, Color(0xe9d4a4));
-
-        auto bar = [&](float y,
-                       float height,
-                       float ratio,
-                       unsigned fill,
-                       unsigned light,
-                       const std::wstring& value,
-                       int textSize)
-        {
-            const float x = 109, width = 305;
-            ratio = (std::max)(0.f, (std::min)(1.f, ratio));
-            renderer.Rect(x - 2, y - 2, width + 4, height + 4, Color(0x777564));
-            renderer.Rect(x - 1, y - 1, width + 2, height + 2, Color(0x080d12));
-            renderer.Rect(x, y, width, height, Color(0x20282a));
-            if (ratio > 0)
-            {
-                renderer.Rect(x, y, width * ratio, height, Color(fill));
-                renderer.Rect(x, y + 1, width * ratio, height * .36f, Color(light, .55f));
-                renderer.Rect(x, y + height - 3, width * ratio, 3, Color(0x030909, .28f));
-            }
-            float centre = x + width * .5f;
-            float textY = y + (height - textSize - 6) * .5f;
-            renderer.Text(centre + 1, textY + 1, value, textSize, Color(0x020506), true);
-            renderer.Text(centre, textY, value, textSize, Color(0xf3f2dd), true);
-        };
-
-        int maxHealth = (std::max)(1, progress.MaxHealth());
-        int currentHealth = (std::max)(0, (std::min)(health, maxHealth));
-        bool lowHealth = currentHealth * 4 <= maxHealth;
-        bar(588,
-            25,
-            float(currentHealth) / maxHealth,
-            lowHealth ? 0x923f31 : 0x276b37,
-            lowHealth ? 0xe47753 : 0x74bd66,
-            std::to_wstring(currentHealth) + L" / " + std::to_wstring(maxHealth),
-            16);
-        int nextExperience = (std::max)(1, progress.NextLevelExperience());
-        bar(620,
-            18,
-            float(progress.experience) / nextExperience,
-            0x435d8b,
-            0x91abd3,
-            L"경험치 " + std::to_wstring(progress.experience) + L" / " + std::to_wstring(nextExperience),
-            13);
-
-        renderer.Ellipse(portrait + Vec2(3, 3), 46, 46, Color(0x000509, .65f), 64);
-        renderer.Ellipse(portrait, 45, 45, Color(0x12191f), 64);
-        renderer.Ellipse(portrait, 43, 43, Color(0x9c8449), 64);
-        renderer.Ellipse(portrait + Vec2(0, -1), 41, 41, Color(0xd2bd77), 64);
-        renderer.Ellipse(portrait, 39, 39, Color(0x151d24), 64);
-        renderer.Ellipse(portrait, 37, 37, Color(0x354b52), 64);
-        renderer.PlayerPortrait(portrait, 37);
-
-        Vec2 badge = portrait + Vec2(-31, 31);
-        renderer.Ellipse(badge + Vec2(1, 2), 17, 17, Color(0x000509, .7f), 40);
-        renderer.Ellipse(badge, 16, 16, Color(0xbda564), 40);
-        renderer.Ellipse(badge, 13, 13, Color(0x182226), 40);
-        renderer.Text(badge.x + 1, badge.y - 10, std::to_wstring(progress.level), 16, Color(0x020506), true);
-        renderer.Text(badge.x, badge.y - 11, std::to_wstring(progress.level), 16, Color(0xf5db70), true);
-    }
-
     void FirstLevel::Interface(TutorialRenderer& renderer)
     {
         ProfileScope profileScope(PerfStage::UI);
@@ -1843,70 +1772,7 @@ namespace tutorial
 
         DrawQuestTracker(renderer);
 
-        Panel(renderer, 1048, 444, 208, 202);
-        renderer.Text(1062, 455, L"사냥터 지도 · 노란 점은 전리품", 12);
-        for (int y = 0; y < 32; ++y)
-        {
-            for (int x = 0; x < 49; ++x)
-            {
-                int tx = x * LevelMap::Width / 49, ty = y * LevelMap::Height / 32;
-                Ground tile = map.At(tx, ty);
-                unsigned color = tile == Ground::Water  ? 0x397b90
-                                 : map.Walkable(tx, ty) ? 0x78926c
-                                                        : 0x283f3d;
-                renderer.Rect(1060 + x * 4.f, 483 + y * 4.f, 4, 4, Color(color));
-            }
-        }
-        auto mini = [](Vec2 position)
-        {
-            return Vec2(1060 + position.x * (196.f / LevelMap::Width),
-                        483 + position.y * (128.f / LevelMap::Height));
-        };
-        for (auto edge : {std::pair<int, int>{0, 1}, {1, 2}, {1, 3}, {2, 4}, {3, 4}})
-        {
-            renderer.Line(mini(VillageDefinitions()[edge.first].centre),
-                          mini(VillageDefinitions()[edge.second].centre),
-                          1,
-                          Color(0xd7b678));
-        }
-        for (const auto& village : VillageDefinitions())
-        {
-            Vec2 p = mini(village.centre);
-            renderer.Ellipse(p, 4, 4, Color(0xf0d287), 12);
-            renderer.Text(p.x, p.y - 15, village.name, 9, Color(0xf2e0aa), true);
-        }
-        renderer.Ellipse(mini(LevelMap::Camp()), 4, 4, Color(0x9dd9c2), 8);
-        for (const auto& npc : residents)
-        {
-            if (npc.health > 0 && npc.IsVisible())
-            {
-                renderer.Ellipse(mini(npc.GetPosition()),
-                                 2,
-                                 2,
-                                 Color(npc.job == Profession::Raider ? 0xdc6980 : 0x8cdef0),
-                                 8);
-            }
-        }
-        renderer.Ellipse(mini(herbSite.GetPosition()), 3, 3, Color(0x8ee38f), 8);
-        renderer.Ellipse(mini(relicSite.GetPosition()), 3, 3, Color(0xc49cf2), 8);
-        for (const auto& enemy : enemies)
-        {
-            if (enemy.IsVisible() && enemy.health > 0)
-            {
-                renderer.Ellipse(mini(enemy.GetPosition()), 2, 2, Color(0xee9897), 8);
-            }
-        }
-        for (const auto& item : loot)
-        {
-            if (item.IsVisible())
-            {
-                renderer.Ellipse(mini(item.GetPosition()), 2, 2, Color(0xf5d884), 8);
-            }
-        }
-        if (player.IsVisible())
-        {
-            renderer.Ellipse(mini(player.GetPosition()), 3, 3, Color(0xffffff), 8);
-        }
+        DrawMinimap(renderer);
 
         if (noticeTimer > 0)
         {

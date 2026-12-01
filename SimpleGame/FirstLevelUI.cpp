@@ -32,6 +32,7 @@ namespace tutorial
         };
 
         constexpr const char* PanelArt = "Resources/UI/Inventory_v001/Frames/panel_frame.png";
+        const std::string HudArt = "Resources/UI/Hud_v001/";
 
         bool IsVolumeRow(int row)
         {
@@ -512,8 +513,8 @@ namespace tutorial
         {
             return position.x >= x && position.x < x + width && position.y >= y && position.y < y + height;
         };
-        if (screen != Screen::Play || inside(368, 630, 544, 82) || inside(16, 16, 320, 90) ||
-            inside(376, 22, 548, 88) || inside(938, 22, 318, 156) || inside(1048, 444, 208, 202) ||
+        if (screen != Screen::Play || inside(360, 624, 560, 92) || inside(16, 552, 420, 104) ||
+            inside(376, 22, 548, 88) || inside(938, 22, 318, 178) || inside(1040, 436, 224, 206) ||
             (noticeTimer > 0 && inside(452, 549, 577, 75)) ||
             (!talkingTo.empty() && inside(150, 312, 980, 238)) ||
             (world.journalOpen && inside(140, 74, 1000, 496)))
@@ -592,7 +593,11 @@ namespace tutorial
     {
         if (saveIndicator > 0)
         {
-            Panel(renderer, 1090, 664, 166, 38);
+            if (!renderer
+                     .NineSlice("Resources/UI/Dialogue_v001/tracker_frame_v001.png", 1090, 662, 166, 40, 20))
+            {
+                Panel(renderer, 1090, 664, 166, 38);
+            }
             renderer.Text(1111, 674, L"저장 중…", 16, Color(0xf1d39c));
         }
     }
@@ -826,15 +831,19 @@ namespace tutorial
         {
             return;
         }
-        actionBar.Render(renderer,
-                         {},
-                         [&]()
-                         {
-                             renderer.Rect(368, 630, 544, 82, Color(0x111b23, .94f));
-                             renderer.Rect(370, 631, 540, 2, Color(0xa38c5b));
-                             renderer.Rect(370, 709, 540, 3, Color(0x54493b));
-                             renderer.Line({701, 647}, {701, 701}, 2, Color(0x776546));
-                         });
+        actionBar.Render(
+            renderer,
+            {},
+            [&]()
+            {
+                if (!renderer.NineSlice(HudArt + "actionbar_frame_v001.png", 360, 624, 560, 92, 26))
+                {
+                    renderer.Rect(368, 630, 544, 82, Color(0x111b23, .94f));
+                    renderer.Rect(370, 631, 540, 2, Color(0xa38c5b));
+                }
+                renderer.Line({701, 646}, {701, 702}, 2, Color(0x5c4a32));
+                renderer.Line({702, 646}, {702, 702}, 1, Color(0xb08a52, .6f));
+            });
         int hovered = -1;
         for (int i = 0; i < int(actionButtons.size()); ++i)
         {
@@ -851,18 +860,25 @@ namespace tutorial
                 [&]()
                 {
                     float size = button.size;
-                    renderer.Rect(0, 0, size, size, Color(hover ? 0xe5c77d : 0x9c8556));
-                    renderer.Rect(2, 2, size - 4, size - 4, Color(pressedAction == i ? 0x1a242b : 0x263846));
-                    renderer.Rect(3, 3, size - 6, size * .36f, Color(0x526578, .35f));
-                    DrawActionIcon(renderer, button.action, size);
-                    renderer.Line({2, 2}, {size - 2, 2}, 1, Color(0xf1d69b));
-                    renderer.Line({2, 2}, {2, size - 2}, 1, Color(0xc0a273));
-                    renderer.Line({3, size - 2}, {size - 2, size - 2}, 2, Color(0x3d3026));
-                    renderer.Line({size - 2, 3}, {size - 2, size - 2}, 2, Color(0x3d3026));
-                    if (hover)
+                    bool selected = (button.action == UIAction::Stats && screen == Screen::Stats) ||
+                                    (button.action == UIAction::Inventory && screen == Screen::Inventory) ||
+                                    (button.action == UIAction::Rest && screen == Screen::Pause);
+                    const char* state = pressedAction == i ? "pressed"
+                                        : selected         ? "active"
+                                        : hover            ? "hover"
+                                                           : "normal";
+                    if (!renderer.NineSlice(HudArt + "slot_" + state + "_v001.png", 0, 0, size, size, 12))
                     {
-                        renderer.Rect(4, 4, size - 8, size - 8, Color(0xfce5ac, .09f));
+                        renderer.Rect(0, 0, size, size, Color(hover ? 0xe5c77d : 0x9c8556));
+                        renderer.Rect(2,
+                                      2,
+                                      size - 4,
+                                      size - 4,
+                                      Color(pressedAction == i ? 0x1a242b : 0x263846));
                     }
+                    renderer.PushActorTransform({}, {1, 1}, 0, {3, 3});
+                    DrawActionIcon(renderer, button.action, size - 6);
+                    renderer.PopActorTransform();
                     if (!enabled)
                     {
                         renderer.Rect(3, 3, size - 6, size - 6, Color(0x071016, .55f));
@@ -888,7 +904,15 @@ namespace tutorial
                         float keyWidth =
                             (std::min)(size - 4,
                                        (std::max)(18.f, renderer.MeasureText(button.key, 11).x + 6));
-                        renderer.Rect(size - keyWidth - 2, 2, keyWidth, 17, Color(0x101820, .92f));
+                        if (!renderer.NineSlice(HudArt + "key_tag_v001.png",
+                                                size - keyWidth - 2,
+                                                2,
+                                                keyWidth,
+                                                17,
+                                                6))
+                        {
+                            renderer.Rect(size - keyWidth - 2, 2, keyWidth, 17, Color(0x101820, .92f));
+                        }
                         renderer.Text(size - keyWidth * .5f - 2,
                                       1,
                                       button.key,
@@ -909,12 +933,9 @@ namespace tutorial
                     {
                         renderer.Ellipse({size - 7, 7}, 4, 4, Color(0xf2cc67), 12);
                     }
-                    bool selected = (button.action == UIAction::Stats && screen == Screen::Stats) ||
-                                    (button.action == UIAction::Inventory && screen == Screen::Inventory) ||
-                                    (button.action == UIAction::Rest && screen == Screen::Pause);
                     if (selected)
                     {
-                        renderer.Rect(3, size - 5, size - 6, 2, Color(0xf0d287));
+                        renderer.Rect(5, size - 6, size - 10, 2, Color(0x9cefff));
                     }
                 });
         }
@@ -926,7 +947,15 @@ namespace tutorial
                              {},
                              [&]()
                              {
-                                 Panel(renderer, x, 568, 216, 57);
+                                 if (!renderer.NineSlice("Resources/UI/Dialogue_v001/tracker_frame_v001.png",
+                                                         x,
+                                                         566,
+                                                         216,
+                                                         58,
+                                                         20))
+                                 {
+                                     Panel(renderer, x, 568, 216, 57);
+                                 }
                                  renderer.Text(x + 12, 576, button.GetName(), 16, Color(0xf1d393));
                                  renderer.Text(x + 12, 601, L"단축키: " + button.key, 13, Color(0xb9c9ce));
                              });
