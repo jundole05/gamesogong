@@ -605,14 +605,54 @@ namespace tutorial
 
     void FirstLevel::DrawStats(TutorialRenderer& renderer)
     {
-        renderer.Text(224, 140, L"모험가의 능력치", 28, Color(0xf1d39c));
-        renderer.Text(224, 182, L"레벨 " + std::to_wstring(progress.level), 18, Color(0xb9c9ce));
-        renderer.Rect(740, 180, 296, 36, Color(0x302b21));
-        renderer.Text(888,
-                      186,
+        const std::string frames = "Resources/UI/Inventory_v001/Frames/";
+        const std::string icons = "Resources/UI/Inventory_v001/Icons/";
+        if (!renderer.NineSlice(frames + "panel_frame.png", 180, 104, 920, 512, 40))
+        {
+            Panel(renderer, 180, 112, 920, 500);
+        }
+        if (!renderer.Image(frames + "header_ribbon.png", 460, 82, 360, 56))
+        {
+            renderer.Rect(482, 86, 316, 40, Color(0x70462a));
+        }
+        renderer.Text(640, 94, L"모험가의 능력치", 24, Color(0xf1d39c), true);
+
+        // Level, experience and unspent points.
+        renderer.Image(HudArt + "level_badge_v001.png", 222, 150, 44, 44);
+        renderer.Text(244, 161, std::to_wstring(progress.level), 16, Color(0xf5db70), true);
+        renderer.Text(278, 152, L"레벨 " + std::to_wstring(progress.level), 20, Color(0xece5d2));
+        int nextExperience = (std::max)(1, progress.NextLevelExperience());
+        float ratio = std::clamp(float(progress.experience) / nextExperience, 0.f, 1.f);
+        if (!renderer.NineSlice(HudArt + "bar_trough_v001.png", 278, 180, 380, 18, 8))
+        {
+            renderer.Rect(278, 180, 380, 18, Color(0x080d12));
+        }
+        if (ratio > 0 && !renderer.Image(HudArt + "bar_exp_v001.png", 281, 183, 374 * ratio, 12))
+        {
+            renderer.Rect(281, 183, 374 * ratio, 12, Color(0x435d8b));
+        }
+        renderer.Text(668,
+                      181,
+                      std::to_wstring(progress.experience) + L" / " + std::to_wstring(nextExperience),
+                      12,
+                      Color(0xb9c9ce));
+        bool points = progress.points > 0;
+        std::string pointArt = points ? "choice_hover_v001.png" : "choice_normal_v001.png";
+        if (!renderer.NineSlice("Resources/UI/Dialogue_v001/" + pointArt, 760, 150, 276, 46, 16))
+        {
+            renderer.Rect(760, 150, 276, 46, Color(0x302b21));
+        }
+        renderer.Image("Resources/UI/Dialogue_v001/Icons/quest_active_v001.png",
+                       772,
+                       162,
+                       22,
+                       22,
+                       Color(0xffffff, points ? 1.f : .4f));
+        renderer.Text(918,
+                      162,
                       L"사용 가능  " + std::to_wstring(progress.points) + L" 포인트",
-                      19,
-                      Color(0xf3d580),
+                      18,
+                      Color(points ? 0xffe39a : 0xb9b2a0),
                       true);
 
         const wchar_t* names[] = {L"힘", L"체력", L"민첩"};
@@ -622,62 +662,92 @@ namespace tutorial
         int values[] = {progress.strength + progress.Bonus(&EquipmentItem::strength),
                         progress.vitality + progress.Bonus(&EquipmentItem::vitality),
                         progress.agility + progress.Bonus(&EquipmentItem::agility)};
+        int bonuses[] = {progress.Bonus(&EquipmentItem::strength),
+                         progress.Bonus(&EquipmentItem::vitality),
+                         progress.Bonus(&EquipmentItem::agility)};
         unsigned accents[] = {0xc78561, 0x76b99e, 0x7eaed4};
         for (int i = 0; i < 3; ++i)
         {
             float y = 240.f + i * 88;
-            renderer.Rect(224, y, 812, 76, Color(0x101e29));
-            renderer.Rect(224, y, 3, 76, Color(accents[i]));
-            renderer.Rect(228, y, 808, 1, Color(0x42525a));
-            renderer.PushActorTransform({}, {1, 1}, 0, {238, y + 9});
-            DrawActionIcon(renderer, static_cast<UIAction>(int(UIAction::Strength) + i), 58);
+            if (!renderer.NineSlice(frames + "tooltip_frame.png", 224, y, 812, 76, 20))
+            {
+                renderer.Rect(224, y, 812, 76, Color(0x101e29));
+            }
+            renderer.Rect(230, y + 12, 3, 52, Color(accents[i]));
+            if (!renderer.NineSlice(HudArt + "slot_normal_v001.png", 242, y + 8, 60, 60, 12))
+            {
+                renderer.Rect(242, y + 8, 60, 60, Color(0x263846));
+            }
+            renderer.PushActorTransform({}, {1, 1}, 0, {245, y + 11});
+            DrawActionIcon(renderer, static_cast<UIAction>(int(UIAction::Strength) + i), 54);
             renderer.PopActorTransform();
-            renderer.Text(314, y + 10, names[i], 23, Color(0xf1d39c));
-            renderer.Text(314, y + 43, descriptions[i], 16, Color(0xb9c9ce));
-            renderer.Text(908, y + 18, std::to_wstring(values[i]), 27, Color(), true);
+            renderer.Text(320, y + 12, names[i], 23, Color(0xf1d39c));
+            renderer.Text(320, y + 45, descriptions[i], 15, Color(0xb9c9ce));
+            renderer.Text(890, y + 14, std::to_wstring(values[i]), 28, Color(0xfff1d0), true);
+            if (bonuses[i] != 0)
+            {
+                renderer
+                    .Text(890, y + 50, L"장비 +" + std::to_wstring(bonuses[i]), 12, Color(0x9db7ae), true);
+            }
         }
         for (int i = 0; i < int(statButtons.size()); ++i)
         {
             const auto& button = statButtons[i];
             bool enabled = ActionEnabled(button.action);
             bool hover = pointerValid && button.Contains(pointer);
-            button.Render(renderer,
-                          {},
-                          [&]()
-                          {
-                              float size = button.size;
-                              renderer.Rect(0,
-                                            0,
-                                            size,
-                                            size,
-                                            Color(enabled ? (hover ? 0xf0d58d : 0x9d8354) : 0x435059));
-                              renderer.Rect(
-                                  2,
-                                  2,
-                                  size - 4,
-                                  size - 4,
-                                  Color(enabled ? (pressedStat == i ? 0x26382d : 0x3d5144) : 0x202a30));
-                              renderer.Text(size * .5f,
-                                            size * .5f - 16,
-                                            i == 3 ? L"×" : L"+",
-                                            28,
-                                            Color(enabled ? 0xf4e3b1 : 0x75818a),
-                                            true);
-                          });
+            button.Render(
+                renderer,
+                {},
+                [&]()
+                {
+                    float size = button.size;
+                    const char* state = pressedStat == i ? "pressed"
+                                        : !enabled       ? "normal"
+                                        : hover          ? "hover"
+                                                         : "active";
+                    if (!renderer.NineSlice(HudArt + "slot_" + state + "_v001.png", 0, 0, size, size, 12))
+                    {
+                        renderer.Rect(0,
+                                      0,
+                                      size,
+                                      size,
+                                      Color(enabled ? (hover ? 0xf0d58d : 0x9d8354) : 0x435059));
+                    }
+                    if (!enabled)
+                    {
+                        renderer.Rect(3, 3, size - 6, size - 6, Color(0x071016, .55f));
+                    }
+                    renderer.Text(size * .5f,
+                                  size * .5f - 16,
+                                  i == 3 ? L"×" : L"+",
+                                  28,
+                                  Color(enabled ? 0xf4e3b1 : 0x75818a),
+                                  true);
+                });
         }
+        // Totals with the inventory's stat icons.
+        renderer.Image("Resources/UI/Dialogue_v001/divider_v001.png", 224, 506, 812, 12);
+        float x = 230;
+        auto total = [&](const char* icon, const wchar_t* label, const std::wstring& value)
+        {
+            if (!renderer.Image(icons + "stat_" + icon + ".png", x, 526, 26, 26))
+            {
+                renderer.Ellipse({x + 13, 539}, 8, 8, Color(0xa7d2b5));
+            }
+            renderer.Text(x + 32, 530, label, 16, Color(0xb9c9ce));
+            float labelWidth = renderer.MeasureText(label, 16).x;
+            renderer.Text(x + 40 + labelWidth, 529, value, 17, Color(0xfff1d0));
+            x += 40 + labelWidth + renderer.MeasureText(value, 17).x + 36;
+        };
+        total("attack", L"공격력", std::to_wstring(progress.AttackPower()));
+        total("defense", L"방어력", std::to_wstring(progress.Defense()));
+        total("health", L"최대 체력", std::to_wstring(progress.MaxHealth()));
         renderer.Text(224,
-                      516,
-                      L"공격력 " + std::to_wstring(progress.AttackPower()) + L"     방어력 " +
-                          std::to_wstring(progress.Defense()) + L"     최대 체력 " +
-                          std::to_wstring(progress.MaxHealth()),
-                      19,
-                      Color(0xa7d2b5));
-        renderer.Text(224,
-                      552,
-                      progress.points > 0 ? L"표시 수치는 장비 포함 · + 클릭으로 기본 능력치에 1포인트 투자"
-                                          : L"표시 수치는 장비 포함 · 레벨업하면 3포인트를 얻습니다.",
-                      16,
-                      Color(0xb9c9ce));
+                      566,
+                      points ? L"표시 수치는 장비 포함 · + 를 눌러 기본 능력치에 1포인트 투자 · C / Esc 닫기"
+                             : L"표시 수치는 장비 포함 · 레벨업하면 3포인트를 얻습니다 · C / Esc 닫기",
+                      14,
+                      Color(0x9a9c96));
     }
 
     void FirstLevel::DrawActionIcon(TutorialRenderer& renderer, UIAction action, float size)

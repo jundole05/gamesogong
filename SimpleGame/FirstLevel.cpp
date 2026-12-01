@@ -1788,7 +1788,6 @@ namespace tutorial
         renderer.Rect(0, 0, 1280, 720, Color(0x08141f, screen == Screen::Inventory ? .60f : .72f));
         if (screen == Screen::Stats)
         {
-            Panel(renderer, 180, 112, 920, 500);
             DrawStats(renderer);
         }
         else if (screen == Screen::Inventory)
