@@ -165,6 +165,7 @@
     </ClCompile>
     <ClCompile Include="SaveGame.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="SaveSlots.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="FirstLevelCutscene.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="FirstLevelDialogue.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="FirstLevelHud.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="FirstLevelMenu.cpp"><Filter>소스 파일</Filter></ClCompile>

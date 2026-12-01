@@ -145,6 +145,7 @@ namespace tutorial
         RestoreSave(std::move(loaded->game));
         ChangeScreen(Screen::Play);
         UpdateAudioMusic(0, true);
+        StartCutscene(false);
         Notify(loaded->fromBackup ? L"저장을 불러왔습니다. 이전 저장을 사용했습니다."
                                   : L"저장을 불러왔습니다.");
         return true;

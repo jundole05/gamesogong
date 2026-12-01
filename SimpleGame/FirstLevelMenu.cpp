@@ -422,6 +422,7 @@ namespace tutorial
         case MenuCommand::Enter:
             ChangeScreen(Screen::Play);
             UpdateAudioMusic(0, true);
+            StartCutscene(true);
             break;
         }
     }

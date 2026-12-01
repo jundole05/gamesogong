@@ -12,6 +12,8 @@ namespace tutorial
         bool muted = false;
         bool screenShake = true;
         bool damageNumbers = true;
+        int newGameCutscene = 1;  // 0 off, 1..2 variants
+        int continueCutscene = 1; // 0 off, 1..3 variants
     };
 
     class AudioSystem

@@ -454,6 +454,21 @@ namespace tutorial
             QuestState state;
         };
 
+        // In-game cutscene played when entering the world: kind 1-2 new game, 11-13 continue, 0 none.
+        struct Cutscene
+        {
+            int kind = 0;
+            float t = 0, duration = 0, lookStart = -1;
+            Vec2 cameraFrom, walkFrom, walkTo, lookFacing{1, 0};
+            std::wstring title, subtitle;
+        } cutscene;
+
+        void StartCutscene(bool newGame);
+        Vec2 CutsceneStep(float dt, float& walkScale);
+        Vec2 CutsceneCamera() const;
+        void EndCutscene();
+        void DrawCutscene(TutorialRenderer& renderer);
+
         int pressedChoice = -1;
         std::vector<QuestLine> QuestLines() const;
         std::wstring GrowthObjective() const;

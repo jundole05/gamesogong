@@ -703,6 +703,15 @@ namespace tutorial
             ToggleAudioMute();
             return;
         }
+        if (cutscene.kind != 0 && screen == Screen::Play)
+        {
+            if (key == 27 || key == 13 || key == ' ')
+            {
+                EndCutscene();
+                keys[key] = true; // Do not let the skip key also act in the world.
+            }
+            return;
+        }
         if (screen == Screen::Settings)
         {
             SettingsKey(key);
@@ -1130,6 +1139,11 @@ namespace tutorial
         float sx = screen == Screen::Play ? float(keys['d']) - float(keys['a']) : 0;
         float sy = screen == Screen::Play ? float(keys['s']) - float(keys['w']) : 0;
         Vec2 direction = Unit({sx + sy * 2, sy * 2 - sx});
+        float walkScale = 1;
+        if (cutscene.kind != 0)
+        {
+            direction = CutsceneStep(dt, walkScale);
+        }
         float motionDt = playerReaction.ActiveDelta(dt);
         bool pushed = playerReaction.knockbackTime > 0;
         if (pushed && motionDt > 0)
@@ -1149,12 +1163,16 @@ namespace tutorial
             {
                 facing = direction;
             }
-            player.SetPosition(
-                map.Move(player.GetPosition(),
-                         direction * (progress.MoveSpeed() * motionDt * (playerAttack.active ? .5f : 1.f))));
+            player.SetPosition(map.Move(player.GetPosition(),
+                                        direction * (progress.MoveSpeed() * motionDt * walkScale *
+                                                     (playerAttack.active ? .5f : 1.f))));
         }
 
         camera = camera + (player.GetPosition() - camera) * (1 - std::exp(-6 * dt));
+        if (cutscene.kind != 0)
+        {
+            camera = CutsceneCamera();
+        }
         flowTimer -= dt;
         if (flowTimer <= 0)
         {
@@ -2022,6 +2040,11 @@ namespace tutorial
                            {
                                DrawSaveMenu(renderer);
                            }
+                           return;
+                       }
+                       if (cutscene.kind != 0)
+                       {
+                           DrawCutscene(renderer);
                            return;
                        }
                        Interface(renderer);
