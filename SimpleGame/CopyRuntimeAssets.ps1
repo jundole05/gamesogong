@@ -10,8 +10,7 @@ $testAssets = @(
     'Resources/Characters/Human/GameParts_v007/Exports/hum_adult_game_worn_test_v007.glb',
     'Resources/Characters/Human/GameParts_v007/Exports/hum_adult_game_body_test_v007.glb',
     'Resources/Characters/Human/GameParts_v006/Exports/hum_adult_game_hands_test_v006.glb',
-    'Resources/Characters/Human/Accessories/HighDetailHairShoes_v002/Exports/hum_adult_hd_accessories_test_v002.glb',
-    'Resources/Characters/Human/ProductionHigh_v003/TestExports/hum_adult_production_preview_test_v003.glb'
+    'Resources/Characters/Human/Accessories/HighDetailHairShoes_v002/Exports/hum_adult_hd_accessories_test_v002.glb'
 )
 $locomotion = 'Resources/Characters/Human/Animations/Locomotion_v001/hum_adult_walk_run_test_v001.glb'
 if (Test-Path -LiteralPath (Join-Path $repositoryRoot $locomotion) -PathType Leaf) { $testAssets += $locomotion }
