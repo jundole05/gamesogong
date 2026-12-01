@@ -419,8 +419,7 @@ namespace tutorial
         {
             target = 500 + choice;
         }
-        if (target < 0 && sessionActive && screen != Screen::Settings && screen != Screen::SaveSlots &&
-            screen != Screen::Confirm)
+        if (target < 0 && sessionActive && (screen == Screen::Play || screen == Screen::Pause))
         {
             target = hovered(actionButtons, 0);
         }
@@ -500,7 +499,9 @@ namespace tutorial
                 }
             }
         }
-        for (int i = 0; i < int(actionButtons.size()); ++i)
+        // The action bar is only drawn (and clickable) over the world and the pause menu.
+        for (int i = 0; (screen == Screen::Play || screen == Screen::Pause) && i < int(actionButtons.size());
+             ++i)
         {
             if (actionButtons[i].Contains(position))
             {

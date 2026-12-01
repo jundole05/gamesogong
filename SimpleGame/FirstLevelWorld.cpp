@@ -1256,11 +1256,12 @@ namespace tutorial
         {
             return;
         }
-        DrawWorldStatus(renderer);
+        // Full-screen panels (inventory, stats) cover the world, so the status bar stays hidden under them.
         if (screen != Screen::Play)
         {
             return;
         }
+        DrawWorldStatus(renderer);
         auto* npc = ResidentById(talkingTo);
         if (npc && npc->health > 0)
         {

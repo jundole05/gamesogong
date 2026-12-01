@@ -2027,8 +2027,8 @@ namespace tutorial
                        }
                        Interface(renderer);
                        WorldInterface(renderer);
-                       if (screen != Screen::Settings && screen != Screen::SaveSlots &&
-                           screen != Screen::Confirm)
+                       // The inventory and stats panels fill the screen; the action bar would cover them.
+                       if (screen == Screen::Play || screen == Screen::Pause)
                        {
                            DrawActionBar(renderer);
                        }
