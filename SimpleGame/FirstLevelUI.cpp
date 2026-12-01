@@ -413,6 +413,11 @@ namespace tutorial
         {
             target = hovered(statButtons, 100);
         }
+        int choice = DialogueChoiceAt(position);
+        if (target < 0 && choice >= 0)
+        {
+            target = 500 + choice;
+        }
         if (target < 0 && sessionActive && screen != Screen::Settings && screen != Screen::SaveSlots &&
             screen != Screen::Confirm)
         {
@@ -433,7 +438,7 @@ namespace tutorial
     void FirstLevel::PointerLeave()
     {
         pointerValid = false;
-        uiHover = settingsPressed = menuPressed = -1;
+        uiHover = settingsPressed = menuPressed = pressedChoice = -1;
         pressedAction = -1;
         pressedStat = -1;
         pressedInventory = -1;
@@ -461,6 +466,11 @@ namespace tutorial
         pressedStat = -1;
         pressedInventory = -1;
         inventoryDragging = false;
+        pressedChoice = DialogueChoiceAt(position);
+        if (pressedChoice >= 0)
+        {
+            return;
+        }
         settingsPressed = SettingsControlAt(position);
         if (settingsPressed >= 0 || screen == Screen::Settings)
         {
@@ -505,8 +515,8 @@ namespace tutorial
         if (screen != Screen::Play || inside(368, 630, 544, 82) || inside(16, 16, 320, 90) ||
             inside(376, 22, 548, 88) || inside(938, 22, 318, 156) || inside(1048, 444, 208, 202) ||
             (noticeTimer > 0 && inside(452, 549, 577, 75)) ||
-            (!talkingTo.empty() && inside(100, 340, 920, 208)) ||
-            (world.journalOpen && inside(100, 182, 935, 363)))
+            (!talkingTo.empty() && inside(150, 312, 980, 238)) ||
+            (world.journalOpen && inside(140, 74, 1000, 496)))
         {
             return;
         }
@@ -527,6 +537,16 @@ namespace tutorial
         }
         if (health <= 0)
         {
+            return;
+        }
+        int choice = pressedChoice;
+        pressedChoice = -1;
+        if (choice >= 0)
+        {
+            if (pointerValid && DialogueChoiceAt(pointer) == choice)
+            {
+                WorldChoice(choice + 1);
+            }
             return;
         }
         int control = settingsPressed;

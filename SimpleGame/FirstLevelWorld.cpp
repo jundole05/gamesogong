@@ -15,13 +15,6 @@ namespace tutorial
             return std::sqrt(d.x * d.x + d.y * d.y);
         }
 
-        const wchar_t* JobName(Profession job)
-        {
-            static const wchar_t* names[] =
-                {L"촌장", L"조사관", L"사냥꾼·길잡이", L"치료사", L"상인", L"주민", L"목수", L"약탈자"};
-            return names[static_cast<int>(job)];
-        }
-
         int Clamp(int value)
         {
             return (std::max)(0, (std::min)(100, value));
@@ -1263,82 +1256,19 @@ namespace tutorial
         {
             return;
         }
-        static const wchar_t* segments[] = {L"새벽", L"아침", L"낮", L"저녁", L"밤"};
-        Panel(renderer, 376, 22, 548, 88);
-        renderer.TextFit(
-            390,
-            32,
-            520,
-            28,
-            L"회복력 27년 · " + std::to_wstring(world.day) + L"일 " + segments[world.segment] +
-                (VillageAt(player.GetPosition()) >= 0
-                     ? L" · " + std::wstring(VillageDefinitions()[VillageAt(player.GetPosition())].name)
-                     : L" · 마을 사이 숲길"),
-            18);
-        renderer.Text(390,
-                      62,
-                      L"P 주민 공격 " + std::wstring(world.pkEnabled ? L"켜짐" : L"꺼짐") + L"  약탈 " +
-                          std::to_wstring(world.playerRaidIndex),
-                      16);
-        if (!renderer.ItemIcon("herb", 738, 60, 22, 22))
+        DrawWorldStatus(renderer);
+        if (screen != Screen::Play)
         {
-            renderer.Ellipse({749, 71}, 7, 4, Color(0x70b785));
-        }
-        renderer.Text(768, 62, std::to_wstring(world.herbs), 16);
-        renderer.Text(810, 62, L"B 세계 수첩", 16);
-        if (world.journalOpen && screen == Screen::Play)
-        {
-            Panel(renderer, 100, 182, 935, 363);
-            renderer.Text(120, 194, L"세계 수첩 · 직접 듣거나 확인한 소식", 20);
-            renderer.Text(120,
-                          229,
-                          L"안전 " + std::to_wstring(world.safety) + L"  오염 " +
-                              std::to_wstring(world.corruption) + L"  식량 " + std::to_wstring(world.food) +
-                              L"  의약 " + std::to_wstring(world.medicine) + L"  긴장 " +
-                              std::to_wstring(world.tension) + L"  사기 " + std::to_wstring(world.morale),
-                          16);
-            int y = 266, shown = 0;
-            for (auto it = world.news.rbegin(); it != world.news.rend() && shown < 5; ++it)
-            {
-                if (!world.playerKnownNews.count(it->id))
-                {
-                    continue;
-                }
-                renderer.TextBlock(120, float(y), 895, it->title, 15);
-                y += 49;
-                ++shown;
-            }
+            return;
         }
         auto* npc = ResidentById(talkingTo);
-        if (npc && npc->health > 0 && screen == Screen::Play)
+        if (npc && npc->health > 0)
         {
-            Panel(renderer, 100, 340, 920, 208);
-            renderer.TextBlock(118, 352, 880, conversation, 18, Color(0xece5d2), 54);
-            renderer.TextFit(118,
-                             414,
-                             880,
-                             28,
-                             std::wstring(JobName(npc->job)) + L" · " + npc->activity + L"  체력 " +
-                                 std::to_wstring(npc->health) + L"  금화 " + std::to_wstring(npc->wealth) +
-                                 L"  깨달음 " + std::to_wstring(npc->insight) + L"  신뢰 " +
-                                 std::to_wstring(npc->trust),
-                             15);
-            std::wstring choices = L"1 이야기 / 약초 약속   2 관측 전달   3 공동 표식 제안   4 닫기";
-            if (npc->job == Profession::Merchant)
-            {
-                choices =
-                    L"1 이야기   2 물약 구매 (가격은 보급·신뢰에 따라 8~23)   3 약초 판매 (5금화)   4 닫기";
-            }
-            if (npc->job == Profession::Healer)
-            {
-                choices = L"1 약초 약속   2 치료 (의약 1)   3 약초 전달 (1묶음)   4 닫기";
-            }
-            if (npc->storyId == "NPC_MIRA")
-            {
-                choices = L"1 마을 사정   2 이야기   3 보급 기부·축제 재예약 (10금화)   4 닫기";
-            }
-            renderer.TextBlock(118, 454, 880, choices, 16, Color(0xece5d2), 52);
-            renderer.Text(118, 516, L"대화 중에도 세계는 움직입니다. 상대가 멀어지면 대화가 닫힙니다.", 14);
+            DrawDialogue(renderer, *npc);
+        }
+        if (world.journalOpen)
+        {
+            DrawJournal(renderer);
         }
     }
 } // namespace tutorial

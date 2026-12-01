@@ -438,6 +438,34 @@ namespace tutorial
         Threats PlayerThreats() const;
         bool InCombat() const;
         void WorldInterface(TutorialRenderer& renderer);
+
+        enum class QuestState
+        {
+            Active,
+            TurnIn,
+            Done,
+            Failed
+        };
+
+        struct QuestLine
+        {
+            const wchar_t* title;
+            std::wstring objective;
+            QuestState state;
+        };
+
+        int pressedChoice = -1;
+        std::vector<QuestLine> QuestLines() const;
+        std::wstring GrowthObjective() const;
+        int QuestMarker(const Resident& npc) const;
+        const std::string& EventStage(const char* id) const;
+        std::array<std::wstring, 4> DialogueChoices(const Resident& npc, std::array<bool, 4>& enabled) const;
+        int DialogueChoiceAt(Vec2 position) const;
+        void DrawWorldStatus(TutorialRenderer& renderer);
+        void DrawQuestTracker(TutorialRenderer& renderer);
+        void DrawJournal(TutorialRenderer& renderer);
+        void DrawDialogue(TutorialRenderer& renderer, const Resident& npc);
+        void DrawQuestMarker(TutorialRenderer& renderer, const Resident& npc, float height);
         void DrawWorldActor(TutorialRenderer& renderer, int kind, int index, Vec2 position);
         void RecordWorld(const std::string& id,
                          const std::wstring& message,

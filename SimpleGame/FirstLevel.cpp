@@ -757,6 +757,7 @@ namespace tutorial
             if (key == 'b')
             {
                 world.journalOpen = !world.journalOpen;
+                GameAudio().Play(world.journalOpen ? "ui_open" : "ui_close");
                 return;
             }
             if (!talkingTo.empty() && key >= '1' && key <= '4')
@@ -1679,6 +1680,7 @@ namespace tutorial
             if (npc.health > 0)
             {
                 label(npc, worldSet.NpcLabelHeight(npc.GetId(), 100));
+                DrawQuestMarker(renderer, npc, worldSet.NpcLabelHeight(npc.GetId(), 100));
                 if (worldSet.NpcMesh(npc.GetId()) && talkingTo == npc.storyId && npc.IsVisible())
                 {
                     Vec2 p = Project(npc.GetPosition(), worldSet.NpcLabelHeight(npc.GetId(), 100) + 18);
@@ -1839,39 +1841,7 @@ namespace tutorial
                                PlayerStatusFrame(renderer);
                            });
 
-        Panel(renderer, 938, 22, 318, 156);
-        renderer.TextFit(955,
-                         35,
-                         284,
-                         28,
-                         progress.level >= 5 && allocatedPoint ? L"성장 목표 달성 · 계속 사냥 가능"
-                                                               : L"성장 목표 · 레벨 5와 능력치 배분",
-                         17,
-                         Color(0xe9d19e));
-        renderer.TextFit(955,
-                         69,
-                         284,
-                         28,
-                         L"처치 " + std::to_wstring(progress.kills) + L"   누적 경험치 " +
-                             std::to_wstring(progress.totalExperience),
-                         16);
-        renderer.TextFit(955,
-                         99,
-                         284,
-                         28,
-                         L"미배분 포인트 " + std::to_wstring(progress.points) + L"   물약 " +
-                             std::to_wstring(progress.potions),
-                         16);
-        if (!renderer.ItemIcon("coin", 955, 132, 24, 24))
-        {
-            renderer.Ellipse({967, 144}, 8, 6, Color(0xe6bb54));
-        }
-        renderer.Text(983, 135, std::to_wstring(progress.coins), 14, Color(0xe9d19e));
-        if (!renderer.ItemIcon("potion", 1083, 132, 24, 24))
-        {
-            renderer.Ellipse({1095, 144}, 7, 9, Color(0xd15e67));
-        }
-        renderer.Text(1111, 135, std::to_wstring(progress.potions), 14);
+        DrawQuestTracker(renderer);
 
         Panel(renderer, 1048, 444, 208, 202);
         renderer.Text(1062, 455, L"사냥터 지도 · 노란 점은 전리품", 12);
