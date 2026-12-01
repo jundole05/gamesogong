@@ -1259,7 +1259,7 @@ namespace tutorial
 
     void FirstLevel::WorldInterface(TutorialRenderer& renderer)
     {
-        if (screen == Screen::Intro || Paused())
+        if (!sessionActive || Paused())
         {
             return;
         }

@@ -88,6 +88,9 @@ namespace tutorial
             FIELD(level);
             FIELD(region);
             FIELD(day);
+            FIELD(segment);
+            FIELD(coins);
+            FIELD(village);
             FIELD(playSeconds);
             FIELD(savedAt);
         }
@@ -591,7 +594,9 @@ namespace tutorial
                     progress.experience >= 0 && progress.totalExperience >= 0);
             Require(save.player.health > 0 && save.player.health <= progress.MaxHealth());
             Require(save.summary.level >= 1 && save.summary.level <= 50 && save.summary.day >= 1 &&
-                    save.summary.playSeconds >= 0 && save.summary.savedAt <= 253402300799999ULL);
+                    save.summary.playSeconds >= 0 && save.summary.savedAt <= 253402300799999ULL &&
+                    save.summary.segment >= 0 && save.summary.segment < 5 && save.summary.coins >= 0 &&
+                    save.summary.village >= 0 && save.summary.village < 5);
             const auto& world = save.world;
             int villageCount = static_cast<int>(world.villages.size());
             Require(world.elapsed >= 0 && world.day >= 1 && world.segment >= 0 && world.segment < 5 &&

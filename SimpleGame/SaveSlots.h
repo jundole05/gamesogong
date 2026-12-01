@@ -39,4 +39,5 @@ namespace tutorial
     SaveSlotInfo InspectSaveSlot(SaveSlot slot);
     std::optional<LoadedSave> ReadSaveSlot(SaveSlot slot);
     bool WriteSaveSlot(SaveSlot slot, const SaveGame& game);
+    bool DeleteSaveSlot(SaveSlot slot);
 } // namespace tutorial

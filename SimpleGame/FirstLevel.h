@@ -21,6 +21,11 @@ namespace tutorial
         void Reset();
         void SaveOnExit();
 
+        bool WantsExit() const
+        {
+            return exitRequested;
+        }
+
         void SetWorldSeed(std::uint32_t seed)
         {
             fixedWorldSeed = seed;
@@ -206,6 +211,9 @@ namespace tutorial
             Play,
             Pause,
             Settings,
+            SaveSlots,
+            Confirm,
+            Guide,
             Stats,
             Inventory
         };
@@ -320,14 +328,101 @@ namespace tutorial
         void SettingsKey(unsigned char key);
         int SettingsControlAt(Vec2 position) const;
         void ApplySettingsControl(int row, int direction);
-        void DrawSettingsEntry(TutorialRenderer& renderer);
         void DrawSettings(TutorialRenderer& renderer);
         void DrawSaveIndicator(TutorialRenderer& renderer);
 
         bool Paused() const
         {
-            return screen == Screen::Pause || screen == Screen::Settings;
+            return screen == Screen::Pause || screen == Screen::Settings || screen == Screen::SaveSlots ||
+                   screen == Screen::Confirm;
         }
+
+        enum class MenuCommand
+        {
+            Continue,
+            NewGame,
+            LoadList,
+            Settings,
+            Quit,
+            Resume,
+            SaveList,
+            Title,
+            Slot,
+            Back,
+            Confirm,
+            Cancel,
+            Enter,
+            LoadSlot,
+            WriteSlot,
+            DeleteSlot
+        };
+
+        struct MenuEntry
+        {
+            MenuCommand command;
+            const wchar_t* label;
+            bool enabled = true;
+        };
+
+        struct TitleMote
+        {
+            Vec2 position;
+            float size = 12, speed = 15, sway = 0, age = 0, life = 4;
+        };
+
+        // Menu rows at or above this value are the delete buttons of save cards; MenuCloseRow is the close box.
+        static constexpr int MenuDeleteRow = 10, MenuCloseRow = 20;
+        std::array<SaveSlotInfo, SaveSlots.size()> slotInfo{};
+        bool exitRequested = false;
+        bool writingSlot = false;
+        int menuRow = 0, menuPressed = -1;
+        std::wstring menuFeedback;
+        Screen settingsReturn = Screen::Pause;
+        Screen confirmationParent = Screen::Intro;
+        int confirmationParentRow = 0;
+        MenuCommand confirmationCommand = MenuCommand::NewGame;
+        SaveSlot confirmationSlot = SaveSlot::Auto;
+        std::wstring confirmationMessage;
+        float menuClock = 0, titleSince = 0, titleShift = 0;
+        std::vector<TitleMote> titleMotes;
+        std::mt19937 titleRandom{27};
+
+        bool HasSaveMenu() const;
+        Screen SessionMenu() const;
+        int MenuRowCount() const;
+        MenuEntry MenuEntryAt(int row) const;
+        int MenuRowAt(Vec2 position) const;
+        int SlotIndexAt(int row) const;
+        void MenuKey(unsigned char key);
+        void MoveMenuRow(int step);
+        void ActivateMenuRow(int row);
+        void MenuError(const wchar_t* message);
+        void RefreshSaveSlots();
+        std::optional<SaveSlot> NewestSaveSlot() const;
+        bool AllowMenuSave();
+        void StartNewGame();
+        void OpenSaveSlots(bool writing);
+        void ChooseSaveSlot(SaveSlot slot);
+        void LoadMenuSlot(SaveSlot slot);
+        void WriteMenuSlot(SaveSlot slot);
+        void ConfirmMenu(MenuCommand command, std::wstring message, SaveSlot slot = SaveSlot::Auto);
+        void FinishConfirmation(bool accepted);
+        void UpdateTitle(float dt);
+        void DrawTitle(TutorialRenderer& renderer);
+        void DrawMenuButton(TutorialRenderer& renderer,
+                            float x,
+                            float y,
+                            float w,
+                            float h,
+                            const wchar_t* label,
+                            bool enabled,
+                            bool selected,
+                            bool pressed);
+        void DrawSaveMenu(TutorialRenderer& renderer);
+        void DrawMenuScreen(TutorialRenderer& renderer, Screen which);
+        void DrawSaveCards(TutorialRenderer& renderer);
+        void DrawConfirmation(TutorialRenderer& renderer);
+        void DrawNewGameGuide(TutorialRenderer& renderer);
 
         int musicVillage = -1, musicRoadX = -1, musicRoadY = -1;
         bool musicNearRoad = true;
@@ -406,7 +501,7 @@ namespace tutorial
 
         bool sessionActive = false;
         bool autoSavePending = false;
-        int autoSaveVillage = -1;
+        int autoSaveVillage = -1, autoSaveSegment = -1;
         float saveIndicator = 0;
         std::chrono::steady_clock::time_point nextAutoSaveAttempt =
             (std::chrono::steady_clock::time_point::min)();

@@ -132,6 +132,29 @@ namespace tutorial
                 std::nullopt};
     }
 
+    bool DeleteSaveSlot(SaveSlot slot)
+    {
+        auto path = SlotPath(slot);
+        if (path.empty())
+        {
+            return false;
+        }
+        SlotLock lock(path);
+        if (!lock.Acquired())
+        {
+            return false;
+        }
+        // Remove the backup too, so a deleted slot does not come back as "unreadable".
+        for (const auto& file : {path, path + L".bak"})
+        {
+            if (!DeleteFileW(file.c_str()) && Exists(file))
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
     std::optional<LoadedSave> ReadSaveSlot(SaveSlot slot)
     {
         auto path = SlotPath(slot);

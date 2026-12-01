@@ -299,7 +299,7 @@ namespace tutorial
         {
             alpha = (std::max)(alpha, .325f + .075f * std::cos(time * (2 * skeletal::Pi / 1.2f)));
         }
-        if (alpha <= 0 || screen == Screen::Intro)
+        if (alpha <= 0 || !sessionActive)
         {
             return;
         }

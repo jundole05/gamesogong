@@ -31,7 +31,6 @@ namespace tutorial
             SettingsRowCount
         };
 
-        constexpr ControlRect SettingsEntry{716, 239, 316, 57};
         constexpr const char* PanelArt = "Resources/UI/Inventory_v001/Frames/panel_frame.png";
 
         bool IsVolumeRow(int row)
@@ -53,10 +52,6 @@ namespace tutorial
 
     int FirstLevel::SettingsControlAt(Vec2 position) const
     {
-        if (screen == Screen::Pause)
-        {
-            return SettingsEntry.Contains(position) ? 0 : -1;
-        }
         if (screen != Screen::Settings)
         {
             return -1;
@@ -92,6 +87,7 @@ namespace tutorial
 
     void FirstLevel::OpenSettings()
     {
+        settingsReturn = screen == Screen::Intro ? Screen::Intro : Screen::Pause;
         settingsRow = 0;
         ChangeScreen(Screen::Settings);
     }
@@ -102,7 +98,8 @@ namespace tutorial
         {
             if (direction == 0)
             {
-                ChangeScreen(Screen::Pause);
+                ChangeScreen(settingsReturn);
+                menuRow = 3;
             }
             return;
         }
@@ -136,7 +133,8 @@ namespace tutorial
         switch (key)
         {
         case 27:
-            ChangeScreen(Screen::Pause);
+            ChangeScreen(settingsReturn);
+            menuRow = 3;
             break;
         case platform::KeyUp:
         case platform::KeyDown:
@@ -158,20 +156,6 @@ namespace tutorial
         }
     }
 
-    void FirstLevel::DrawSettingsEntry(TutorialRenderer& renderer)
-    {
-        const auto& box = SettingsEntry;
-        bool hovered = pointerValid && box.Contains(pointer);
-        renderer.Rect(box.x, box.y, box.w, box.h, Color(hovered ? 0xd6b475 : 0x88775c));
-        renderer.Rect(box.x + 2,
-                      box.y + 2,
-                      box.w - 4,
-                      box.h - 4,
-                      Color(settingsPressed == 0 ? 0x18232b : 0x303f47));
-        renderer.Text(box.x + 16, box.y + 17, L"환경설정", 22, Color(0xf1d39c));
-        renderer.Text(box.x + 239, box.y + 22, L"Enter", 11, Color(0xe7d6b4));
-    }
-
     void FirstLevel::DrawSettings(TutorialRenderer& renderer)
     {
         if (!renderer.NineSlice(PanelArt, 308, 109, 664, 504, 40))
@@ -187,7 +171,7 @@ namespace tutorial
                                    L"음악 볼륨",
                                    L"효과음 볼륨",
                                    L"음소거 · M",
-                                   L"일시정지로 돌아가기"};
+                                   L"뒤로 돌아가기"};
         int volumes[] = {settings.master, settings.music, settings.effects};
         for (int row = 0; row < SettingsRowCount; ++row)
         {
@@ -292,7 +276,8 @@ namespace tutorial
         {
             return screen == Screen::Stats && (action == UIAction::CloseStats || progress.points > 0);
         }
-        if (screen == Screen::Intro || screen == Screen::Settings)
+        if (!sessionActive || screen == Screen::Settings || screen == Screen::SaveSlots ||
+            screen == Screen::Confirm)
         {
             return false;
         }
@@ -408,6 +393,18 @@ namespace tutorial
                 }
             }
         }
+        if (HasSaveMenu())
+        {
+            int row = MenuRowAt(position);
+            if (row >= 0)
+            {
+                target = 400 + row;
+                if (row < MenuRowCount())
+                {
+                    menuRow = row;
+                }
+            }
+        }
         if (screen == Screen::Inventory)
         {
             target = hovered(inventoryButtons, 200);
@@ -416,7 +413,8 @@ namespace tutorial
         {
             target = hovered(statButtons, 100);
         }
-        if (target < 0 && screen != Screen::Intro && screen != Screen::Settings)
+        if (target < 0 && sessionActive && screen != Screen::Settings && screen != Screen::SaveSlots &&
+            screen != Screen::Confirm)
         {
             target = hovered(actionButtons, 0);
         }
@@ -435,7 +433,7 @@ namespace tutorial
     void FirstLevel::PointerLeave()
     {
         pointerValid = false;
-        uiHover = settingsPressed = -1;
+        uiHover = settingsPressed = menuPressed = -1;
         pressedAction = -1;
         pressedStat = -1;
         pressedInventory = -1;
@@ -444,6 +442,16 @@ namespace tutorial
 
     void FirstLevel::PointerDown(Vec2 position)
     {
+        if (HasSaveMenu())
+        {
+            PointerMove(position);
+            menuPressed = MenuRowAt(position);
+            // In the pause menu, clicks outside the menu still reach the action bar.
+            if (menuPressed >= 0 || screen != Screen::Pause)
+            {
+                return;
+            }
+        }
         if (health <= 0)
         {
             return;
@@ -507,6 +515,16 @@ namespace tutorial
 
     void FirstLevel::PointerUp()
     {
+        int menu = menuPressed;
+        menuPressed = -1;
+        if (menu >= 0)
+        {
+            if (pointerValid && HasSaveMenu() && MenuRowAt(pointer) == menu)
+            {
+                ActivateMenuRow(menu);
+            }
+            return;
+        }
         if (health <= 0)
         {
             return;
@@ -517,15 +535,8 @@ namespace tutorial
         {
             if (control >= 0 && pointerValid && SettingsControlAt(pointer) == control)
             {
-                if (screen == Screen::Pause)
-                {
-                    OpenSettings();
-                }
-                else
-                {
-                    int side = control % 3;
-                    ApplySettingsControl(control / 3, side == 1 ? -1 : side == 2 ? 1 : 0);
-                }
+                int side = control % 3;
+                ApplySettingsControl(control / 3, side == 1 ? -1 : side == 2 ? 1 : 0);
             }
             return;
         }
@@ -791,7 +802,7 @@ namespace tutorial
 
     void FirstLevel::DrawActionBar(TutorialRenderer& renderer)
     {
-        if (screen == Screen::Intro)
+        if (!sessionActive)
         {
             return;
         }

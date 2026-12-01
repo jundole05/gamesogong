@@ -79,10 +79,10 @@ namespace tutorial
                 ++mobAlive;
             }
         }
-        const char* status = !focused                  ? "unfocused"
-                             : screen == Screen::Intro ? "intro"
-                             : screen == Screen::Pause ? "paused"
-                                                       : "running";
+        const char* status = !focused         ? "unfocused"
+                             : !sessionActive ? "intro"
+                             : Paused()       ? "paused"
+                                              : "running";
         json << "{\"world_id\":\"WORLD_ERMARIN\",\"name\":" << Quote(std::wstring(L"에르마린"))
              << ",\"simulation_status\":" << Quote(std::string(status)) << ",\"world_day\":" << world.day
              << ",\"world_seconds\":" << world.elapsed << ",\"time_segment\":" << world.segment

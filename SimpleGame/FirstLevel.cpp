@@ -62,6 +62,7 @@ namespace tutorial
         recentCombat = combatMusicHold = loadGrace = 0;
         autoSavePending = false;
         autoSaveVillage = VillageAt(player.GetPosition());
+        autoSaveSegment = world.segment;
         saveIndicator = 0;
     }
 
@@ -314,7 +315,7 @@ namespace tutorial
         auto menu = [](Screen value)
         {
             return value == Screen::Pause || value == Screen::Settings || value == Screen::Inventory ||
-                   value == Screen::Stats;
+                   value == Screen::Stats || value == Screen::SaveSlots || value == Screen::Confirm;
         };
         if (next != screen)
         {
@@ -327,10 +328,22 @@ namespace tutorial
                 GameAudio().Play("ui_open");
             }
         }
+        Screen screenBefore = screen;
         screen = next;
         if (next == Screen::Intro || next == Screen::Play)
         {
             sessionActive = next == Screen::Play;
+        }
+        menuFeedback.clear();
+        menuRow = 0;
+        if (next == Screen::Intro)
+        {
+            if (!menu(screenBefore) && screenBefore != Screen::Intro)
+            {
+                titleSince = menuClock;
+            }
+            RefreshSaveSlots();
+            menuRow = NewestSaveSlot() ? 0 : 1;
         }
         ClearInput();
     }
@@ -695,9 +708,9 @@ namespace tutorial
             SettingsKey(key);
             return;
         }
-        if (screen == Screen::Pause && key == 13)
+        if (HasSaveMenu())
         {
-            OpenSettings();
+            MenuKey(key);
             return;
         }
         if (!legacyRendering && worldSet.Toggle(key))
@@ -759,14 +772,6 @@ namespace tutorial
             }
         }
 
-        if (screen == Screen::Intro)
-        {
-            if (key == 13)
-            {
-                ChangeScreen(Screen::Play);
-            }
-            return;
-        }
         if (key == 27)
         {
             ActivateAction(UIAction::Rest);
@@ -795,15 +800,6 @@ namespace tutorial
             if (key == 127)
             {
                 DropInventoryItem();
-            }
-            return;
-        }
-        if (screen == Screen::Pause)
-        {
-            if (key == 'r')
-            {
-                Notify(L"연결된 월드에서는 지형 재생성을 하지 않습니다. 주민·사건·관계가 유지됩니다.");
-                ChangeScreen(Screen::Play);
             }
             return;
         }
@@ -1072,7 +1068,8 @@ namespace tutorial
     {
         ProfileScope profileScope(PerfStage::Update);
         saveIndicator = (std::max)(0.f, saveIndicator - dt);
-        if (screen == Screen::Intro || Paused())
+        UpdateTitle(dt);
+        if (!sessionActive || Paused())
         {
             return;
         }
@@ -1953,36 +1950,9 @@ namespace tutorial
         }
 
         renderer.Rect(0, 0, 1280, 720, Color(0x08141f, screen == Screen::Inventory ? .60f : .72f));
-        if (screen != Screen::Inventory && screen != Screen::Settings)
+        if (screen == Screen::Stats)
         {
             Panel(renderer, 180, 112, 920, 500);
-        }
-        if (screen == Screen::Intro)
-        {
-            renderer.Text(224, 145, L"에르마린 · 여울목에서 시작하는 삶", 32, Color(0xf1d39c));
-            renderer.Text(224, 208, L"휴전 27년. 두 진영이 공존하는 중립 마을에 도착했습니다.", 21);
-            renderer.Text(224, 258, L"주민과 대화 · 숲 사냥 · 약초 채집 · 거래 · 선택형 사건", 20);
-            renderer.TextBlock(
-                224,
-                308,
-                810,
-                L"WASD로 이동합니다. 하단 아이콘을 클릭하거나 표시된 단축키로 공격·회피·줍기·물약을 사용하세요. 작은 메뉴 아이콘에 마우스를 올리면 제목과 단축키가 나타납니다.",
-                19,
-                Color(0xece5d2),
-                78);
-            renderer.TextBlock(
-                224,
-                398,
-                810,
-                L"E 대화·채집·줍기, 1~4 대화 선택, B 세계 수첩, P 주민 공격 전환. 하루는 3분입니다. 약초 길과 축제는 참여하지 않아도 진행됩니다. Esc로 세계를 일시정지합니다.",
-                18,
-                Color(0xece5d2),
-                66);
-            renderer.Text(224, 476, renderer.CacheSummary(), 16, Color(0x9db7ae));
-            renderer.Text(224, 542, L"Enter  여울목으로 들어가기", 24, Color(0xf1d39c));
-        }
-        else if (screen == Screen::Stats)
-        {
             DrawStats(renderer);
         }
         else if (screen == Screen::Inventory)
@@ -1995,32 +1965,7 @@ namespace tutorial
         }
         else
         {
-            renderer.Text(224, 145, L"야영 수첩 · 잠시 쉬어 가기", 29, Color(0xf1d39c));
-            renderer.Text(224, 216, L"C 능력치 배분     I 가방     Q 물약", 23);
-            renderer.TextBlock(224,
-                               269,
-                               430,
-                               L"연결된 월드 · 주민과 사건은 지역을 이동해도 유지",
-                               18,
-                               Color(0xece5d2),
-                               45);
-            renderer.Text(224, 322, L"맵 시드  " + std::to_wstring(map.Seed()), 18);
-            renderer.Text(224,
-                          361,
-                          L"연결된 이동 가능 타일  " + std::to_wstring(map.ReachableCount()) + L" / " +
-                              std::to_wstring(map.WalkableCount()),
-                          18);
-            renderer.TextFit(224, 405, 430, 26, renderer.CacheSummary(), 16, Color(0xa8c5b5));
-            renderer.TextBlock(
-                224,
-                451,
-                430,
-                L"월드 시계·관계·사건·성장은 실행 중 유지됩니다. 종료 시 초기화됩니다. 저장/불러오기는 아직 지원하지 않습니다. 모델 캐시는 다음 실행에도 남습니다.",
-                18,
-                Color(0xece5d2),
-                78);
-            renderer.Text(224, 542, L"Esc 사냥 계속하기", 23, Color(0xf1d39c));
-            DrawSettingsEntry(renderer);
+            DrawSaveMenu(renderer);
         }
     }
 
@@ -2230,9 +2175,24 @@ namespace tutorial
                    {},
                    [&]()
                    {
+                       if (!sessionActive)
+                       {
+                           // Title, new game guide and the menus opened from the title draw over the title art.
+                           DrawTitle(renderer);
+                           if (screen == Screen::Settings)
+                           {
+                               DrawSettings(renderer);
+                           }
+                           else
+                           {
+                               DrawSaveMenu(renderer);
+                           }
+                           return;
+                       }
                        Interface(renderer);
                        WorldInterface(renderer);
-                       if (screen != Screen::Settings)
+                       if (screen != Screen::Settings && screen != Screen::SaveSlots &&
+                           screen != Screen::Confirm)
                        {
                            DrawActionBar(renderer);
                        }

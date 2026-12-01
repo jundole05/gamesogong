@@ -11,6 +11,9 @@ namespace tutorial
         int level = 1;
         std::string region = "REGION_RIVERFORD";
         int day = 1;
+        int segment = 0;
+        int coins = 0;
+        int village = 0; // nearest village, for the save card thumbnail
         float playSeconds = 0;
         std::uint64_t savedAt = 0;
     };

@@ -33,6 +33,9 @@ namespace tutorial
         save.summary.level = progress.level;
         save.summary.region = RegionAt(player.GetPosition());
         save.summary.day = world.day;
+        save.summary.segment = world.segment;
+        save.summary.coins = progress.coins;
+        save.summary.village = NearestVillage(player.GetPosition());
         save.summary.playSeconds = time;
         save.worldSeed = map.Seed();
         save.player = {player.GetPosition(), facing, health};
@@ -97,7 +100,9 @@ namespace tutorial
     {
         int village = VillageAt(player.GetPosition());
         autoSavePending |= village >= 0 && village != autoSaveVillage;
+        autoSavePending |= autoSaveSegment >= 0 && world.segment != autoSaveSegment;
         autoSaveVillage = village;
+        autoSaveSegment = world.segment;
         if (autoSavePending)
         {
             TryAutoSave(false);
@@ -249,6 +254,7 @@ namespace tutorial
         flowTimer = .25f;
         loadGrace = 3;
         autoSaveVillage = VillageAt(position);
+        autoSaveSegment = world.segment;
         UpdateWorldVisuals(0);
     }
 } // namespace tutorial

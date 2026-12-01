@@ -491,6 +491,10 @@ int main(int argc, char** argv)
     while (!glfwWindowShouldClose(window))
     {
         glfwPollEvents();
+        if (!testMode && firstLevel.WantsExit())
+        {
+            glfwSetWindowShouldClose(window, GLFW_TRUE);
+        }
         if (glfwWindowShouldClose(window))
         {
             break;
