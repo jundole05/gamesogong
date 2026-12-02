@@ -709,7 +709,7 @@ def main():
     scene.render.ffmpeg.format = "MPEG4"
     scene.render.ffmpeg.codec = "H264"
     scene.render.ffmpeg.constant_rate_factor = "HIGH"
-    scene.render.ffmpeg.gop_size = 15
+    scene.render.ffmpeg.gopsize = 15
     scene.render.ffmpeg.audio_codec = "NONE"
     scene.render.filepath = os.path.join(out_dir, "opening_v001.mp4")
     bpy.ops.render.render(animation=True)
