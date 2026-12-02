@@ -1,19 +1,23 @@
-"""Opening film v001: a 30 s wordless 3D cinematic shown when the game starts.
+"""Opening film v002: a 30 s wordless cinematic shown when the game starts.
 
   blender -b --factory-startup --python tools/blender/make_opening_film.py -- <out_dir> [preview]
 
-Built only from the game's own 3D assets (hero, wolf, shadow beast, seraph relic, village houses,
-trees, lanterns, bridge, campfire) placed in a sculpted valley, rendered with EEVEE (ray tracing,
-volumetrics, motion blur, depth of field). No text anywhere.
+v001 used the game's low-poly assets and looked cheap. v002 builds every object from scratch for this
+film (refractive seraph crystals, paper sky lanterns, a hand-made miniature of Riverford on a wooden
+table, a sword in a mossy stone) and lights them with a real dusk sky photograph (HDRI) and
+photographic textures, with shallow depth of field like a macro lens. No text anywhere.
 
-Story beats (30 fps, 900 frames):
-  1   - 150  blue hour: the camera sinks through mist toward the giant seraph wreck glowing on a ridge
-  151 - 330  sunrise: a long crane over the river valley down to the lantern-lit village
-  331 - 510  morning: the hero runs the road through the grass, camera tracking low beside him
-  511 - 690  forest edge: a wolf and a shadow beast charge; the hero's sword cuts a trail of light
-  691 - 900  the hero stands before the wreck; the camera rises and the glow swells to white
+Photographic sources are CC0 from Poly Haven (polyhaven.com) and are downloaded into _film_assets/
+on first run (not committed): qwantani_dusk_2 (HDRI), rock_face, forest_ground_04, wood_table_001.
 
-'preview' renders five stills (one per beat) at low samples into <out_dir>/preview instead of the film.
+Beats (30 fps, 900 frames):
+  1   - 180  a seraph crystal floats in the dark over a mossy stone, shards circling, dust in its light
+  181 - 360  hundreds of paper lanterns lift off a dusk meadow into the sky
+  361 - 540  a miniature Riverford on a wooden table: river, bridge, lit windows, string lights
+  541 - 720  a sword stands in a mossy stone on a hill; crystal shards orbit it
+  721 - 900  the shards converge on the blade, which flares until the frame burns white
+
+'preview' renders five stills at low samples into <out_dir>/preview instead of the film.
 Output: <out_dir>/opening_v001.mp4 (H.264, 1280x720, silent; the game plays the title music under it).
 """
 
@@ -21,309 +25,430 @@ import math
 import os
 import random
 import sys
+import urllib.request
 
 import bpy
-from mathutils import Euler, Vector, noise
+from mathutils import Euler, Vector
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+ASSETS = os.path.join(ROOT, "_film_assets")
 FPS, FRAMES = 30, 900
 rng = random.Random(27)
 
-
-def res(path):
-    return os.path.join(ROOT, path)
-
-
-ASSETS = {
-    "hero": "Resources/Characters/Human/GameLODW_v010/Exports/hum_adult_lodw_worn_sword_v010.glb",
-    "wolf": "Resources/Creatures/Canine/WolfCombat_v001/Exports/canine_wolf_combat_v001.glb",
-    "shadow": "Resources/Creatures/Shadow/ShadowBeast_v001/Exports/enemy_shadow_v001.glb",
-    "relic": "Resources/Environment/GameProps_v002/Exports/seraph_relic_v001.glb",
-    "lanterns": "Resources/Environment/GameProps_v002/Exports/festival_lantern_poles_v001.glb",
-    "conifer": "Resources/Environment/GameProps_v002/Exports/tree_conifer_v001.glb",
-    "broadleaf": "Resources/Environment/Nature/StarterVegetation_v001/Exports/veg_tree_broadleaf_medium_v001.glb",
-    "grass": "Resources/Environment/Nature/StarterVegetation_v001/Exports/veg_grass_clump_v001.glb",
-    "rock": "Resources/Environment/Nature/RockSoil_v001/Exports/nat_rock_fieldstone_medium_v001.glb",
-    "bridge": "Resources/Environment/GameProps_v001/Exports/bridge_deck_1m_v001.glb",
-    "campfire": "Resources/Environment/GameProps_v001/Exports/campfire_v001.glb",
-    "tent": "Resources/Environment/GameProps_v001/Exports/camp_tent_v001.glb",
-}
-HOUSES = ["bld_mist_house_a", "bld_mist_house_b", "bld_pine_house_a", "bld_amber_house_a", "bld_amber_house_b",
-          "bld_ember_house_a", "bld_mist_house_a", "bld_amber_house_b"]
+POLYHAVEN = "https://dl.polyhaven.org/file/ph-assets/"
+SOURCES = ["HDRIs/hdr/2k/qwantani_dusk_2_2k.hdr"] + [
+    "Textures/jpg/2k/%s/%s_%s_2k.jpg" % (t, t, m)
+    for t in ("rock_face", "forest_ground_04", "wood_table_001") for m in ("diff", "nor_gl", "rough")]
 
 
-# ------------------------------------------------------------------ helpers
-def collection(name, hidden=False):
-    c = bpy.data.collections.new(name)
-    bpy.context.scene.collection.children.link(c)
-    if hidden:
-        c.hide_render = True
-        c.hide_viewport = True
-    return c
+def fetch_sources():
+    os.makedirs(ASSETS, exist_ok=True)
+    for s in SOURCES:
+        path = os.path.join(ASSETS, os.path.basename(s))
+        if not os.path.exists(path):
+            urllib.request.urlretrieve(POLYHAVEN + s, path)
 
 
-def import_glb(path, into):
-    before = set(bpy.data.objects)
-    bpy.ops.import_scene.gltf(filepath=res(path))
-    objs = [o for o in bpy.data.objects if o not in before]
-    # The importer adds an icosphere used only as a bone display shape; it must not render.
-    shapes = {pb.custom_shape for o in objs if o.type == "ARMATURE" for pb in o.pose.bones if pb.custom_shape}
-    for o in list(objs):
-        if o in shapes or o.name.startswith("Icosphere"):
-            objs.remove(o)
-            bpy.data.objects.remove(o, do_unlink=True)
-    for o in objs:
-        for c in list(o.users_collection):
-            c.objects.unlink(o)
-        into.objects.link(o)
-    return objs
+# ------------------------------------------------------------------ materials
+def nodes_of(datablock):
+    datablock.use_nodes = True
+    return datablock.node_tree.nodes, datablock.node_tree.links
 
 
-def root_of(objs):
-    tops = [o for o in objs if o.parent is None]
-    if len(tops) == 1:
-        return tops[0]
-    holder = bpy.data.objects.new("group", None)
-    objs[0].users_collection[0].objects.link(holder)
-    for o in tops:
-        o.parent = holder
-    objs.append(holder)
-    return holder
-
-
-def emission_material(name, colour, strength):
+def pbr(name, tex, scale=1.0, tint=None):
+    """Principled material from a Poly Haven texture set (diffuse, GL normal, roughness), box-projected."""
     m = bpy.data.materials.new(name)
-    m.use_nodes = True
-    nt = m.node_tree
-    nt.nodes.clear()
-    out = nt.nodes.new("ShaderNodeOutputMaterial")
-    em = nt.nodes.new("ShaderNodeEmission")
-    em.inputs["Color"].default_value = (*colour, 1)
-    em.inputs["Strength"].default_value = strength
-    nt.links.new(em.outputs[0], out.inputs[0])
+    n, l = nodes_of(m)
+    b = n["Principled BSDF"]
+    coord = n.new("ShaderNodeTexCoord")
+    mapping = n.new("ShaderNodeMapping")
+    mapping.inputs["Scale"].default_value = (scale, scale, scale)
+    l.new(coord.outputs["Object"], mapping.inputs["Vector"])
+
+    def image(kind, colour):
+        t = n.new("ShaderNodeTexImage")
+        t.image = bpy.data.images.load(os.path.join(ASSETS, "%s_%s_2k.jpg" % (tex, kind)), check_existing=True)
+        if not colour:
+            t.image.colorspace_settings.name = "Non-Color"
+        t.projection = "BOX"
+        t.projection_blend = 0.25
+        l.new(mapping.outputs["Vector"], t.inputs["Vector"])
+        return t
+    diff = image("diff", True)
+    if tint:
+        mix = n.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        mix.blend_type = "MULTIPLY"
+        mix.inputs["Factor"].default_value = 1
+        mix.inputs["B"].default_value = (*tint, 1)
+        l.new(diff.outputs["Color"], mix.inputs["A"])
+        l.new(mix.outputs["Result"], b.inputs["Base Color"])
+    else:
+        l.new(diff.outputs["Color"], b.inputs["Base Color"])
+    l.new(image("rough", False).outputs["Color"], b.inputs["Roughness"])
+    nm = n.new("ShaderNodeNormalMap")
+    l.new(image("nor_gl", False).outputs["Color"], nm.inputs["Color"])
+    l.new(nm.outputs["Normal"], b.inputs["Normal"])
     return m
 
 
-def key(obj, path, frame, value, interp="BEZIER"):
-    setattr(obj, path, value) if not isinstance(value, (list, tuple)) else None
-    if isinstance(value, (list, tuple)):
-        getattr(obj, path)[:] = value
-    obj.keyframe_insert(path, frame=frame)
+def principled(name, colour, rough=0.5, metal=0.0, emit=None, strength=0.0, transmission=0.0, ior=1.45, sss=0.0):
+    m = bpy.data.materials.new(name)
+    n, _ = nodes_of(m)
+    b = n["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (*colour, 1)
+    b.inputs["Roughness"].default_value = rough
+    b.inputs["Metallic"].default_value = metal
+    b.inputs["IOR"].default_value = ior
+    b.inputs["Transmission Weight"].default_value = transmission
+    b.inputs["Subsurface Weight"].default_value = sss
+    if emit:
+        b.inputs["Emission Color"].default_value = (*emit, 1)
+        b.inputs["Emission Strength"].default_value = strength
+    return m
 
 
-SHOTS = [(44, 58, 16), (52, 74, 10), (58, 88, 16)]
+def glass(name):
+    """Refracting pale-cyan crystal (EEVEE ray-traced refraction)."""
+    m = principled(name, (0.78, 0.97, 1.0), rough=0.02, transmission=1.0, ior=1.5, emit=(0.4, 0.9, 1.0),
+                   strength=0.15)
+    for attr, value in (("surface_render_method", "DITHERED"), ("use_raytrace_refraction", True),
+                        ("refraction_depth", 0.05), ("use_screen_refraction", True)):
+        if hasattr(m, attr):
+            setattr(m, attr, value)
+    return m
 
 
-def clear_of_shots(x, y):
-    return all(math.hypot(x - sx, y - sy) > r for sx, sy, r in SHOTS)
-
-
-def ground_height(x, y):
-    """Valley: river along y, village shelf near the origin, ridges and a mountain ring."""
-    river_x = 22 * math.sin(y / 38.0) - 14
-    d = abs(x - river_x)
-    h = 3.0 * noise.noise(Vector((x / 40, y / 40, 0.3))) + 1.2 * noise.noise(Vector((x / 12, y / 12, 1.7)))
-    h += 0.004 * (x * x + y * y) ** 1.0 / 30
-    h -= 4.2 * math.exp(-(d / 9.0) ** 2)  # river bed
-    r = math.hypot(x, y)
-    ridge = 1 - abs(noise.noise(Vector((x / 60, y / 60, 4.1))))
-    h += max(0, r - 90) ** 1.35 * 0.09 * (0.6 + ridge)  # mountains around the valley
-    village = math.exp(-((x - 12) ** 2 + (y - 4) ** 2) / 520)
-    h = h * (1 - village) + 0.6 * village  # flat shelf for the village
-    # the relic ridge
-    h += 16 * math.exp(-((x - 58) ** 2 + (y - 88) ** 2) / 900)
-    return h
-
-
-def road_distance(x, y):
-    # A road that leaves the village, crosses the river and climbs toward the relic.
-    pts = [(-70, -60), (-40, -30), (-14, -6), (12, 4), (30, 30), (48, 66), (56, 84)]
-    best = 1e9
-    for (ax, ay), (bx, by) in zip(pts, pts[1:]):
-        vx, vy = bx - ax, by - ay
-        t = max(0, min(1, ((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy)))
-        best = min(best, math.hypot(x - ax - vx * t, y - ay - vy * t))
-    return best
-
-
-ROAD = [(-70, -60), (-40, -30), (-14, -6), (12, 4), (30, 30), (48, 66), (56, 84)]
-
-
-def on_ground(x, y, lift=0.0):
-    return Vector((x, y, ground_height(x, y) + lift))
-
-
-# ------------------------------------------------------------------ world building
-def build_terrain():
-    size, n = 420.0, 260
-    mesh = bpy.data.meshes.new("valley")
-    verts, faces = [], []
-    for j in range(n + 1):
-        for i in range(n + 1):
-            x, y = -size / 2 + size * i / n, -size / 2 + size * j / n
-            verts.append((x, y, ground_height(x, y)))
-    for j in range(n):
-        for i in range(n):
-            a = j * (n + 1) + i
-            faces.append((a, a + 1, a + n + 2, a + n + 1))
-    mesh.from_pydata(verts, [], faces)
-    mesh.update()
-    for p in mesh.polygons:
-        p.use_smooth = True
-    road = mesh.color_attributes.new("road", "FLOAT_COLOR", "POINT")
-    for k, v in enumerate(mesh.vertices):
-        d = road_distance(v.co.x, v.co.y)
-        t = max(0.0, min(1.0, 1.0 - (d - 1.6) / 1.4))
-        road.data[k].color = (t, t, t, 1)
-    obj = bpy.data.objects.new("valley", mesh)
-    bpy.context.scene.collection.objects.link(obj)
-
-    m = bpy.data.materials.new("valley_ground")
-    m.use_nodes = True
-    nt = m.node_tree
-    bsdf = nt.nodes["Principled BSDF"]
-    bsdf.inputs["Roughness"].default_value = 0.92
-    tex = nt.nodes.new("ShaderNodeTexNoise")
-    tex.inputs["Scale"].default_value = 0.08
-    tex.inputs["Detail"].default_value = 8
-    coord = nt.nodes.new("ShaderNodeTexCoord")
-    nt.links.new(coord.outputs["Object"], tex.inputs["Vector"])
-    ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].color = (0.13, 0.20, 0.07, 1)
-    ramp.color_ramp.elements[1].color = (0.32, 0.36, 0.12, 1)
-    nt.links.new(tex.outputs["Fac"], ramp.inputs["Fac"])
-    geo = nt.nodes.new("ShaderNodeNewGeometry")
-    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
-    nt.links.new(geo.outputs["Normal"], sep.inputs[0])
-    slope = nt.nodes.new("ShaderNodeMapRange")
-    slope.inputs["From Min"].default_value = 0.82
-    slope.inputs["From Max"].default_value = 0.62
-    nt.links.new(sep.outputs["Z"], slope.inputs["Value"])
-    rock = nt.nodes.new("ShaderNodeMix")
-    rock.data_type = "RGBA"
-    rock.inputs["B"].default_value = (0.22, 0.24, 0.20, 1)
-    nt.links.new(slope.outputs["Result"], rock.inputs["Factor"])
-    nt.links.new(ramp.outputs["Color"], rock.inputs["A"])
-    attr = nt.nodes.new("ShaderNodeAttribute")
-    attr.attribute_name = "road"
-    dirt = nt.nodes.new("ShaderNodeMix")
-    dirt.data_type = "RGBA"
-    dirt.inputs["B"].default_value = (0.36, 0.27, 0.17, 1)
-    nt.links.new(attr.outputs["Fac"], dirt.inputs["Factor"])
-    nt.links.new(rock.outputs["Result"], dirt.inputs["A"])
-    nt.links.new(dirt.outputs["Result"], bsdf.inputs["Base Color"])
-    bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.35
-    detail = nt.nodes.new("ShaderNodeTexNoise")
-    detail.inputs["Scale"].default_value = 3.0
-    nt.links.new(coord.outputs["Object"], detail.inputs["Vector"])
-    nt.links.new(detail.outputs["Fac"], bump.inputs["Height"])
-    nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
-    obj.data.materials.append(m)
+# ------------------------------------------------------------------ objects
+def link(obj):
+    if obj.name not in bpy.context.scene.collection.objects:
+        bpy.context.scene.collection.objects.link(obj)
     return obj
 
 
-def build_water():
-    bpy.ops.mesh.primitive_plane_add(size=420, location=(0, 0, -1.9))
-    w = bpy.context.active_object
-    w.name = "river"
-    m = bpy.data.materials.new("river_water")
-    m.use_nodes = True
-    nt = m.node_tree
-    b = nt.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = (0.02, 0.07, 0.09, 1)
-    b.inputs["Roughness"].default_value = 0.04
-    b.inputs["Specular IOR Level"].default_value = 0.8
-    wave = nt.nodes.new("ShaderNodeTexWave")
-    wave.inputs["Scale"].default_value = 0.6
-    wave.inputs["Distortion"].default_value = 6
-    bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.08
-    nt.links.new(wave.outputs["Fac"], bump.inputs["Height"])
-    nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
-    w.data.materials.append(m)
-    # slow flow
-    mapping = nt.nodes.new("ShaderNodeMapping")
-    coord = nt.nodes.new("ShaderNodeTexCoord")
-    nt.links.new(coord.outputs["Object"], mapping.inputs["Vector"])
-    nt.links.new(mapping.outputs["Vector"], wave.inputs["Vector"])
-    mapping.inputs["Location"].default_value[1] = 0
-    mapping.inputs["Location"].keyframe_insert("default_value", frame=1)
-    mapping.inputs["Location"].default_value[1] = 6
-    mapping.inputs["Location"].keyframe_insert("default_value", frame=FRAMES)
+def add(op, **kw):
+    getattr(bpy.ops.mesh, op)(**kw)
+    return bpy.context.active_object
 
 
-def scatter(objs_by_kind, count, test, scale=(0.8, 1.3), into=None, seed=1):
-    """Linked duplicates of the root objects at random spots that pass `test(x, y)`."""
-    r = random.Random(seed)
-    placed = 0
-    tries = 0
-    while placed < count and tries < count * 30:
-        tries += 1
-        x, y = r.uniform(-200, 200), r.uniform(-200, 200)
-        if not test(x, y):
-            continue
-        kind = r.choice(objs_by_kind)
-        s = r.uniform(*scale)
-        for src in kind:
-            dup = src.copy()
-            into.objects.link(dup)
-            if src.parent is None:
-                dup.location = on_ground(x, y, -0.05)
-                dup.rotation_euler = Euler((0, 0, r.uniform(0, 6.283)))
-                dup.scale = (s, s, s)
-        placed += 1
+def smooth(obj, bevel=0.0, segments=2, subsurf=0, flat=False):
+    for p in obj.data.polygons:
+        p.use_smooth = not flat
+    if bevel:
+        mod = obj.modifiers.new("bevel", "BEVEL")
+        mod.width = bevel
+        mod.segments = segments
+        mod.limit_method = "ANGLE"
+    if subsurf:
+        mod = obj.modifiers.new("subsurf", "SUBSURF")
+        mod.levels = mod.render_levels = subsurf
+    return obj
 
 
-def mesh_roots(objs):
-    # Only meshes that are not parented to something else get duplicated as a unit.
-    return [o for o in objs if o.type == "MESH" and o.parent is None] or [root_of(objs)]
+def crystal(location, length, radius, mat, rot=(0, 0, 0)):
+    """Hexagonal crystal: a prism whose two ends rise to points."""
+    mesh = bpy.data.meshes.new("crystal")
+    body = length * 0.3
+    verts = [(0, 0, -length / 2), (0, 0, length / 2)]
+    for z in (-body, body):
+        for k in range(6):
+            a = k / 6 * 6.283 + 0.26
+            jitter = rng.uniform(0.85, 1.12)
+            verts.append((math.cos(a) * radius * jitter, math.sin(a) * radius * jitter, z))
+    faces = []
+    for k in range(6):
+        a, b = 2 + k, 2 + (k + 1) % 6
+        c, d = 8 + k, 8 + (k + 1) % 6
+        faces += [(a, b, d, c), (0, b, a), (1, c, d)]
+    mesh.from_pydata(verts, [], faces)
+    mesh.update()
+    obj = link(bpy.data.objects.new("crystal", mesh))
+    obj.location = location
+    obj.rotation_euler = Euler(rot)
+    mesh.materials.append(mat)
+    return smooth(obj, bevel=radius * 0.05, segments=1, flat=True)
 
 
-def boost_emission(objs, colour, strength):
-    for o in objs:
-        if o.type != "MESH":
-            continue
-        for slot in o.material_slots:
-            m = slot.material
-            if not m or not m.use_nodes:
-                continue
-            b = m.node_tree.nodes.get("Principled BSDF")
-            if b and "Emission Strength" in b.inputs:
-                b.inputs["Emission Color"].default_value = (*colour, 1)
-                b.inputs["Emission Strength"].default_value = strength
+def boulder(location, size, mat, seed):
+    b = add("primitive_ico_sphere_add", subdivisions=5, radius=size, location=location)
+    tex = bpy.data.textures.new("boulder%d" % seed, "VORONOI")
+    tex.noise_scale = 0.55
+    d = b.modifiers.new("shape", "DISPLACE")
+    d.texture = tex
+    d.strength = size * 0.3
+    d.texture_coords = "OBJECT"
+    b.scale = (1.0, 0.85, 0.62)
+    b.data.materials.append(mat)
+    return smooth(b)
 
 
-def play(arm, action_hint, start, end, offset=0.0):
-    """Lay an imported clip on the armature's NLA, repeated to cover [start, end]."""
-    act = next((a for a in bpy.data.actions if action_hint in a.name and arm.name.split(".")[0] in a.name),
-               None) or next((a for a in bpy.data.actions if action_hint in a.name), None)
-    if not act:
-        return
-    ad = arm.animation_data or arm.animation_data_create()
-    ad.action = None
-    track = ad.nla_tracks.new()
-    track.name = action_hint
-    length = max(1.0, act.frame_range[1] - act.frame_range[0])
-    strip = track.strips.new(action_hint, int(start), act)
-    strip.repeat = max(1.0, (end - start) / length)
-    strip.blend_type = "REPLACE"
-    try:
-        if act.slots:
-            strip.action_slot = act.slots[0]
-    except AttributeError:
-        pass
+def key_loc(obj, frame, value):
+    obj.location = value
+    obj.keyframe_insert("location", frame=frame)
 
 
-def armature_of(objs):
-    return next((o for o in objs if o.type == "ARMATURE"), None)
+def parent_keep(child, parent):
+    child.parent = parent
+    child.matrix_parent_inverse = parent.matrix_world.inverted()
 
 
-def clear_nla(arm):
-    if arm.animation_data:
-        for t in list(arm.animation_data.nla_tracks):
-            arm.animation_data.nla_tracks.remove(t)
-        arm.animation_data.action = None
+def camera(name, lens, keys, focus=None, fstop=2.0):
+    data = bpy.data.cameras.new(name)
+    data.lens = lens
+    data.clip_start = 0.01
+    data.clip_end = 600
+    cam = link(bpy.data.objects.new(name, data))
+    target = link(bpy.data.objects.new(name + "_target", None))
+    con = cam.constraints.new("TRACK_TO")
+    con.target = target
+    con.track_axis = "TRACK_NEGATIVE_Z"
+    con.up_axis = "UP_Y"
+    data.dof.use_dof = True
+    data.dof.aperture_fstop = fstop
+    data.dof.focus_object = focus or target
+    for f, pos, look in keys:
+        key_loc(cam, f, Vector(pos))
+        key_loc(target, f, Vector(look))
+    return cam
+
+
+def point_light(name, location, colour, energy, radius=0.1):
+    light = link(bpy.data.objects.new(name, bpy.data.lights.new(name, "POINT")))
+    light.data.color = colour
+    light.data.energy = energy
+    light.data.shadow_soft_size = radius
+    light.location = location
+    return light
+
+
+# ------------------------------------------------------------------ the sets
+def set_crystal(origin, mats):
+    """Beat 1: the seraph crystal over a mossy stone, shards circling, motes drifting."""
+    boulder(origin + Vector((0, 0, -0.55)), 0.9, mats["moss_rock"], 1)
+    centre = origin + Vector((0, 0, 0.78))
+    core = crystal(centre, 1.1, 0.17, mats["crystal"], rot=(0.18, 0.1, 0))
+    inner = crystal(centre, 0.8, 0.055, mats["core"], rot=(0.18, 0.1, 0))
+    parent_keep(inner, core)
+    core.keyframe_insert("rotation_euler", frame=1)
+    core.rotation_euler = Euler((0.18, 0.1, 1.6))
+    core.keyframe_insert("rotation_euler", frame=180)
+    key_loc(core, 1, centre)
+    key_loc(core, 90, centre + Vector((0, 0, 0.06)))
+    key_loc(core, 180, centre)
+    point_light("crystal_light", centre, (0.45, 0.9, 1.0), 150, 0.12)
+    rim = point_light("rim_light", origin + Vector((1.6, 1.8, 1.6)), (1.0, 0.55, 0.3), 300, 0.4)
+    pivot = link(bpy.data.objects.new("shard_ring", None))
+    pivot.location = centre
+    for k in range(16):
+        a = k / 16 * 6.283
+        r = rng.uniform(0.5, 0.95)
+        s = crystal(centre + Vector((math.cos(a) * r, math.sin(a) * r, rng.uniform(-0.35, 0.35))),
+                    rng.uniform(0.12, 0.28), rng.uniform(0.02, 0.045), mats["crystal"],
+                    rot=(rng.uniform(0, 3), rng.uniform(0, 3), rng.uniform(0, 3)))
+        parent_keep(s, pivot)
+    pivot.keyframe_insert("rotation_euler", frame=1)
+    pivot.rotation_euler = Euler((0, 0, 2.2))
+    pivot.keyframe_insert("rotation_euler", frame=180)
+    for k in range(80):  # dust caught in the light
+        m = add("primitive_ico_sphere_add", subdivisions=1, radius=rng.uniform(0.003, 0.008))
+        m.data.materials.append(mats["mote"])
+        # keep the dust behind and around the crystal, not in front of the lens
+        p = origin + Vector((rng.uniform(-1.3, 1.3), rng.uniform(-0.4, 1.6), rng.uniform(0.1, 1.7)))
+        key_loc(m, 1, p)
+        key_loc(m, 180, p + Vector((rng.uniform(-0.2, 0.2), rng.uniform(-0.2, 0.2), rng.uniform(0.15, 0.4))))
+    return camera("cam_crystal", 85, [
+        (1, origin + Vector((-3.6, -4.4, 1.3)), centre + Vector((0, 0, -0.05))),
+        (180, origin + Vector((-1.2, -2.3, 0.95)), centre),
+    ], focus=core, fstop=1.6)
+
+
+def set_lanterns(origin, mats):
+    """Beat 2: a dusk meadow; hundreds of lit paper lanterns lift off and drift up."""
+    ground = add("primitive_plane_add", size=80, location=origin)
+    ground.data.materials.append(mats["meadow"])
+    ground.data.materials.append(mats["grass"])
+    psys = ground.modifiers.new("grass", "PARTICLE_SYSTEM").particle_system.settings
+    psys.type = "HAIR"
+    psys.count = 40000
+    psys.hair_length = 0.32
+    psys.child_type = "INTERPOLATED"
+    psys.child_percent = 8
+    psys.rendered_child_count = 8
+    psys.root_radius = 0.004
+    psys.material_slot = "grass"
+    bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.22, depth=0.5)
+    template = bpy.context.active_object
+    for v in template.data.vertices:  # soft bulge, narrower top
+        t = (v.co.z + 0.25) / 0.5
+        k = 1.0 + 0.12 * math.sin(t * math.pi) - 0.25 * t * t
+        v.co.x *= k
+        v.co.y *= k
+    template.data.materials.append(mats["paper"])
+    smooth(template, subsurf=1)
+    template.hide_render = True
+    for k in range(240):
+        lan = link(template.copy())
+        lan.hide_render = False
+        start = origin + Vector((rng.uniform(-14, 14), rng.uniform(-4, 26), rng.uniform(0.25, 1.0)))
+        launch = rng.randint(181, 300)
+        drift = Vector((rng.uniform(-3, 3), rng.uniform(-1, 5), 0))
+        key_loc(lan, 181, start)
+        key_loc(lan, launch, start)
+        key_loc(lan, 420, start + drift + Vector((0, 0, rng.uniform(2.5, 6.0) * (420 - launch) / 30)))
+        lan.rotation_euler = Euler((rng.uniform(-0.1, 0.1), rng.uniform(-0.1, 0.1), rng.uniform(0, 6)))
+        s = rng.uniform(0.8, 1.25)
+        lan.scale = (s, s, s)
+    return camera("cam_lanterns", 24, [
+        (181, origin + Vector((0.6, -6.5, 0.45)), origin + Vector((0, 6, 2.0))),
+        (360, origin + Vector((-0.4, -5.2, 0.8)), origin + Vector((0, 8, 8.0))),
+    ], fstop=5.6)
+
+
+def house(origin, w, d, h, mats, roof, rot):
+    root = link(bpy.data.objects.new("house", None))
+    root.location = origin
+    root.rotation_euler = Euler((0, 0, rot))
+
+    def part(op, loc, scale, mat, **kw):
+        o = add(op, location=loc, **kw)
+        o.scale = scale
+        o.data.materials.append(mat)
+        o.parent = root
+        return o
+    smooth(part("primitive_cube_add", (0, 0, h / 2), (w, d, h), mats["plaster"], size=1), bevel=0.002, flat=True)
+    for x in (-w / 2, w / 2):
+        for y in (-d / 2, d / 2):
+            part("primitive_cube_add", (x, y, h / 2), (0.008, 0.008, h), mats["timber"], size=1)
+    part("primitive_cube_add", (0, 0, h * 0.5), (w + 0.004, d + 0.004, 0.006), mats["timber"], size=1)
+    r = part("primitive_cylinder_add", (0, 0, h + w * 0.18), (1, 0.6, 1), roof, vertices=3, radius=w * 0.62,
+             depth=d * 1.15, rotation=(math.pi / 2, 0, math.pi / 2))
+    smooth(r, flat=True)
+    for k in range(2):
+        for side in (-1, 1):
+            part("primitive_cube_add", ((k - 0.5) * w * 0.45, side * (d / 2 + 0.0008), h * 0.6),
+                 (w * 0.15, 0.002, h * 0.22), mats["window"], size=1)
+    return root
+
+
+def tree(origin, height, mats):
+    t = add("primitive_cylinder_add", vertices=8, radius=height * 0.035, depth=height * 0.3,
+            location=origin + Vector((0, 0, height * 0.15)))
+    t.data.materials.append(mats["timber"])
+    for k in range(3):
+        c = add("primitive_cone_add", vertices=12, radius1=height * (0.3 - k * 0.07), depth=height * 0.42,
+                location=origin + Vector((0, 0, height * (0.38 + k * 0.2))))
+        c.data.materials.append(mats["pine"])
+        smooth(c)
+
+
+def set_diorama(origin, mats):
+    """Beat 3: a hand-made miniature of Riverford on a wooden table, seen through a macro lens."""
+    table = add("primitive_plane_add", size=6, location=origin)
+    table.data.materials.append(mats["wood"])
+    base = add("primitive_cylinder_add", vertices=96, radius=0.75, depth=0.08, location=origin + Vector((0, 0, 0.04)))
+    base.scale = (1.0, 0.7, 1.0)
+    base.data.materials.append(mats["moss_ground"])
+    smooth(base, bevel=0.012, segments=3)
+    water = add("primitive_plane_add", size=1, location=origin + Vector((0.08, 0, 0.0815)))
+    water.scale = (0.12, 1.0, 1)
+    water.rotation_euler = Euler((0, 0, 0.35))
+    water.data.materials.append(mats["water"])
+    deck = add("primitive_cube_add", size=1, location=origin + Vector((0.08, 0.02, 0.09)))
+    deck.scale = (0.26, 0.05, 0.008)
+    deck.rotation_euler = Euler((0, 0, 0.35 + math.pi / 2))
+    deck.data.materials.append(mats["timber"])
+    roofs = [principled("roof%d" % k, c, rough=0.75) for k, c in
+             enumerate([(0.45, 0.12, 0.08), (0.18, 0.2, 0.25), (0.35, 0.22, 0.12), (0.22, 0.24, 0.3)])]
+    spots = [(-0.35, -0.12), (-0.22, 0.14), (-0.5, 0.08), (-0.4, 0.3), (0.36, -0.2), (0.45, 0.08),
+             (0.3, 0.26), (-0.12, -0.3), (0.55, -0.05), (-0.58, -0.18)]
+    for k, (x, y) in enumerate(spots):
+        house(origin + Vector((x, y, 0.08)), rng.uniform(0.07, 0.1), rng.uniform(0.05, 0.07), rng.uniform(0.05, 0.07),
+              mats, roofs[k % 4], rng.uniform(-0.4, 0.4) + (0.35 if x > 0 else -0.2))
+    for k in range(30):
+        a = rng.uniform(0, 6.283)
+        r = rng.uniform(0.5, 0.7)
+        tree(origin + Vector((math.cos(a) * r, math.sin(a) * r * 0.68, 0.08)), rng.uniform(0.09, 0.16), mats)
+    for k in range(24):  # string lights across the square
+        t = k / 23
+        p = origin + Vector((-0.45 + 0.42 * t, -0.05 + 0.25 * t, 0.2 - 0.04 * math.sin(t * math.pi)))
+        bulb = add("primitive_ico_sphere_add", subdivisions=1, radius=0.004, location=p)
+        bulb.data.materials.append(mats["bulb"])
+    crystal(origin + Vector((0.5, 0.28, 0.15)), 0.09, 0.012, mats["core"], rot=(0.3, 0, 0))
+    point_light("diorama_warm", origin + Vector((-0.25, 0.05, 0.3)), (1.0, 0.65, 0.35), 8, 0.05)
+    point_light("diorama_key", origin + Vector((1.2, -1.0, 1.4)), (1.0, 0.8, 0.6), 120, 0.4)
+    return camera("cam_diorama", 100, [
+        (361, origin + Vector((-1.6, -1.2, 0.45)), origin + Vector((-0.35, -0.05, 0.12))),
+        (540, origin + Vector((0.9, -1.5, 0.5)), origin + Vector((0.3, 0.05, 0.12))),
+    ], fstop=2.0)
+
+
+def sword(origin, mats, blade_mat):
+    root = link(bpy.data.objects.new("sword", None))
+    root.location = origin
+
+    def part(op, loc, scale, mat, **kw):
+        o = add(op, location=loc, **kw)
+        o.scale = scale
+        o.data.materials.append(mat)
+        o.parent = root
+        return o
+    blade = part("primitive_cube_add", (0, 0, 0.55), (0.07, 0.012, 1.0), blade_mat, size=1)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    for v in blade.data.vertices:  # point at the tip
+        t = (v.co.z + 0.5) / 1.0
+        v.co.x *= max(0.03, 1 - max(0, t - 0.84) * 6.0)
+    smooth(blade, bevel=0.003, flat=True)
+    smooth(part("primitive_cube_add", (0, 0, 1.07), (0.24, 0.035, 0.03), mats["gold"], size=1), bevel=0.01,
+           segments=3)
+    part("primitive_cylinder_add", (0, 0, 1.19), (1, 1, 1), mats["leather"], vertices=16, radius=0.022, depth=0.2)
+    smooth(part("primitive_uv_sphere_add", (0, 0, 1.31), (1, 1, 1), mats["gold"], radius=0.035))
+    part("primitive_ico_sphere_add", (0, -0.02, 1.07), (1, 1, 1), mats["core"], subdivisions=1, radius=0.018)
+    root.rotation_euler = Euler((0.06, -0.04, 0.3))
+    return root
+
+
+def set_sword(origin, mats):
+    """Beats 4-5: a sword in a mossy stone on a hill; shards orbit, converge and the blade flares white."""
+    hill = add("primitive_plane_add", size=60, location=origin + Vector((0, 0, -0.4)))
+    hill.data.materials.append(mats["meadow"])
+    boulder(origin + Vector((0, 0, -0.15)), 0.75, mats["moss_rock"], 2)
+    flare = principled("blade", (0.8, 0.82, 0.86), rough=0.12, metal=1.0, emit=(0.6, 0.95, 1.0), strength=0)
+    s = sword(origin + Vector((0, 0, -0.35)), mats, flare)
+    em = flare.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
+    for f, v in ((541, 0.0), (760, 0.3), (840, 6.0), (880, 60.0), (900, 400.0)):
+        em.default_value = v
+        em.keyframe_insert("default_value", frame=f)
+    centre = origin + Vector((0, 0, 0.6))
+    pivot = link(bpy.data.objects.new("sword_ring", None))
+    pivot.location = centre
+    for k in range(18):
+        a = k / 18 * 6.283
+        r = rng.uniform(0.9, 1.5)
+        p = centre + Vector((math.cos(a) * r, math.sin(a) * r, rng.uniform(-0.4, 0.7)))
+        sh = crystal(p, rng.uniform(0.12, 0.3), rng.uniform(0.02, 0.05), mats["crystal"],
+                     rot=(rng.uniform(0, 3), rng.uniform(0, 3), rng.uniform(0, 3)))
+        parent_keep(sh, pivot)
+        local = sh.location.copy()
+        key_loc(sh, 541, local)
+        key_loc(sh, 780, local)
+        key_loc(sh, 875, local * 0.06)  # converge on the blade
+    pivot.keyframe_insert("rotation_euler", frame=541)
+    pivot.rotation_euler = Euler((0, 0, 7.0))
+    pivot.keyframe_insert("rotation_euler", frame=900)
+    light = point_light("sword_light", origin + Vector((0, 0, 0.7)), (0.6, 0.95, 1.0), 20, 0.1)
+    for f, e in ((541, 20), (780, 40), (860, 400), (900, 30000)):
+        light.data.energy = e
+        light.data.keyframe_insert("energy", frame=f)
+    point_light("sword_rim", origin + Vector((1.5, 1.6, 1.4)), (1.0, 0.6, 0.35), 250, 0.4)
+    cam4 = camera("cam_sword", 50, [
+        (541, origin + Vector((-3.2, -3.8, 0.7)), origin + Vector((0, 0, 0.55))),
+        (720, origin + Vector((2.6, -3.6, 1.1)), origin + Vector((0, 0, 0.6))),
+    ], focus=s, fstop=2.2)
+    cam5 = camera("cam_flare", 35, [
+        (721, origin + Vector((-1.8, -2.4, 0.9)), origin + Vector((0, 0, 0.7))),
+        (900, origin + Vector((-0.7, -1.0, 0.75)), origin + Vector((0, 0, 0.72))),
+    ], focus=s, fstop=2.8)
+    return cam4, cam5
 
 
 # ------------------------------------------------------------------ main
@@ -332,6 +457,7 @@ def main():
     out_dir = os.path.abspath(args[0])
     preview = len(args) > 1 and args[1] == "preview"
     os.makedirs(out_dir, exist_ok=True)
+    fetch_sources()
 
     scene = bpy.context.scene
     for o in list(bpy.data.objects):
@@ -341,367 +467,69 @@ def main():
     scene.render.fps = FPS
     scene.frame_start, scene.frame_end = 1, FRAMES
     ee = scene.eevee
-    ee.taa_render_samples = 16 if preview else 48
+    ee.taa_render_samples = 24 if preview else 64
     ee.use_raytracing = True
     ee.use_shadows = True
     ee.volumetric_tile_size = "4"
-    ee.volumetric_samples = 64
     ee.use_volumetric_shadows = True
-    ee.volumetric_end = 400
     scene.render.use_motion_blur = not preview
-    scene.render.motion_blur_shutter = 0.4
-    try:
-        scene.view_settings.view_transform = "AgX"
-        scene.view_settings.look = "AgX - Medium High Contrast"
-    except TypeError:
-        pass
+    scene.render.motion_blur_shutter = 0.35
+    scene.view_settings.view_transform = "AgX"
+    scene.view_settings.look = "AgX - Medium High Contrast"
 
-    lib = collection("assets_src", hidden=True)
-    props = collection("props")
-    actors = collection("actors")
-    src = {k: import_glb(p, lib) for k, p in ASSETS.items()}
-    houses = [import_glb("Resources/Environment/Villages/VillageBuildings_v002/Exports/%s_v002.glb" % h, lib)
-              for h in sorted(set(HOUSES))]
-
-    build_terrain()
-    build_water()
-
-    # ---- sky: a painted gradient (deep blue zenith, warm horizon) that brightens as the sun rises
-    world = bpy.data.worlds.new("dawn")
+    # A real dusk sky photograph lights every set; each beat sets its own brightness.
+    world = bpy.data.worlds.new("dusk")
     scene.world = world
-    world.use_nodes = True
-    wn = world.node_tree
-    bg = wn.nodes["Background"]
-    tc = wn.nodes.new("ShaderNodeTexCoord")
-    sepz = wn.nodes.new("ShaderNodeSeparateXYZ")
-    wn.links.new(tc.outputs["Generated"], sepz.inputs[0])
-    ramp = wn.nodes.new("ShaderNodeValToRGB")
-    els = ramp.color_ramp.elements
-    els[0].position, els[0].color = 0.48, (0.95, 0.55, 0.30, 1)
-    els[1].position, els[1].color = 0.75, (0.10, 0.18, 0.42, 1)
-    mid = els.new(0.54)
-    mid.color = (0.98, 0.78, 0.55, 1)
-    wn.links.new(sepz.outputs["Z"], ramp.inputs["Fac"])
-    wn.links.new(ramp.outputs["Color"], bg.inputs["Color"])
-    for f, strength in ((1, 0.18), (170, 0.55), (330, 0.9), (900, 1.1)):
-        bg.inputs["Strength"].default_value = strength
-        bg.inputs["Strength"].keyframe_insert("default_value", frame=f)
+    wn, wl = nodes_of(world)
+    env = wn.new("ShaderNodeTexEnvironment")
+    env.image = bpy.data.images.load(os.path.join(ASSETS, "qwantani_dusk_2_2k.hdr"))
+    wl.new(env.outputs["Color"], wn["Background"].inputs["Color"])
+    strength = wn["Background"].inputs["Strength"]
+    for f, v in ((1, 0.05), (180, 0.07), (181, 1.0), (360, 0.85), (361, 0.4), (540, 0.4), (541, 0.9), (900, 0.9)):
+        strength.default_value = v
+        strength.keyframe_insert("default_value", frame=f)
 
-    sun_data = bpy.data.lights.new("sun", "SUN")
-    sun_data.color = (1.0, 0.78, 0.55)
-    sun_data.angle = math.radians(1.2)
-    sun = bpy.data.objects.new("sun", sun_data)
-    scene.collection.objects.link(sun)
-    for f, elev, energy in ((1, 4.0, 0.4), (170, 9.0, 2.2), (330, 16.0, 3.6), (900, 22.0, 4.2)):
-        sun.rotation_euler = Euler((math.radians(90 - elev), 0, math.radians(48 + 180)))
-        sun.keyframe_insert("rotation_euler", frame=f)
-        sun_data.energy = energy
-        sun_data.keyframe_insert("energy", frame=f)
-    moon = bpy.data.lights.new("moonfill", "SUN")
-    moon.color = (0.45, 0.6, 1.0)
-    moon.energy = 0.35
-    mo = bpy.data.objects.new("moonfill", moon)
-    mo.rotation_euler = Euler((math.radians(40), 0, math.radians(-30)))
-    scene.collection.objects.link(mo)
-
-    # ---- the seraph wreck on its ridge: giant, glowing, with light shafts and rising motes
-    relic_pos = on_ground(58, 88, -1.2)
-    relic_root = root_of(src["relic"])
-    relic = relic_root.copy()
-    props.objects.link(relic)
-    for child in [o for o in src["relic"] if o.parent == relic_root]:
-        c = child.copy()
-        c.parent = relic
-        props.objects.link(c)
-    relic.location = relic_pos
-    relic.scale = (11, 11, 11)
-    relic.rotation_euler = Euler((math.radians(-8), math.radians(12), math.radians(30)))
-    boost_emission([relic] + list(relic.children), (0.45, 0.95, 1.0), 0.7)
-    glow_data = bpy.data.lights.new("relic_glow", "POINT")
-    glow_data.color = (0.45, 0.9, 1.0)
-    glow_data.shadow_soft_size = 4
-    glow = bpy.data.objects.new("relic_glow", glow_data)
-    glow.location = relic_pos + Vector((0, 0, 12))
-    scene.collection.objects.link(glow)
-    for f, e in ((1, 9000), (60, 14000), (120, 9000), (300, 10000), (700, 10000), (840, 80000), (900, 600000)):
-        glow_data.energy = e
-        glow_data.keyframe_insert("energy", frame=f)
-    shaft_data = bpy.data.lights.new("relic_shaft", "SPOT")
-    shaft_data.color = (0.55, 0.95, 1.0)
-    shaft_data.energy = 400000
-    shaft_data.spot_size = math.radians(22)
-    shaft = bpy.data.objects.new("relic_shaft", shaft_data)
-    shaft.location = relic_pos + Vector((0, 0, 2))
-    shaft.rotation_euler = Euler((0, math.radians(180), 0))  # points up into the mist
-    scene.collection.objects.link(shaft)
-    mote_mat = emission_material("mote", (0.55, 0.95, 1.0), 40)
-    for k in range(160):
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=rng.uniform(0.05, 0.14))
-        m = bpy.context.active_object
-        m.data.materials.append(mote_mat)
-        props.objects.unlink(m) if m.name in props.objects else None
-        start = relic_pos + Vector((rng.uniform(-18, 18), rng.uniform(-18, 18), rng.uniform(0, 4)))
-        m.location = start
-        m.keyframe_insert("location", frame=1)
-        m.location = start + Vector((rng.uniform(-3, 3), rng.uniform(-3, 3), rng.uniform(20, 40)))
-        m.keyframe_insert("location", frame=FRAMES)
-
-    # ---- village on its shelf: houses round a square, lanterns, campfire, tent, bridge over the river
-    village = Vector((12, 4))
-    for k, objs in enumerate(houses * 2):
-        a = k / 16 * 6.283 + rng.uniform(-0.12, 0.12)
-        r = rng.uniform(13, 22)
-        x, y = village.x + math.cos(a) * r, village.y + math.sin(a) * r
-        if road_distance(x, y) < 4.5:
-            continue
-        root = root_of(objs)
-        dup = root.copy()
-        props.objects.link(dup)
-        for child in [o for o in objs if o.parent == root]:
-            c = child.copy()
-            c.parent = dup
-            props.objects.link(c)
-        dup.location = on_ground(x, y, -0.2)
-        dup.rotation_euler = Euler((0, 0, a + math.pi / 2))
-        dup.scale = (1.4, 1.4, 1.4)
-    lantern_mat_boost = (1.0, 0.62, 0.28)
-    for k in range(10):
-        t = k / 9
-        (ax, ay), (bx, by) = ROAD[2], ROAD[4]
-        x, y = ax + (bx - ax) * t + 3.2, ay + (by - ay) * t - 1.0
-        root = root_of(src["lanterns"])
-        dup = root.copy()
-        props.objects.link(dup)
-        dup.location = on_ground(x, y)
-        dup.rotation_euler = Euler((0, 0, math.atan2(by - ay, bx - ax)))
-        dup.scale = (1.3, 1.3, 1.3)
-        lamp = bpy.data.lights.new("lantern%d" % k, "POINT")
-        lamp.color = lantern_mat_boost
-        lamp.energy = 600
-        lamp.shadow_soft_size = 0.4
-        lo = bpy.data.objects.new(lamp.name, lamp)
-        lo.location = on_ground(x, y, 2.6)
-        scene.collection.objects.link(lo)
-    boost_emission(src["lanterns"], lantern_mat_boost, 8.0)
-    for name, pos, s in (("campfire", (4, -4), 1.6), ("tent", (-2, -9), 1.5)):
-        root = root_of(src[name])
-        dup = root.copy()
-        props.objects.link(dup)
-        dup.location = on_ground(*pos)
-        dup.scale = (s, s, s)
-    fire = bpy.data.lights.new("fire", "POINT")
-    fire.color = (1.0, 0.5, 0.2)
-    fire.shadow_soft_size = 0.3
-    fo = bpy.data.objects.new("fire", fire)
-    fo.location = on_ground(4, -4, 1.0)
-    scene.collection.objects.link(fo)
-    for f in range(1, FRAMES + 1, 4):
-        fire.energy = 900 + 500 * math.sin(f * 1.7) * math.sin(f * 0.37)
-        fire.keyframe_insert("energy", frame=f)
-    bridge_root = root_of(src["bridge"])
-    bx, by = 22 * math.sin(-8 / 38.0) - 14, -8.0
-    for k in range(-9, 10):
-        dup = bridge_root.copy()
-        props.objects.link(dup)
-        dup.location = Vector((bx + k * 1.0, by + k * 0.4, -0.6))
-        dup.rotation_euler = Euler((0, 0, math.atan2(0.4, 1.0)))
-        dup.scale = (1.0, 3.0, 1.0)
-
-    # ---- forests, grass and rocks
-    def forest_ok(x, y):
-        h = ground_height(x, y)
-        return (road_distance(x, y) > 5 and h > -0.8 and math.hypot(x - 12, y - 4) > 26 and
-                clear_of_shots(x, y) and math.hypot(x, y) < 185)
-    scatter([mesh_roots(src["conifer"])] * 2 + [mesh_roots(src["broadleaf"])], 1400, forest_ok, (1.1, 1.9),
-            props, 3)
-
-    def grass_ok(x, y):
-        return abs(x) < 120 and abs(y) < 120 and road_distance(x, y) > 1.8 and ground_height(x, y) > -0.9
-    scatter([mesh_roots(src["grass"])], 9000, grass_ok, (1.6, 3.2), props, 5)
-
-
-    # ---- low mist banks over the river and around the wreck
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 2.5))
-    mist = bpy.context.active_object
-    mist.scale = (420, 420, 7)
-    mm = bpy.data.materials.new("mist")
-    mm.use_nodes = True
-    nt = mm.node_tree
-    nt.nodes.remove(nt.nodes["Principled BSDF"])
-    pv = nt.nodes.new("ShaderNodeVolumePrincipled")
-    pv.inputs["Color"].default_value = (0.86, 0.9, 1.0, 1)
-    pv.inputs["Anisotropy"].default_value = 0.4
-    nz = nt.nodes.new("ShaderNodeTexNoise")
-    nz.inputs["Scale"].default_value = 0.025
-    nz.inputs["Detail"].default_value = 4
-    mr = nt.nodes.new("ShaderNodeMapRange")
-    mr.inputs["From Min"].default_value = 0.45
-    mr.inputs["From Max"].default_value = 0.75
-    mr.inputs["To Max"].default_value = 0.012
-    nt.links.new(nz.outputs["Fac"], mr.inputs["Value"])
-    nt.links.new(mr.outputs["Result"], pv.inputs["Density"])
-    nt.links.new(pv.outputs[0], nt.nodes["Material Output"].inputs["Volume"])
-    mist.data.materials.append(mm)
-
-    # ---- actors
-    def spawn(kind, name):
-        objs = import_glb(ASSETS[kind], actors)
-        arm = armature_of(objs)
-        clear_nla(arm)
-        root = root_of(objs)
-        root.name = name
-        return root, arm
-
-    hero, hero_arm = spawn("hero", "hero")
-    wolf, wolf_arm = spawn("wolf", "wolf_actor")
-    beast, beast_arm = spawn("shadow", "shadow_actor")
-    sword_light = bpy.data.lights.new("sword", "POINT")
-    sword_light.color = (1.0, 0.86, 0.6)
-    sl = bpy.data.objects.new("sword_light", sword_light)
-    scene.collection.objects.link(sl)
-
-    # Hero: runs the road (331-510), fights at the forest edge (511-690), stands before the wreck (691-900).
-    prefs = bpy.context.preferences.edit
-    prefs.keyframe_new_interpolation_type = "LINEAR"  # actors move at constant speed
-    run_from, run_to = Vector(ROAD[4]), Vector(ROAD[5])
-    run_dir = (run_to - run_from).normalized()
-    face_run = math.atan2(run_dir.y, run_dir.x) - math.pi / 2  # model front is +Y
-    for f, t in ((331, 0.0), (510, 1.0)):
-        p = run_from + (run_to - run_from) * (0.05 + 0.5 * t)
-        hero.location = on_ground(p.x, p.y)
-        hero.rotation_euler = Euler((0, 0, face_run))
-        hero.keyframe_insert("location", frame=f)
-        hero.keyframe_insert("rotation_euler", frame=f)
-    fight = on_ground(44, 58)
-    hero.location = fight
-    hero.rotation_euler = Euler((0, 0, math.radians(200)))
-    hero.keyframe_insert("location", frame=511)
-    hero.keyframe_insert("rotation_euler", frame=511)
-    hero.keyframe_insert("location", frame=690)
-    stand = on_ground(52, 74)
-    face_relic = math.atan2(relic_pos.y - stand.y, relic_pos.x - stand.x) - math.pi / 2
-    hero.location = stand
-    hero.rotation_euler = Euler((0, 0, face_relic))
-    hero.keyframe_insert("location", frame=691)
-    hero.keyframe_insert("rotation_euler", frame=691)
-    for fc in hero.animation_data.action.fcurves if hero.animation_data and hero.animation_data.action and \
-            hasattr(hero.animation_data.action, "fcurves") else []:
-        for kp in fc.keyframe_points:
-            kp.interpolation = "LINEAR"
-    prefs.keyframe_new_interpolation_type = "BEZIER"
-    play(hero_arm, "hum_idle_relaxed", 1, 330)
-    play(hero_arm, "hum_run_fwd", 331, 510)
-    play(hero_arm, "hum_attack_sword", 560, 690)
-    play(hero_arm, "hum_idle_relaxed", 691, 900)
-
-    # Wolf and shadow beast charge at the hero in the fight beat.
-    for actor, arm, side in ((wolf, wolf_arm, 1), (beast, beast_arm, -1)):
-        start = fight + Vector((side * 9, -14, 0))
-        actor.location = on_ground(start.x, start.y)
-        face = math.atan2(fight.y - start.y, fight.x - start.x) - math.pi / 2
-        actor.rotation_euler = Euler((0, 0, face))
-        actor.keyframe_insert("location", frame=1)
-        actor.keyframe_insert("location", frame=520)
-        actor.keyframe_insert("rotation_euler", frame=520)
-        end = fight + (start - fight).normalized() * 2.0
-        actor.location = on_ground(end.x, end.y)
-        actor.keyframe_insert("location", frame=585)
-        actor.scale = (0, 0, 0)  # hidden until the fight beat
-        actor.keyframe_insert("scale", frame=510)
-        actor.scale = (1.3, 1.3, 1.3)
-        actor.keyframe_insert("scale", frame=511)
-        play(arm, "canine_run", 511, 585)
-        play(arm, "canine_attack_bite", 586, 690)
-
-    # Sword light trail: an emissive crescent that sweeps on the strike frames.
-    bpy.ops.mesh.primitive_torus_add(major_radius=1.4, minor_radius=0.05, major_segments=48, minor_segments=8)
-    arc = bpy.context.active_object
-    arc.name = "slash"
-    arc.data.materials.append(emission_material("slash", (1.0, 0.86, 0.55), 60))
-    arc.location = fight + Vector((0, 0, 1.2))
-    arc.scale = (0.01, 0.01, 0.01)
-    for f in (585, 600, 612, 640, 652, 664):
-        arc.scale = (0.01, 0.01, 0.01)
-        arc.keyframe_insert("scale", frame=f)
-        arc.scale = (1, 1, 0.25) if f in (600, 652) else (0.01, 0.01, 0.01)
-        arc.rotation_euler = Euler((math.radians(70), 0, math.radians(rng.uniform(0, 360))))
-        arc.keyframe_insert("rotation_euler", frame=f)
-        arc.keyframe_insert("scale", frame=f + 1)
-    sl.location = fight + Vector((0, 0, 1.5))
-    for f, e in ((580, 0), (600, 4000), (612, 0), (650, 0), (652, 4000), (664, 0)):
-        sword_light.energy = e
-        sword_light.keyframe_insert("energy", frame=f)
-
-    # ---- cameras: one per beat, bound with timeline markers
-    def camera(name, lens, keys, focus=None, fstop=4.0):
-        data = bpy.data.cameras.new(name)
-        data.lens = lens
-        data.clip_end = 2000
-        cam = bpy.data.objects.new(name, data)
-        scene.collection.objects.link(cam)
-        if focus is not None:
-            data.dof.use_dof = True
-            data.dof.focus_object = focus
-            data.dof.aperture_fstop = fstop
-        target = bpy.data.objects.new(name + "_target", None)
-        scene.collection.objects.link(target)
-        con = cam.constraints.new("TRACK_TO")
-        con.target = target
-        con.track_axis = "TRACK_NEGATIVE_Z"
-        con.up_axis = "UP_Y"
-        for f, pos, look in keys:
-            cam.location = pos
-            cam.keyframe_insert("location", frame=f)
-            target.location = look
-            target.keyframe_insert("location", frame=f)
-        return cam
-
-    r = relic_pos
-    c1 = camera("cam_wreck", 32, [
-        (1, r + Vector((-90, -110, 70)), r + Vector((0, 0, 14))),
-        (150, r + Vector((-38, -52, 24)), r + Vector((0, 0, 9))),
-    ])
-    v3 = on_ground(12, 4)
-    c2 = camera("cam_valley", 24, [
-        (151, Vector((-120, -150, 95)), Vector((10, 20, 0))),
-        (250, Vector((-60, -70, 40)), v3 + Vector((0, 0, 2))),
-        (330, Vector((-12, -30, 12)), v3 + Vector((4, 4, 3))),
-    ])
-    # Tracking shot: the camera rides along with the hero (parented), low and to his side.
-    c3 = camera("cam_run", 40, [
-        (331, Vector((3.2, -2.8, 0.9)), Vector((0, 0.6, 1.15))),
-        (510, Vector((2.6, 1.8, 1.5)), Vector((0, 0.2, 1.25))),
-    ], focus=hero, fstop=2.8)
-    c3.parent = hero
-    c3.constraints[0].target.parent = hero
-    c4 = camera("cam_fight", 30, [
-        (511, fight + Vector((-6, 7, 2.2)), fight + Vector((0, -6, 1.0))),
-        (600, fight + Vector((-3.5, 4.5, 1.4)), fight + Vector((0, 0, 1.1))),
-        (690, fight + Vector((3.5, 5.5, 1.8)), fight + Vector((0, 0, 1.2))),
-    ], focus=hero, fstop=2.2)
-    c5 = camera("cam_rise", 28, [
-        (691, stand + Vector((-4, -6, 1.7)), stand + Vector((0, 0, 1.6))),
-        (780, stand + Vector((-10, -14, 6)), r + Vector((0, 0, 8))),
-        (900, stand + Vector((-40, -60, 45)), r + Vector((0, 0, 14))),
-    ])
-    for f, cam in ((1, c1), (151, c2), (331, c3), (511, c4), (691, c5)):
-        m = scene.timeline_markers.new("cut%d" % f, frame=f)
-        m.camera = cam
+    mats = {
+        "moss_rock": pbr("moss_rock", "rock_face", 0.8, tint=(0.75, 0.85, 0.7)),
+        "moss_ground": pbr("moss_ground", "forest_ground_04", 6.0),
+        "meadow": pbr("meadow", "forest_ground_04", 0.4, tint=(0.8, 0.9, 0.65)),
+        "wood": pbr("table_wood", "wood_table_001", 0.6),
+        "crystal": glass("crystal"),
+        "core": principled("crystal_core", (0.6, 0.95, 1.0), emit=(0.45, 0.92, 1.0), strength=6),
+        "mote": principled("mote", (1, 1, 1), emit=(0.7, 0.95, 1.0), strength=8),
+        "paper": principled("paper", (1.0, 0.72, 0.4), rough=0.7, sss=0.6, emit=(1.0, 0.5, 0.2), strength=2.2),
+        "grass": principled("grass", (0.16, 0.24, 0.06), rough=0.6),
+        "plaster": principled("plaster", (0.86, 0.8, 0.68), rough=0.85),
+        "timber": principled("timber", (0.17, 0.1, 0.06), rough=0.7),
+        "window": principled("window", (1.0, 0.7, 0.4), emit=(1.0, 0.62, 0.28), strength=12),
+        "pine": principled("pine", (0.08, 0.17, 0.08), rough=0.8),
+        "water": principled("water", (0.02, 0.06, 0.08), rough=0.02, ior=1.33),
+        "bulb": principled("bulb", (1, 0.8, 0.5), emit=(1.0, 0.75, 0.4), strength=40),
+        "gold": principled("gold", (0.95, 0.7, 0.32), rough=0.25, metal=1.0),
+        "leather": principled("leather", (0.18, 0.09, 0.05), rough=0.6),
+    }
+    sets = {"crystal": Vector((0, 0, 0)), "lanterns": Vector((200, 0, 0)), "diorama": Vector((0, 200, 0)),
+            "sword": Vector((200, 200, 0))}
+    c1 = set_crystal(sets["crystal"], mats)
+    c2 = set_lanterns(sets["lanterns"], mats)
+    c3 = set_diorama(sets["diorama"], mats)
+    c4, c5 = set_sword(sets["sword"], mats)
+    for f, cam in ((1, c1), (181, c2), (361, c3), (541, c4), (721, c5)):
+        scene.timeline_markers.new("cut%d" % f, frame=f).camera = cam
     scene.camera = c1
 
-    # ---- render
     if preview:
         pdir = os.path.join(out_dir, "preview")
         os.makedirs(pdir, exist_ok=True)
         scene.render.image_settings.file_format = "JPEG"
-        for f in (100, 290, 430, 600, 880):
+        for f in (120, 300, 460, 640, 860):
             scene.frame_set(f)
             for mk in sorted(scene.timeline_markers, key=lambda m: m.frame):
                 if mk.frame <= f:
                     scene.camera = mk.camera
             scene.render.filepath = os.path.join(pdir, "f%03d.jpg" % f)
             bpy.ops.render.render(write_still=True)
-        print("PREVIEW_DONE", scene.view_settings.view_transform, scene.view_settings.look, flush=True)
+        print("PREVIEW_DONE", flush=True)
         return
     if hasattr(scene.render.image_settings, "media_type"):  # Blender 5: video is its own media type
         scene.render.image_settings.media_type = "VIDEO"
