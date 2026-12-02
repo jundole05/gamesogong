@@ -8,6 +8,7 @@ namespace tutorial
     namespace
     {
         constexpr float WalkScale = .45f; // walking pace during the cutscene (fraction of run speed)
+        constexpr float NewGameSeconds = 9.f, ContinueSeconds = 3.8f;
 
         float Length(Vec2 v)
         {
@@ -46,38 +47,28 @@ namespace tutorial
             return {std::clamp(p.x, 10.f, LevelMap::Width - 10.f),
                     std::clamp(p.y, 8.f, LevelMap::Height - 8.f)};
         }
-
-        Vec2 Rotate(Vec2 v, float angle)
-        {
-            float c = std::cos(angle), s = std::sin(angle);
-            return {v.x * c - v.y * s, v.x * s + v.y * c};
-        }
     } // namespace
 
     void FirstLevel::StartCutscene(bool newGame)
     {
-        const auto& settings = GameAudio().Settings();
-        int variant = newGame ? settings.newGameCutscene : settings.continueCutscene;
-        if (variant <= 0 || legacyRendering)
+        cutscene = {};
+        if (!GameAudio().Settings().cutscenes || legacyRendering)
         {
-            cutscene = {};
             return;
         }
-        cutscene = {};
-        cutscene.kind = newGame ? variant : 10 + variant;
+        // 1: new game "잔광 강하" (light flash, glide over the valley, walk in, title).
+        // 11: continue "암전 다가가기" (fade from black, camera closes in, title).
+        cutscene.kind = newGame ? 1 : 11;
         Vec2 start = player.GetPosition();
-        cutscene.walkTo = start;
-        cutscene.walkFrom = start;
+        cutscene.walkTo = cutscene.walkFrom = start;
         cutscene.lookFacing = facing;
-
         if (newGame)
         {
             // Find a clear approach so the hero can walk in to the start position.
-            float distance = cutscene.kind == 1 ? 6.f : 10.f;
             const Vec2 directions[] = {{1, 0}, {0, 1}, {1, 1}, {-1, 0}, {0, -1}, {1, -1}, {-1, 1}, {-1, -1}};
             for (Vec2 d : directions)
             {
-                Vec2 from = start + Unit(d) * distance;
+                Vec2 from = start + Unit(d) * 6.f;
                 if (map.CanStand(from) && ClearLine(from, start))
                 {
                     cutscene.walkFrom = from;
@@ -91,32 +82,13 @@ namespace tutorial
                 player3D.ResetPose(facing);
             }
             cutscene.lookFacing = facing;
-        }
-
-        switch (cutscene.kind)
-        {
-        case 1: // 잔광 강하: light flash, a long glide over the valley, walk in, look around, title
-            cutscene.duration = 10.5f;
+            cutscene.duration = NewGameSeconds;
             cutscene.cameraFrom = ClampToMap(cutscene.walkFrom + Vec2(26, -14));
-            break;
-        case 2: // 길 위의 여행자: dawn, the village waits, the hero arrives along the road
-            cutscene.duration = 11.f;
-            cutscene.cameraFrom = Lerp(cutscene.walkTo, cutscene.walkFrom, .25f);
-            break;
-        case 11: // 암전 다가가기
-            cutscene.duration = 3.8f;
+        }
+        else
+        {
+            cutscene.duration = ContinueSeconds;
             cutscene.cameraFrom = ClampToMap(start + Vec2(-6, -6));
-            break;
-        case 12: // 잔광 스침
-            cutscene.duration = 3.2f;
-            cutscene.cameraFrom = ClampToMap(start + Vec2(5, -9));
-            break;
-        default: // 13 제자리에서 둘러보기
-            cutscene.kind = 13;
-            cutscene.duration = 3.8f;
-            cutscene.cameraFrom = start;
-            cutscene.lookStart = .6f;
-            break;
         }
 
         int village = VillageAt(start);
@@ -134,15 +106,13 @@ namespace tutorial
     Vec2 FirstLevel::CutsceneStep(float dt, float& walkScale)
     {
         cutscene.t += dt;
-        float t = cutscene.t;
-        if (t >= cutscene.duration)
+        if (cutscene.t >= cutscene.duration)
         {
             EndCutscene();
             return {};
         }
-        // Scripted walk for the new-game variants.
-        float walkStart = cutscene.kind == 1 ? 4.6f : cutscene.kind == 2 ? 1.f : -1.f;
-        if (walkStart >= 0 && t >= walkStart && cutscene.lookStart < 0)
+        // Scripted walk-in for the new game.
+        if (cutscene.kind == 1 && cutscene.t >= 4.6f)
         {
             Vec2 left = cutscene.walkTo - player.GetPosition();
             if (Length(left) > .15f)
@@ -151,22 +121,6 @@ namespace tutorial
                 return Unit(left);
             }
             player.SetPosition(cutscene.walkTo);
-            cutscene.lookStart = t + .2f;
-            cutscene.lookFacing = facing;
-        }
-        // Look around: turn the body left, then right, then back.
-        if (cutscene.lookStart >= 0 && t >= cutscene.lookStart)
-        {
-            float look = t - cutscene.lookStart;
-            if (look < 2.2f)
-            {
-                float angle = std::sin(look / 2.2f * 2 * 3.14159265f) * .9f;
-                facing = Unit(Rotate(cutscene.lookFacing, angle));
-            }
-            else
-            {
-                facing = cutscene.lookFacing;
-            }
         }
         return {};
     }
@@ -175,23 +129,11 @@ namespace tutorial
     {
         float t = cutscene.t;
         Vec2 hero = player.GetPosition();
-        switch (cutscene.kind)
+        if (cutscene.kind == 1)
         {
-        case 1:
             return t < 5 ? Lerp(cutscene.cameraFrom, cutscene.walkFrom, Ease(t / 5)) : hero;
-        case 2:
-        {
-            // Hold on the village, then drift to meet the hero on the road.
-            Vec2 meet = Lerp(cutscene.cameraFrom, hero, Ease((t - 2.5f) / 2.5f));
-            return t < 2.5f ? cutscene.cameraFrom + Vec2(std::sin(t * .4f) * .3f, 0) : meet;
         }
-        case 11:
-            return Lerp(cutscene.cameraFrom, hero, Ease(t / 2.4f));
-        case 12:
-            return Lerp(cutscene.cameraFrom, hero, Ease(t / 1.8f));
-        default:
-            return hero;
-        }
+        return Lerp(cutscene.cameraFrom, hero, Ease(t / 2.4f));
     }
 
     void FirstLevel::EndCutscene()
@@ -200,7 +142,7 @@ namespace tutorial
         {
             return;
         }
-        if (cutscene.kind <= 2)
+        if (cutscene.kind == 1)
         {
             player.SetPosition(cutscene.walkTo);
             facing = cutscene.lookFacing;
@@ -215,7 +157,7 @@ namespace tutorial
     void FirstLevel::DrawCutscene(TutorialRenderer& renderer)
     {
         float t = cutscene.t, end = cutscene.duration;
-        int kind = cutscene.kind;
+        bool newGame = cutscene.kind == 1;
 
         // Letterbox bars slide in and out.
         float bars = (std::min)(Ease(t / .6f), Ease((end - t) / .6f)) * 64;
@@ -225,56 +167,36 @@ namespace tutorial
             renderer.Rect(0, 720 - bars, 1280, bars, Color(0x020407));
         }
 
-        // Tints and fades.
-        if (kind == 1)
+        if (newGame)
         {
             float white = t < .5f ? 1.f : 1 - Ease((t - .5f) / 1.3f);
             renderer.Rect(0, 0, 1280, 720, Color(0xfff4dc, white));
             renderer.Rect(0, 0, 1280, 720, Color(0xffd890, .12f * (1 - Ease(t / 6))));
         }
-        else if (kind == 2)
-        {
-            renderer.Rect(0, 0, 1280, 720, Color(0x000000, 1 - Ease(t / 1.5f)));
-            renderer.Rect(0, 0, 1280, 720, Color(0xffb070, .18f * (1 - Ease(t / 9))));
-        }
-        else if (kind == 11)
+        else
         {
             renderer.Rect(0, 0, 1280, 720, Color(0x000000, 1 - Ease(t / 1.2f)));
         }
-        else if (kind == 12)
-        {
-            float white = t < .15f ? 1.f : 1 - Ease((t - .15f) / .65f);
-            renderer.Rect(0, 0, 1280, 720, Color(0xfff4dc, white));
-        }
-        else
-        {
-            renderer.Rect(0, 0, 1280, 720, Color(0x000000, 1 - Ease(t / .8f)));
-        }
 
         // Region title card.
-        float titleStart = kind == 1 ? 7.8f : kind == 2 ? 7.f : kind == 11 ? 1.6f : kind == 12 ? 1.2f : 1.5f;
+        float titleStart = newGame ? 6.4f : 1.6f;
         float alpha = Window(t, titleStart, end - .05f, .6f);
         if (alpha > 0)
         {
-            bool corner = kind == 2;
-            bool top = kind == 13;
-            float x = corner ? 96 : 640, y = corner ? 560 : top ? 104 : 286;
-            float rise = (1 - (std::min)(1.f, (t - titleStart) / .6f)) * 10;
-            int size = corner ? 34 : top ? 30 : 46;
-            auto text = [&](float px, float py, const std::wstring& s, int sz, unsigned colour)
+            float y = 286 + (1 - (std::min)(1.f, (t - titleStart) / .6f)) * 10;
+            auto text = [&](float py, const std::wstring& s, int size, unsigned colour)
             {
-                renderer.Text(px + 2, py + 2, s, sz, Color(0x05080b, alpha * .8f), !corner);
-                renderer.Text(px, py, s, sz, Color(colour, alpha), !corner);
+                renderer.Text(642, py + 2, s, size, Color(0x05080b, alpha * .8f), true);
+                renderer.Text(640, py, s, size, Color(colour, alpha), true);
             };
-            text(x, y + rise, cutscene.title, size, 0xf6dea6);
-            float dividerWidth = corner ? 360.f : 460.f;
+            text(y, cutscene.title, 46, 0xf6dea6);
             renderer.Image("Resources/UI/Dialogue_v001/divider_v001.png",
-                           corner ? x : x - dividerWidth / 2,
-                           y + size + 10 + rise,
-                           dividerWidth,
+                           410,
+                           y + 56,
+                           460,
                            12,
                            Color(0xffffff, alpha));
-            text(x, y + size + 28 + rise, cutscene.subtitle, corner ? 16 : 18, 0xe8d8b4);
+            text(y + 74, cutscene.subtitle, 18, 0xe8d8b4);
         }
 
         renderer.Text(1256 - renderer.MeasureText(L"Enter · Esc 건너뛰기", 12).x,

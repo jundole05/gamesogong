@@ -80,16 +80,7 @@ namespace tutorial
                 };
                 readOptional("screen_shake", value.screenShake);
                 readOptional("damage_numbers", value.damageNumbers);
-                auto readChoice = [&](const char* key, int& setting, int count)
-                {
-                    auto found = json.object.find(key);
-                    if (found != json.object.end() && found->second.type == ManifestJson::Type::Number)
-                    {
-                        setting = std::clamp(int(found->second.Number()), 0, count);
-                    }
-                };
-                readChoice("new_game_cutscene", value.newGameCutscene, 2);
-                readChoice("continue_cutscene", value.continueCutscene, 3);
+                readOptional("cutscenes", value.cutscenes);
                 return value;
             }
             catch (const std::exception& error)
@@ -113,8 +104,7 @@ namespace tutorial
                    << ",\"muted\":" << (settings.muted ? "true" : "false")
                    << ",\"screen_shake\":" << (settings.screenShake ? "true" : "false")
                    << ",\"damage_numbers\":" << (settings.damageNumbers ? "true" : "false")
-                   << ",\"new_game_cutscene\":" << settings.newGameCutscene
-                   << ",\"continue_cutscene\":" << settings.continueCutscene << "}\n";
+                   << ",\"cutscenes\":" << (settings.cutscenes ? "true" : "false") << "}\n";
             output.close();
             if (!output || !MoveFileExW(temporary.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING))
             {

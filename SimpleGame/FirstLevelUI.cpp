@@ -27,16 +27,10 @@ namespace tutorial
             MusicVolume,
             EffectVolume,
             Mute,
-            NewGameCutscene,
-            ContinueCutscene,
+            Cutscenes,
             Back,
             SettingsRowCount
         };
-
-        bool IsCutsceneRow(int row)
-        {
-            return row == NewGameCutscene || row == ContinueCutscene;
-        }
 
         constexpr const char* PanelArt = "Resources/UI/Inventory_v001/Frames/panel_frame.png";
         const std::string HudArt = "Resources/UI/Hud_v001/";
@@ -118,17 +112,11 @@ namespace tutorial
             int* values[] = {&settings.master, &settings.music, &settings.effects};
             *values[row - MasterVolume] += direction < 0 ? -10 : 10;
         }
-        else if (IsCutsceneRow(row))
-        {
-            // Values cycle through off and the variants: Enter and right go forward, left goes back.
-            int& value = row == NewGameCutscene ? settings.newGameCutscene : settings.continueCutscene;
-            int count = (row == NewGameCutscene ? 2 : 3) + 1;
-            value = (value + (direction < 0 ? count - 1 : 1)) % count;
-        }
         else
         {
             bool& setting = row == Shake           ? settings.screenShake
                             : row == DamageNumbers ? settings.damageNumbers
+                            : row == Cutscenes     ? settings.cutscenes
                                                    : settings.muted;
             setting = direction == 0 ? !setting : direction > 0;
         }
@@ -186,8 +174,7 @@ namespace tutorial
                                    L"음악 볼륨",
                                    L"효과음 볼륨",
                                    L"음소거 · M",
-                                   L"새로 시작 컷신",
-                                   L"이어하기 컷신",
+                                   L"컷신 보기",
                                    L"뒤로 돌아가기"};
         int volumes[] = {settings.master, settings.music, settings.effects};
         for (int row = 0; row < SettingsRowCount; ++row)
@@ -228,20 +215,11 @@ namespace tutorial
                               Color(0xf4dfb6),
                               true);
             }
-            else if (IsCutsceneRow(row))
-            {
-                int value = row == NewGameCutscene ? settings.newGameCutscene : settings.continueCutscene;
-                renderer.Text(box.x + 493,
-                              box.y + 8,
-                              value == 0 ? L"끄기" : std::to_wstring(value) + L"번 연출",
-                              22,
-                              Color(value ? 0xb1e1ad : 0xc9b7a8),
-                              true);
-            }
             else if (row != Back)
             {
                 bool enabled = row == Shake           ? settings.screenShake
                                : row == DamageNumbers ? settings.damageNumbers
+                               : row == Cutscenes     ? settings.cutscenes
                                                       : settings.muted;
                 renderer.Text(box.x + 493,
                               box.y + 9,

@@ -454,11 +454,11 @@ namespace tutorial
             QuestState state;
         };
 
-        // In-game cutscene played when entering the world: kind 1-2 new game, 11-13 continue, 0 none.
+        // In-game cutscene played when entering the world: kind 1 new game, 11 continue, 0 none.
         struct Cutscene
         {
             int kind = 0;
-            float t = 0, duration = 0, lookStart = -1;
+            float t = 0, duration = 0;
             Vec2 cameraFrom, walkFrom, walkTo, lookFacing{1, 0};
             std::wstring title, subtitle;
         } cutscene;
