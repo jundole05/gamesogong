@@ -456,6 +456,10 @@ int main(int argc, char** argv)
     {
         renderer.PrepareLevelAssets();
         firstLevel.Reset();
+        if (!testMode)
+        {
+            firstLevel.PlayOpening();
+        }
         firstLevel.InitializeRendering(legacyRendering, renderer);
         tutorial::GameAudio().Initialize();
         firstLevel.UpdateAudioMusic(0);

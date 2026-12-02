@@ -121,6 +121,8 @@ namespace tutorial
                          Vec2 size,
                          Color tint = Color());
         bool NineSlice(const std::string& name, float x, float y, float w, float h, float corner);
+        // Draws a whole external OpenGL texture (for example a video frame) into a screen rectangle.
+        void TextureQuad(GLuint texture, float x, float y, float w, float h, Color tint = Color());
         bool ItemIcon(const std::string& key, float x, float y, float w, float h);
         void Text(float x,
                   float y,

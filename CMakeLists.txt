@@ -33,6 +33,7 @@ add_executable(SimpleGame
     SimpleGame/FirstLevel.cpp
     SimpleGame/SaveGame.cpp
     SimpleGame/SaveSlots.cpp
+    SimpleGame/OpeningVideo.cpp
     SimpleGame/FirstLevelCutscene.cpp
     SimpleGame/FirstLevelDialogue.cpp
     SimpleGame/FirstLevelHud.cpp

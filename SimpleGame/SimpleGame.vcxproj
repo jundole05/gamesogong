@@ -200,6 +200,7 @@
     <ClInclude Include="CharacterAppearance.h" />
     <ClInclude Include="TutorialGame.h" />
     <ClInclude Include="FirstLevel.h" />
+    <ClInclude Include="OpeningVideo.h" />
     <ClInclude Include="WorldMonitor.h" />
     <ClInclude Include="OpenWorldState.h" />
     <ClInclude Include="LevelMap.h" />
@@ -230,6 +231,7 @@
     </ClCompile>
     <ClCompile Include="SaveGame.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions></ClCompile>
     <ClCompile Include="SaveSlots.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="OpeningVideo.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions></ClCompile>
     <ClCompile Include="FirstLevelCutscene.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions></ClCompile>
     <ClCompile Include="FirstLevelDialogue.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions></ClCompile>
     <ClCompile Include="FirstLevelHud.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions></ClCompile>

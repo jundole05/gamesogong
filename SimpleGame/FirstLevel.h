@@ -7,6 +7,7 @@
 #include "RpgProgress.h"
 #include "OpenWorldState.h"
 #include "SaveSlots.h"
+#include "OpeningVideo.h"
 #include <chrono>
 #include <random>
 #include <utility>
@@ -19,6 +20,7 @@ namespace tutorial
     {
     public:
         void Reset();
+        void PlayOpening();
         void SaveOnExit();
 
         bool WantsExit() const
@@ -384,6 +386,7 @@ namespace tutorial
         SaveSlot confirmationSlot = SaveSlot::Auto;
         std::wstring confirmationMessage;
         float menuClock = 0, titleSince = 0, titleShift = 0;
+        OpeningVideo opening;
         std::vector<TitleMote> titleMotes;
         std::mt19937 titleRandom{27};
 

@@ -451,6 +451,10 @@ namespace tutorial
 
     void FirstLevel::PointerDown(Vec2 position)
     {
+        if (opening.Playing())
+        {
+            return;
+        }
         if (HasSaveMenu())
         {
             PointerMove(position);

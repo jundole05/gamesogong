@@ -703,6 +703,15 @@ namespace tutorial
             ToggleAudioMute();
             return;
         }
+        if (opening.Playing())
+        {
+            if (key == 27 || key == 13 || key == ' ')
+            {
+                opening.Stop();
+                titleSince = menuClock;
+            }
+            return;
+        }
         if (cutscene.kind != 0 && screen == Screen::Play)
         {
             if (key == 27 || key == 13 || key == ' ')
@@ -2028,6 +2037,16 @@ namespace tutorial
                    {},
                    [&]()
                    {
+                       if (opening.Playing())
+                       {
+                           opening.Draw(renderer);
+                           renderer.Text(1256 - renderer.MeasureText(L"Enter · Esc 건너뛰기", 12).x,
+                                         696,
+                                         L"Enter · Esc 건너뛰기",
+                                         12,
+                                         Color(0xb8b09c, .55f));
+                           return;
+                       }
                        if (!sessionActive)
                        {
                            // Title, new game guide and the menus opened from the title draw over the title art.

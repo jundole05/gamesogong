@@ -1,5 +1,6 @@
 #include "FirstLevel.h"
 #include "GameAudio.h"
+#include "ResourceIO.h"
 #include "WindowInput.h"
 #include <algorithm>
 #include <cmath>
@@ -609,9 +610,26 @@ namespace tutorial
         }
     }
 
+    void FirstLevel::PlayOpening()
+    {
+        // The opening film plays once at launch, before the title menu; a missing file just skips it.
+        if (opening.Open(ResourceFile("Resources/Video/opening_v001.mp4")))
+        {
+            titleSince = 1e9f;
+        }
+    }
+
     void FirstLevel::UpdateTitle(float dt)
     {
         menuClock += dt;
+        if (opening.Playing())
+        {
+            opening.Update(dt);
+            if (!opening.Playing())
+            {
+                titleSince = menuClock; // the logo fades in as the film ends
+            }
+        }
         float target = pointerValid ? std::clamp((pointer.x - 640) / 640, -1.f, 1.f) * 32 : 0;
         titleShift += (target - titleShift) * (1 - std::exp(-6 * dt));
 

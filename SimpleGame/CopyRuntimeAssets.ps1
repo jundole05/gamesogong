@@ -23,7 +23,7 @@ $pairs += @(
     @{ Source = 'SimpleGame/Shaders/SolidRect.vs'; Destination = 'Shaders/SolidRect.vs' },
     @{ Source = 'SimpleGame/Shaders/SolidRect.fs'; Destination = 'Shaders/SolidRect.fs' }
 )
-foreach ($assetFolder in @('Resources/Audio_v001', 'Resources/Effects/HitFx_v001')) {
+foreach ($assetFolder in @('Resources/Audio_v001', 'Resources/Effects/HitFx_v001', 'Resources/Video')) {
     $assetRoot = Join-Path $repositoryRoot $assetFolder
     if (-not (Test-Path -LiteralPath $assetRoot -PathType Container)) { continue }
     $pairs += @(Get-ChildItem -LiteralPath $assetRoot -Recurse -File | ForEach-Object {

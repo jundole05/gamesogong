@@ -47,6 +47,24 @@ namespace tutorial
         return ImageQuad(name, source, extent, {p, p + Vec2(size.x, 0), p + size, p + Vec2(0, size.y)}, tint);
     }
 
+    void TutorialRenderer::TextureQuad(GLuint texture, float x, float y, float w, float h, Color tint)
+    {
+        if (!texture)
+        {
+            return;
+        }
+        AtlasRegion region{texture, {0, 0}, {1, 1}};
+        auto previous = activeRegion;
+        Texture(region);
+        Push({x, y}, {0, 0}, tint);
+        Push({x + w, y}, {1, 0}, tint);
+        Push({x + w, y + h}, {1, 1}, tint);
+        Push({x, y}, {0, 0}, tint);
+        Push({x + w, y + h}, {1, 1}, tint);
+        Push({x, y + h}, {0, 1}, tint);
+        Texture(previous);
+    }
+
     bool TutorialRenderer::ImageQuad(const std::string& name,
                                      Vec2 source,
                                      Vec2 extent,
