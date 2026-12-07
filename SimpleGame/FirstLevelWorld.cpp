@@ -817,6 +817,81 @@ namespace tutorial
         }
     }
 
+    void FirstLevel::CreateChests()
+    {
+        chests.clear();
+        chestRegions.clear();
+        for (const auto& site : worldSet.ChestSites())
+        {
+            chests.emplace_back(ActorKind::Prop, site.position, L"보물상자");
+            chests.back().SetRotation(site.yaw);
+            chestRegions.push_back(site.region);
+        }
+        chestOpened.assign(chests.size(), 0);
+        for (size_t i = 0; i < chests.size() && i < chestState.size(); ++i)
+        {
+            chestOpened[i] = chestState[i] == '1';
+        }
+    }
+
+    std::string FirstLevel::EncodeChests() const
+    {
+        std::string text;
+        for (char opened : chestOpened)
+        {
+            text += opened ? '1' : '0';
+        }
+        return text.empty() ? chestState : text;
+    }
+
+    void FirstLevel::DecodeChests(const std::string& text)
+    {
+        chestState = text;
+        for (size_t i = 0; i < chestOpened.size(); ++i)
+        {
+            chestOpened[i] = i < text.size() && text[i] == '1';
+        }
+    }
+
+    bool FirstLevel::OpenNearbyChest()
+    {
+        size_t nearest = chests.size();
+        float distance = 1.9f;
+        for (size_t i = 0; i < chests.size(); ++i)
+        {
+            float d = Distance(player.GetPosition(), chests[i].GetPosition());
+            if (!chestOpened[i] && d < distance && ClearLine(player.GetPosition(), chests[i].GetPosition()))
+            {
+                nearest = i;
+                distance = d;
+            }
+        }
+        if (nearest == chests.size())
+        {
+            return false;
+        }
+        chestOpened[nearest] = 1;
+        chestState = EncodeChests();
+        // Farther, harsher regions (seraph fall, ember highland) give a better tier.
+        int region = chestRegions[nearest];
+        int tier = (region == 1 || region == 3) ? 3 : 2;
+        Vec2 at = chests[nearest].GetPosition(), toward = player.GetPosition() - at;
+        float length = std::sqrt(toward.x * toward.x + toward.y * toward.y);
+        toward = length > .01f ? toward * (1 / length) : Vec2(0, 1);
+        Vec2 side(-toward.y, toward.x);
+        Vec2 drop = at + toward * .9f;
+        loot.push_back({drop + side * -.6f, ItemKind::Coin, 30 + tier * 10 + int(random() % 21), 600});
+        loot.push_back({drop, ItemKind::Potion, 1 + int(nearest % 2), 600});
+        loot.push_back({drop + side * .6f, nearest % 2 ? ItemKind::Armor : ItemKind::Weapon, tier, 600});
+        GameAudio().Play("pickup_coin");
+        autoSavePending = true;
+        Notify(L"보물상자를 열었습니다! 쏟아진 전리품을 E로 주우세요.");
+        PerformanceProfiler::Get().WorldEvent(
+            "{\"event\":\"chest_opened\",\"index\":" + std::to_string(nearest) +
+            ",\"region\":" + std::to_string(region) + "}");
+        return true;
+    }
+
     bool FirstLevel::WorldInteract()
     {
         if (Distance(player.GetPosition(), herbSite.GetPosition()) < 2)

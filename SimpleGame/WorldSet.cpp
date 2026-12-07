@@ -78,6 +78,16 @@ namespace tutorial
                                       "landmark_seraph_fall",
                                       "landmark_mist_marsh",
                                       "landmark_ember_highland",
+                                      "region_fortress_wall",
+                                      "region_fortress_catapult",
+                                      "region_seraph_crystal",
+                                      "region_seraph_shard",
+                                      "region_marsh_tree",
+                                      "region_marsh_hut",
+                                      "region_ember_vent",
+                                      "region_ember_pillars",
+                                      "chest_closed",
+                                      "chest_open",
                                       "loot_weapon_guardian_t1",
                                       "loot_weapon_guardian_t2",
                                       "loot_weapon_guardian_t3",
@@ -155,7 +165,7 @@ namespace tutorial
             }
             root.assign(executable, size);
             root.resize(root.find_last_of(L"\\/"));
-            std::wstring file = root + L"/Resources/Game/WorldSet_v021/world_set_manifest_v021.json";
+            std::wstring file = root + L"/Resources/Game/WorldSet_v022/world_set_manifest_v022.json";
             HANDLE handle = CreateFileW(file.c_str(),
                                         GENERIC_READ,
                                         FILE_SHARE_READ,
@@ -181,7 +191,7 @@ namespace tutorial
                 throw std::runtime_error("manifest read");
             }
             manifest = ManifestJson::Parse(source);
-            if (manifest.At("version").String() != "world_set_v021")
+            if (manifest.At("version").String() != "world_set_v022")
             {
                 throw std::runtime_error("manifest version");
             }
@@ -246,6 +256,16 @@ namespace tutorial
                      r.config.At("region").Number() != i - LandmarkFortress))
                 {
                     throw std::runtime_error("landmark resource region");
+                }
+                if (i >= RegionFortressWall && i <= RegionEmberPillars &&
+                    (r.config.At("use").String() != "region" ||
+                     r.config.At("region").Number() != (i - RegionFortressWall) / 2))
+                {
+                    throw std::runtime_error("region prop resource region");
+                }
+                if ((i == ChestClosed || i == ChestOpen) && r.config.At("use").String() != "chest")
+                {
+                    throw std::runtime_error("chest resource use");
                 }
                 if (i >= LootWeaponGuardianT1)
                 {
@@ -349,6 +369,7 @@ namespace tutorial
         decorations.clear();
         villageProps.clear();
         fieldProps.clear();
+        chestSites.clear();
         signLabels.clear();
         occlusionUpdated.clear();
         wolves.clear();
@@ -415,7 +436,7 @@ namespace tutorial
             {
                 if ((category == House          ? BuildingResource(i)
                      : category == VillageProps ? i >= PineMushrooms && i <= EmberCart
-                                                : i >= SignPost && i <= LandmarkEmber) &&
+                                                : i >= SignPost && i <= ChestOpen) &&
                     resources[i]->loaded)
                 {
                     return true;
@@ -589,6 +610,7 @@ namespace tutorial
         decorations.clear();
         villageProps.clear();
         fieldProps.clear();
+        chestSites.clear();
         signLabels.clear();
         occlusionUpdated.clear();
         decorations.reserve(LevelMap::CellCount);
@@ -1242,7 +1264,7 @@ namespace tutorial
         {
             return Loot;
         }
-        if (resource >= SignPost && resource <= LandmarkEmber)
+        if (resource >= SignPost && resource <= ChestOpen)
         {
             return FieldProps;
         }
@@ -1442,7 +1464,7 @@ namespace tutorial
             yaw = 0; // Arrow boards inherit the post's footprint and fade, not their thin rotated bounds.
         }
         bool tallProp = ((boundsResource >= PineMushrooms && boundsResource <= EmberCart) ||
-                         (boundsResource >= SignPost && boundsResource <= LandmarkEmber)) &&
+                         (boundsResource >= SignPost && boundsResource <= ChestOpen)) &&
                         resources[boundsResource]->height > 2;
         if (!(tallProp || BuildingResource(resource) || resource == Tree || resource == Conifer ||
               resource == Tent || resource == Lantern))

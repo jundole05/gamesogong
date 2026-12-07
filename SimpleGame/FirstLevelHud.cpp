@@ -348,6 +348,13 @@ namespace tutorial
                 icon(landmarkIcons[i], site, full ? 18.f : 14.f, 0xd8c08a);
             }
         }
+        for (size_t i = 0; i < chests.size(); ++i) // unopened reward chests, once their spot is seen
+        {
+            if (!chestOpened[i] && revealed(chests[i].GetPosition()))
+            {
+                icon("chest", chests[i].GetPosition(), full ? 13.f : 11.f, 0xe9bd4c);
+            }
+        }
         icon("camp", LevelMap::Camp(), full ? 14.f : 12.f, 0x9dd9c2);
 
         // Quest targets: places to visit and people to talk to.

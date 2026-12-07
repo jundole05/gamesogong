@@ -51,6 +51,10 @@ namespace tutorial
 
     void FirstLevel::ResetSession(std::optional<std::uint32_t> seed)
     {
+        chestState.clear(); // a new world starts with every chest closed; RestoreSave reapplies saved ones
+        chests.clear();
+        chestRegions.clear();
+        chestOpened.clear();
         progress = RpgProgress();
         time = 0;
         allocatedPoint = false;
@@ -521,6 +525,10 @@ namespace tutorial
         }
 
         if (WorldInteract())
+        {
+            return;
+        }
+        if (OpenNearbyChest())
         {
             return;
         }
@@ -1990,6 +1998,10 @@ namespace tutorial
                                                                        : 0x87cbb7;
         worldSet.AddDynamic(WorldSet::Herb, herbSite, 0, 0, Color(markerTint));
         worldSet.AddDynamic(WorldSet::Relic, relicSite);
+        for (size_t i = 0; i < chests.size(); ++i)
+        {
+            worldSet.AddDynamic(chestOpened[i] ? WorldSet::ChestOpen : WorldSet::ChestClosed, chests[i]);
+        }
         worldSet.PrepareFestival(world.festivalStatus.find("held_") == 0);
         renderer.Begin(time);
         Terrain(renderer);

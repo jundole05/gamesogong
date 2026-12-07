@@ -126,6 +126,7 @@ namespace tutorial
                 }
             }
         }
+        CreateChests();
         unsigned blockedEnemies = 0;
         for (const auto& enemy : enemies)
         {

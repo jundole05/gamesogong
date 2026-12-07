@@ -627,6 +627,15 @@ namespace tutorial
         void DrawFullMap(TutorialRenderer& renderer);
         std::string EncodeExplored() const;
         void DecodeExplored(const std::string& text);
+        // Reward chests in the outer regions (spots from WorldSet::ChestSites).
+        void CreateChests();
+        std::string EncodeChests() const;
+        void DecodeChests(const std::string& text);
+        bool OpenNearbyChest();
+        std::vector<Actor> chests;
+        std::vector<int> chestRegions;
+        std::vector<char> chestOpened;
+        std::string chestState; // '0'/'1' per chest, applied when the chests are (re)created
         void Panel(TutorialRenderer& renderer, float x, float y, float width, float height);
         void EffectQuad(TutorialRenderer& renderer,
                         Vec2 centre,

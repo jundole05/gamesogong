@@ -49,7 +49,8 @@ namespace tutorial
         float herbRegrow = 0;
         bool allocatedPoint = false;
         std::map<std::string, SavedResident> residents;
-        std::string explored; // revealed map cells, run-length text (FirstLevel::EncodeExplored)
+        std::string explored;     // revealed map cells, run-length text (FirstLevel::EncodeExplored)
+        std::string openedChests; // '0'/'1' per reward chest (FirstLevel::EncodeChests)
     };
 
     std::string EncodeSaveGame(const SaveGame& save);

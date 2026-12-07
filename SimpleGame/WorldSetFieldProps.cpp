@@ -43,8 +43,17 @@ namespace tutorial
             return;
         }
         auto buildStart = PerformanceProfiler::Clock::now();
-        fieldProps.reserve(128); // Owners of the post and its arrow attachments must stay stable.
+        fieldProps.reserve(256); // Owners of the post and its arrow attachments must stay stable.
         signLabels.reserve(60);
+
+        struct Candidate
+        {
+            Vec2 point;
+            int quarter;
+            float score;
+            std::uint32_t tie;
+            float along = 0; // distance along the road this spot is beside
+        };
 
         struct Placed
         {
@@ -56,18 +65,12 @@ namespace tutorial
 
         std::vector<Placed> placed;
         unsigned clearedTrees = 0;
-        const wchar_t* names[] = {L"이정표",
-                                  L"방향 화살표",
-                                  L"돌무더기",
-                                  L"길가 쉼터",
-                                  L"탑 폐허",
-                                  L"돌 원형 제단",
-                                  L"버려진 수레",
-                                  L"사당",
-                                  L"옛 성채 망루",
-                                  L"세라프 잔해",
-                                  L"물에 잠긴 나루",
-                                  L"잿불 동굴"};
+        const wchar_t* names[] = {L"이정표",         L"방향 화살표",        L"돌무더기",       L"길가 쉼터",
+                                  L"탑 폐허",        L"돌 원형 제단",       L"버려진 수레",    L"사당",
+                                  L"옛 성채 망루",   L"세라프 잔해",        L"물에 잠긴 나루", L"잿불 동굴",
+                                  L"무너진 성벽",    L"부서진 투석기",      L"수정 무리",      L"선체 조각",
+                                  L"물에 잠긴 고목", L"버려진 수상 오두막", L"잿불 분화구",    L"현무암 기둥",
+                                  L"보물상자",       L"열린 보물상자"};
         auto valid = [&](int resource, Vec2 p, Footprint box, bool sight)
         {
             Footprint collider = TileBounds(box);
@@ -165,6 +168,142 @@ namespace tutorial
             }
         }
 
+        // Reward chests: one in front of each landmark, two more hidden in the region. They are drawn as
+        // dynamic objects by FirstLevel (closed or open), so only their spots are kept here.
+        auto openGround = [&](Vec2 p, float clearance)
+        {
+            int r = int(std::ceil(clearance));
+            for (int y = int(p.y) - r; y <= int(p.y) + r; ++y)
+            {
+                for (int x = int(p.x) - r; x <= int(p.x) + r; ++x)
+                {
+                    if (x < 1 || y < 1 || x >= LevelMap::Width - 1 || y >= LevelMap::Height - 1 ||
+                        map.At(x, y) != Ground::Grass || !map.Walkable(x, y) || map.ProtectedRoad(x, y) ||
+                        map.HousePlot(x, y))
+                    {
+                        return false;
+                    }
+                }
+            }
+            for (const auto& other : placed)
+            {
+                if (TileBounds(other.box).Distance(p) < clearance + .5f)
+                {
+                    return false;
+                }
+            }
+            return true;
+        };
+        if (resources[ChestClosed]->loaded && resources[ChestOpen]->loaded)
+        {
+            for (int region = 0; region < int(RegionDefinitions().size()) && region < 4; ++region)
+            {
+                const auto& site = LandmarkSites()[region];
+                Vec2 side(-site.facing.y, site.facing.x);
+                Vec2 front = site.position + site.facing * 9.5f + side * 3.f;
+                if (openGround(front, 1))
+                {
+                    chestSites.push_back({front, std::atan2(-site.facing.x, -site.facing.y), region});
+                }
+                std::vector<Candidate> spots;
+                const auto& area = RegionDefinitions()[region];
+                for (int y = int(area.centre.y - area.radius); y <= int(area.centre.y + area.radius); y += 2)
+                {
+                    for (int x = int(area.centre.x - area.radius); x <= int(area.centre.x + area.radius);
+                         x += 2)
+                    {
+                        Vec2 p(x + .5f, y + .5f);
+                        if (x < 2 || y < 2 || x >= LevelMap::Width - 2 || y >= LevelMap::Height - 2 ||
+                            OuterRegionAt(p) != region || LandmarkClearingAt(p) ||
+                            Squared(p, NearestRoad(p)) < 64 || !openGround(p, 1))
+                        {
+                            continue;
+                        }
+                        spots.push_back({p, 0, 0, Hash(map.Seed(), 900 + region, y * LevelMap::Width + x)});
+                    }
+                }
+                std::sort(spots.begin(),
+                          spots.end(),
+                          [](const Candidate& a, const Candidate& b)
+                          {
+                              return a.tie < b.tie;
+                          });
+                int hidden = 0;
+                for (const auto& spot : spots)
+                {
+                    bool apart = Squared(spot.point, site.position) > 30 * 30;
+                    for (const auto& other : chestSites)
+                    {
+                        apart = apart && Squared(spot.point, other.position) > 35 * 35;
+                    }
+                    if (!apart)
+                    {
+                        continue;
+                    }
+                    chestSites.push_back({spot.point, float(spot.tie % 628) / 100.f, region});
+                    if (++hidden == 2)
+                    {
+                        break;
+                    }
+                }
+            }
+            for (const auto& chest : chestSites)
+            {
+                // Keep later props off the chest's tile.
+                placed.push_back({ChestClosed, chest.position, {chest.position, {.6f, .6f}}, false});
+            }
+        }
+
+        // Region props: two kinds per outer region, scattered so the wilds are not empty.
+        unsigned regionProps = 0;
+        for (int region = 0; region < int(RegionDefinitions().size()) && region < 4; ++region)
+        {
+            const auto& area = RegionDefinitions()[region];
+            std::vector<Candidate> spots;
+            for (int y = int(area.centre.y - area.radius); y <= int(area.centre.y + area.radius); y += 3)
+            {
+                for (int x = int(area.centre.x - area.radius); x <= int(area.centre.x + area.radius); x += 3)
+                {
+                    Vec2 p(x + .5f, y + .5f);
+                    if (x < 4 || y < 4 || x >= LevelMap::Width - 4 || y >= LevelMap::Height - 4 ||
+                        OuterRegionAt(p) != region || LandmarkClearingAt(p) ||
+                        map.At(x, y) != Ground::Grass || Squared(p, NearestRoad(p)) < 25)
+                    {
+                        continue;
+                    }
+                    auto tie = Hash(map.Seed(), 800 + region, y * LevelMap::Width + x);
+                    spots.push_back({p, int(tie % 4), 0, tie});
+                }
+            }
+            std::sort(spots.begin(),
+                      spots.end(),
+                      [](const Candidate& a, const Candidate& b)
+                      {
+                          return a.tie < b.tie;
+                      });
+            std::vector<Vec2> mine;
+            int count = 0;
+            for (const auto& spot : spots)
+            {
+                if (count >= 14)
+                {
+                    break;
+                }
+                bool apart = true;
+                for (Vec2 other : mine)
+                {
+                    apart = apart && Squared(spot.point, other) > 12 * 12;
+                }
+                int resource = RegionFortressWall + region * 2 + count % 2;
+                if (apart && place(resource, spot.point, spot.quarter, false))
+                {
+                    mine.push_back(spot.point);
+                    ++count;
+                }
+            }
+            regionProps += unsigned(count);
+        }
+
         unsigned posts = 0, arrows = 0;
         if (resources[SignPost]->loaded && resources[SignArrow]->loaded)
         {
@@ -216,15 +355,6 @@ namespace tutorial
                 }
             }
         }
-
-        struct Candidate
-        {
-            Vec2 point;
-            int quarter;
-            float score;
-            std::uint32_t tie;
-            float along = 0; // distance along the road this spot is beside
-        };
 
         auto roadside = [&](int resource, const VillageRoad& road, float along, int serial, float previous)
         {
@@ -303,7 +433,8 @@ namespace tutorial
         }
 
         unsigned sights = 0;
-        int target = 6 + int(Hash(map.Seed(), RuinedTower, 0) % 5);
+        int target =
+            12 + int(Hash(map.Seed(), RuinedTower, 0) % 5); // the larger map holds twice as many sights
         std::array<std::vector<Candidate>, 4> candidates;
         for (int type = 0; type < 4; ++type)
         {
@@ -349,7 +480,7 @@ namespace tutorial
             for (int attempt = 0; attempt < 4 && !done; ++attempt)
             {
                 int type = (n % 4 + attempt) % 4;
-                if (sightCounts[type] >= 3)
+                if (sightCounts[type] >= 5)
                 {
                     continue;
                 }
@@ -384,8 +515,9 @@ namespace tutorial
             ",\"signposts_expected\":15,\"arrow_boards\":" + std::to_string(arrows) +
             ",\"cairns\":" + std::to_string(cairns) + ",\"rest_stops\":" + std::to_string(rests) +
             ",\"sights_target\":" + std::to_string(target) + ",\"sights_placed\":" + std::to_string(sights) +
-            ",\"cleared_tree_tiles\":" + std::to_string(clearedTrees) +
-            ",\"landmarks\":" + std::to_string(landmarks) + ",\"sight_type_counts\":" + typeCounts +
+            ",\"cleared_tree_tiles\":" + std::to_string(clearedTrees) + ",\"landmarks\":" +
+            std::to_string(landmarks) + ",\"region_props\":" + std::to_string(regionProps) +
+            ",\"chests\":" + std::to_string(chestSites.size()) + ",\"sight_type_counts\":" + typeCounts +
             ",\"complete\":" + (complete ? "true" : "false") +
             ",\"placement_cpu_ms\":" + std::to_string(placementMs) + ",\"spawn_candidates_pruned\":" +
             std::to_string(spawnBefore - map.SpawnCells().size()) + ",\"all_walkable_connected\":" +

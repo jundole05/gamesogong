@@ -47,6 +47,7 @@ namespace tutorial
         save.world.journalOpen = false;
         save.herbRegrow = herbRegrow;
         save.explored = EncodeExplored();
+        save.openedChests = EncodeChests();
         save.allocatedPoint = allocatedPoint;
         for (const auto& npc : residents)
         {
@@ -196,6 +197,7 @@ namespace tutorial
         world = std::move(save.world);
         herbRegrow = save.herbRegrow;
         DecodeExplored(save.explored);
+        DecodeChests(save.openedChests);
         allocatedPoint = save.allocatedPoint;
         loot.clear();
         conversation.clear();

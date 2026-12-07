@@ -86,6 +86,7 @@ namespace tutorial
             FIELD(allocatedPoint);
             FIELD(residents);
             FIELD(explored);
+            FIELD(openedChests);
         }
 
         template <class Archive, class Value> void Fields(Archive& archive, Value& value, const SaveSummary*)

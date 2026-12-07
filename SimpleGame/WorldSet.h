@@ -111,6 +111,16 @@ namespace tutorial
             LandmarkSeraph,
             LandmarkMarsh,
             LandmarkEmber,
+            RegionFortressWall,
+            RegionFortressCatapult,
+            RegionSeraphCrystal,
+            RegionSeraphShard,
+            RegionMarshTree,
+            RegionMarshHut,
+            RegionEmberVent,
+            RegionEmberPillars,
+            ChestClosed,
+            ChestOpen,
             LootWeaponGuardianT1,
             LootWeaponGuardianT2,
             LootWeaponGuardianT3,
@@ -195,6 +205,19 @@ namespace tutorial
         };
 
         std::vector<SignLabel> SignLabels(Vec2 player) const;
+
+        // Reward chests in the outer regions, chosen with the field props (stable for a map seed).
+        struct ChestSite
+        {
+            Vec2 position;
+            float yaw;
+            int region;
+        };
+
+        const std::vector<ChestSite>& ChestSites() const
+        {
+            return chestSites;
+        }
 
         struct OcclusionTarget
         {
@@ -339,6 +362,7 @@ namespace tutorial
         };
 
         std::vector<Festival> festival;
+        std::vector<ChestSite> chestSites;
         std::vector<Faded> faded;
         std::vector<OcclusionTarget> occlusionTargets;
         std::map<std::uint64_t, float> occluderAlphas;
