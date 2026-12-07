@@ -1,0 +1,152 @@
+{
+  "fortress_wall": {
+    "region": 0,
+    "title": "broken curtain wall piece with an arched window",
+    "triangles": 316,
+    "materials": [
+      "game_stone_bld_v001",
+      "game_needles_bld_v001"
+    ],
+    "footprint_m": [
+      4.2,
+      3.02
+    ],
+    "height_m": 4.1
+  },
+  "fortress_catapult": {
+    "region": 0,
+    "title": "wrecked siege engine and stone shot",
+    "triangles": 396,
+    "materials": [
+      "game_planks_bld_v001",
+      "game_stone_bld_v001"
+    ],
+    "footprint_m": [
+      3.42,
+      4.93
+    ],
+    "height_m": 2.11
+  },
+  "seraph_crystal": {
+    "region": 1,
+    "title": "tall cyan crystal outcrop",
+    "triangles": 428,
+    "materials": [
+      "game_stone_bld_v001",
+      "regionprop_crystal_v001"
+    ],
+    "footprint_m": [
+      2.84,
+      2.72
+    ],
+    "height_m": 3.4
+  },
+  "seraph_shard": {
+    "region": 1,
+    "title": "fallen hull plate and golden ring, half buried",
+    "triangles": 364,
+    "materials": [
+      "regionprop_scorch_v001",
+      "regionprop_hull_v001",
+      "regionprop_trim_v001",
+      "regionprop_crystal_v001"
+    ],
+    "footprint_m": [
+      3.94,
+      3.8
+    ],
+    "height_m": 2.19
+  },
+  "marsh_tree": {
+    "region": 2,
+    "title": "drowned dead tree in a small pool",
+    "triangles": 512,
+    "materials": [
+      "regionprop_pool_v001",
+      "game_bark_bld_v001",
+      "regionprop_dead_bark_v001",
+      "game_needles_bld_v001"
+    ],
+    "footprint_m": [
+      4.73,
+      4.37
+    ],
+    "height_m": 5.21
+  },
+  "marsh_hut": {
+    "region": 2,
+    "title": "abandoned stilt hut",
+    "triangles": 228,
+    "materials": [
+      "game_planks_bld_v001",
+      "game_thatch_bld_v001",
+      "bld_dark_v001"
+    ],
+    "footprint_m": [
+      3.0,
+      3.73
+    ],
+    "height_m": 3.35
+  },
+  "ember_vent": {
+    "region": 3,
+    "title": "ash mound with a glowing vent",
+    "triangles": 512,
+    "materials": [
+      "game_stone_bld_v001",
+      "regionprop_ash_rock_v001",
+      "regionprop_ember_v001"
+    ],
+    "footprint_m": [
+      3.81,
+      3.7
+    ],
+    "height_m": 1.6
+  },
+  "ember_pillars": {
+    "region": 3,
+    "title": "basalt columns with ember cracks",
+    "triangles": 316,
+    "materials": [
+      "regionprop_basalt_v001",
+      "regionprop_ember_v001"
+    ],
+    "footprint_m": [
+      3.78,
+      5.5
+    ],
+    "height_m": 4.2
+  },
+  "chest_closed": {
+    "region": -1,
+    "title": "reward chest, closed",
+    "triangles": 132,
+    "materials": [
+      "game_planks_bld_v001",
+      "bld_iron_v001",
+      "bld_brass_v001"
+    ],
+    "footprint_m": [
+      1.02,
+      0.72
+    ],
+    "height_m": 0.82
+  },
+  "chest_open": {
+    "region": -1,
+    "title": "reward chest, open with coins",
+    "triangles": 520,
+    "materials": [
+      "game_planks_bld_v001",
+      "bld_iron_v001",
+      "bld_dark_v001",
+      "regionprop_gold_v001",
+      "bld_brass_v001"
+    ],
+    "footprint_m": [
+      1.0,
+      0.99
+    ],
+    "height_m": 1.13
+  }
+}

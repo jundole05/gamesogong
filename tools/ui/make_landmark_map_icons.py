@@ -2,6 +2,7 @@
 
   python tools/ui/make_landmark_map_icons.py
 writes Resources/UI/Hud_v001/Map/map_landmark_<fortress|seraph|marsh|ember>_v001.png
+and map_chest_v001.png (an unopened reward chest)
 """
 
 import os
@@ -25,7 +26,29 @@ PALETTE = {
     "e": (255, 122, 42, 255),  # ember
     "E": (255, 214, 120, 255),  # ember light
     "g": (96, 92, 88, 255),  # rock
+    "o": (170, 112, 60, 255),  # chest wood
+    "O": (206, 148, 86, 255),  # chest wood light
+    "y": (240, 196, 76, 255),  # brass
+    "i": (58, 60, 66, 255),  # iron band
 }
+CHEST = [
+    "................",
+    "................",
+    "................",
+    "...kkkkkkkkkk...",
+    "..kOOiOOOOiOOk..",
+    "..kOOiOOOOiOOk..",
+    "..kooiooooiook..",
+    "..kkkkkyykkkkk..",
+    "..kOOiOyyOiOOk..",
+    "..kooiooooiook..",
+    "..kooiooooiook..",
+    "..kooiooooiook..",
+    "..kkkkkkkkkkkk..",
+    "................",
+    "................",
+    "................",
+]
 ICONS = {
     "fortress": [
         "................",
@@ -104,6 +127,7 @@ ICONS = {
 
 def main():
     os.makedirs(OUT, exist_ok=True)
+    ICONS["chest"] = CHEST
     for name, rows in ICONS.items():
         assert len(rows) == 16 and all(len(r) == 16 for r in rows), name
         image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
@@ -111,7 +135,8 @@ def main():
             for x, ch in enumerate(row):
                 if PALETTE[ch]:
                     image.putpixel((x, y), PALETTE[ch])
-        image.save(os.path.join(OUT, "map_landmark_" + name + "_v001.png"))
+        file = "map_chest_v001.png" if name == "chest" else "map_landmark_" + name + "_v001.png"
+        image.save(os.path.join(OUT, file))
         print("ICON", name)
 
 
