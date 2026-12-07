@@ -1311,8 +1311,9 @@ namespace tutorial
                               Color tint,
                               Vec2 offset)
     {
-        if (resource < 0 || resource >= ResourceCount || !resources[resource]->loaded ||
-            !Enabled(Category(resource)) || !actor.IsVisible() || !actor.IsActive())
+        // Enabled() is false until the manifest has loaded; check it before touching the resource slot.
+        if (resource < 0 || resource >= ResourceCount || !Enabled(Category(resource)) ||
+            !resources[resource] || !resources[resource]->loaded || !actor.IsVisible() || !actor.IsActive())
         {
             return;
         }
