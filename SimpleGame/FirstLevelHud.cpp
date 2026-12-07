@@ -325,21 +325,27 @@ namespace tutorial
                 renderer.Text(p.x, p.y - lift, place.name, nameSize, Color(0xf2e0aa), true);
             }
         }
-        if (full) // outer regions: name over the area once any of it has been seen
+        if (full) // outer regions: names are always shown, only the land itself stays hidden
         {
             for (const auto& region : RegionDefinitions())
             {
                 Vec2 p = view.Screen(region.centre);
-                bool seen = false;
-                for (int k = 0; k < 16 && !seen; ++k)
-                {
-                    float a = k / 16.f * 6.2832f;
-                    seen = revealed(region.centre + Vec2(std::cos(a), std::sin(a)) * (region.radius * .5f)) ||
-                           revealed(region.centre);
-                }
-                std::wstring name = seen ? region.name : L"???";
+                std::wstring name = region.name;
                 renderer.Text(p.x + 2, p.y + 2, name, 20, Color(0x05080b, .8f), true);
-                renderer.Text(p.x, p.y, name, 20, Color(seen ? 0xe8d8b4 : 0x7c7e7a, .9f), true);
+                renderer.Text(p.x, p.y, name, 20, Color(0xe8d8b4, .9f), true);
+            }
+        }
+        // Region landmarks appear once their spot has been seen.
+        static const char* landmarkIcons[] = {"landmark_fortress",
+                                              "landmark_seraph",
+                                              "landmark_marsh",
+                                              "landmark_ember"};
+        for (size_t i = 0; i < LandmarkSites().size() && i < 4; ++i)
+        {
+            Vec2 site = LandmarkSites()[i].position;
+            if (revealed(site))
+            {
+                icon(landmarkIcons[i], site, full ? 18.f : 14.f, 0xd8c08a);
             }
         }
         icon("camp", LevelMap::Camp(), full ? 14.f : 12.f, 0x9dd9c2);

@@ -169,6 +169,51 @@ namespace tutorial
         return paths;
     }
 
+    // One landmark per outer region, just past the end of the road into it. `facing` points from the
+    // landmark back toward the road, so its front greets the arriving player.
+    struct LandmarkSite
+    {
+        Vec2 position;
+        Vec2 facing;
+    };
+
+    constexpr float LandmarkDistance = 12;    // tiles past the road end
+    constexpr float LandmarkClearing = 10.5f; // open ground kept around the landmark and the road end
+
+    inline const std::vector<LandmarkSite>& LandmarkSites()
+    {
+        static const std::vector<LandmarkSite> sites = []()
+        {
+            std::vector<LandmarkSite> result;
+            for (size_t i = 0; i < RegionDefinitions().size(); ++i)
+            {
+                const auto& path = RoadPaths()[VillageRoads().size() + i];
+                Vec2 tangent;
+                Vec2 end = path.At(path.Length(), &tangent);
+                result.push_back({end + tangent * LandmarkDistance, tangent * -1.f});
+            }
+            return result;
+        }();
+        return sites;
+    }
+
+    // Inside the open ground around a landmark: the capsule from the road end to the landmark.
+    inline bool LandmarkClearingAt(Vec2 p)
+    {
+        for (const auto& site : LandmarkSites())
+        {
+            Vec2 a = site.position + site.facing * LandmarkDistance, ab = site.position - a, ap = p - a;
+            float t =
+                (std::max)(0.f, (std::min)(1.f, (ap.x * ab.x + ap.y * ab.y) / (ab.x * ab.x + ab.y * ab.y)));
+            Vec2 d = ap - ab * t;
+            if (d.x * d.x + d.y * d.y <= LandmarkClearing * LandmarkClearing)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
     struct RoadSignSite
     {
         Vec2 position;

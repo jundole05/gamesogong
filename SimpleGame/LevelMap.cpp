@@ -569,6 +569,25 @@ namespace tutorial
                 }
             }
         }
+        // Open ground for the region landmarks (WorldSet places them on it): no rocks, trees or ponds.
+        for (const auto& site : LandmarkSites())
+        {
+            int reach = int(LandmarkDistance + LandmarkClearing) + 1;
+            for (int y = (std::max)(1, int(site.position.y) - reach);
+                 y <= (std::min)(Height - 2, int(site.position.y) + reach);
+                 ++y)
+            {
+                for (int x = (std::max)(1, int(site.position.x) - reach);
+                     x <= (std::min)(Width - 2, int(site.position.x) + reach);
+                     ++x)
+                {
+                    if (LandmarkClearingAt({x + .5f, y + .5f}))
+                    {
+                        cells[y * Width + x] = Ground::Grass;
+                    }
+                }
+            }
+        }
         for (int y = 0; y < Height; ++y)
         {
             for (int x = 0; x < Width; ++x)

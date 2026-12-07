@@ -74,6 +74,10 @@ namespace tutorial
                                       "field_stone_circle",
                                       "field_abandoned_cart",
                                       "field_shrine",
+                                      "landmark_old_fortress",
+                                      "landmark_seraph_fall",
+                                      "landmark_mist_marsh",
+                                      "landmark_ember_highland",
                                       "loot_weapon_guardian_t1",
                                       "loot_weapon_guardian_t2",
                                       "loot_weapon_guardian_t3",
@@ -151,7 +155,7 @@ namespace tutorial
             }
             root.assign(executable, size);
             root.resize(root.find_last_of(L"\\/"));
-            std::wstring file = root + L"/Resources/Game/WorldSet_v020/world_set_manifest_v020.json";
+            std::wstring file = root + L"/Resources/Game/WorldSet_v021/world_set_manifest_v021.json";
             HANDLE handle = CreateFileW(file.c_str(),
                                         GENERIC_READ,
                                         FILE_SHARE_READ,
@@ -177,7 +181,7 @@ namespace tutorial
                 throw std::runtime_error("manifest read");
             }
             manifest = ManifestJson::Parse(source);
-            if (manifest.At("version").String() != "world_set_v020")
+            if (manifest.At("version").String() != "world_set_v021")
             {
                 throw std::runtime_error("manifest version");
             }
@@ -236,6 +240,12 @@ namespace tutorial
                             }
                         }
                     }
+                }
+                if (i >= LandmarkFortress && i <= LandmarkEmber &&
+                    (r.config.At("use").String() != "landmark" ||
+                     r.config.At("region").Number() != i - LandmarkFortress))
+                {
+                    throw std::runtime_error("landmark resource region");
                 }
                 if (i >= LootWeaponGuardianT1)
                 {
@@ -405,7 +415,7 @@ namespace tutorial
             {
                 if ((category == House          ? BuildingResource(i)
                      : category == VillageProps ? i >= PineMushrooms && i <= EmberCart
-                                                : i >= SignPost && i <= Shrine) &&
+                                                : i >= SignPost && i <= LandmarkEmber) &&
                     resources[i]->loaded)
                 {
                     return true;
@@ -1232,7 +1242,7 @@ namespace tutorial
         {
             return Loot;
         }
-        if (resource >= SignPost && resource <= Shrine)
+        if (resource >= SignPost && resource <= LandmarkEmber)
         {
             return FieldProps;
         }
@@ -1431,7 +1441,7 @@ namespace tutorial
             yaw = 0; // Arrow boards inherit the post's footprint and fade, not their thin rotated bounds.
         }
         bool tallProp = ((boundsResource >= PineMushrooms && boundsResource <= EmberCart) ||
-                         (boundsResource >= SignPost && boundsResource <= Shrine)) &&
+                         (boundsResource >= SignPost && boundsResource <= LandmarkEmber)) &&
                         resources[boundsResource]->height > 2;
         if (!(tallProp || BuildingResource(resource) || resource == Tree || resource == Conifer ||
               resource == Tent || resource == Lantern))

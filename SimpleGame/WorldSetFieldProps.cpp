@@ -63,7 +63,11 @@ namespace tutorial
                                   L"탑 폐허",
                                   L"돌 원형 제단",
                                   L"버려진 수레",
-                                  L"사당"};
+                                  L"사당",
+                                  L"옛 성채 망루",
+                                  L"세라프 잔해",
+                                  L"물에 잠긴 나루",
+                                  L"잿불 동굴"};
         auto valid = [&](int resource, Vec2 p, Footprint box, bool sight)
         {
             Footprint collider = TileBounds(box);
@@ -142,6 +146,24 @@ namespace tutorial
                 std::to_string(yaw) + ",\"cleared_tree_tiles\":" + std::to_string(removed) + "}");
             return true;
         };
+
+        // Region landmarks first, on the open ground LevelMap keeps for them past each region road's end.
+        unsigned landmarks = 0;
+        for (size_t i = 0; i < LandmarkSites().size() && i < 4; ++i)
+        {
+            const auto& site = LandmarkSites()[i];
+            int quarter = int(std::round(std::atan2(-site.facing.x, -site.facing.y) / (skeletal::Pi / 2)));
+            if (place(LandmarkFortress + int(i), site.position, (quarter + 4) % 4, true))
+            {
+                ++landmarks;
+            }
+            else
+            {
+                PerformanceProfiler::Get().WorldEvent(
+                    "{\"event\":\"landmark_placement_failed\",\"resource\":\"" +
+                    std::string(ResourceKey(LandmarkFortress + int(i))) + "\"}");
+            }
+        }
 
         unsigned posts = 0, arrows = 0;
         if (resources[SignPost]->loaded && resources[SignArrow]->loaded)
@@ -354,8 +376,8 @@ namespace tutorial
                           "\":" + std::to_string(sightCounts[type]);
         }
         typeCounts += "}";
-        bool complete =
-            posts == 15 && arrows == 30 && allRoadCounts && rests == 5 && sights == unsigned(target);
+        bool complete = posts == 15 && arrows == 30 && allRoadCounts && rests == 5 &&
+                        sights == unsigned(target) && landmarks == 4;
         PerformanceProfiler::Get().WorldEvent(
             "{\"event\":\"field_props_placement\",\"seed\":" + std::to_string(map.Seed()) +
             ",\"signposts_placed\":" + std::to_string(posts) +
@@ -363,7 +385,8 @@ namespace tutorial
             ",\"cairns\":" + std::to_string(cairns) + ",\"rest_stops\":" + std::to_string(rests) +
             ",\"sights_target\":" + std::to_string(target) + ",\"sights_placed\":" + std::to_string(sights) +
             ",\"cleared_tree_tiles\":" + std::to_string(clearedTrees) +
-            ",\"sight_type_counts\":" + typeCounts + ",\"complete\":" + (complete ? "true" : "false") +
+            ",\"landmarks\":" + std::to_string(landmarks) + ",\"sight_type_counts\":" + typeCounts +
+            ",\"complete\":" + (complete ? "true" : "false") +
             ",\"placement_cpu_ms\":" + std::to_string(placementMs) + ",\"spawn_candidates_pruned\":" +
             std::to_string(spawnBefore - map.SpawnCells().size()) + ",\"all_walkable_connected\":" +
             (map.WalkableCount() == map.ReachableCount() ? "true" : "false") + "}");
