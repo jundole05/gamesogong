@@ -141,7 +141,8 @@ namespace tutorial
              << ",\"objective\":" << Quote(GrowthObjective()) << ",\"state\":\""
              << (progress.level >= 5 && allocatedPoint ? "done" : "active") << "\"}]"
              << ",\"map\":{\"width_tiles\":" << LevelMap::Width << ",\"height_tiles\":" << LevelMap::Height
-             << ",\"adjacent_road_tiles\":144,\"base_travel_seconds\":30}"
+             << ",\"adjacent_road_tiles\":" << int(RoadPaths()[0].Length())
+             << ",\"base_travel_seconds\":" << int(RoadPaths()[0].Length() / 4.8f) << "}"
              << ",\"villages\":[";
         for (int i = 0; i < 5; ++i)
         {

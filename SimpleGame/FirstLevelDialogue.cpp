@@ -262,16 +262,14 @@ namespace tutorial
         {
             Panel(renderer, 376, 22, 548, 88);
         }
-        int village = VillageAt(player.GetPosition());
-        renderer.TextFit(
-            394,
-            34,
-            512,
-            26,
-            L"휴전 27년 · " + std::to_wstring(world.day) + L"일째 " + segments[world.segment] + L" · " +
-                (village >= 0 ? std::wstring(VillageDefinitions()[village].name) : L"마을 사이 숲길"),
-            18,
-            Color(0xf1d39c));
+        renderer.TextFit(394,
+                         34,
+                         512,
+                         26,
+                         L"휴전 27년 · " + std::to_wstring(world.day) + L"일째 " + segments[world.segment] +
+                             L" · " + PlaceName(player.GetPosition()),
+                         18,
+                         Color(0xf1d39c));
         renderer.Image(Art("divider_v001.png"), 394, 60, 512, 12);
         renderer.Text(394,
                       76,

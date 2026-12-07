@@ -6,6 +6,7 @@ namespace tutorial
 {
     void FirstLevel::BuildWorldVisuals()
     {
+        mapTextureDirty = true; // houses and props reshape the map; redraw the map picture
         std::unique_ptr<LevelMap> legacyMap;
         if (legacyRendering)
         {

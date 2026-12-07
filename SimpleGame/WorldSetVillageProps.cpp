@@ -100,10 +100,7 @@ namespace tutorial
 
         Vec2 RoadPoint(Vec2 p, Vec2 village)
         {
-            std::vector<Vec2> choices{{p.x, 18.5f},
-                                      {152.5f, p.y},
-                                      {296.5f, p.y},
-                                      {(std::max)(140.5f, p.x), 162.5f},
+            std::vector<Vec2> choices{NearestRoadPoint(p),
                                       {(std::max)(village.x - 3, (std::min)(village.x + 3, p.x)),
                                        (std::max)(village.y - 3, (std::min)(village.y + 3, p.y))}};
             return *std::min_element(choices.begin(),

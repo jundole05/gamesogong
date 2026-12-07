@@ -32,23 +32,7 @@ namespace tutorial
 
         Vec2 NearestRoad(Vec2 p)
         {
-            Vec2 best;
-            float distance = 1e9f;
-            for (const auto& road : VillageRoads())
-            {
-                Vec2 a = VillageDefinitions()[road.first].centre,
-                     b = VillageDefinitions()[road.second].centre;
-                Vec2 d = b - a, relative = p - a;
-                float t =
-                    (std::max)(0.f, (std::min)(1.f, (relative.x * d.x + relative.y * d.y) / Squared(a, b)));
-                Vec2 q = a + d * t;
-                if (Squared(p, q) < distance)
-                {
-                    distance = Squared(p, q);
-                    best = q;
-                }
-            }
-            return best;
+            return NearestRoadPoint(p);
         }
     } // namespace
 
@@ -217,12 +201,13 @@ namespace tutorial
             int quarter;
             float score;
             std::uint32_t tie;
+            float along = 0; // distance along the road this spot is beside
         };
 
         auto roadside = [&](int resource, const VillageRoad& road, float along, int serial, float previous)
         {
-            Vec2 a = VillageDefinitions()[road.first].centre, b = VillageDefinitions()[road.second].centre;
-            Vec2 tangent = Unit(b - a), side(-tangent.y, tangent.x);
+            // Roads curve: measure `along` on the road itself and step sideways from the local direction.
+            const auto& path = RoadPaths()[size_t(&road - VillageRoads().data())];
             std::vector<Candidate> candidates;
             int extent = resource == RestStop ? 8 : 6;
             for (int shift = -extent; shift <= extent; ++shift)
@@ -237,7 +222,9 @@ namespace tutorial
                         {
                             continue;
                         }
-                        Vec2 p = a + tangent * distance + side * float(offset * sign);
+                        Vec2 tangent;
+                        Vec2 base = path.At(distance, &tangent);
+                        Vec2 p = base + Vec2(-tangent.y, tangent.x) * float(offset * sign);
                         if (VillageAt(p, 32) >= 0)
                         {
                             continue;
@@ -247,7 +234,7 @@ namespace tutorial
                         auto tie = Hash(map.Seed(), serial, int(p.y) * LevelMap::Width + int(p.x));
                         float score = std::abs(float(shift)) * .2f + float(tie & 65535u) / 65535.f * 3 +
                                       (offset > (resource == RestStop ? 9 : 7) ? 10.f : 0.f);
-                        candidates.push_back({p, quarter, score, tie});
+                        candidates.push_back({p, quarter, score, tie, distance});
                     }
                 }
             }
@@ -261,8 +248,7 @@ namespace tutorial
             {
                 if (place(resource, candidate.point, candidate.quarter, false))
                 {
-                    Vec2 relative = candidate.point - a;
-                    return relative.x * tangent.x + relative.y * tangent.y;
+                    return candidate.along;
                 }
             }
             return -1.f;

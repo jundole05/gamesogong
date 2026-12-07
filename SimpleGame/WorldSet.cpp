@@ -816,7 +816,8 @@ namespace tutorial
         {
             Vec2 position = actor->GetPosition();
             int resource = map.At(int(position.x), int(position.y)) == Ground::Tree ? Tree : Rock;
-            if (resource == Tree && (Distance(position, {152.5f, 18.5f}) <= 14 || unit() < .15f))
+            if (resource == Tree &&
+                (Distance(position, VillageDefinitions()[1].centre) <= 14 || unit() < .15f))
             {
                 resource = Conifer;
             }

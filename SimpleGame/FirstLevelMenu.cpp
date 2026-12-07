@@ -98,7 +98,14 @@ namespace tutorial
                     return village.name;
                 }
             }
-            return L"별빛숲 들판";
+            for (const auto& outer : RegionDefinitions())
+            {
+                if (region == outer.id)
+                {
+                    return outer.name;
+                }
+            }
+            return L"마을 사이 숲길";
         }
 
         std::wstring SlotName(SaveSlot slot)

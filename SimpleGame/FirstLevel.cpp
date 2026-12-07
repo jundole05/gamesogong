@@ -64,6 +64,9 @@ namespace tutorial
         autoSaveVillage = VillageAt(player.GetPosition());
         autoSaveSegment = world.segment;
         saveIndicator = 0;
+        std::fill(explored.begin(), explored.end(), 0);
+        exploredDirty = mapTextureDirty = true;
+        mapOpen = false;
     }
 
     void FirstLevel::GenerateMap(std::uint32_t seed)
@@ -115,16 +118,16 @@ namespace tutorial
             enemy.kind = static_cast<int>(enemies.size()) % 3;
             Respawn(enemy);
             enemies.push_back(enemy);
-            if (enemies.size() == 100)
+            if (enemies.size() == 280) // about the same density as 100 on the first, 4x smaller map
             {
                 break;
             }
         }
 
         // A starter cache makes equipment and pickup immediately discoverable.
-        loot.push_back({{10.5f, 16.5f}, ItemKind::Weapon, 1, 600});
-        loot.push_back({{10.5f, 17.5f}, ItemKind::Armor, 2, 600});
-        loot.push_back({{11.5f, 16.5f}, ItemKind::Potion, 1, 600});
+        loot.push_back({RiverfordPlace({10.5f, 16.5f}), ItemKind::Weapon, 1, 600});
+        loot.push_back({RiverfordPlace({10.5f, 17.5f}), ItemKind::Armor, 2, 600});
+        loot.push_back({RiverfordPlace({11.5f, 16.5f}), ItemKind::Potion, 1, 600});
         flow = map.Distances(player.GetPosition(), 24);
         Notify(L"새 사냥터가 열렸습니다. 야영지의 검과 물약을 E로 주워 보세요.");
     }
@@ -151,9 +154,13 @@ namespace tutorial
             Vec2 p = scenery[i].GetPosition();
             sceneryCells[(int(p.y) / SceneryCell) * SceneryColumns + int(p.x) / SceneryCell].push_back(i);
         }
-        shelter.ResetState({6.5f, 14.5f});
-        campfire.ResetState({10.5f, 18.5f});
-        keeper.ResetState({7.5f, 16.5f});
+        shelter.ResetState(RiverfordPlace({6.5f, 14.5f}));
+        campfire.ResetState(RiverfordPlace({10.5f, 18.5f}));
+        keeper.ResetState(RiverfordPlace({7.5f, 16.5f}));
+        // The herb marker and the relic lookout stand beside the road from Riverford toward Pinewatch,
+        // 20 and 36 tiles out, as they did on the first map.
+        herbSite.ResetState(RoadPaths()[0].At(20));
+        relicSite.ResetState(RoadPaths()[0].At(36));
         background.ResetState({});
         hud.ResetState({});
     }
@@ -698,7 +705,7 @@ namespace tutorial
             return;
         }
         keys[key] = true;
-        if (key == 'm')
+        if (key == 'n')
         {
             ToggleAudioMute();
             return;
@@ -770,6 +777,12 @@ namespace tutorial
                 world.pkEnabled = !world.pkEnabled;
                 Notify(world.pkEnabled ? L"주민 공격 켜짐: 사망과 약탈은 되돌릴 수 없습니다."
                                        : L"주민 공격 꺼짐");
+                return;
+            }
+            if (key == 'm' || (key == 27 && mapOpen))
+            {
+                mapOpen = key == 'm' && !mapOpen;
+                GameAudio().Play(mapOpen ? "ui_open" : "ui_close");
                 return;
             }
             if (key == 'b')
@@ -1178,6 +1191,7 @@ namespace tutorial
         }
 
         camera = camera + (player.GetPosition() - camera) * (1 - std::exp(-6 * dt));
+        MarkExplored();
         if (cutscene.kind != 0)
         {
             camera = CutsceneCamera();
@@ -1331,11 +1345,11 @@ namespace tutorial
                                                : tile == Ground::Path   ? 2
                                                : tile == Ground::Bridge ? 6
                                                                         : 1;
-                                unsigned color = tile == Ground::Water    ? 0x315c65
-                                                 : tile == Ground::Path   ? 0x9b9272
-                                                 : tile == Ground::Bridge ? 0x9e845b
-                                                 : x < 28                 ? 0x657d5c
-                                                                          : 0x4d665b;
+                                unsigned color = tile == Ground::Water                         ? 0x315c65
+                                                 : tile == Ground::Path                        ? 0x9b9272
+                                                 : tile == Ground::Bridge                      ? 0x9e845b
+                                                 : std::abs(x + .5f - LevelMap::Camp().x) < 20 ? 0x657d5c
+                                                                                               : 0x4d665b;
                                 renderer.MaterialQuad(p + Vec2(0, -19.5f),
                                                       p + Vec2(39, 0),
                                                       p + Vec2(0, 19.5f),
@@ -1883,6 +1897,16 @@ namespace tutorial
 
     void FirstLevel::ShutdownRendering()
     {
+        for (unsigned* texture : {&mapTexture, &fogTexture})
+        {
+            if (*texture)
+            {
+                GLuint id = *texture;
+                glDeleteTextures(1, &id);
+                *texture = 0;
+            }
+        }
+        mapTextureDirty = exploredDirty = true;
         player3D.Shutdown();
         worldSet.Shutdown();
     }
@@ -2091,6 +2115,10 @@ namespace tutorial
                        }
                        Interface(renderer);
                        WorldInterface(renderer);
+                       if (mapOpen && screen == Screen::Play)
+                       {
+                           DrawFullMap(renderer);
+                       }
                        // The inventory and stats panels fill the screen; the action bar would cover them.
                        if (screen == Screen::Play || screen == Screen::Pause)
                        {

@@ -586,6 +586,39 @@ namespace tutorial
         void Interface(TutorialRenderer& renderer);
         void PlayerStatusFrame(TutorialRenderer& renderer);
         void DrawMinimap(TutorialRenderer& renderer);
+
+        // Map textures and the explored ("revealed") mask, in 4 x 4 tile cells.
+        static constexpr int ExploreCell = 4,
+                             ExploreColumns = (LevelMap::Width + ExploreCell - 1) / ExploreCell,
+                             ExploreRows = (LevelMap::Height + ExploreCell - 1) / ExploreCell;
+
+        struct MapView
+        {
+            float x, y, w, h; // screen rectangle
+            Vec2 origin;      // world tile at the rectangle's top-left
+            float scale;      // screen pixels per tile
+
+            Vec2 Screen(Vec2 world) const
+            {
+                return {x + (world.x - origin.x) * scale, y + (world.y - origin.y) * scale};
+            }
+
+            bool Inside(Vec2 p, float margin = 0) const
+            {
+                return p.x >= x - margin && p.y >= y - margin && p.x <= x + w + margin &&
+                       p.y <= y + h + margin;
+            }
+        };
+
+        std::vector<unsigned char> explored = std::vector<unsigned char>(ExploreColumns * ExploreRows, 0);
+        bool mapOpen = false, exploredDirty = true, mapTextureDirty = true;
+        unsigned mapTexture = 0, fogTexture = 0;
+        void MarkExplored();
+        void EnsureMapTextures();
+        void DrawMapLayer(TutorialRenderer& renderer, const MapView& view, bool full);
+        void DrawFullMap(TutorialRenderer& renderer);
+        std::string EncodeExplored() const;
+        void DecodeExplored(const std::string& text);
         void Panel(TutorialRenderer& renderer, float x, float y, float width, float height);
         void EffectQuad(TutorialRenderer& renderer,
                         Vec2 centre,

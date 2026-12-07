@@ -10,7 +10,29 @@ namespace tutorial
 {
     Vec2 LevelMap::Camp()
     {
-        return {8.5f, 18.5f};
+        return RiverfordPlace({8.5f, 18.5f});
+    }
+
+    void LevelMap::BuildRoadCells()
+    {
+        roadCells.assign(CellCount, 0);
+        for (const auto& path : RoadPaths())
+        {
+            for (Vec2 p : path.points)
+            {
+                for (int dy = -1; dy <= 1; ++dy)
+                {
+                    for (int dx = -1; dx <= 1; ++dx)
+                    {
+                        int x = int(p.x) + dx, y = int(p.y) + dy;
+                        if (x > 0 && y > 0 && x < Width - 1 && y < Height - 1)
+                        {
+                            roadCells[y * Width + x] = 1;
+                        }
+                    }
+                }
+            }
+        }
     }
 
     Ground LevelMap::At(int x, int y) const
@@ -48,8 +70,8 @@ namespace tutorial
 
     bool LevelMap::ProtectedRoad(int x, int y) const
     {
-        if (std::abs(y - 18) <= 1 || std::abs(x - 152) <= 1 || std::abs(x - 296) <= 1 ||
-            (x >= 140 && std::abs(y - 162) <= 1))
+        if (x >= 0 && y >= 0 && x < Width && y < Height && roadCells.size() == size_t(CellCount) &&
+            roadCells[y * Width + x])
         {
             return true;
         }
@@ -471,13 +493,28 @@ namespace tutorial
     {
         seed = newSeed;
         ClearHousePlots(houseCollision);
+        if (roadCells.size() != size_t(CellCount))
+        {
+            BuildRoadCells();
+        }
         std::mt19937 random(seed);
         cells.assign(CellCount, Ground::Grass);
         spawnCells.clear();
-        for (int lake = 0; lake < 24; ++lake)
+        // Lakes scale with the map area; the mist marsh gets many extra small ponds.
+        const auto& marsh = RegionDefinitions()[2];
+        for (int lake = 0; lake < 136; ++lake)
         {
             int cx = 20 + int(random() % (Width - 40)), cy = 8 + int(random() % (Height - 16));
             int rx = 3 + int(random() % 8), ry = 2 + int(random() % 5);
+            if (lake >= 96) // marsh ponds
+            {
+                float angle = float(random() % 6283) / 1000.f,
+                      reach = float(random() % 1000) / 1000.f * marsh.radius;
+                cx = int(marsh.centre.x + std::cos(angle) * reach);
+                cy = int(marsh.centre.y + std::sin(angle) * reach * .8f);
+                rx = 2 + int(random() % 5);
+                ry = 2 + int(random() % 3);
+            }
             for (int y = (std::max)(1, cy - ry); y <= (std::min)(Height - 2, cy + ry); ++y)
             {
                 for (int x = (std::max)(1, cx - rx); x <= (std::min)(Width - 2, cx + rx); ++x)
@@ -499,9 +536,25 @@ namespace tutorial
                 {
                     tile = Ground::Tree;
                 }
-                else if (tile == Ground::Grass && random() % 100 < 16)
+                else if (tile == Ground::Grass)
                 {
-                    tile = random() % 4 == 0 ? Ground::Rock : Ground::Tree;
+                    // Each outer region has its own ground cover: ruined fortress and highland are rocky,
+                    // the seraph fall is open and stony, the marsh is wooded.
+                    int region = OuterRegionAt({x + .5f, y + .5f});
+                    int density = region == 1   ? 9
+                                  : region == 3 ? 20
+                                  : region == 0 ? 15
+                                  : region == 2 ? 18
+                                                : 16;
+                    int rockShare = region == 1   ? 70
+                                    : region == 3 ? 55
+                                    : region == 0 ? 45
+                                    : region == 2 ? 10
+                                                  : 25;
+                    if (int(random() % 100) < density)
+                    {
+                        tile = int(random() % 100) < rockShare ? Ground::Rock : Ground::Tree;
+                    }
                 }
                 for (size_t villageIndex = 0; villageIndex < VillageDefinitions().size(); ++villageIndex)
                 {
@@ -526,24 +579,16 @@ namespace tutorial
                 }
             }
         }
-        // Five connected road links. Fixed lake/sea cells cannot turn into bridges.
-        for (int x = 1; x < Width - 1; ++x)
-        {
-            for (int lane = -1; lane <= 1; ++lane)
-            {
-                Carve(x, 18 + lane);
-                if (x >= 140)
-                {
-                    Carve(x, 162 + lane);
-                }
-            }
-        }
+        // Curved roads between the villages and out to each region (WorldLayout.h). Fixed lake/sea
+        // cells cannot turn into bridges.
         for (int y = 1; y < Height - 1; ++y)
         {
-            for (int lane = -1; lane <= 1; ++lane)
+            for (int x = 1; x < Width - 1; ++x)
             {
-                Carve(152 + lane, y);
-                Carve(296 + lane, y);
+                if (roadCells[y * Width + x])
+                {
+                    Carve(x, y);
+                }
             }
         }
 
@@ -564,6 +609,7 @@ namespace tutorial
 
         // Incremental flood fill: visit land once rather than recomputing a full BFS per island.
         std::vector<unsigned char> reached(CellCount, 0);
+        std::vector<int> parent(CellCount, -1), touched; // reused by every island repair below
         std::queue<int> pending;
         auto seedCell = [&](int x, int y)
         {
@@ -603,9 +649,14 @@ namespace tutorial
                 }
                 // Connect an isolated component to reachable land without crossing identity water.
                 int start = y * Width + x, goal = -1;
-                std::vector<int> parent(CellCount, -1);
+                for (int at : touched)
+                {
+                    parent[at] = -1;
+                }
+                touched.clear();
                 std::queue<int> search;
                 parent[start] = start;
+                touched.push_back(start);
                 search.push(start);
                 while (!search.empty() && goal < 0)
                 {
@@ -624,6 +675,7 @@ namespace tutorial
                             continue;
                         }
                         parent[next] = at;
+                        touched.push_back(next);
                         if (reached[next])
                         {
                             goal = next;
@@ -705,6 +757,43 @@ namespace tutorial
             ",\"removed\":" + std::to_string(fieldTreesBefore - fieldTrees) + ",\"isolated_kept\":" +
             std::to_string(isolatedKept) + ",\"border_tree_tiles\":" + std::to_string(borderTrees) +
             ",\"rock_tiles\":" + std::to_string(rocks) + "}");
+        // Distance (in tiles, up to 24) from the nearest road, for choosing enemy spawn spots near roads.
+        std::vector<int> roadDistanceMap(CellCount, 1000);
+        {
+            std::queue<int> frontier;
+            for (int at = 0; at < CellCount; ++at)
+            {
+                if (roadCells[at])
+                {
+                    roadDistanceMap[at] = 0;
+                    frontier.push(at);
+                }
+            }
+            while (!frontier.empty())
+            {
+                int at = frontier.front();
+                frontier.pop();
+                if (roadDistanceMap[at] >= 24)
+                {
+                    continue;
+                }
+                int x = at % Width, y = at / Width;
+                for (Vec2 d : {Vec2(1, 0), Vec2(-1, 0), Vec2(0, 1), Vec2(0, -1)})
+                {
+                    int nx = x + int(d.x), ny = y + int(d.y);
+                    if (nx < 0 || ny < 0 || nx >= Width || ny >= Height)
+                    {
+                        continue;
+                    }
+                    int next = ny * Width + nx;
+                    if (roadDistanceMap[next] > roadDistanceMap[at] + 1)
+                    {
+                        roadDistanceMap[next] = roadDistanceMap[at] + 1;
+                        frontier.push(next);
+                    }
+                }
+            }
+        }
         reachableCount = walkableCount = 0;
         for (int y = 1; y < Height - 1; ++y)
         {
@@ -719,10 +808,7 @@ namespace tutorial
                     continue;
                 }
                 ++reachableCount;
-                int roadDistance = (std::min)({std::abs(y - 18),
-                                               std::abs(x - 152),
-                                               std::abs(x - 296),
-                                               x >= 140 ? std::abs(y - 162) : Height});
+                int roadDistance = roadDistanceMap[y * Width + x];
                 // Themed footprints can extend beyond the old 22-tile spawn exclusion.
                 Vec2 point(x + .5f, y + .5f);
                 float spawnExclusion = NearestVillage(point) == 0 ? 22.f : 42.f;

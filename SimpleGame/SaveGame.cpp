@@ -85,6 +85,7 @@ namespace tutorial
             FIELD(herbRegrow);
             FIELD(allocatedPoint);
             FIELD(residents);
+            FIELD(explored);
         }
 
         template <class Archive, class Value> void Fields(Archive& archive, Value& value, const SaveSummary*)

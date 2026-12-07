@@ -91,8 +91,7 @@ namespace tutorial
             cutscene.cameraFrom = ClampToMap(start + Vec2(-6, -6));
         }
 
-        int village = VillageAt(start);
-        cutscene.title = village >= 0 ? std::wstring(VillageDefinitions()[village].name) : L"마을 사이 숲길";
+        cutscene.title = PlaceName(start);
         static const wchar_t* segments[] = {L"새벽", L"아침", L"낮", L"저녁", L"밤"};
         cutscene.subtitle = newGame ? L"휴전 27년, 두 진영 사이의 여울목"
                                     : std::to_wstring(world.day) + L"일째 " + segments[world.segment];

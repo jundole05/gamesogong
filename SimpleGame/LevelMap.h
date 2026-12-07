@@ -21,8 +21,10 @@ namespace tutorial
     class LevelMap
     {
     public:
-        static constexpr int Width = 328;
-        static constexpr int Height = 194;
+        // About four times the area of the first 328 x 194 map: five villages in the middle,
+        // four outer regions around them (see WorldLayout.h).
+        static constexpr int Width = 656;
+        static constexpr int Height = 388;
         static constexpr int CellCount = Width * Height;
         // Upper bound on cells one FindPath may expand (several village-to-village routes' worth).
         static constexpr unsigned MaxPathExpansion = 120000;
@@ -53,10 +55,11 @@ namespace tutorial
 
         static Vec2 AmberLake()
         {
-            return {310.5f, 33.5f};
+            return {468.5f, 165.5f}; // just south-east of Amberfield
         }
 
-        static constexpr int SeaLeft = 124, SeaRight = 180, SeaStart = 180;
+        // The sea south of Mistharbor (292.5, 284.5).
+        static constexpr int SeaLeft = 264, SeaRight = 320, SeaStart = 302;
 
     private:
         std::vector<Ground> cells = std::vector<Ground>(CellCount);
@@ -67,6 +70,8 @@ namespace tutorial
         std::vector<unsigned char> housePlots = std::vector<unsigned char>(CellCount, 0);
         std::vector<unsigned char> propPlots = std::vector<unsigned char>(CellCount, 0);
         bool houseCollision = true;
+        std::vector<unsigned char> roadCells; // tiles of the carved roads (fixed layout, not random)
+        void BuildRoadCells();
         // Path search scratch reused between calls: a cell's cost/parent is valid only when its stamp
         // matches the current search, so nothing proportional to the map is cleared or allocated per path.
         mutable std::vector<int> pathCost, pathParent;

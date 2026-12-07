@@ -68,16 +68,25 @@ namespace tutorial
         residents.clear();
         talkingTo.clear();
         herbRegrow = 0;
-        residents.emplace_back("NPC_MIRA", L"미라", Profession::Mayor, Vec2(8.5f, 18.5f));
-        residents.emplace_back("NPC_LEON", L"레온", Profession::Investigator, Vec2(11.5f, 10.5f));
-        residents.emplace_back("NPC_SAHA", L"사하", Profession::Hunter, Vec2(12.5f, 24.5f));
-        residents.emplace_back("NPC_YENA", L"예나", Profession::Healer, Vec2(5.5f, 24.5f));
-        residents.emplace_back("NPC_DORAN", L"도란", Profession::Merchant, Vec2(5.5f, 13.5f));
-        residents.emplace_back("NPC_NARI", L"나리", Profession::Child, Vec2(9.0f, 21.5f));
-        residents.emplace_back("NPC_OREN", L"오렌", Profession::Artisan, Vec2(5.5f, 8.5f));
-        residents.emplace_back("NPC_TRADER_A", L"이동 상인 하민", Profession::Merchant, Vec2(11.5f, 14.5f));
-        residents.emplace_back("NPC_HUNTER_A", L"사냥꾼 단우", Profession::Hunter, Vec2(11.5f, 22.5f));
-        residents.emplace_back("NPC_RAIDER_A", L"약탈자 라크", Profession::Raider, Vec2(12.5f, 28.5f));
+        residents.emplace_back("NPC_MIRA", L"미라", Profession::Mayor, RiverfordPlace({8.5f, 18.5f}));
+        residents.emplace_back("NPC_LEON", L"레온", Profession::Investigator, RiverfordPlace({11.5f, 10.5f}));
+        residents.emplace_back("NPC_SAHA", L"사하", Profession::Hunter, RiverfordPlace({12.5f, 24.5f}));
+        residents.emplace_back("NPC_YENA", L"예나", Profession::Healer, RiverfordPlace({5.5f, 24.5f}));
+        residents.emplace_back("NPC_DORAN", L"도란", Profession::Merchant, RiverfordPlace({5.5f, 13.5f}));
+        residents.emplace_back("NPC_NARI", L"나리", Profession::Child, RiverfordPlace({9.0f, 21.5f}));
+        residents.emplace_back("NPC_OREN", L"오렌", Profession::Artisan, RiverfordPlace({5.5f, 8.5f}));
+        residents.emplace_back("NPC_TRADER_A",
+                               L"이동 상인 하민",
+                               Profession::Merchant,
+                               RiverfordPlace({11.5f, 14.5f}));
+        residents.emplace_back("NPC_HUNTER_A",
+                               L"사냥꾼 단우",
+                               Profession::Hunter,
+                               RiverfordPlace({11.5f, 22.5f}));
+        residents.emplace_back("NPC_RAIDER_A",
+                               L"약탈자 라크",
+                               Profession::Raider,
+                               RiverfordPlace({12.5f, 28.5f}));
         residents.back().raidIndex = 80;
         for (std::size_t i = 0; i < residents.size(); ++i)
         {
@@ -94,11 +103,11 @@ namespace tutorial
             }
         }
         villageBuildings.clear();
-        villageBuildings.emplace_back(ActorKind::Prop, Vec2(4.5f, 7.5f), L"오렌의 공방");
-        villageBuildings.emplace_back(ActorKind::Prop, Vec2(4.5f, 12.5f), L"도란의 교역 빵집");
-        villageBuildings.emplace_back(ActorKind::Prop, Vec2(4.5f, 23.5f), L"예나의 진료소");
-        villageBuildings.emplace_back(ActorKind::Prop, Vec2(10.5f, 9.5f), L"공동 조사 숙소");
-        villageBuildings.emplace_back(ActorKind::Prop, Vec2(11.5f, 27.5f), L"여행자 숙소");
+        villageBuildings.emplace_back(ActorKind::Prop, RiverfordPlace({4.5f, 7.5f}), L"오렌의 공방");
+        villageBuildings.emplace_back(ActorKind::Prop, RiverfordPlace({4.5f, 12.5f}), L"도란의 교역 빵집");
+        villageBuildings.emplace_back(ActorKind::Prop, RiverfordPlace({4.5f, 23.5f}), L"예나의 진료소");
+        villageBuildings.emplace_back(ActorKind::Prop, RiverfordPlace({10.5f, 9.5f}), L"공동 조사 숙소");
+        villageBuildings.emplace_back(ActorKind::Prop, RiverfordPlace({11.5f, 27.5f}), L"여행자 숙소");
         InitializeExpandedVillages();
         if (worldSet.ready)
         {

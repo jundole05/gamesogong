@@ -173,7 +173,7 @@ namespace tutorial
                                    L"전체 볼륨",
                                    L"음악 볼륨",
                                    L"효과음 볼륨",
-                                   L"음소거 · M",
+                                   L"음소거 · N",
                                    L"컷신 보기",
                                    L"뒤로 돌아가기"};
         int volumes[] = {settings.master, settings.music, settings.effects};
@@ -465,9 +465,9 @@ namespace tutorial
                 return;
             }
         }
-        if (cutscene.kind != 0 && screen == Screen::Play)
+        if ((cutscene.kind != 0 || mapOpen) && screen == Screen::Play)
         {
-            return; // The cutscene owns the screen; keys skip it.
+            return; // The cutscene or the full map owns the screen.
         }
         if (health <= 0)
         {

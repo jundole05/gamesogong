@@ -79,7 +79,7 @@ namespace tutorial
                 home.x = (std::max)(2.5f, home.x);
                 if (village == 0)
                 {
-                    home = {14.5f + (i - first) % 2 * 3, 8.5f + (i - first) / 2 * 4};
+                    home = RiverfordPlace({14.5f + (i - first) % 2 * 3, 8.5f + (i - first) / 2 * 4});
                 }
                 residents.emplace_back(id.c_str(), name.c_str(), jobs[i], home);
                 auto& npc = residents.back();

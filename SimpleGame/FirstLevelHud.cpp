@@ -1,3 +1,4 @@
+#include "stdafx.h"
 #include "FirstLevel.h"
 #include <algorithm>
 #include <cmath>
@@ -13,14 +14,37 @@ namespace tutorial
             return HudArt + path;
         }
 
-        // Minimap area inside the frame (1040, 436, 224 x 206): 98 x 64 cells of 2 px.
+        // Minimap area inside the frame (1040, 436, 224 x 206); it shows the tiles around the player.
         constexpr float MapX = 1054, MapY = 472, MapW = 196, MapH = 128;
-        constexpr int MapColumns = 98, MapRows = 64;
+        constexpr float MiniScale = 2.7f; // screen pixels per tile on the minimap
 
-        Vec2 MiniPosition(Vec2 position)
+        unsigned GroundColour(Ground tile)
         {
-            return {MapX + position.x * (MapW / LevelMap::Width),
-                    MapY + position.y * (MapH / LevelMap::Height)};
+            switch (tile)
+            {
+            case Ground::Water:
+                return 0x3a7c93;
+            case Ground::Path:
+                return 0xb79c68;
+            case Ground::Bridge:
+                return 0x9a7a52;
+            case Ground::Tree:
+                return 0x34503b;
+            case Ground::Rock:
+                return 0x5a625d;
+            default:
+                return 0x6d8b5c;
+            }
+        }
+
+        unsigned MixColour(unsigned a, unsigned b, float t)
+        {
+            auto channel = [&](int shift)
+            {
+                float x = float((a >> shift) & 255), y = float((b >> shift) & 255);
+                return unsigned(x + (y - x) * t) << shift;
+            };
+            return channel(16) | channel(8) | channel(0);
         }
     } // namespace
 
@@ -96,55 +120,157 @@ namespace tutorial
         renderer.Text(badge.x, badge.y - 10, std::to_wstring(progress.level), 15, Color(0xf5db70), true);
     }
 
-    void FirstLevel::DrawMinimap(TutorialRenderer& renderer)
+    void FirstLevel::EnsureMapTextures()
     {
-        if (!renderer.NineSlice(Art("minimap_frame_v001.png"), 1040, 436, 224, 206, 40))
+        auto upload = [](unsigned& texture, int w, int h, const std::vector<unsigned char>& rgba)
         {
-            Panel(renderer, 1040, 436, 224, 206);
-        }
-        int village = VillageAt(player.GetPosition());
-        renderer.Text(1054, 446, L"지도", 14, Color(0xf1d39c));
-        renderer.TextFit(1090,
-                         447,
-                         160,
-                         16,
-                         village >= 0 ? std::wstring(VillageDefinitions()[village].name) : L"마을 사이 숲길",
-                         12,
-                         Color(0xe8d8b4),
-                         true);
-
-        for (int y = 0; y < MapRows; ++y)
-        {
-            for (int x = 0; x < MapColumns; ++x)
+            if (!texture)
             {
-                int tx = x * LevelMap::Width / MapColumns, ty = y * LevelMap::Height / MapRows;
-                unsigned colour = 0x6d8b5c;
-                switch (map.At(tx, ty))
+                GLuint id = 0;
+                glGenTextures(1, &id);
+                texture = id;
+                glBindTexture(GL_TEXTURE_2D, id);
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+            }
+            glBindTexture(GL_TEXTURE_2D, texture);
+            glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+            glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, rgba.data());
+        };
+        if (mapTextureDirty)
+        {
+            // One pixel per tile; each outer region tints its ground, village squares are lighter.
+            std::vector<unsigned char> rgba(size_t(LevelMap::Width) * LevelMap::Height * 4);
+            for (int y = 0; y < LevelMap::Height; ++y)
+            {
+                for (int x = 0; x < LevelMap::Width; ++x)
                 {
-                case Ground::Water:
-                    colour = 0x3a7c93;
-                    break;
-                case Ground::Path:
-                    colour = 0xb79c68;
-                    break;
-                case Ground::Bridge:
-                    colour = 0x9a7a52;
-                    break;
-                case Ground::Tree:
-                    colour = 0x34503b;
-                    break;
-                case Ground::Rock:
-                    colour = 0x5a625d;
-                    break;
-                default:
-                    break;
+                    Ground tile = map.At(x, y);
+                    unsigned colour = GroundColour(tile);
+                    Vec2 p(x + .5f, y + .5f);
+                    int region = OuterRegionAt(p);
+                    if (region >= 0 &&
+                        (tile == Ground::Grass || tile == Ground::Tree || tile == Ground::Rock))
+                    {
+                        colour = MixColour(colour, RegionDefinitions()[region].tint, .35f);
+                    }
+                    if (VillageAt(p, 10) >= 0 && tile == Ground::Grass)
+                    {
+                        colour = MixColour(colour, 0xc8b88c, .25f);
+                    }
+                    size_t at = (size_t(y) * LevelMap::Width + x) * 4;
+                    rgba[at] = (colour >> 16) & 255;
+                    rgba[at + 1] = (colour >> 8) & 255;
+                    rgba[at + 2] = colour & 255;
+                    rgba[at + 3] = 255;
                 }
-                renderer.Rect(MapX + x * 2.f, MapY + y * 2.f, 2, 2, Color(colour));
+            }
+            upload(mapTexture, LevelMap::Width, LevelMap::Height, rgba);
+            mapTextureDirty = false;
+        }
+        if (exploredDirty)
+        {
+            std::vector<unsigned char> rgba(size_t(ExploreColumns) * ExploreRows * 4);
+            for (int i = 0; i < ExploreColumns * ExploreRows; ++i)
+            {
+                rgba[i * 4] = 10;
+                rgba[i * 4 + 1] = 16;
+                rgba[i * 4 + 2] = 22;
+                rgba[i * 4 + 3] = explored[i] ? 0 : 236;
+            }
+            upload(fogTexture, ExploreColumns, ExploreRows, rgba);
+            exploredDirty = false;
+        }
+    }
+
+    void FirstLevel::MarkExplored()
+    {
+        constexpr float Radius = 16; // tiles revealed around the player
+        Vec2 p = player.GetPosition();
+        int c0 = (std::max)(0, int((p.x - Radius) / ExploreCell)),
+            c1 = (std::min)(ExploreColumns - 1, int((p.x + Radius) / ExploreCell));
+        int r0 = (std::max)(0, int((p.y - Radius) / ExploreCell)),
+            r1 = (std::min)(ExploreRows - 1, int((p.y + Radius) / ExploreCell));
+        for (int r = r0; r <= r1; ++r)
+        {
+            for (int c = c0; c <= c1; ++c)
+            {
+                Vec2 cell((c + .5f) * ExploreCell, (r + .5f) * ExploreCell);
+                Vec2 d = cell - p;
+                auto& seen = explored[r * ExploreColumns + c];
+                if (!seen && d.x * d.x + d.y * d.y <= Radius * Radius)
+                {
+                    seen = 1;
+                    exploredDirty = true;
+                }
             }
         }
+    }
 
-        auto icon = [&](const char* name, Vec2 p, float size, unsigned fallback)
+    std::string FirstLevel::EncodeExplored() const
+    {
+        // Run-length text: "<count><0|1>" pairs, e.g. "120a3b" means 120 hidden then 3 revealed.
+        std::string text;
+        size_t i = 0;
+        while (i < explored.size())
         {
+            size_t run = 1;
+            while (i + run < explored.size() && explored[i + run] == explored[i])
+            {
+                ++run;
+            }
+            text += std::to_string(run) + (explored[i] ? 'b' : 'a');
+            i += run;
+        }
+        return text;
+    }
+
+    void FirstLevel::DecodeExplored(const std::string& text)
+    {
+        std::fill(explored.begin(), explored.end(), 0);
+        size_t at = 0, count = 0;
+        for (char c : text)
+        {
+            if (c >= '0' && c <= '9')
+            {
+                count = count * 10 + size_t(c - '0');
+                continue;
+            }
+            for (size_t k = 0; k < count && at < explored.size(); ++k)
+            {
+                explored[at++] = c == 'b' ? 1 : 0;
+            }
+            count = 0;
+        }
+        exploredDirty = true;
+    }
+
+    void FirstLevel::DrawMapLayer(TutorialRenderer& renderer, const MapView& view, bool full)
+    {
+        EnsureMapTextures();
+        // Visible part of the map texture.
+        Vec2 uv0(view.origin.x / LevelMap::Width, view.origin.y / LevelMap::Height);
+        Vec2 uv1((view.origin.x + view.w / view.scale) / LevelMap::Width,
+                 (view.origin.y + view.h / view.scale) / LevelMap::Height);
+        renderer.Rect(view.x, view.y, view.w, view.h, Color(0x0a1016));
+        renderer.TextureQuad(mapTexture, view.x, view.y, view.w, view.h, Color(), uv0, uv1);
+        renderer.TextureQuad(fogTexture, view.x, view.y, view.w, view.h, Color(), uv0, uv1);
+
+        auto revealed = [&](Vec2 world)
+        {
+            int c = int(world.x) / ExploreCell, r = int(world.y) / ExploreCell;
+            return c >= 0 && r >= 0 && c < ExploreColumns && r < ExploreRows &&
+                   explored[r * ExploreColumns + c];
+        };
+        auto icon = [&](const char* name, Vec2 world, float size, unsigned fallback)
+        {
+            Vec2 p = view.Screen(world);
+            if (!view.Inside(p))
+            {
+                return;
+            }
             if (!renderer.Image(Art(std::string("Map/map_") + name + "_v001.png"),
                                 p.x - size / 2,
                                 p.y - size / 2,
@@ -154,105 +280,179 @@ namespace tutorial
                 renderer.Ellipse(p, size / 3, size / 3, Color(fallback), 12);
             }
         };
-        for (const auto& npc : residents)
+        auto dot = [&](Vec2 world, float radius, unsigned colour)
         {
-            if (npc.health > 0 && npc.IsVisible() && QuestMarker(npc) == 0)
+            Vec2 p = view.Screen(world);
+            if (view.Inside(p) && revealed(world))
             {
-                renderer.Ellipse(MiniPosition(npc.GetPosition()),
-                                 1.5f,
-                                 1.5f,
-                                 Color(npc.job == Profession::Raider ? 0xdc6980 : 0x8cdef0),
-                                 8);
+                renderer.Ellipse(p, radius, radius, Color(colour), 8);
+            }
+        };
+        if (!full) // living things only on the close-up minimap
+        {
+            for (const auto& npc : residents)
+            {
+                if (npc.health > 0 && npc.IsVisible() && QuestMarker(npc) == 0)
+                {
+                    dot(npc.GetPosition(), 1.6f, npc.job == Profession::Raider ? 0xdc6980 : 0x8cdef0);
+                }
+            }
+            for (const auto& enemy : enemies)
+            {
+                if (enemy.IsVisible() && enemy.health > 0)
+                {
+                    dot(enemy.GetPosition(), 1.6f, 0xee7f7e);
+                }
+            }
+            for (const auto& item : loot)
+            {
+                if (item.IsVisible())
+                {
+                    dot(item.GetPosition(), 2, 0xf5d884);
+                }
             }
         }
-        for (const auto& enemy : enemies)
-        {
-            if (enemy.IsVisible() && enemy.health > 0)
-            {
-                renderer.Ellipse(MiniPosition(enemy.GetPosition()), 1.5f, 1.5f, Color(0xee7f7e), 8);
-            }
-        }
-        for (const auto& item : loot)
-        {
-            if (item.IsVisible())
-            {
-                renderer.Ellipse(MiniPosition(item.GetPosition()), 2, 2, Color(0xf5d884), 8);
-            }
-        }
+        float villageIcon = full ? 18.f : 14.f;
+        int nameSize = full ? 14 : 9;
         for (const auto& place : VillageDefinitions())
         {
-            Vec2 p = MiniPosition(place.centre);
-            icon("village", p, 14, 0xf0d287);
-            renderer.Text(p.x + 1, p.y - 18, place.name, 9, Color(0x05080b), true);
-            renderer.Text(p.x, p.y - 19, place.name, 9, Color(0xf2e0aa), true);
+            Vec2 p = view.Screen(place.centre);
+            icon("village", place.centre, villageIcon, 0xf0d287);
+            if (view.Inside(p) && revealed(place.centre))
+            {
+                float lift = villageIcon + 4;
+                renderer.Text(p.x + 1, p.y - lift + 1, place.name, nameSize, Color(0x05080b), true);
+                renderer.Text(p.x, p.y - lift, place.name, nameSize, Color(0xf2e0aa), true);
+            }
         }
-        icon("camp", MiniPosition(LevelMap::Camp()), 12, 0x9dd9c2);
+        if (full) // outer regions: name over the area once any of it has been seen
+        {
+            for (const auto& region : RegionDefinitions())
+            {
+                Vec2 p = view.Screen(region.centre);
+                bool seen = false;
+                for (int k = 0; k < 16 && !seen; ++k)
+                {
+                    float a = k / 16.f * 6.2832f;
+                    seen = revealed(region.centre + Vec2(std::cos(a), std::sin(a)) * (region.radius * .5f)) ||
+                           revealed(region.centre);
+                }
+                std::wstring name = seen ? region.name : L"???";
+                renderer.Text(p.x + 2, p.y + 2, name, 20, Color(0x05080b, .8f), true);
+                renderer.Text(p.x, p.y, name, 20, Color(seen ? 0xe8d8b4 : 0x7c7e7a, .9f), true);
+            }
+        }
+        icon("camp", LevelMap::Camp(), full ? 14.f : 12.f, 0x9dd9c2);
 
         // Quest targets: places to visit and people to talk to.
         bool gather = EventStage("EVENT_HERB_PATH") == "active" && world.promised && world.herbs == 0;
         if (gather)
         {
-            icon("quest", MiniPosition(herbSite.GetPosition()), 12, 0xf1d39c);
+            icon("quest", herbSite.GetPosition(), 12, 0xf1d39c);
         }
         else
         {
-            renderer.Ellipse(MiniPosition(herbSite.GetPosition()), 2.5f, 2.5f, Color(0x8ee38f), 8);
+            dot(herbSite.GetPosition(), 2.5f, 0x8ee38f);
         }
         if (!world.memories.count("evidence_residue"))
         {
-            icon("quest", MiniPosition(relicSite.GetPosition()), 12, 0xf1d39c);
+            icon("quest", relicSite.GetPosition(), 12, 0xf1d39c);
         }
         else
         {
-            renderer.Ellipse(MiniPosition(relicSite.GetPosition()), 2.5f, 2.5f, Color(0xc49cf2), 8);
+            dot(relicSite.GetPosition(), 2.5f, 0xc49cf2);
         }
         for (const auto& npc : residents)
         {
             int marker = npc.health > 0 ? QuestMarker(npc) : 0;
             if (marker != 0)
             {
-                icon(marker == 1 ? "quest" : "turnin", MiniPosition(npc.GetPosition()), 12, 0x6edeec);
+                icon(marker == 1 ? "quest" : "turnin", npc.GetPosition(), 12, 0x6edeec);
             }
         }
 
         if (player.IsVisible())
         {
-            Vec2 p = MiniPosition(player.GetPosition());
+            Vec2 p = view.Screen(player.GetPosition());
             Vec2 f = facing;
             float length = std::hypot(f.x, f.y);
             f = length > .001f ? f * (1 / length) : Vec2{1, 0};
             Vec2 side{-f.y, f.x};
+            float size = full ? 9.f : 7.f;
             auto corner = [&](float along, float across)
             {
                 return p + f * along + side * across;
             };
-            if (!renderer.ImageQuad(Art("Map/map_player_v001.png"),
-                                    {0, 0},
-                                    {16, 16},
-                                    {corner(-7, -7), corner(7, -7), corner(7, 7), corner(-7, 7)}))
+            if (!renderer.ImageQuad(
+                    Art("Map/map_player_v001.png"),
+                    {0, 0},
+                    {16, 16},
+                    {corner(-size, -size), corner(size, -size), corner(size, size), corner(-size, size)}))
             {
                 renderer.Ellipse(p, 3, 3, Color(0xffffff), 8);
             }
         }
+    }
+
+    void FirstLevel::DrawMinimap(TutorialRenderer& renderer)
+    {
+        if (!renderer.NineSlice(Art("minimap_frame_v001.png"), 1040, 436, 224, 206, 40))
+        {
+            Panel(renderer, 1040, 436, 224, 206);
+        }
+        renderer.Text(1054, 446, L"지도", 14, Color(0xf1d39c));
+        renderer.TextFit(1090, 447, 160, 16, PlaceName(player.GetPosition()), 12, Color(0xe8d8b4), true);
+
+        // A window centred on the player, kept inside the map at the edges.
+        float spanX = MapW / MiniScale, spanY = MapH / MiniScale;
+        Vec2 hero = player.GetPosition();
+        Vec2 origin((std::max)(0.f, (std::min)(LevelMap::Width - spanX, hero.x - spanX / 2)),
+                    (std::max)(0.f, (std::min)(LevelMap::Height - spanY, hero.y - spanY / 2)));
+        DrawMapLayer(renderer, {MapX, MapY, MapW, MapH, origin, MiniScale}, false);
 
         // Legend under the map.
         float lx = 1056, ly = 606;
-        auto legend = [&](const char* name, unsigned dot, const wchar_t* text)
+        auto legend = [&](const char* name, unsigned colour, const wchar_t* text)
         {
             if (name)
             {
-                icon(name, {lx + 6, ly + 7}, 11, dot);
+                renderer.Image(Art(std::string("Map/map_") + name + "_v001.png"), lx + 1, ly + 2, 11, 11);
             }
             else
             {
-                renderer.Ellipse({lx + 6, ly + 7}, 2.5f, 2.5f, Color(dot), 8);
+                renderer.Ellipse({lx + 6, ly + 7}, 2.5f, 2.5f, Color(colour), 8);
             }
             renderer.Text(lx + 14, ly + 1, text, 10, Color(0xc4d6cc));
             lx += 14 + renderer.MeasureText(text, 10).x + 10;
         };
         legend("quest", 0xf1d39c, L"할 일");
-        legend("turnin", 0x6edeec, L"보고");
         legend(nullptr, 0xf5d884, L"전리품");
         legend(nullptr, 0xee7f7e, L"적");
+        renderer.Text(1250 - renderer.MeasureText(L"M 전체 지도", 10).x,
+                      ly + 1,
+                      L"M 전체 지도",
+                      10,
+                      Color(0x9a9c96));
+    }
+
+    void FirstLevel::DrawFullMap(TutorialRenderer& renderer)
+    {
+        renderer.Rect(0, 0, 1280, 720, Color(0x050a10, .62f));
+        const std::string frames = "Resources/UI/Inventory_v001/Frames/";
+        if (!renderer.NineSlice(frames + "panel_frame.png", 110, 56, 1060, 620, 40))
+        {
+            Panel(renderer, 110, 56, 1060, 620);
+        }
+        if (!renderer.Image(frames + "header_ribbon.png", 460, 34, 360, 56))
+        {
+            renderer.Rect(482, 38, 316, 40, Color(0x70462a));
+        }
+        renderer.Text(640, 46, L"에르마린 지도", 24, Color(0xf1d39c), true);
+        float scale = (std::min)(1000.f / LevelMap::Width, 540.f / LevelMap::Height);
+        float w = LevelMap::Width * scale, h = LevelMap::Height * scale;
+        float x = 640 - w / 2, y = 100 + (540 - h) / 2;
+        renderer.Rect(x - 3, y - 3, w + 6, h + 6, Color(0x60482c));
+        DrawMapLayer(renderer, {x, y, w, h, {0, 0}, scale}, true);
+        renderer.Text(640, 650, L"가 본 곳만 지도에 밝혀집니다 · M / Esc 닫기", 13, Color(0x9a9c96), true);
     }
 } // namespace tutorial
