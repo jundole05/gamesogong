@@ -299,6 +299,10 @@ namespace
         if (!testMode)
         {
             monitor.Publish(firstLevel, focused);
+            if (!testMode && firstLevel.InSession())
+            {
+                monitor.OpenViewer();
+            }
         }
     }
 } // namespace

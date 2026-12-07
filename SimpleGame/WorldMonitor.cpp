@@ -2,6 +2,7 @@
 #include "FirstLevel.h"
 #include "PerformanceProfiler.h"
 #include <windows.h>
+#include <algorithm>
 #include <fstream>
 #include <iomanip>
 #include <locale>
@@ -79,10 +80,20 @@ namespace tutorial
                 ++mobAlive;
             }
         }
-        const char* status = !focused         ? "unfocused"
-                             : !sessionActive ? "intro"
-                             : Paused()       ? "paused"
-                                              : "running";
+        const char* status = !focused                 ? "unfocused"
+                             : opening.Playing()      ? "opening"
+                             : !sessionActive         ? "intro"
+                             : cutscene.kind != 0     ? "cutscene"
+                             : Paused()               ? "paused"
+                             : screen != Screen::Play ? "menu"
+                                                      : "running";
+        int mobsByKind[3] = {}, mobsAliveByKind[3] = {};
+        for (const auto& mob : enemies)
+        {
+            int kind = (std::max)(0, (std::min)(2, mob.kind));
+            ++mobsByKind[kind];
+            mobsAliveByKind[kind] += mob.health > 0 ? 1 : 0;
+        }
         json << "{\"world_id\":\"WORLD_ERMARIN\",\"name\":" << Quote(std::wstring(L"에르마린"))
              << ",\"simulation_status\":" << Quote(std::string(status)) << ",\"world_day\":" << world.day
              << ",\"world_seconds\":" << world.elapsed << ",\"time_segment\":" << world.segment
@@ -90,6 +101,45 @@ namespace tutorial
              << ",\"counts\":{\"npc_total\":" << residents.size() + 1 << ",\"npc_alive\":" << npcAlive
              << ",\"npc_dead\":" << residents.size() + 1 - npcAlive << ",\"mob_total\":" << enemies.size()
              << ",\"mob_alive\":" << mobAlive << ",\"mob_respawning\":" << enemies.size() - mobAlive << "}"
+             << ",\"mobs_by_kind\":[";
+        static const wchar_t* mobNames[] = {L"슬라임", L"그림자 짐승", L"큰 그림자"};
+        for (int k = 0; k < 3; ++k)
+        {
+            json << (k ? "," : "") << "{\"kind\":" << k << ",\"name\":" << Quote(std::wstring(mobNames[k]))
+                 << ",\"total\":" << mobsByKind[k] << ",\"alive\":" << mobsAliveByKind[k] << '}';
+        }
+        Vec2 hero = player.GetPosition();
+        int nextExperience = progress.NextLevelExperience();
+        json << "],\"player\":{\"level\":" << progress.level << ",\"experience\":" << progress.experience
+             << ",\"next_experience\":" << nextExperience << ",\"health\":" << health
+             << ",\"max_health\":" << progress.MaxHealth() << ",\"attack\":" << progress.AttackPower()
+             << ",\"defense\":" << progress.Defense() << ",\"unspent_points\":" << progress.points
+             << ",\"coins\":" << progress.coins << ",\"potions\":" << progress.potions
+             << ",\"herbs\":" << world.herbs << ",\"kills\":" << progress.kills << ",\"bag_used\":"
+             << (int(progress.bag.size()) - std::count_if(progress.bag.begin(),
+                                                          progress.bag.end(),
+                                                          [](const EquipmentItem& item)
+                                                          {
+                                                              return item.Empty();
+                                                          }))
+             << ",\"bag_size\":" << progress.bag.size() << ",\"weapon\":"
+             << Quote(progress.equipped[0].Empty() ? std::wstring(L"없음") : progress.equipped[0].Name())
+             << ",\"armor\":"
+             << Quote(progress.equipped[1].Empty() ? std::wstring(L"없음") : progress.equipped[1].Name())
+             << ",\"region_id\":" << Quote(RegionAt(hero)) << ",\"position\":{\"x\":" << hero.x
+             << ",\"y\":" << hero.y << "}},\"quests\":[";
+        static const char* questStates[] = {"active", "turn_in", "done", "failed"};
+        bool firstQuest = true;
+        for (const auto& line : QuestLines())
+        {
+            json << (firstQuest ? "" : ",") << "{\"title\":" << Quote(std::wstring(line.title))
+                 << ",\"objective\":" << Quote(line.objective) << ",\"state\":\""
+                 << questStates[static_cast<int>(line.state)] << "\"}";
+            firstQuest = false;
+        }
+        json << (firstQuest ? "" : ",") << "{\"title\":" << Quote(std::wstring(L"모험가의 성장"))
+             << ",\"objective\":" << Quote(GrowthObjective()) << ",\"state\":\""
+             << (progress.level >= 5 && allocatedPoint ? "done" : "active") << "\"}]"
              << ",\"map\":{\"width_tiles\":" << LevelMap::Width << ",\"height_tiles\":" << LevelMap::Height
              << ",\"adjacent_road_tiles\":144,\"base_travel_seconds\":30}"
              << ",\"villages\":[";
@@ -275,6 +325,73 @@ namespace tutorial
         if (!MoveFileExW(temporary.c_str(), target.c_str(), MOVEFILE_REPLACE_EXISTING))
         {
             DeleteFileW(temporary.c_str());
+        }
+    }
+
+    void WorldMonitor::OpenViewer()
+    {
+        if (viewerOpened)
+        {
+            return;
+        }
+        viewerOpened = true;
+        wchar_t executable[32768]{};
+        DWORD size = GetModuleFileNameW(nullptr, executable, 32768);
+        if (size == 0 || size >= 32768)
+        {
+            return;
+        }
+        std::wstring folder(executable, size);
+        folder = folder.substr(0, folder.find_last_of(L"\\/")) + L"\\monitoring";
+        std::wstring script = folder + L"\\serve.py";
+        if (GetFileAttributesW(script.c_str()) == INVALID_FILE_ATTRIBUTES)
+        {
+            return;
+        }
+        HANDLE job = CreateJobObjectW(nullptr, nullptr);
+        if (job)
+        {
+            JOBOBJECT_EXTENDED_LIMIT_INFORMATION limits{};
+            limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+            SetInformationJobObject(job, JobObjectExtendedLimitInformation, &limits, sizeof(limits));
+            viewerJob = job;
+        }
+        std::wstring arguments =
+            L" \"" + script + L"\" --open --snapshot \"" + folder + L"\\world-state.json\"";
+        // Prefer the Python launcher, then a plain python on PATH.
+        for (const wchar_t* interpreter : {L"py -3", L"python"})
+        {
+            std::wstring command = std::wstring(interpreter) + arguments;
+            STARTUPINFOW startup{sizeof(startup)};
+            PROCESS_INFORMATION process{};
+            if (CreateProcessW(nullptr,
+                               command.data(),
+                               nullptr,
+                               nullptr,
+                               FALSE,
+                               CREATE_NO_WINDOW | CREATE_SUSPENDED,
+                               nullptr,
+                               folder.c_str(),
+                               &startup,
+                               &process))
+            {
+                if (job)
+                {
+                    AssignProcessToJobObject(job, process.hProcess);
+                }
+                ResumeThread(process.hThread);
+                CloseHandle(process.hThread);
+                CloseHandle(process.hProcess);
+                return;
+            }
+        }
+    }
+
+    WorldMonitor::~WorldMonitor()
+    {
+        if (viewerJob)
+        {
+            CloseHandle(static_cast<HANDLE>(viewerJob)); // ends the monitor server with the game
         }
     }
 } // namespace tutorial

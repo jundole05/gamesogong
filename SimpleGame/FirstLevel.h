@@ -28,6 +28,12 @@ namespace tutorial
             return exitRequested;
         }
 
+        // True once the player is in the main game (after new game or continue).
+        bool InSession() const
+        {
+            return sessionActive;
+        }
+
         void SetWorldSeed(std::uint32_t seed)
         {
             fixedWorldSeed = seed;

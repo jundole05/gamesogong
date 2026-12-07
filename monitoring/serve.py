@@ -2,6 +2,8 @@
 
 import argparse
 import json
+import threading
+import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -18,6 +20,7 @@ def main():
     parser = argparse.ArgumentParser(description="에르마린 로컬 모니터")
     parser.add_argument("--snapshot", type=Path, default=default_snapshot(Path(__file__).resolve().parent))
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--open", action="store_true", help="open the monitor in the default browser")
     args = parser.parse_args()
     html = Path(__file__).with_name("index.html").read_bytes()
 
@@ -60,7 +63,17 @@ def main():
             except (BrokenPipeError, ConnectionResetError):
                 pass
 
-    with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
+    url = f"http://127.0.0.1:{args.port}/"
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
+    except OSError:
+        # Another monitor already serves this port (for example from an earlier game run): just show it.
+        if args.open:
+            webbrowser.open(url)
+        return
+    with server:
+        if args.open:
+            threading.Timer(0.3, webbrowser.open, (url,)).start()
         try:
             server.serve_forever()
         except KeyboardInterrupt:

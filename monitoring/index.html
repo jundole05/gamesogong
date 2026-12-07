@@ -43,6 +43,15 @@
         <button id="refresh">지금 갱신</button>
     </div>
     <div id="counts" class="cards"></div>
+    <section>
+        <h2>플레이어</h2>
+        <div id="player" class="cards"></div>
+        <p id="player-detail" class="muted"></p>
+    </section>
+    <section>
+        <h2>진행 중인 일</h2>
+        <div id="quests"></div>
+    </section>
     <h2>마을별 상태</h2>
     <div id="villages"></div>
     <section>
@@ -66,10 +75,12 @@
         let snapshot = null;
         let inFlight = false;
         const names = {
-            REGION_RIVERFORD: '여울목', REGION_CAMP: '야영지', REGION_STARWOOD: '별빛 숲',
+            REGION_RIVERFORD: '여울목', REGION_STARWOOD: '마을 사이 숲길',
             REGION_PINEWATCH: '솔바람 초소', REGION_AMBERFIELD: '황금들녘', REGION_MISTHARBOR: '안개나루', REGION_EMBERHOLLOW: '잿불골',
             none: '별도 행사 없음',
             running: '진행 중', paused: '일시정지', intro: '시작 화면', unfocused: '게임 창 비활성',
+            opening: '오프닝 영상', cutscene: '컷신', menu: '인벤토리·능력치 화면',
+            turn_in: '보고할 일', done: '완료', failed: '실패',
             preparing: '준비 중', held_small: '작은 축제 개최', held_tense: '긴장 속 개최',
             postponed: '연기', cancelled: '취소', held_later: '재예약 후 개최',
             open: '개방', restricted: '제한', community_rules: '공동 규칙', closed_temporarily: '채집 임시 중단',
@@ -100,6 +111,24 @@
             for (const [key, title] of [['npc_total', '등록 NPC'], ['npc_alive', '생존 NPC'], ['npc_dead', '사망 NPC'], ['mob_alive', '살아 있는 몹'], ['mob_respawning', '재등장 대기 몹'], ['mob_total', '전체 몹 슬롯']]) {
                 const card = el('div', title, 'card');
                 card.append(el('strong', world.counts[key], 'number'));
+                $('counts').append(card);
+            }
+            const p = world.player;
+            $('player').replaceChildren();
+            if (p) {
+                for (const [title, value] of [['레벨', `${p.level} (${p.experience}/${p.next_experience})`], ['체력', `${p.health}/${p.max_health}`],
+                    ['공격 / 방어', `${p.attack} / ${p.defense}`], ['금화', p.coins], ['물약', p.potions], ['약초', p.herbs], ['처치', p.kills],
+                    ['가방', `${p.bag_used}/${p.bag_size}`]]) {
+                    const card = el('div', title, 'card');
+                    card.append(el('strong', value, 'number'));
+                    $('player').append(card);
+                }
+                $('player-detail').textContent = `무기 ${p.weapon} · 갑옷 ${p.armor} · 미배분 ${p.unspent_points} · ${label(p.region_id)} (${p.position.x.toFixed(1)}, ${p.position.y.toFixed(1)})`;
+            }
+            $('quests').replaceChildren(...(world.quests ?? []).map(q => el('p', `[${label(q.state)}] ${q.title} — ${q.objective}`)));
+            for (const mob of world.mobs_by_kind ?? []) {
+                const card = el('div', `${mob.name} 생존`, 'card');
+                card.append(el('strong', `${mob.alive} / ${mob.total}`, 'number'));
                 $('counts').append(card);
             }
             $('villages').replaceChildren();
