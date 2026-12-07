@@ -429,14 +429,16 @@ namespace tutorial
                 renderer.Ellipse({lx + 6, ly + 7}, 2.5f, 2.5f, Color(colour), 8);
             }
             renderer.Text(lx + 14, ly + 1, text, 10, Color(0xc4d6cc));
-            lx += 14 + renderer.MeasureText(text, 10).x + 10;
+            lx += 14 + renderer.MeasureText(text, 10).x + 6;
         };
         legend("quest", 0xf1d39c, L"할 일");
         legend(nullptr, 0xf5d884, L"전리품");
         legend(nullptr, 0xee7f7e, L"적");
-        renderer.Text(1250 - renderer.MeasureText(L"M 전체 지도", 10).x,
+        // Right-aligned key hint, never drawn over the legend entries.
+        const wchar_t* hint = L"M 지도";
+        renderer.Text((std::max)(lx + 4, 1250 - renderer.MeasureText(hint, 10).x),
                       ly + 1,
-                      L"M 전체 지도",
+                      hint,
                       10,
                       Color(0x9a9c96));
     }
