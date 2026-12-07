@@ -1,0 +1,75 @@
+{
+  "old_fortress": {
+    "use": "field",
+    "title": "old fortress ruin with a watchtower",
+    "triangles": 904,
+    "materials": [
+      "game_stone_bld_v001",
+      "bld_dark_v001",
+      "game_planks_bld_v001",
+      "game_tile_red_bld_v001",
+      "game_needles_bld_v001"
+    ],
+    "footprint_m": [
+      8.18,
+      8.51
+    ],
+    "height_m": 11.02
+  },
+  "seraph_fall": {
+    "use": "field",
+    "title": "half-buried seraph wreck with cyan crystals",
+    "triangles": 2652,
+    "materials": [
+      "game_stone_bld_v001",
+      "game_bark_bld_v001",
+      "landmark_scorch_v001",
+      "landmark_hull_v001",
+      "bld_dark_v001",
+      "landmark_trim_v001",
+      "landmark_crystal_v001"
+    ],
+    "footprint_m": [
+      11.34,
+      11.96
+    ],
+    "height_m": 6.56
+  },
+  "mist_marsh": {
+    "use": "field",
+    "title": "drowned trees and an old ferry dock",
+    "triangles": 2042,
+    "materials": [
+      "landmark_pool_v001",
+      "game_bark_bld_v001",
+      "game_planks_bld_v001",
+      "bld_iron_v001",
+      "bld_lamp_v001",
+      "game_rope_bld_v001",
+      "landmark_dead_bark_v001",
+      "game_needles_bld_v001"
+    ],
+    "footprint_m": [
+      10.0,
+      9.79
+    ],
+    "height_m": 8.01
+  },
+  "ember_highland": {
+    "use": "field",
+    "title": "rock hill cave mouth leaking embers",
+    "triangles": 2900,
+    "materials": [
+      "landmark_ash_rock_v001",
+      "game_stone_bld_v001",
+      "bld_dark_v001",
+      "game_planks_bld_v001",
+      "landmark_ember_v001"
+    ],
+    "footprint_m": [
+      9.0,
+      10.08
+    ],
+    "height_m": 8.63
+  }
+}

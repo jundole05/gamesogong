@@ -1,0 +1,1784 @@
+{
+  "version": "world_set_v021",
+  "manifest": "Resources/Game/WorldSet_v021/world_set_manifest_v021.json",
+  "axes": "GLB: Y-up, model front -Z, origin on the ground. Blender bounds below are Z-up with front +Y.",
+  "merge_houses": [],
+  "resources": {
+    "player_adult_sword": {
+      "glb": "Resources/Characters/Human/GameLODW_v010/Exports/hum_adult_lodw_worn_sword_v010.glb",
+      "replaces": "player (CODE-001)",
+      "notes": "Sword-hand fingers: override index_01.R..thumb_02.R with hum_attack_sword frame 0 in locomotion clips."
+    },
+    "wolf": {
+      "glb": "Resources/Creatures/Canine/WolfCombat_v001/Exports/canine_wolf_combat_v001.glb",
+      "replaces": "enemy kind 0 (slime), 1 (shadow), 2 (big shadow)",
+      "enemy_kinds": {
+        "0": {
+          "scale": 0.85,
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "note": "slime -> canine (user decision 2026-10-27)"
+        },
+        "1": {
+          "scale": 1.0,
+          "tint": [
+            0.55,
+            0.52,
+            0.62
+          ],
+          "note": "shadow: temporary dark tint until a corruption variant exists"
+        },
+        "2": {
+          "scale": 1.22,
+          "tint": [
+            0.42,
+            0.38,
+            0.52
+          ],
+          "note": "big shadow: game already draws it 1.22x"
+        }
+      },
+      "clip_map": {
+        "idle": "canine_idle_relaxed",
+        "walk": {
+          "clip": "canine_walk",
+          "speed_mps": 0.65
+        },
+        "run": {
+          "clip": "canine_run",
+          "speed_mps": 2.0
+        },
+        "attack": {
+          "clip": "canine_attack_bite",
+          "contact_seconds": 0.4333,
+          "note": "game windup 0.72 s: start the bite 0.287 s after windup starts so the mouth reaches forward when damage applies"
+        },
+        "hit": "canine_hit_react",
+        "death": {
+          "clip": "canine_death",
+          "hold_from_seconds": 1.4
+        }
+      },
+      "game_speed_mps": "1.5 + kind * 0.23 (blend walk<->run on the same normalised phase)",
+      "collision_radius_m": 0.45
+    },
+    "tree_broadleaf": {
+      "glb": "Resources/Environment/Nature/StarterVegetation_v001/Exports/veg_tree_broadleaf_medium_v001.glb",
+      "replaces": "Ground::Tree tiles and ModelKind::Tree",
+      "scale_range": [
+        0.65,
+        0.9
+      ],
+      "random_yaw": true,
+      "foliage_material": "veg_foliage_atlas_v001",
+      "notes": "Fade only the foliage material near the player (existing 2.8-tile rule). The tile stays the obstacle; trunk radius is about 0.25 m at scale 1."
+    },
+    "rock_fieldstone": {
+      "glb": "Resources/Environment/Nature/RockSoil_v001/Exports/nat_rock_fieldstone_medium_v001.glb",
+      "replaces": "Ground::Rock tiles and ModelKind::Rock (also the herb marker and relic stand-ins until their own models exist)",
+      "scale_range": [
+        0.8,
+        1.3
+      ],
+      "random_yaw": true
+    },
+    "grass_clump": {
+      "glb": "Resources/Environment/Nature/StarterVegetation_v001/Exports/veg_grass_clump_v001.glb",
+      "replaces": "new decoration on Ground::Grass tiles (none today)",
+      "scale_range": [
+        0.8,
+        1.4
+      ],
+      "random_yaw": true,
+      "density_per_tile": 0.35,
+      "foliage_material": "veg_foliage_atlas_v001",
+      "notes": "Shares the tree foliage material: batch with trees. Skip on paths, water, bridges and house plots."
+    },
+    "soil_tile_2m": {
+      "glb": "Resources/Environment/Nature/RockSoil_v001/Exports/nat_soil_tile_2m_v001.glb",
+      "replaces": "Ground::Path ground material (texture repeats every 2 m)",
+      "notes": "Use the material on the terrain mesh with world-space UV = position / 2 m. Blend with grass_ground_2m at path edges."
+    },
+    "cottage_4x4": {
+      "glb": "Resources/Game/WorldSet_v001/Exports/cottage_4x4m_game_v001.glb",
+      "replaces": "village buildings (ModelKind::Shelter scaled 1.5) - workshops, clinic, survey lodge",
+      "tint_material": "cottage_plaster_v001",
+      "notes": "Village colour: multiply the plaster base colour by the village tint. Exterior only; no interior or door opening. Keep 3-wide roads clear."
+    },
+    "cottage_4x6": {
+      "glb": "Resources/Game/WorldSet_v001/Exports/cottage_4x6m_game_v001.glb",
+      "replaces": "larger village buildings - bakery, traveller's inn",
+      "tint_material": "cottage_plaster_v001",
+      "notes": "6 m side: in Riverford some buildings are 5 m apart - orient the long side along the free axis or use 4x4."
+    },
+    "grass_ground_2m": {
+      "glb": "Resources/Environment/GameProps_v001/Exports/ground_grass_tile_2m_v001.glb",
+      "replaces": "Ground::Grass, Ground::Tree and Ground::Rock ground material (texture repeats every 2 m)",
+      "notes": "Same tile layout as soil_tile_2m (origin at a corner, 2 x 2 m). Use world-space UV = position / 2 m; soften the grass/soil border by blending, as the 2.5D terrain does today."
+    },
+    "bridge_deck_1m": {
+      "glb": "Resources/Environment/GameProps_v001/Exports/bridge_deck_1m_v001.glb",
+      "replaces": "Ground::Bridge tiles",
+      "notes": "One per bridge tile, origin at the tile centre. Travel runs along the model's front-back axis: rotate so it follows the road (the run of bridge tiles). Deck top at +0.06 m; stringers reach 0.13 m below ground for the water to show under the edge. Water surface suggestion: -0.05 m."
+    },
+    "bridge_rail_1m": {
+      "glb": "Resources/Environment/GameProps_v001/Exports/bridge_rail_1m_v001.glb",
+      "replaces": "edge of bridge tiles that border water",
+      "notes": "One per bridge tile side that touches water, rotated like the deck and moved 0.45 m from the tile centre to that side. The post sits at one end so repeated rails give a post every metre. Rail top 0.9 m; the post goes 0.5 m into the water."
+    },
+    "camp_tent": {
+      "glb": "Resources/Environment/GameProps_v001/Exports/camp_tent_v001.glb",
+      "replaces": "camp shelter (ModelKind::Shelter at the camp, Actor 'shelter')",
+      "notes": "Opening on the model front. Footprint 2.1 x 2.4 m plus guy ropes (4.0 m deep overall). Decorative, keep it non-blocking like today."
+    },
+    "campfire": {
+      "glb": "Resources/Environment/GameProps_v001/Exports/campfire_v001.glb",
+      "replaces": "campfire wood (ModelKind::Firewood); keep the existing flame shader",
+      "flame_anchor_m": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "notes": "flame_anchor_m is in glTF axes (Y up). Draw the existing flame effect at that point; glow may light the ground."
+    },
+    "loot_coin_pile": {
+      "glb": "Resources/Environment/GameProps_v001/Exports/loot_coin_pile_v001.glb",
+      "replaces": "ItemKind::Coin drop (ModelKind::Coin)",
+      "display_scale": 1.4,
+      "notes": "Real size 0.3 m is only ~17 px at zoom 1; draw at display_scale and keep the existing bob/glow so drops stay readable."
+    },
+    "loot_potion": {
+      "glb": "Resources/Environment/GameProps_v001/Exports/loot_potion_v001.glb",
+      "replaces": "ItemKind::Potion drop (ModelKind::Potion)",
+      "display_scale": 1.4
+    },
+    "loot_armour": {
+      "glb": "Resources/Environment/GameProps_v001/Exports/loot_armour_leather_v001.glb",
+      "replaces": "ItemKind::Armor drop (ModelKind::Armor)",
+      "display_scale": 1.2,
+      "notes": "Stands upright (a cuirass), front on the model front: face it toward the camera. Grade colour: tint the leather by the existing equipment grade colour."
+    },
+    "loot_weapon": {
+      "glb": "Resources/Characters/Human/Combat/SwordBasic_v001/Exports/prop_sword_common_v001.glb",
+      "replaces": "ItemKind::Weapon drop (ModelKind::Weapon)",
+      "display_scale": 1.0,
+      "notes": "Same sword the player holds. Lay it flat on the ground (rotate 90 degrees so the blade lies along the ground) and tint by the grade colour."
+    },
+    "herb_marker": {
+      "glb": "Resources/Environment/GameProps_v002/Exports/herb_marker_v001.glb",
+      "replaces": "herb site (herbSite: ModelKind::Rock + glow quad)",
+      "tint_material": "game_marker_cloth_v002",
+      "glow_anchor_m": [
+        0.05,
+        0.84,
+        0.05
+      ],
+      "notes": "Multiply the cloth band base colour by the existing path-access colour (0x87cbb7 open, 0xe9d090 community rules, 0xc26e66 closed). Draw the existing glow quad at glow_anchor_m (glTF axes). About 1.0 m across; keep grass clumps 0.6 m away. Interaction radius unchanged."
+    },
+    "seraph_relic": {
+      "glb": "Resources/Environment/GameProps_v002/Exports/seraph_relic_v001.glb",
+      "replaces": "relic site (relicSite: ModelKind::Rock x1.7 + blue glow quad)",
+      "glow_anchor_m": [
+        0.3,
+        0.45,
+        -0.2
+      ],
+      "notes": "Draw the existing blue glow quad at glow_anchor_m (the crystal cluster). Footprint about 2.6 x 2.4 m with rubble; decorative and non-blocking like today. The wing faces the game camera at yaw 0, so do not rotate it."
+    },
+    "festival_lanterns": {
+      "glb": "Resources/Environment/GameProps_v002/Exports/festival_lantern_poles_v001.glb",
+      "replaces": "festival lanterns drawn over village 0 roofs once the festival is held",
+      "light_anchors_m": [
+        [
+          -0.85,
+          1.966,
+          0.0
+        ],
+        [
+          0.0,
+          1.87,
+          0.0
+        ],
+        [
+          0.85,
+          1.966,
+          0.0
+        ]
+      ],
+      "notes": "Two poles 3 m apart along local X, string on the model front. Place one set 1.1 m in front of each village-0 house's door side (house front + 1.1 m along the house facing), same yaw as the house, only while the festival is held. Draw the existing small glow quad at each light anchor. Decorative, non-blocking; if a pole would stand on a path tile, shift the set sideways along the house front."
+    },
+    "shore_edge_a": {
+      "glb": "Resources/Environment/GameProps_v002/Exports/shore_edge_a_v001.glb",
+      "replaces": "water tile edge (new: bank slope where water meets land)",
+      "notes": "Quarter tile piece (0.5 x 0.5 m). Origin = water tile centre; at yaw 0 it covers glTF x,z in [-0.5,0] (towards the -X/-Z corner). Use when land across local -Z only. Mud shelf -0.035 m at 0.16 m (above the -0.05 m water surface), then down to -0.16 m by 0.42 m. See CODE-004 for the yaw table."
+    },
+    "shore_edge_b": {
+      "glb": "Resources/Environment/GameProps_v002/Exports/shore_edge_b_v001.glb",
+      "replaces": "water tile edge (new: bank slope where water meets land)",
+      "notes": "Quarter tile piece (0.5 x 0.5 m). Origin = water tile centre; at yaw 0 it covers glTF x,z in [-0.5,0] (towards the -X/-Z corner). Use when land across local -X only. Mud shelf -0.035 m at 0.16 m (above the -0.05 m water surface), then down to -0.16 m by 0.42 m. See CODE-004 for the yaw table."
+    },
+    "shore_corner_out": {
+      "glb": "Resources/Environment/GameProps_v002/Exports/shore_corner_out_v001.glb",
+      "replaces": "water tile edge (new: bank slope where water meets land)",
+      "notes": "Quarter tile piece (0.5 x 0.5 m). Origin = water tile centre; at yaw 0 it covers glTF x,z in [-0.5,0] (towards the -X/-Z corner). Use when land across both local -X and -Z. Mud shelf -0.035 m at 0.16 m (above the -0.05 m water surface), then down to -0.16 m by 0.42 m. See CODE-004 for the yaw table."
+    },
+    "shore_corner_in": {
+      "glb": "Resources/Environment/GameProps_v002/Exports/shore_corner_in_v001.glb",
+      "replaces": "water tile edge (new: bank slope where water meets land)",
+      "notes": "Quarter tile piece (0.5 x 0.5 m). Origin = water tile centre; at yaw 0 it covers glTF x,z in [-0.5,0] (towards the -X/-Z corner). Use when only the diagonal tile (local -X,-Z) is land. Mud shelf -0.035 m at 0.16 m (above the -0.05 m water surface), then down to -0.16 m by 0.42 m. See CODE-004 for the yaw table."
+    },
+    "reed_clump": {
+      "glb": "Resources/Environment/GameProps_v002/Exports/reed_clump_v001.glb",
+      "replaces": "new decoration on shore edge pieces",
+      "scale_range": [
+        0.8,
+        1.1
+      ],
+      "random_yaw": true,
+      "density_per_edge_quarter": 0.3,
+      "notes": "Place at the centre of a shore edge_a / edge_b quarter (0.25 m from the land side); base is 0.1 m below the origin so it stands in shallow water."
+    },
+    "tree_conifer": {
+      "glb": "Resources/Environment/GameProps_v002/Exports/tree_conifer_v001.glb",
+      "replaces": "Ground::Tree tiles in the Pinewatch area (REGION_PINEWATCH, 솔바람 초소)",
+      "scale_range": [
+        0.75,
+        1.05
+      ],
+      "random_yaw": true,
+      "foliage_material": "game_pine_needles_v002",
+      "notes": "Use for Tree tiles within 14 tiles of the Pinewatch centre (152.5, 18.5), and for about 15% of other Tree tiles (seeded). Fade only the needle material near the player (same 2.8-tile rule as the broadleaf). Crown 3.2 m wide, 6.5 m tall at scale 1; trunk radius 0.19 m."
+    },
+    "npc_mira": {
+      "glb": "Resources/Characters/Human/NPC/Mira_v002/Exports/hum_npc_mira_v002.glb",
+      "replaces": "resident NPC_MIRA only (CharacterAppearance::Mira for that story id). Other residents, including generic mayors that share the Mira appearance today, stay 2D until resident variants exist.",
+      "body": "adult female kit GameLODW_F_v001: same 49-joint rig and clip names as the player, height 1.65 m",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.1
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 2.87
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration (npc.attack.duration, 0.5 s for non-hunters); empty hand, no weapon mesh in this GLB"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 62% run)",
+      "silhouette": "optional faint silhouette like the player (MeshDraw::silhouette); suggested colour (0.95, 0.85, 1.0, 0.35)",
+      "notes": "Skinned like the player: one pose per resident, eight clips, ten primitives. Texture sets: skin (+eye material), hair, robe (+trim), cloak (+gold), trousers, shoes. Front is the model front (same as the player GLB)."
+    },
+    "npc_yena": {
+      "glb": "Resources/Characters/Human/NPC/Yena_v001/Exports/hum_npc_yena_v001.glb",
+      "replaces": "resident NPC_YENA only. Other residents that share this appearance today stay 2D until resident variants exist.",
+      "body": "adult female kit GameLODW_F_v001: same 49-joint rig and clip names as the player, height 1.65 m",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.1
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 2.87
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration (npc.attack.duration, 0.5 s for non-hunters); empty hand, no weapon mesh in this GLB"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 62% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.7, 1.0, 0.92, 0.35)",
+      "notes": "Skinned like the player: one pose per resident, eight clips, ten primitives. Texture sets: skin (+eye material), hair, gown (+teal trim, leather bag and strap, glass vials), trousers, shoes. Front is the model front (same as the player GLB)."
+    },
+    "npc_leon": {
+      "glb": "Resources/Characters/Human/NPC/Leon_v001/Exports/hum_npc_leon_v001.glb",
+      "replaces": "resident NPC_LEON only. Other residents that share this appearance today stay 2D until resident variants exist.",
+      "body": "adult male LODW v010 body (same as the player): 49-joint rig and the player's clips, height 1.75 m",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration (npc.attack.duration, 0.5 s for non-hunters); empty hand, no weapon mesh in this GLB"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.65, 0.8, 1.0, 0.35)",
+      "notes": "Skinned like the player: one pose per resident, eight clips, ten primitives. Texture sets: skin (+eye material), hair, uniform (+silver cuffs, hem, buckle and pauldrons, gold emblem, leather belt and notebook), trousers, shoes. Front is the model front (same as the player GLB)."
+    },
+    "npc_doran": {
+      "glb": "Resources/Characters/Human/NPC/Doran_v001/Exports/hum_npc_doran_v001.glb",
+      "replaces": "resident NPC_DORAN only. Other merchants (the travelling trader Hamin and village merchants) stay 2D until resident variants exist.",
+      "body": "adult male LODW v010 body (same as the player): 49-joint rig and the player's clips, height 1.75 m",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration (npc.attack.duration, 0.5 s for non-hunters); empty hand, no weapon mesh in this GLB"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (1.0, 0.8, 0.6, 0.35)",
+      "notes": "Skinned like the player: one pose per resident, eight clips, ten primitives. Texture sets: skin (+eye material), hair (+moustache), shirt, apron (linen apron and pocket, +brown strap, waist tie and pocket trim, +baker cap), trousers, shoes. Front is the model front (same as the player GLB)."
+    },
+    "npc_oren": {
+      "glb": "Resources/Characters/Human/NPC/Oren_v001/Exports/hum_npc_oren_v001.glb",
+      "replaces": "resident NPC_OREN only. Other artisans stay 2D until resident variants exist.",
+      "body": "adult male LODW v010 body (same as the player): 49-joint rig and the player's clips, height 1.75 m",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration (npc.attack.duration, 0.5 s for non-hunters); empty hand, no weapon mesh in this GLB"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.75, 0.9, 0.85, 0.35)",
+      "notes": "Skinned like the player: one pose per resident, eight clips, ten primitives. Texture sets: skin (+eye material), hair (+moustache and beard), shirt, apron (leather apron and pocket, +dark straps, waist tie, pocket trim and hammer handle, +iron hammer head), trousers, shoes. The hammer is decoration, not a weapon. Front is the model front (same as the player GLB)."
+    },
+    "npc_saha": {
+      "glb": "Resources/Characters/Human/NPC/Saha_v002/Exports/hum_npc_saha_v002.glb",
+      "replaces": "resident NPC_SAHA only. Other hunters (Danwoo and village hunters) stay 2D until their own resources exist.",
+      "body": "adult female kit GameLODW_F_v001: same 49-joint rig and clip names as the player, height 1.65 m",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.1
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 2.87
+        },
+        "attack": {
+          "clip": "hum_attack_bow",
+          "note": "stretch to the resident attack duration (0.8 s); show the hand weapon node only while it plays and hide the worn one"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 62% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.6, 1.0, 0.55, 0.35)",
+      "notes": "Skinned like the player: one pose per resident, eight clips, twelve primitives (two weapon nodes of one material each). Texture sets: skin (+eye material), hair, outfit (green cloak and hunter hat, +olive tunic, feathers and fletching, +leather trims, belt, strap, quiver and bow, +gold clasp, crest and studs), trousers, shoes. The bow and quiver are worn on the back; there is no bow attack clip yet, so the attack uses the sword clip with empty hands like the other residents. Front is the model front (same as the player GLB).",
+      "weapon_nodes": {
+        "hand": "hum_npc_saha_hand_bow_game_v002",
+        "worn": "hum_npc_saha_back_bow_game_v002",
+        "rule": "hand hidden and worn shown except while the attack clip plays"
+      }
+    },
+    "npc_danwoo": {
+      "glb": "Resources/Characters/Human/NPC/Danwoo_v002/Exports/hum_npc_danwoo_v002.glb",
+      "replaces": "resident NPC_HUNTER_A (hunter Danwoo) only. Hunters of the other villages stay 2D until resident variants exist.",
+      "body": "adult male LODW v010 body (same as the player): 49-joint rig and the player's clips, height 1.75 m",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_bow",
+          "note": "stretch to the resident attack duration (0.8 s); show the hand weapon node only while it plays and hide the worn one"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.85, 0.95, 0.6, 0.35)",
+      "notes": "Skinned like the player: one pose per resident, eight clips, twelve primitives (two weapon nodes of one material each). Texture sets: skin (+eye material), hair, shirt, gear (leather vest, strap, quiver and bow, +felt hat, +light feather, fletching, bow string and hat band), trousers, shoes. The bow and quiver are worn on the back (same npc_archery parts as Saha); there is no bow attack clip yet. Front is the model front (same as the player GLB).",
+      "weapon_nodes": {
+        "hand": "hum_npc_danwoo_hand_bow_game_v002",
+        "worn": "hum_npc_danwoo_back_bow_game_v002",
+        "rule": "hand hidden and worn shown except while the attack clip plays"
+      }
+    },
+    "npc_hamin": {
+      "glb": "Resources/Characters/Human/NPC/Hamin_v001/Exports/hum_npc_hamin_v001.glb",
+      "replaces": "resident NPC_TRADER_A (travelling trader Hamin) only. Merchants of the other villages stay 2D until resident variants exist.",
+      "body": "adult male LODW v010 body (same as the player): 49-joint rig and the player's clips, height 1.75 m",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration (npc.attack.duration, 0.5 s for non-hunters); empty hand, no weapon mesh in this GLB"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.95, 0.8, 0.6, 0.35)",
+      "notes": "Skinned like the player: one pose per character, eight clips, ten primitives. Texture sets: skin (+eye material), hair, coat (knee-length travel coat and collar, +canvas backpack and bedroll, +leather trims, belt, straps and bedroll ties, +brass buckles), trousers, shoes. Front is the model front (same as the player GLB)."
+    },
+    "npc_keeper": {
+      "glb": "Resources/Characters/Human/NPC/Keeper_v001/Exports/hum_npc_keeper_v001.glb",
+      "replaces": "the camp keeper (FirstLevel::keeper, CharacterAppearance::Keeper, drawn with renderer.Character today). Not a resident: stands at the camp and only idles.",
+      "body": "adult male LODW v010 body (same as the player): 49-joint rig and the player's clips, height 1.75 m",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration (npc.attack.duration, 0.5 s for non-hunters); empty hand, no weapon mesh in this GLB"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (1.0, 0.75, 0.5, 0.35)",
+      "notes": "Skinned like the player: one pose per character, eight clips, ten primitives. Texture sets: skin (+eye material), hair (+moustache and beard), coat (knee-length travel coat and collar, +canvas backpack and bedroll, +leather trims, belt, straps and bedroll ties, +brass buckles), trousers, shoes. Front is the model front (same as the player GLB)."
+    },
+    "npc_rak": {
+      "glb": "Resources/Characters/Human/NPC/Rak_v002/Exports/hum_npc_rak_v002.glb",
+      "replaces": "resident NPC_RAIDER_A (raider Rak) only. Raiders of the other villages stay 2D until resident variants exist.",
+      "body": "adult male LODW v010 body (same as the player): 49-joint rig and the player's clips, height 1.75 m",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_dagger",
+          "note": "stretch to the resident attack duration (0.5 s); show the hand weapon node only while it plays and hide the worn one"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.85, 0.6, 0.9, 0.35)",
+      "notes": "Skinned like the player: one pose per resident, eight clips, twelve primitives (two weapon nodes of one material each). Texture sets: skin (+eye material), hair, shirt, gear (dark purple cloak and face mask, +leather belt, sheath and grip, +steel clasp, buckle, guard and pommel), trousers, shoes. The dagger stays sheathed on the right hip; there is no dagger attack clip yet. Front is the model front (same as the player GLB).",
+      "weapon_nodes": {
+        "hand": "hum_npc_rak_hand_dagger_game_v002",
+        "worn": "hum_npc_rak_dagger_hilt_game_v002",
+        "rule": "hand hidden and worn shown except while the attack clip plays"
+      }
+    },
+    "npc_nari": {
+      "glb": "Resources/Characters/Human/NPC/Nari_v001/Exports/hum_npc_nari_v001.glb",
+      "replaces": "resident NPC_NARI only. Children of the other villages stay 2D until resident variants exist.",
+      "body": "child body: the adult female kit scaled by 0.79 (meshes, rest bones and every clip location key), head 1.16x above the neck seam; same 49-joint rig and clip names as the player, height about 1.3 m",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 0.87
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 2.27
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration (npc.attack.duration, 0.5 s for non-hunters); empty hand, no weapon mesh in this GLB"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 95% run for this small body)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (1.0, 0.85, 0.5, 0.35)",
+      "notes": "Skinned like the player: one pose per resident, eight clips, ten primitives or fewer. Texture sets: skin (+eye material), hair (short base and two bunches), dress (terracotta dress, +yellow trims, sash and ribbons), trousers, shoes. Children do not fight (residents never attack a child); attack and hit clips exist but are not expected. Front is the model front (same as the player GLB)."
+    },
+    "res_artisan_a": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_artisan_a_v001.glb",
+      "replaces": "ordinary residents of the other villages with profession Artisan (variant a); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult male LODW v010 (1.75 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration; empty hand"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 10 primitives. Front is the model front.",
+      "profession": "Artisan",
+      "variant": "a"
+    },
+    "res_artisan_b": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_artisan_b_v001.glb",
+      "replaces": "ordinary residents of the other villages with profession Artisan (variant b); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult female kit (1.65 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.1
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 2.87
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration; empty hand"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 62% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 9 primitives. Front is the model front.",
+      "profession": "Artisan",
+      "variant": "b"
+    },
+    "res_child_a": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_child_a_v001.glb",
+      "replaces": "ordinary residents of the other villages with profession Child (variant a); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "child body: male kit x0.75, head x1.16",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 0.86
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 2.25
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 95% run for this small body)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Child: never attacks and is never targeted (no attack clip in the map, no weapon meshes). Front is the model front.",
+      "profession": "Child",
+      "variant": "a"
+    },
+    "res_child_b": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_child_b_v001.glb",
+      "replaces": "ordinary residents of the other villages with profession Child (variant b); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "child body: female kit x0.79, head x1.16",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 0.87
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 2.27
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 95% run for this small body)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Child: never attacks and is never targeted (no attack clip in the map, no weapon meshes). Front is the model front.",
+      "profession": "Child",
+      "variant": "b"
+    },
+    "res_healer_a": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_healer_a_v001.glb",
+      "replaces": "ordinary residents of the other villages with profession Healer (variant a); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult female kit (1.65 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.1
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 2.87
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration; empty hand"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 62% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 9 primitives. Front is the model front.",
+      "profession": "Healer",
+      "variant": "a"
+    },
+    "res_healer_b": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_healer_b_v001.glb",
+      "replaces": "ordinary residents of the other villages with profession Healer (variant b); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult male LODW v010 (1.75 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration; empty hand"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 9 primitives. Front is the model front.",
+      "profession": "Healer",
+      "variant": "b"
+    },
+    "res_hunter_a": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_hunter_a_v001.glb",
+      "replaces": "ordinary residents of the other villages with profession Hunter (variant a); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult male LODW v010 (1.75 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_bow",
+          "note": "stretch to the resident attack duration; show the hand weapon node only while it plays and hide the worn one"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 12 primitives including two weapon nodes. Front is the model front.",
+      "profession": "Hunter",
+      "variant": "a",
+      "weapon_nodes": {
+        "hand": "hum_res_hunter_a_hand_weapon_game_v001",
+        "worn": "hum_res_hunter_a_worn_weapon_game_v001",
+        "rule": "hand hidden and worn shown except while the attack clip plays"
+      }
+    },
+    "res_hunter_b": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_hunter_b_v001.glb",
+      "replaces": "ordinary residents of the other villages with profession Hunter (variant b); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult female kit (1.65 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.1
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 2.87
+        },
+        "attack": {
+          "clip": "hum_attack_bow",
+          "note": "stretch to the resident attack duration; show the hand weapon node only while it plays and hide the worn one"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 62% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 12 primitives including two weapon nodes. Front is the model front.",
+      "profession": "Hunter",
+      "variant": "b",
+      "weapon_nodes": {
+        "hand": "hum_res_hunter_b_hand_weapon_game_v001",
+        "worn": "hum_res_hunter_b_worn_weapon_game_v001",
+        "rule": "hand hidden and worn shown except while the attack clip plays"
+      }
+    },
+    "res_investigator_a": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_investigator_a_v001.glb",
+      "replaces": "ordinary residents of the other villages with profession Investigator (variant a); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult male LODW v010 (1.75 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration; empty hand"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 9 primitives. Front is the model front.",
+      "profession": "Investigator",
+      "variant": "a"
+    },
+    "res_investigator_b": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_investigator_b_v001.glb",
+      "replaces": "ordinary residents of the other villages with profession Investigator (variant b); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult female kit (1.65 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.1
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 2.87
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration; empty hand"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 62% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 9 primitives. Front is the model front.",
+      "profession": "Investigator",
+      "variant": "b"
+    },
+    "res_mayor_a": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_mayor_a_v001.glb",
+      "replaces": "ordinary residents of the other villages with profession Mayor (variant a); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult female kit (1.65 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.1
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 2.87
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration; empty hand"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 62% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 9 primitives. Front is the model front.",
+      "profession": "Mayor",
+      "variant": "a"
+    },
+    "res_mayor_b": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_mayor_b_v001.glb",
+      "replaces": "ordinary residents of the other villages with profession Mayor (variant b); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult male LODW v010 (1.75 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration; empty hand"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 9 primitives. Front is the model front.",
+      "profession": "Mayor",
+      "variant": "b"
+    },
+    "res_merchant_a": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_merchant_a_v001.glb",
+      "replaces": "ordinary residents of the other villages with profession Merchant (variant a); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult female kit (1.65 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.1
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 2.87
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration; empty hand"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 62% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 9 primitives. Front is the model front.",
+      "profession": "Merchant",
+      "variant": "a"
+    },
+    "res_merchant_b": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_merchant_b_v001.glb",
+      "replaces": "ordinary residents of the other villages with profession Merchant (variant b); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult male LODW v010 (1.75 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_sword",
+          "note": "stretch to the resident attack duration; empty hand"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 10 primitives. Front is the model front.",
+      "profession": "Merchant",
+      "variant": "b"
+    },
+    "res_raider_a": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_raider_a_v001.glb",
+      "replaces": "ordinary residents of the other villages with profession Raider (variant a); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult male LODW v010 (1.75 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.15
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 3.0
+        },
+        "attack": {
+          "clip": "hum_attack_dagger",
+          "note": "stretch to the resident attack duration; show the hand weapon node only while it plays and hide the worn one"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 57% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 12 primitives including two weapon nodes. Front is the model front.",
+      "profession": "Raider",
+      "variant": "a",
+      "weapon_nodes": {
+        "hand": "hum_res_raider_a_hand_weapon_game_v001",
+        "worn": "hum_res_raider_a_worn_weapon_game_v001",
+        "rule": "hand hidden and worn shown except while the attack clip plays"
+      }
+    },
+    "res_raider_b": {
+      "glb": "Resources/Characters/Human/NPC/Residents_v001/Exports/hum_res_raider_b_v001.glb",
+      "replaces": "ordinary residents of the other villages with profession Raider (variant b); chosen per resident by the map seed. Named characters keep their own key.",
+      "body": "adult female kit (1.65 m)",
+      "clip_map": {
+        "idle": "hum_idle_relaxed",
+        "walk": {
+          "clip": "hum_walk_fwd",
+          "speed_mps": 1.1
+        },
+        "run": {
+          "clip": "hum_run_fwd",
+          "speed_mps": 2.87
+        },
+        "attack": {
+          "clip": "hum_attack_dagger",
+          "note": "stretch to the resident attack duration; show the hand weapon node only while it plays and hide the worn one"
+        },
+        "hit": "hum_hit_react",
+        "death": {
+          "clip": "hum_death",
+          "hold_from_seconds": 1.6
+        }
+      },
+      "game_speed_mps": "residents move at 2.2 m/s: blend walk<->run on the same normalised phase (about 62% run)",
+      "silhouette": "optional faint silhouette (off by default after CODE-006); suggested colour (0.8, 0.85, 0.9, 0.3)",
+      "notes": "Ordinary resident variant, 12 primitives including two weapon nodes. Front is the model front.",
+      "profession": "Raider",
+      "variant": "b",
+      "weapon_nodes": {
+        "hand": "hum_res_raider_b_hand_weapon_game_v001",
+        "worn": "hum_res_raider_b_worn_weapon_game_v001",
+        "rule": "hand hidden and worn shown except while the attack clip plays"
+      }
+    },
+    "enemy_shadow": {
+      "glb": "Resources/Creatures/Shadow/ShadowBeast_v001/Exports/enemy_shadow_v001.glb",
+      "replaces": "enemy kind 1 (shadow)",
+      "clip_map": {
+        "idle": "canine_idle_relaxed",
+        "walk": {
+          "clip": "canine_walk",
+          "speed_mps": 0.65
+        },
+        "run": {
+          "clip": "canine_run",
+          "speed_mps": 2.0
+        },
+        "attack": {
+          "clip": "canine_attack_bite",
+          "contact_seconds": 0.4333,
+          "note": "game windup 0.72 s: start the bite 0.287 s after windup starts so the mouth reaches forward when damage applies"
+        },
+        "hit": "canine_hit_react",
+        "death": {
+          "clip": "canine_death",
+          "hold_from_seconds": 1.4
+        }
+      },
+      "game_speed_mps": "1.5 + kind * 0.23 (blend walk<->run on the same normalised phase)",
+      "collision_radius_m": 0.45,
+      "enemy_kind": {
+        "kind": 1,
+        "scale": 1.0,
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "notes": "Wolf rig and clips (33 joints, six clips), dark violet smoke coat, smoke wisps along neck, back and tail, cyan eyes. Three primitives (hide, wisps, eyes). Same clip timing as the wolf."
+    },
+    "enemy_brute": {
+      "glb": "Resources/Creatures/Shadow/ShadowBrute_v001/Exports/enemy_brute_v001.glb",
+      "replaces": "enemy kind 2 (big shadow)",
+      "clip_map": {
+        "idle": "canine_idle_relaxed",
+        "walk": {
+          "clip": "canine_walk",
+          "speed_mps": 0.65
+        },
+        "run": {
+          "clip": "canine_run",
+          "speed_mps": 2.0
+        },
+        "attack": {
+          "clip": "canine_attack_bite",
+          "contact_seconds": 0.4333,
+          "note": "game windup 0.72 s: start the bite 0.287 s after windup starts so the mouth reaches forward when damage applies"
+        },
+        "hit": "canine_hit_react",
+        "death": {
+          "clip": "canine_death",
+          "hold_from_seconds": 1.4
+        }
+      },
+      "game_speed_mps": "1.5 + kind * 0.23 (blend walk<->run on the same normalised phase)",
+      "collision_radius_m": 0.45,
+      "enemy_kind": {
+        "kind": 2,
+        "scale": 1.22,
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "notes": "Wolf rig and clips, swollen chest and neck, coal-black hide with red cracks, horns and spine spikes, red eyes. Three primitives. Same clip timing as the wolf; the game draws big shadows 1.22x."
+    },
+    "enemy_slime": {
+      "glb": "Resources/Creatures/Slime/Slime_v001/Exports/enemy_slime_v001.glb",
+      "replaces": "enemy kind 0 (slime)",
+      "enemy_kind": {
+        "kind": 0,
+        "scale": 1.0,
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "clip_map": {
+        "idle": "slime_idle",
+        "walk": {
+          "clip": "slime_move",
+          "speed_mps": 0.8
+        },
+        "run": {
+          "clip": "slime_move",
+          "speed_mps": 1.6
+        },
+        "attack": {
+          "clip": "slime_attack",
+          "contact_seconds": 0.42,
+          "note": "lunge forward; stretch the clip so contact meets the game damage time like the wolf bite"
+        },
+        "hit": "slime_hit",
+        "death": {
+          "clip": "slime_death",
+          "hold_from_seconds": 1.4
+        }
+      },
+      "game_speed_mps": "1.5 + kind * 0.23 (blend walk<->run on the same normalised phase; both use slime_move, faster for run)",
+      "collision_radius_m": 0.35,
+      "notes": "Own 7-bone rig (root, body, top, four rim bones); clips use bone location and scale keys at 60 fps. Glossy opaque jelly (the shader is opaque). Three primitives (jelly, eyes and mouth, highlights). Origin on the ground, front +Y."
+    },
+    "bld_ember_house_a": {
+      "glb": "Resources/Environment/Villages/VillageBuildings_v002/Exports/bld_ember_house_a_v002.glb",
+      "replaces": "village buildings of village 4 (REGION_EMBERHOLLOW, theme medieval): house",
+      "village": 4,
+      "theme": "medieval",
+      "role": "house",
+      "title": "half-timbered house",
+      "notes": "Static mesh, front +Y (door side), origin on the ground at the footprint centre."
+    },
+    "bld_ember_house_b": {
+      "glb": "Resources/Environment/Villages/VillageBuildings_v002/Exports/bld_ember_house_b_v002.glb",
+      "replaces": "village buildings of village 4 (REGION_EMBERHOLLOW, theme medieval): house",
+      "village": 4,
+      "theme": "medieval",
+      "role": "house",
+      "title": "tall town house",
+      "notes": "Static mesh, front +Y (door side), origin on the ground at the footprint centre."
+    },
+    "bld_ember_landmark": {
+      "glb": "Resources/Environment/Villages/VillageBuildings_v002/Exports/bld_ember_landmark_v002.glb",
+      "replaces": "village buildings of village 4 (REGION_EMBERHOLLOW, theme medieval): landmark",
+      "village": 4,
+      "theme": "medieval",
+      "role": "landmark",
+      "title": "the keep",
+      "notes": "Static mesh, front +Y (door side), origin on the ground at the footprint centre."
+    },
+    "bld_pine_house_a": {
+      "glb": "Resources/Environment/Villages/VillageBuildings_v002/Exports/bld_pine_house_a_v002.glb",
+      "replaces": "village buildings of village 1 (REGION_PINEWATCH, theme nature): house",
+      "village": 1,
+      "theme": "nature",
+      "role": "house",
+      "title": "tree house",
+      "notes": "Static mesh, front +Y (door side), origin on the ground at the footprint centre."
+    },
+    "bld_pine_house_b": {
+      "glb": "Resources/Environment/Villages/VillageBuildings_v002/Exports/bld_pine_house_b_v002.glb",
+      "replaces": "village buildings of village 1 (REGION_PINEWATCH, theme nature): house",
+      "village": 1,
+      "theme": "nature",
+      "role": "house",
+      "title": "tree platforms and rope bridge",
+      "notes": "Static mesh, front +Y (door side), origin on the ground at the footprint centre."
+    },
+    "bld_pine_landmark": {
+      "glb": "Resources/Environment/Villages/VillageBuildings_v002/Exports/bld_pine_landmark_v002.glb",
+      "replaces": "village buildings of village 1 (REGION_PINEWATCH, theme nature): landmark",
+      "village": 1,
+      "theme": "nature",
+      "role": "landmark",
+      "title": "the great tree shrine",
+      "notes": "Static mesh, front +Y (door side), origin on the ground at the footprint centre. Posts reach 0.6 m below the ground plane: place it over or at the edge of water tiles."
+    },
+    "bld_amber_house_a": {
+      "glb": "Resources/Environment/Villages/VillageBuildings_v002/Exports/bld_amber_house_a_v002.glb",
+      "replaces": "village buildings of village 2 (REGION_AMBERFIELD, theme lake): house",
+      "village": 2,
+      "theme": "lake",
+      "role": "house",
+      "title": "stilt house",
+      "notes": "Static mesh, front +Y (door side), origin on the ground at the footprint centre. Posts reach 0.6 m below the ground plane: place it over or at the edge of water tiles."
+    },
+    "bld_amber_house_b": {
+      "glb": "Resources/Environment/Villages/VillageBuildings_v002/Exports/bld_amber_house_b_v002.glb",
+      "replaces": "village buildings of village 2 (REGION_AMBERFIELD, theme lake): house",
+      "village": 2,
+      "theme": "lake",
+      "role": "house",
+      "title": "boathouse with dock",
+      "notes": "Static mesh, front +Y (door side), origin on the ground at the footprint centre. Posts reach 0.6 m below the ground plane: place it over or at the edge of water tiles."
+    },
+    "bld_amber_landmark": {
+      "glb": "Resources/Environment/Villages/VillageBuildings_v002/Exports/bld_amber_landmark_v002.glb",
+      "replaces": "village buildings of village 2 (REGION_AMBERFIELD, theme lake): landmark",
+      "village": 2,
+      "theme": "lake",
+      "role": "landmark",
+      "title": "the water mill",
+      "notes": "Static mesh, front +Y (door side), origin on the ground at the footprint centre."
+    },
+    "bld_mist_house_a": {
+      "glb": "Resources/Environment/Villages/VillageBuildings_v002/Exports/bld_mist_house_a_v002.glb",
+      "replaces": "village buildings of village 3 (REGION_MISTHARBOR, theme harbour): house",
+      "village": 3,
+      "theme": "harbour",
+      "role": "house",
+      "title": "fisher house",
+      "notes": "Static mesh, front +Y (door side), origin on the ground at the footprint centre."
+    },
+    "bld_mist_house_b": {
+      "glb": "Resources/Environment/Villages/VillageBuildings_v002/Exports/bld_mist_house_b_v002.glb",
+      "replaces": "village buildings of village 3 (REGION_MISTHARBOR, theme harbour): house",
+      "village": 3,
+      "theme": "harbour",
+      "role": "house",
+      "title": "warehouse",
+      "notes": "Static mesh, front +Y (door side), origin on the ground at the footprint centre."
+    },
+    "bld_mist_landmark": {
+      "glb": "Resources/Environment/Villages/VillageBuildings_v002/Exports/bld_mist_landmark_v002.glb",
+      "replaces": "village buildings of village 3 (REGION_MISTHARBOR, theme harbour): landmark",
+      "village": 3,
+      "theme": "harbour",
+      "role": "landmark",
+      "title": "the lighthouse",
+      "notes": "Static mesh, front +Y (door side), origin on the ground at the footprint centre. Posts reach 0.6 m below the ground plane: place it over or at the edge of water tiles."
+    },
+    "prop_pine_mushrooms": {
+      "glb": "Resources/Environment/Villages/VillageProps_v001/Exports/prop_pine_mushrooms_v001.glb",
+      "replaces": "decoration in village 1 (theme nature)",
+      "village": 1,
+      "theme": "nature",
+      "title": "mushroom ring",
+      "placement": "land",
+      "notes": "Static decoration, front +Y, origin on the ground (water line for water props) at the footprint centre."
+    },
+    "prop_pine_log_bench": {
+      "glb": "Resources/Environment/Villages/VillageProps_v001/Exports/prop_pine_log_bench_v001.glb",
+      "replaces": "decoration in village 1 (theme nature)",
+      "village": 1,
+      "theme": "nature",
+      "title": "log bench",
+      "placement": "land",
+      "notes": "Static decoration, front +Y, origin on the ground (water line for water props) at the footprint centre."
+    },
+    "prop_pine_vine_lantern": {
+      "glb": "Resources/Environment/Villages/VillageProps_v001/Exports/prop_pine_vine_lantern_v001.glb",
+      "replaces": "decoration in village 1 (theme nature)",
+      "village": 1,
+      "theme": "nature",
+      "title": "vine lantern post",
+      "placement": "land",
+      "notes": "Static decoration, front +Y, origin on the ground (water line for water props) at the footprint centre."
+    },
+    "prop_pine_birdhouse": {
+      "glb": "Resources/Environment/Villages/VillageProps_v001/Exports/prop_pine_birdhouse_v001.glb",
+      "replaces": "decoration in village 1 (theme nature)",
+      "village": 1,
+      "theme": "nature",
+      "title": "birdhouse on a pole",
+      "placement": "land",
+      "notes": "Static decoration, front +Y, origin on the ground (water line for water props) at the footprint centre."
+    },
+    "prop_pine_firewood": {
+      "glb": "Resources/Environment/Villages/VillageProps_v001/Exports/prop_pine_firewood_v001.glb",
+      "replaces": "decoration in village 1 (theme nature)",
+      "village": 1,
+      "theme": "nature",
+      "title": "firewood stack and chopping stump",
+      "placement": "land",
+      "notes": "Static decoration, front +Y, origin on the ground (water line for water props) at the footprint centre."
+    },
+    "prop_amber_reeds": {
+      "glb": "Resources/Environment/Villages/VillageProps_v001/Exports/prop_amber_reeds_v001.glb",
+      "replaces": "decoration in village 2 (theme lake)",
+      "village": 2,
+      "theme": "lake",
+      "title": "reeds and cattails (water edge)",
+      "placement": "water edge",
+      "notes": "Static decoration, front +Y, origin on the ground (water line for water props) at the footprint centre."
+    },
+    "prop_amber_rowboat": {
+      "glb": "Resources/Environment/Villages/VillageProps_v001/Exports/prop_amber_rowboat_v001.glb",
+      "replaces": "decoration in village 2 (theme lake)",
+      "village": 2,
+      "theme": "lake",
+      "title": "rowboat (on water)",
+      "placement": "water",
+      "notes": "Static decoration, front +Y, origin on the ground (water line for water props) at the footprint centre."
+    },
+    "prop_amber_stepping_stones": {
+      "glb": "Resources/Environment/Villages/VillageProps_v001/Exports/prop_amber_stepping_stones_v001.glb",
+      "replaces": "decoration in village 2 (theme lake)",
+      "village": 2,
+      "theme": "lake",
+      "title": "stepping stones (shallow water)",
+      "placement": "shallow water",
+      "notes": "Static decoration, front +Y, origin on the ground (water line for water props) at the footprint centre."
+    },
+    "prop_amber_fish_rack": {
+      "glb": "Resources/Environment/Villages/VillageProps_v001/Exports/prop_amber_fish_rack_v001.glb",
+      "replaces": "decoration in village 2 (theme lake)",
+      "village": 2,
+      "theme": "lake",
+      "title": "fish drying rack",
+      "placement": "land",
+      "notes": "Static decoration, front +Y, origin on the ground (water line for water props) at the footprint centre."
+    },
+    "prop_amber_hay_bales": {
+      "glb": "Resources/Environment/Villages/VillageProps_v001/Exports/prop_amber_hay_bales_v001.glb",
+      "replaces": "decoration in village 2 (theme lake)",
+      "village": 2,
+      "theme": "lake",
+      "title": "hay bales",
+      "placement": "land",
+      "notes": "Static decoration, front +Y, origin on the ground (water line for water props) at the footprint centre."
+    },
+    "prop_mist_sailboat": {
+      "glb": "Resources/Environment/Villages/VillageProps_v001/Exports/prop_mist_sailboat_v001.glb",
+      "replaces": "decoration in village 3 (theme harbour)",
+      "village": 3,
+      "theme": "harbour",
+      "title": "sailboat (on the sea)",
+      "placement": "sea",
+      "notes": "Static decoration, front +Y, origin on the ground (water line for water props) at the footprint centre."
+    },
+    "prop_mist_net_rack": {
+      "glb": "Resources/Environment/Villages/VillageProps_v001/Exports/prop_mist_net_rack_v001.glb",
+      "replaces": "decoration in village 3 (theme harbour)",
+      "village": 3,
+      "theme": "harbour",
+      "title": "net drying rack",
+      "placement": "land",
+      "notes": "Static decoration, front +Y, origin on the ground (water line for water props) at the footprint centre."
+    },
+    "prop_mist_rope_coils": {
+      "glb": "Resources/Environment/Villages/VillageProps_v001/Exports/prop_mist_rope_coils_v001.glb",
+      "replaces": "decoration in village 3 (theme harbour)",
+      "village": 3,
+      "theme": "harbour",
+      "title": "rope coils and barrel",
+      "placement": "land",
+      "notes": "Static decoration, front +Y, origin on the ground (water line for water props) at the footprint centre."
+    },
+    "prop_mist_buoys": {
+      "glb": "Resources/Environment/Villages/VillageProps_v001/Exports/prop_mist_buoys_v001.glb",
+      "replaces": "decoration in village 3 (theme harbour)",
+      "village": 3,
+      "theme": "harbour",
+      "title": "buoys (on the sea)",
+      "placement": "sea",
+      "notes": "Static decoration, front +Y, origin on the ground (water line for water props) at the footprint centre."
+    },
+    "prop_mist_mooring_post": {
+      "glb": "Resources/Environment/Villages/VillageProps_v001/Exports/prop_mist_mooring_post_v001.glb",
+      "replaces": "decoration in village 3 (theme harbour)",
+      "village": 3,
+      "theme": "harbour",
+      "title": "mooring post with a gull",
+      "placement": "water edge",
+      "notes": "Static decoration, front +Y, origin on the ground (water line for water props) at the footprint centre."
+    },
+    "prop_ember_well": {
+      "glb": "Resources/Environment/Villages/VillageProps_v001/Exports/prop_ember_well_v001.glb",
+      "replaces": "decoration in village 4 (theme medieval)",
+      "village": 4,
+      "theme": "medieval",
+      "title": "well",
+      "placement": "land",
+      "notes": "Static decoration, front +Y, origin on the ground (water line for water props) at the footprint centre."
+    },
+    "prop_ember_forge": {
+      "glb": "Resources/Environment/Villages/VillageProps_v001/Exports/prop_ember_forge_v001.glb",
+      "replaces": "decoration in village 4 (theme medieval)",
+      "village": 4,
+      "theme": "medieval",
+      "title": "forge and anvil",
+      "placement": "land",
+      "notes": "Static decoration, front +Y, origin on the ground (water line for water props) at the footprint centre."
+    },
+    "prop_ember_banner": {
+      "glb": "Resources/Environment/Villages/VillageProps_v001/Exports/prop_ember_banner_v001.glb",
+      "replaces": "decoration in village 4 (theme medieval)",
+      "village": 4,
+      "theme": "medieval",
+      "title": "banner pole",
+      "placement": "land",
+      "notes": "Static decoration, front +Y, origin on the ground (water line for water props) at the footprint centre."
+    },
+    "prop_ember_stone_wall": {
+      "glb": "Resources/Environment/Villages/VillageProps_v001/Exports/prop_ember_stone_wall_v001.glb",
+      "replaces": "decoration in village 4 (theme medieval)",
+      "village": 4,
+      "theme": "medieval",
+      "title": "stone wall section",
+      "placement": "land",
+      "notes": "Static decoration, front +Y, origin on the ground (water line for water props) at the footprint centre."
+    },
+    "prop_ember_cart": {
+      "glb": "Resources/Environment/Villages/VillageProps_v001/Exports/prop_ember_cart_v001.glb",
+      "replaces": "decoration in village 4 (theme medieval)",
+      "village": 4,
+      "theme": "medieval",
+      "title": "hand cart",
+      "placement": "land",
+      "notes": "Static decoration, front +Y, origin on the ground (water line for water props) at the footprint centre."
+    },
+    "field_sign_post": {
+      "glb": "Resources/Environment/Field/FieldProps_v001/Exports/field_sign_post_v001.glb",
+      "replaces": "road decoration between villages",
+      "use": "road",
+      "title": "signpost post (arrows added by the game)",
+      "notes": "Static mesh, front +Y, origin on the ground at the footprint centre."
+    },
+    "field_sign_arrow": {
+      "glb": "Resources/Environment/Field/FieldProps_v001/Exports/field_sign_arrow_v001.glb",
+      "replaces": "road decoration between villages",
+      "use": "road",
+      "title": "signpost arrow board pointing +X",
+      "notes": "Arrow board pointing +X; origin on the post axis. Add one per village on a sign_post at the heights in arrow_heights_m (top first), turned toward that village, and draw the village name next to it.",
+      "arrow_heights_m": [
+        1.75,
+        1.45,
+        1.15,
+        0.85
+      ]
+    },
+    "field_cairn": {
+      "glb": "Resources/Environment/Field/FieldProps_v001/Exports/field_cairn_v001.glb",
+      "replaces": "road decoration between villages",
+      "use": "road",
+      "title": "roadside cairn",
+      "notes": "Static mesh, front +Y, origin on the ground at the footprint centre."
+    },
+    "field_rest_stop": {
+      "glb": "Resources/Environment/Field/FieldProps_v001/Exports/field_rest_stop_v001.glb",
+      "replaces": "road decoration between villages",
+      "use": "road",
+      "title": "rest stop: log bench and small roofed well",
+      "notes": "Static mesh, front +Y, origin on the ground at the footprint centre."
+    },
+    "field_ruined_tower": {
+      "glb": "Resources/Environment/Field/FieldProps_v001/Exports/field_ruined_tower_v001.glb",
+      "replaces": "field decoration between villages",
+      "use": "field",
+      "title": "ruined old tower",
+      "notes": "Static mesh, front +Y, origin on the ground at the footprint centre."
+    },
+    "field_stone_circle": {
+      "glb": "Resources/Environment/Field/FieldProps_v001/Exports/field_stone_circle_v001.glb",
+      "replaces": "field decoration between villages",
+      "use": "field",
+      "title": "mossy stone circle with an altar",
+      "notes": "Static mesh, front +Y, origin on the ground at the footprint centre."
+    },
+    "field_abandoned_cart": {
+      "glb": "Resources/Environment/Field/FieldProps_v001/Exports/field_abandoned_cart_v001.glb",
+      "replaces": "field decoration between villages",
+      "use": "field",
+      "title": "abandoned cart and crates",
+      "notes": "Static mesh, front +Y, origin on the ground at the footprint centre."
+    },
+    "field_shrine": {
+      "glb": "Resources/Environment/Field/FieldProps_v001/Exports/field_shrine_v001.glb",
+      "replaces": "field decoration between villages",
+      "use": "field",
+      "title": "small wayside shrine",
+      "notes": "Static mesh, front +Y, origin on the ground at the footprint centre."
+    },
+    "landmark_old_fortress": {
+      "glb": "Resources/Environment/Field/RegionLandmarks_v001/Exports/landmark_old_fortress_v001.glb",
+      "replaces": "landmark at the end of the road into an outer region",
+      "use": "landmark",
+      "region": 0,
+      "region_id": "REGION_OLD_FORTRESS",
+      "title": "old fortress ruin with a watchtower",
+      "notes": "Static mesh, front +Y (faces the arriving road), origin on the ground at the footprint centre."
+    },
+    "landmark_seraph_fall": {
+      "glb": "Resources/Environment/Field/RegionLandmarks_v001/Exports/landmark_seraph_fall_v001.glb",
+      "replaces": "landmark at the end of the road into an outer region",
+      "use": "landmark",
+      "region": 1,
+      "region_id": "REGION_SERAPH_FALL",
+      "title": "half-buried seraph wreck with cyan crystals",
+      "notes": "Static mesh, front +Y (faces the arriving road), origin on the ground at the footprint centre."
+    },
+    "landmark_mist_marsh": {
+      "glb": "Resources/Environment/Field/RegionLandmarks_v001/Exports/landmark_mist_marsh_v001.glb",
+      "replaces": "landmark at the end of the road into an outer region",
+      "use": "landmark",
+      "region": 2,
+      "region_id": "REGION_MIST_MARSH",
+      "title": "drowned trees and an old ferry dock",
+      "notes": "Static mesh, front +Y (faces the arriving road), origin on the ground at the footprint centre."
+    },
+    "landmark_ember_highland": {
+      "glb": "Resources/Environment/Field/RegionLandmarks_v001/Exports/landmark_ember_highland_v001.glb",
+      "replaces": "landmark at the end of the road into an outer region",
+      "use": "landmark",
+      "region": 3,
+      "region_id": "REGION_EMBER_HIGHLAND",
+      "title": "rock hill cave mouth leaking embers",
+      "notes": "Static mesh, front +Y (faces the arriving road), origin on the ground at the footprint centre."
+    },
+    "loot_weapon_guardian_t1": {
+      "glb": "Resources/UI/Items_v001/Exports/loot_weapon_guardian_t1_v001.glb",
+      "replaces": "ItemKind::Weapon drop with variant 0 and tier 1",
+      "kind": "weapon",
+      "variant": 0,
+      "tier": 1,
+      "icon": "Resources/UI/Items_v001/Icons/icon_weapon_guardian_t1.png",
+      "notes": "Static ground loot lying flat, origin on the ground. Same model as the inventory icon."
+    },
+    "loot_weapon_guardian_t2": {
+      "glb": "Resources/UI/Items_v001/Exports/loot_weapon_guardian_t2_v001.glb",
+      "replaces": "ItemKind::Weapon drop with variant 0 and tier 2",
+      "kind": "weapon",
+      "variant": 0,
+      "tier": 2,
+      "icon": "Resources/UI/Items_v001/Icons/icon_weapon_guardian_t2.png",
+      "notes": "Static ground loot lying flat, origin on the ground. Same model as the inventory icon."
+    },
+    "loot_weapon_guardian_t3": {
+      "glb": "Resources/UI/Items_v001/Exports/loot_weapon_guardian_t3_v001.glb",
+      "replaces": "ItemKind::Weapon drop with variant 0 and tier 3",
+      "kind": "weapon",
+      "variant": 0,
+      "tier": 3,
+      "icon": "Resources/UI/Items_v001/Icons/icon_weapon_guardian_t3.png",
+      "notes": "Static ground loot lying flat, origin on the ground. Same model as the inventory icon."
+    },
+    "loot_weapon_guardian_t4": {
+      "glb": "Resources/UI/Items_v001/Exports/loot_weapon_guardian_t4_v001.glb",
+      "replaces": "ItemKind::Weapon drop with variant 0 and tier 4",
+      "kind": "weapon",
+      "variant": 0,
+      "tier": 4,
+      "icon": "Resources/UI/Items_v001/Icons/icon_weapon_guardian_t4.png",
+      "notes": "Static ground loot lying flat, origin on the ground. Same model as the inventory icon."
+    },
+    "loot_weapon_tracker_t1": {
+      "glb": "Resources/UI/Items_v001/Exports/loot_weapon_tracker_t1_v001.glb",
+      "replaces": "ItemKind::Weapon drop with variant 1 and tier 1",
+      "kind": "weapon",
+      "variant": 1,
+      "tier": 1,
+      "icon": "Resources/UI/Items_v001/Icons/icon_weapon_tracker_t1.png",
+      "notes": "Static ground loot lying flat, origin on the ground. Same model as the inventory icon."
+    },
+    "loot_weapon_tracker_t2": {
+      "glb": "Resources/UI/Items_v001/Exports/loot_weapon_tracker_t2_v001.glb",
+      "replaces": "ItemKind::Weapon drop with variant 1 and tier 2",
+      "kind": "weapon",
+      "variant": 1,
+      "tier": 2,
+      "icon": "Resources/UI/Items_v001/Icons/icon_weapon_tracker_t2.png",
+      "notes": "Static ground loot lying flat, origin on the ground. Same model as the inventory icon."
+    },
+    "loot_weapon_tracker_t3": {
+      "glb": "Resources/UI/Items_v001/Exports/loot_weapon_tracker_t3_v001.glb",
+      "replaces": "ItemKind::Weapon drop with variant 1 and tier 3",
+      "kind": "weapon",
+      "variant": 1,
+      "tier": 3,
+      "icon": "Resources/UI/Items_v001/Icons/icon_weapon_tracker_t3.png",
+      "notes": "Static ground loot lying flat, origin on the ground. Same model as the inventory icon."
+    },
+    "loot_weapon_tracker_t4": {
+      "glb": "Resources/UI/Items_v001/Exports/loot_weapon_tracker_t4_v001.glb",
+      "replaces": "ItemKind::Weapon drop with variant 1 and tier 4",
+      "kind": "weapon",
+      "variant": 1,
+      "tier": 4,
+      "icon": "Resources/UI/Items_v001/Icons/icon_weapon_tracker_t4.png",
+      "notes": "Static ground loot lying flat, origin on the ground. Same model as the inventory icon."
+    },
+    "loot_weapon_vanguard_t1": {
+      "glb": "Resources/UI/Items_v001/Exports/loot_weapon_vanguard_t1_v001.glb",
+      "replaces": "ItemKind::Weapon drop with variant 2 and tier 1",
+      "kind": "weapon",
+      "variant": 2,
+      "tier": 1,
+      "icon": "Resources/UI/Items_v001/Icons/icon_weapon_vanguard_t1.png",
+      "notes": "Static ground loot lying flat, origin on the ground. Same model as the inventory icon."
+    },
+    "loot_weapon_vanguard_t2": {
+      "glb": "Resources/UI/Items_v001/Exports/loot_weapon_vanguard_t2_v001.glb",
+      "replaces": "ItemKind::Weapon drop with variant 2 and tier 2",
+      "kind": "weapon",
+      "variant": 2,
+      "tier": 2,
+      "icon": "Resources/UI/Items_v001/Icons/icon_weapon_vanguard_t2.png",
+      "notes": "Static ground loot lying flat, origin on the ground. Same model as the inventory icon."
+    },
+    "loot_weapon_vanguard_t3": {
+      "glb": "Resources/UI/Items_v001/Exports/loot_weapon_vanguard_t3_v001.glb",
+      "replaces": "ItemKind::Weapon drop with variant 2 and tier 3",
+      "kind": "weapon",
+      "variant": 2,
+      "tier": 3,
+      "icon": "Resources/UI/Items_v001/Icons/icon_weapon_vanguard_t3.png",
+      "notes": "Static ground loot lying flat, origin on the ground. Same model as the inventory icon."
+    },
+    "loot_weapon_vanguard_t4": {
+      "glb": "Resources/UI/Items_v001/Exports/loot_weapon_vanguard_t4_v001.glb",
+      "replaces": "ItemKind::Weapon drop with variant 2 and tier 4",
+      "kind": "weapon",
+      "variant": 2,
+      "tier": 4,
+      "icon": "Resources/UI/Items_v001/Icons/icon_weapon_vanguard_t4.png",
+      "notes": "Static ground loot lying flat, origin on the ground. Same model as the inventory icon."
+    },
+    "loot_armor_guardian_t1": {
+      "glb": "Resources/UI/Items_v001/Exports/loot_armor_guardian_t1_v001.glb",
+      "replaces": "ItemKind::Armor drop with variant 0 and tier 1",
+      "kind": "armor",
+      "variant": 0,
+      "tier": 1,
+      "icon": "Resources/UI/Items_v001/Icons/icon_armor_guardian_t1.png",
+      "notes": "Static ground loot lying flat, origin on the ground. Same model as the inventory icon."
+    },
+    "loot_armor_guardian_t2": {
+      "glb": "Resources/UI/Items_v001/Exports/loot_armor_guardian_t2_v001.glb",
+      "replaces": "ItemKind::Armor drop with variant 0 and tier 2",
+      "kind": "armor",
+      "variant": 0,
+      "tier": 2,
+      "icon": "Resources/UI/Items_v001/Icons/icon_armor_guardian_t2.png",
+      "notes": "Static ground loot lying flat, origin on the ground. Same model as the inventory icon."
+    },
+    "loot_armor_guardian_t3": {
+      "glb": "Resources/UI/Items_v001/Exports/loot_armor_guardian_t3_v001.glb",
+      "replaces": "ItemKind::Armor drop with variant 0 and tier 3",
+      "kind": "armor",
+      "variant": 0,
+      "tier": 3,
+      "icon": "Resources/UI/Items_v001/Icons/icon_armor_guardian_t3.png",
+      "notes": "Static ground loot lying flat, origin on the ground. Same model as the inventory icon."
+    },
+    "loot_armor_guardian_t4": {
+      "glb": "Resources/UI/Items_v001/Exports/loot_armor_guardian_t4_v001.glb",
+      "replaces": "ItemKind::Armor drop with variant 0 and tier 4",
+      "kind": "armor",
+      "variant": 0,
+      "tier": 4,
+      "icon": "Resources/UI/Items_v001/Icons/icon_armor_guardian_t4.png",
+      "notes": "Static ground loot lying flat, origin on the ground. Same model as the inventory icon."
+    },
+    "loot_armor_tracker_t1": {
+      "glb": "Resources/UI/Items_v001/Exports/loot_armor_tracker_t1_v001.glb",
+      "replaces": "ItemKind::Armor drop with variant 1 and tier 1",
+      "kind": "armor",
+      "variant": 1,
+      "tier": 1,
+      "icon": "Resources/UI/Items_v001/Icons/icon_armor_tracker_t1.png",
+      "notes": "Static ground loot lying flat, origin on the ground. Same model as the inventory icon."
+    },
+    "loot_armor_tracker_t2": {
+      "glb": "Resources/UI/Items_v001/Exports/loot_armor_tracker_t2_v001.glb",
+      "replaces": "ItemKind::Armor drop with variant 1 and tier 2",
+      "kind": "armor",
+      "variant": 1,
+      "tier": 2,
+      "icon": "Resources/UI/Items_v001/Icons/icon_armor_tracker_t2.png",
+      "notes": "Static ground loot lying flat, origin on the ground. Same model as the inventory icon."
+    },
+    "loot_armor_tracker_t3": {
+      "glb": "Resources/UI/Items_v001/Exports/loot_armor_tracker_t3_v001.glb",
+      "replaces": "ItemKind::Armor drop with variant 1 and tier 3",
+      "kind": "armor",
+      "variant": 1,
+      "tier": 3,
+      "icon": "Resources/UI/Items_v001/Icons/icon_armor_tracker_t3.png",
+      "notes": "Static ground loot lying flat, origin on the ground. Same model as the inventory icon."
+    },
+    "loot_armor_tracker_t4": {
+      "glb": "Resources/UI/Items_v001/Exports/loot_armor_tracker_t4_v001.glb",
+      "replaces": "ItemKind::Armor drop with variant 1 and tier 4",
+      "kind": "armor",
+      "variant": 1,
+      "tier": 4,
+      "icon": "Resources/UI/Items_v001/Icons/icon_armor_tracker_t4.png",
+      "notes": "Static ground loot lying flat, origin on the ground. Same model as the inventory icon."
+    },
+    "loot_armor_vanguard_t1": {
+      "glb": "Resources/UI/Items_v001/Exports/loot_armor_vanguard_t1_v001.glb",
+      "replaces": "ItemKind::Armor drop with variant 2 and tier 1",
+      "kind": "armor",
+      "variant": 2,
+      "tier": 1,
+      "icon": "Resources/UI/Items_v001/Icons/icon_armor_vanguard_t1.png",
+      "notes": "Static ground loot lying flat, origin on the ground. Same model as the inventory icon."
+    },
+    "loot_armor_vanguard_t2": {
+      "glb": "Resources/UI/Items_v001/Exports/loot_armor_vanguard_t2_v001.glb",
+      "replaces": "ItemKind::Armor drop with variant 2 and tier 2",
+      "kind": "armor",
+      "variant": 2,
+      "tier": 2,
+      "icon": "Resources/UI/Items_v001/Icons/icon_armor_vanguard_t2.png",
+      "notes": "Static ground loot lying flat, origin on the ground. Same model as the inventory icon."
+    },
+    "loot_armor_vanguard_t3": {
+      "glb": "Resources/UI/Items_v001/Exports/loot_armor_vanguard_t3_v001.glb",
+      "replaces": "ItemKind::Armor drop with variant 2 and tier 3",
+      "kind": "armor",
+      "variant": 2,
+      "tier": 3,
+      "icon": "Resources/UI/Items_v001/Icons/icon_armor_vanguard_t3.png",
+      "notes": "Static ground loot lying flat, origin on the ground. Same model as the inventory icon."
+    },
+    "loot_armor_vanguard_t4": {
+      "glb": "Resources/UI/Items_v001/Exports/loot_armor_vanguard_t4_v001.glb",
+      "replaces": "ItemKind::Armor drop with variant 2 and tier 4",
+      "kind": "armor",
+      "variant": 2,
+      "tier": 4,
+      "icon": "Resources/UI/Items_v001/Icons/icon_armor_vanguard_t4.png",
+      "notes": "Static ground loot lying flat, origin on the ground. Same model as the inventory icon."
+    }
+  }
+}
