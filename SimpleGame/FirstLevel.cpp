@@ -7,6 +7,7 @@
 #include <chrono>
 #include <cmath>
 #include <cctype>
+#include <cstring>
 
 namespace tutorial
 {
@@ -642,17 +643,46 @@ namespace tutorial
             return;
         }
         const auto& village = VillageDefinitions()[index];
+        DebugTeleport(village.centre,
+                      12,
+                      index,
+                      -1,
+                      static_cast<unsigned char>('1' + index),
+                      village.name,
+                      village.id);
+    }
+
+    void FirstLevel::DebugTeleportToRegion(int index)
+    {
+        static const unsigned char RegionKeys[] = {'!', '@', '#', '$'};
+        if (index < 0 || index >= int(RegionDefinitions().size()) || index >= 4)
+        {
+            return;
+        }
+        const auto& region = RegionDefinitions()[index];
+        DebugTeleport(region.centre, 24, -1, index, RegionKeys[index], region.name, region.id);
+    }
+
+    void FirstLevel::DebugTeleport(Vec2 centre,
+                                   int range,
+                                   int village,
+                                   int region,
+                                   unsigned char key,
+                                   const std::wstring& name,
+                                   const std::string& id)
+    {
         auto connected = map.Distances(LevelMap::Camp());
         Vec2 destination;
         float nearest = 1e12f;
-        for (int y = int(village.centre.y) - 12; y <= int(village.centre.y) + 12; ++y)
+        for (int y = int(centre.y) - range; y <= int(centre.y) + range; ++y)
         {
-            for (int x = int(village.centre.x) - 12; x <= int(village.centre.x) + 12; ++x)
+            for (int x = int(centre.x) - range; x <= int(centre.x) + range; ++x)
             {
                 Vec2 candidate(x + .5f, y + .5f);
                 if (x < 0 || y < 0 || x >= LevelMap::Width || y >= LevelMap::Height ||
                     connected[y * LevelMap::Width + x] < 0 || !map.CanStand(candidate) ||
-                    VillageAt(candidate) != index)
+                    (village >= 0 && VillageAt(candidate) != village) ||
+                    (region >= 0 && OuterRegionAt(candidate) != region))
                 {
                     continue;
                 }
@@ -663,7 +693,7 @@ namespace tutorial
                                 {
                                     return npc.health > 0 && Length(npc.GetPosition() - candidate) < .8f;
                                 });
-                float distance = Length(candidate - village.centre);
+                float distance = Length(candidate - centre);
                 if (!occupied && distance < nearest)
                 {
                     destination = candidate;
@@ -673,7 +703,7 @@ namespace tutorial
         }
         if (nearest == 1e12f)
         {
-            Notify(L"디버그 순간이동: 마을 근처에 안전한 도착 위치가 없습니다.");
+            Notify(L"디버그 순간이동: " + name + L" 근처에 안전한 도착 위치가 없습니다.");
             return;
         }
         player.SetPosition(destination);
@@ -690,11 +720,10 @@ namespace tutorial
         flowTimer = .25f;
         world.region = RegionAt(destination);
         ClearInput();
-        keys['1' + index] = true; // Consume keyboard repeat until this number key is released.
+        keys[key] = true; // Consume keyboard repeat until this key is released.
         UpdateWorldVisuals(0);
-        Notify(L"디버그 순간이동: " + std::wstring(village.name));
-        PerformanceProfiler::Get().WorldEvent("{\"event\":\"debug_village_teleport\",\"village\":\"" +
-                                              std::string(village.id) + "\"}");
+        Notify(L"디버그 순간이동: " + name);
+        PerformanceProfiler::Get().WorldEvent("{\"event\":\"debug_teleport\",\"place\":\"" + id + "\"}");
     }
 
     void FirstLevel::KeyDown(unsigned char raw)
@@ -800,6 +829,13 @@ namespace tutorial
                 key <= '5')
             {
                 DebugTeleportToVillage(key - '1');
+                return;
+            }
+            static const char RegionKeys[] = "!@#$"; // Shift+1..4
+            const char* regionKey = key != 0 ? std::strchr(RegionKeys, key) : nullptr;
+            if (DebugVillageTeleportEnabled && talkingTo.empty() && !world.journalOpen && regionKey)
+            {
+                DebugTeleportToRegion(int(regionKey - RegionKeys));
                 return;
             }
         }

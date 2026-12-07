@@ -284,6 +284,14 @@ namespace tutorial
         bool ActionEnabled(UIAction action) const;
         void Dodge();
         void DebugTeleportToVillage(int index);
+        void DebugTeleportToRegion(int index);
+        void DebugTeleport(Vec2 centre,
+                           int range,
+                           int village,
+                           int region,
+                           unsigned char key,
+                           const std::wstring& name,
+                           const std::string& id);
         void DrawActionBar(TutorialRenderer& renderer);
         void DrawStats(TutorialRenderer& renderer);
         void DrawActionIcon(TutorialRenderer& renderer, UIAction action, float size);
