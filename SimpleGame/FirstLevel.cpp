@@ -1803,8 +1803,20 @@ namespace tutorial
 
         if (noticeTimer > 0)
         {
-            Panel(renderer, 452, 549, 577, 75);
-            renderer.TextBlock(468, 561, 544, notice, 16, Color(0xece5d2), 54);
+            // Centred over the action bar, in the same frame as the quest tracker; fades in and out.
+            float alpha = (std::min)(1.f, (std::min)(noticeTimer / .35f, (5 - noticeTimer) / .2f));
+            const float x = 340, y = 546, w = 600, h = 70;
+            if (!renderer.NineSlice("Resources/UI/Dialogue_v001/tracker_frame_v001.png", x, y, w, h, 20))
+            {
+                Panel(renderer, x, y, w, h);
+            }
+            renderer.Image("Resources/UI/Dialogue_v001/Icons/quest_active_v001.png",
+                           x + 16,
+                           y + 23,
+                           22,
+                           22,
+                           Color(0xffffff, alpha));
+            renderer.TextBlock(x + 48, y + 14, int(w - 66), notice, 15, Color(0xece5d2, alpha), int(h - 22));
         }
 
         if (screen == Screen::Play)

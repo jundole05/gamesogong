@@ -528,7 +528,7 @@ namespace tutorial
         };
         if (screen != Screen::Play || inside(360, 624, 560, 92) || inside(16, 552, 420, 104) ||
             inside(376, 22, 548, 88) || inside(938, 22, 318, 178) || inside(1040, 436, 224, 206) ||
-            (noticeTimer > 0 && inside(452, 549, 577, 75)) ||
+            (noticeTimer > 0 && inside(340, 546, 600, 70)) ||
             (!talkingTo.empty() && inside(150, 312, 980, 238)) ||
             (world.journalOpen && inside(140, 74, 1000, 496)))
         {
