@@ -38,6 +38,8 @@ namespace tutorial
         save.summary.village = NearestVillage(player.GetPosition());
         save.summary.playSeconds = time;
         save.worldSeed = map.Seed();
+        save.mapWidth = LevelMap::Width;
+        save.mapHeight = LevelMap::Height;
         save.player = {player.GetPosition(), facing, health};
         save.progress = progress;
         save.world = world;

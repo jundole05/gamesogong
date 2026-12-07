@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "SaveGame.h"
+#include "LevelMap.h"
 #include "ManifestJson.h"
 #include <windows.h>
 #include <charconv>
@@ -14,7 +15,8 @@ namespace tutorial
     namespace
     {
         constexpr char Format[] = "ermarin_save";
-        constexpr int Version = 1;
+        // v2 records the map size; v1 saves always came from the 328x194 map.
+        constexpr int Version = 2;
 
         void Require(bool condition)
         {
@@ -74,6 +76,8 @@ namespace tutorial
         template <class Archive, class Value> void Fields(Archive& archive, Value& value, const SaveGame*)
         {
             FIELD(summary);
+            FIELD(mapWidth);
+            FIELD(mapHeight);
             FIELD(worldSeed);
             FIELD(player);
             FIELD(progress);
@@ -629,11 +633,13 @@ namespace tutorial
         const auto root = ManifestJson::Parse(json);
         const auto& version = root.At("version");
         Require(root.At("format").String() == Format && version.type == ManifestJson::Type::Number &&
-                version.number == Version);
+                (version.number == 1 || version.number == Version));
         root.At("summary");
         SaveGame save;
         Reader reader(root);
         Fields(reader, save, &save);
+        // A save from a map of another size would place everything in the wrong spot: treat it as unreadable.
+        Require(save.mapWidth == LevelMap::Width && save.mapHeight == LevelMap::Height);
         Validate(save);
         return save;
     }

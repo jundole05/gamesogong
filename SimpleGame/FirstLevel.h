@@ -507,7 +507,6 @@ namespace tutorial
         std::vector<Loot> loot;
         std::vector<Effect> effects;
         std::vector<int> flow;
-        std::vector<Actor> terrain;
 
         struct Scenery : Actor
         {
@@ -520,6 +519,10 @@ namespace tutorial
         };
 
         std::vector<Scenery> scenery;
+        static constexpr int SceneryCell = 16,
+                             SceneryColumns = (LevelMap::Width + SceneryCell - 1) / SceneryCell,
+                             SceneryRows = (LevelMap::Height + SceneryCell - 1) / SceneryCell;
+        std::vector<std::vector<int>> sceneryCells; // scenery indices per 16x16-tile cell
         Actor player{ActorKind::Player, {}, L"모험가"};
         Actor shelter{ActorKind::Prop, {6.5f, 14.5f}, L"야영지 천막"};
         Actor campfire{ActorKind::Prop, {10.5f, 18.5f}, L"야영지 모닥불"};

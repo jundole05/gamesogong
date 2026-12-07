@@ -42,6 +42,7 @@ namespace tutorial
     {
         SaveSummary summary;
         std::uint32_t worldSeed = 0;
+        int mapWidth = 328, mapHeight = 194; // map size the save was made on (v1 saves: always 328x194)
         SavedPlayer player;
         RpgProgress progress;
         OpenWorldState world;

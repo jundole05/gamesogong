@@ -82,6 +82,8 @@ namespace tutorial
                                std::uint64_t contentVersion,
                                Vec2 cameraOffset,
                                const std::function<void()>& build);
+        // Same cache, keyed only by contentVersion (callers that draw map cells without per-cell Actors).
+        void DrawStaticTerrain(std::uint64_t contentVersion, Vec2 cameraOffset, const std::function<void()>& build);
         void DrainGPUQueries();
         void PushActorTransform(Vec2 pivot, Vec2 scale, float rotation, Vec2 offset);
         void PopActorTransform();

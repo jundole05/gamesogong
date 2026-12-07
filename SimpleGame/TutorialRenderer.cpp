@@ -750,7 +750,6 @@ namespace tutorial
                                              Vec2 cameraOffset,
                                              const std::function<void()>& build)
     {
-        ProfileScope scope(PerfStage::StaticGeometry);
         std::uint64_t signature = contentVersion;
         auto mix = [&](std::uint64_t value)
         {
@@ -761,6 +760,14 @@ namespace tutorial
             mix(actor.GetId());
             mix(actor.GetRenderRevision());
         }
+        DrawStaticTerrain(signature, cameraOffset, build);
+    }
+
+    void TutorialRenderer::DrawStaticTerrain(std::uint64_t signature,
+                                             Vec2 cameraOffset,
+                                             const std::function<void()>& build)
+    {
+        ProfileScope scope(PerfStage::StaticGeometry);
         Flush();
         if (!terrainValid || signature != terrainSignature)
         {

@@ -24,6 +24,8 @@ namespace tutorial
         static constexpr int Width = 328;
         static constexpr int Height = 194;
         static constexpr int CellCount = Width * Height;
+        // Upper bound on cells one FindPath may expand (several village-to-village routes' worth).
+        static constexpr unsigned MaxPathExpansion = 120000;
 
         void Generate(std::uint32_t seed);
         Ground At(int x, int y) const;
@@ -65,6 +67,11 @@ namespace tutorial
         std::vector<unsigned char> housePlots = std::vector<unsigned char>(CellCount, 0);
         std::vector<unsigned char> propPlots = std::vector<unsigned char>(CellCount, 0);
         bool houseCollision = true;
+        // Path search scratch reused between calls: a cell's cost/parent is valid only when its stamp
+        // matches the current search, so nothing proportional to the map is cleared or allocated per path.
+        mutable std::vector<int> pathCost, pathParent;
+        mutable std::vector<unsigned> pathStamp;
+        mutable unsigned pathSearch = 0;
 
         void Carve(int x, int y);
     };

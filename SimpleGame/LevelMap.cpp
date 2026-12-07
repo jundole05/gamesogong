@@ -390,7 +390,29 @@ namespace tutorial
         {
             return {};
         }
-        std::vector<int> cost(CellCount, -1), parent(CellCount, -1);
+        if (pathStamp.size() != size_t(CellCount))
+        {
+            pathCost.assign(CellCount, 0);
+            pathParent.assign(CellCount, -1);
+            pathStamp.assign(CellCount, 0);
+            pathSearch = 0;
+        }
+        if (++pathSearch == 0) // the stamp wrapped: forget every old search
+        {
+            std::fill(pathStamp.begin(), pathStamp.end(), 0u);
+            pathSearch = 1;
+        }
+        const unsigned search = pathSearch;
+        auto cost = [&](int cell)
+        {
+            return pathStamp[cell] == search ? pathCost[cell] : -1;
+        };
+        auto setCost = [&](int cell, int value, int from)
+        {
+            pathStamp[cell] = search;
+            pathCost[cell] = value;
+            pathParent[cell] = from;
+        };
         using Entry = std::pair<int, int>;
         std::priority_queue<Entry, std::vector<Entry>, std::greater<Entry>> pending;
         int start = sy * Width + sx, goal = ty * Width + tx;
@@ -398,19 +420,20 @@ namespace tutorial
         {
             return std::abs(tx - x) + std::abs(ty - y);
         };
-        cost[start] = 0;
+        setCost(start, 0, -1);
         pending.push({heuristic(sx, sy), start});
         while (!pending.empty())
         {
             Entry entry = pending.top();
             pending.pop();
             int current = entry.second, x = current % Width, y = current / Width;
-            if (entry.first != cost[current] + heuristic(x, y))
+            if (entry.first != cost(current) + heuristic(x, y))
             {
                 continue;
             }
             ++expanded;
-            if (current == goal)
+            // A bounded search keeps one unreachable target from scanning the whole (larger) map.
+            if (current == goal || expanded > MaxPathExpansion)
             {
                 break;
             }
@@ -421,23 +444,22 @@ namespace tutorial
                 {
                     continue;
                 }
-                int next = ny * Width + nx, value = cost[current] + 1;
-                if (cost[next] >= 0 && cost[next] <= value)
+                int next = ny * Width + nx, value = cost(current) + 1;
+                if (cost(next) >= 0 && cost(next) <= value)
                 {
                     continue;
                 }
-                cost[next] = value;
-                parent[next] = current;
+                setCost(next, value, current);
                 pending.push({value + heuristic(nx, ny), next});
             }
         }
         PerformanceProfiler::Get().Count(PerfCounter::NavigationExpandedNodes, expanded);
-        if (cost[goal] < 0)
+        if (cost(goal) < 0)
         {
             return {};
         }
         std::vector<Vec2> path;
-        for (int at = goal; at >= 0; at = parent[at])
+        for (int at = goal; at >= 0; at = pathParent[at])
         {
             path.push_back({at % Width + .5f, at / Width + .5f});
         }

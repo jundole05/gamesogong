@@ -131,21 +131,25 @@ namespace tutorial
 
     void FirstLevel::CreateActors()
     {
-        terrain.clear();
         scenery.clear();
-        terrain.reserve(LevelMap::CellCount);
         for (int y = 0; y < LevelMap::Height; ++y)
         {
             for (int x = 0; x < LevelMap::Width; ++x)
             {
                 Vec2 position(x + .5f, y + .5f);
-                terrain.emplace_back(ActorKind::Terrain, position, L"사냥터 지형");
                 Ground tile = map.At(x, y);
                 if (tile == Ground::Tree || tile == Ground::Rock)
                 {
                     scenery.emplace_back(position, tile);
                 }
             }
+        }
+        // Index scenery by 16-tile cells so drawing only looks at the cells around the camera.
+        sceneryCells.assign(SceneryColumns * SceneryRows, {});
+        for (int i = 0; i < int(scenery.size()); ++i)
+        {
+            Vec2 p = scenery[i].GetPosition();
+            sceneryCells[(int(p.y) / SceneryCell) * SceneryColumns + int(p.x) / SceneryCell].push_back(i);
         }
         shelter.ResetState({6.5f, 14.5f});
         campfire.ResetState({10.5f, 18.5f});
@@ -184,10 +188,6 @@ namespace tutorial
         worldSet.VisitDecorationActors(visitor);
         visitor(herbSite);
         visitor(relicSite);
-        for (auto& actor : terrain)
-        {
-            visitor(actor);
-        }
         for (auto& actor : scenery)
         {
             visitor(actor);
@@ -1300,7 +1300,6 @@ namespace tutorial
             renderer.BeginWorld();
         }
         renderer.DrawStaticTerrain(
-            terrain,
             std::uint64_t(map.Seed()) | (worldSet.Enabled(WorldSet::Soil) ? 1ULL << 32 : 0) |
                 (worldSet.Enabled(WorldSet::Bridge) ? 1ULL << 33 : 0),
             Project({0, 0}),
@@ -1315,39 +1314,38 @@ namespace tutorial
                         {
                             continue;
                         }
-                        const Actor& tileActor = terrain[y * LevelMap::Width + x];
-                        Vec2 p = Project(tileActor.GetPosition());
-                        tileActor.Render(renderer,
-                                         p,
-                                         [&]()
-                                         {
-                                             Ground tile = map.At(x, y);
-                                             if (tile == Ground::Bridge && worldSet.Enabled(WorldSet::Bridge))
-                                             {
-                                                 tile = Ground::Water;
-                                             }
-                                             if (tile == Ground::Path && worldSet.Enabled(WorldSet::Soil))
-                                             {
-                                                 tile = Ground::Grass;
-                                             }
-                                             int material = tile == Ground::Water    ? 3
-                                                            : tile == Ground::Path   ? 2
-                                                            : tile == Ground::Bridge ? 6
-                                                                                     : 1;
-                                             unsigned color = tile == Ground::Water    ? 0x315c65
-                                                              : tile == Ground::Path   ? 0x9b9272
-                                                              : tile == Ground::Bridge ? 0x9e845b
-                                                              : x < 28                 ? 0x657d5c
-                                                                                       : 0x4d665b;
-                                             renderer.MaterialQuad(p + Vec2(0, -19.5f),
-                                                                   p + Vec2(39, 0),
-                                                                   p + Vec2(0, 19.5f),
-                                                                   p + Vec2(-39, 0),
-                                                                   Color(color),
-                                                                   material,
-                                                                   {float(x), float(y)},
-                                                                   {1, 1});
-                                         });
+                        Vec2 p = Project({x + .5f, y + .5f});
+                        // Tiles are plain map cells (no Actor per cell): draw the quad straight away.
+                        {
+                            {
+                                Ground tile = map.At(x, y);
+                                if (tile == Ground::Bridge && worldSet.Enabled(WorldSet::Bridge))
+                                {
+                                    tile = Ground::Water;
+                                }
+                                if (tile == Ground::Path && worldSet.Enabled(WorldSet::Soil))
+                                {
+                                    tile = Ground::Grass;
+                                }
+                                int material = tile == Ground::Water    ? 3
+                                               : tile == Ground::Path   ? 2
+                                               : tile == Ground::Bridge ? 6
+                                                                        : 1;
+                                unsigned color = tile == Ground::Water    ? 0x315c65
+                                                 : tile == Ground::Path   ? 0x9b9272
+                                                 : tile == Ground::Bridge ? 0x9e845b
+                                                 : x < 28                 ? 0x657d5c
+                                                                          : 0x4d665b;
+                                renderer.MaterialQuad(p + Vec2(0, -19.5f),
+                                                      p + Vec2(39, 0),
+                                                      p + Vec2(0, 19.5f),
+                                                      p + Vec2(-39, 0),
+                                                      Color(color),
+                                                      material,
+                                                      {float(x), float(y)},
+                                                      {1, 1});
+                            }
+                        }
                     }
                 }
             });
@@ -1365,12 +1363,8 @@ namespace tutorial
                 {
                     continue;
                 }
-                const Actor& tileActor = terrain[y * LevelMap::Width + x];
-                Vec2 p = Project(tileActor.GetPosition());
-                tileActor.Render(
-                    renderer,
-                    p,
-                    [&]()
+                Vec2 p = Project({x + .5f, y + .5f});
+                {
                     {
                         Ground tile = map.At(x, y);
                         if (tile == Ground::Water)
@@ -1394,7 +1388,8 @@ namespace tutorial
                                           Color(0xaab77c, .6f));
                             renderer.Ellipse(p + Vec2(2, -7), 2, 2, Color(0xe2c08b), 8);
                         }
-                    });
+                    }
+                }
             }
         }
 
@@ -1445,9 +1440,25 @@ namespace tutorial
         };
 
         std::vector<DrawItem> drawItems;
-        drawItems.reserve(scenery.size() + enemies.size() + loot.size() + 4);
-        for (const auto& prop : scenery)
+        drawItems.reserve(enemies.size() + loot.size() + 256);
+        std::vector<const Scenery*> nearScenery;
+        int cx0 = (std::max)(0, int(camera.x - 42) / SceneryCell),
+            cx1 = (std::min)(SceneryColumns - 1, int(camera.x + 42) / SceneryCell);
+        int cy0 = (std::max)(0, int(camera.y - 42) / SceneryCell),
+            cy1 = (std::min)(SceneryRows - 1, int(camera.y + 42) / SceneryCell);
+        for (int cy = cy0; cy <= cy1; ++cy)
         {
+            for (int cx = cx0; cx <= cx1; ++cx)
+            {
+                for (int index : sceneryCells[cy * SceneryColumns + cx])
+                {
+                    nearScenery.push_back(&scenery[index]);
+                }
+            }
+        }
+        for (const Scenery* item : nearScenery)
+        {
+            const auto& prop = *item;
             if (std::abs(prop.GetPosition().x - camera.x) > 42 ||
                 std::abs(prop.GetPosition().y - camera.y) > 42)
             {
