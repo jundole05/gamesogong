@@ -1,4 +1,5 @@
 #include "WorldMonitor.h"
+#include "BuildOptions.h"
 #include "FirstLevel.h"
 #include "PerformanceProfiler.h"
 #include <windows.h>
@@ -276,6 +277,10 @@ namespace tutorial
 
     void WorldMonitor::Publish(const FirstLevel& level, bool focused, bool force, bool running)
     {
+        if (!build::DevTools)
+        {
+            return; // the shipped game writes no monitor snapshot
+        }
         auto now = std::chrono::steady_clock::now();
         if (!force && now < nextPublish)
         {
@@ -331,7 +336,7 @@ namespace tutorial
 
     void WorldMonitor::OpenViewer()
     {
-        if (viewerOpened)
+        if (!build::DevTools || viewerOpened)
         {
             return;
         }

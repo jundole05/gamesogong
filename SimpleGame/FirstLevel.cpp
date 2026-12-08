@@ -1,6 +1,7 @@
 #include "WorldCamera.h"
 #include "stdafx.h"
 #include "FirstLevel.h"
+#include "BuildOptions.h"
 #include "GameAudio.h"
 #include "PerformanceProfiler.h"
 #include <algorithm>
@@ -14,7 +15,7 @@ namespace tutorial
     namespace
     {
         constexpr float Pi = 3.14159265f;
-        constexpr bool DebugVillageTeleportEnabled = true;
+        constexpr bool DebugVillageTeleportEnabled = build::DevTools;
 
         float Length(Vec2 value)
         {

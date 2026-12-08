@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "PerformanceProfiler.h"
+#include "BuildOptions.h"
 #include <windows.h>
 #include <algorithm>
 #include <iomanip>
@@ -182,7 +183,8 @@ namespace tutorial
         static_assert(sizeof(CounterNames) / sizeof(*CounterNames) == CounterCount, "Counter names mismatch");
         wchar_t setting[8] = {};
         GetEnvironmentVariableW(L"ERMARIN_PROFILE", setting, 8);
-        enabled = setting[0] != L'0';
+        // Developer builds log unless ERMARIN_PROFILE=0; the shipped game only with ERMARIN_PROFILE=1.
+        enabled = build::DevTools ? setting[0] != L'0' : setting[0] == L'1';
         if (!enabled)
         {
             return;
