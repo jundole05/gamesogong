@@ -80,8 +80,7 @@ namespace tutorial
                 ++mobAlive;
             }
         }
-        const char* status = !focused                 ? "unfocused"
-                             : opening.Playing()      ? "opening"
+        const char* status = opening.Playing()        ? "opening"
                              : !sessionActive         ? "intro"
                              : cutscene.kind != 0     ? "cutscene"
                              : Paused()               ? "paused"
@@ -95,7 +94,8 @@ namespace tutorial
             mobsAliveByKind[kind] += mob.health > 0 ? 1 : 0;
         }
         json << "{\"world_id\":\"WORLD_ERMARIN\",\"name\":" << Quote(std::wstring(L"에르마린"))
-             << ",\"simulation_status\":" << Quote(std::string(status)) << ",\"world_day\":" << world.day
+             << ",\"simulation_status\":" << Quote(std::string(status))
+             << ",\"window_focused\":" << (focused ? "true" : "false") << ",\"world_day\":" << world.day
              << ",\"world_seconds\":" << world.elapsed << ",\"time_segment\":" << world.segment
              << ",\"player_region_id\":" << Quote(world.region)
              << ",\"counts\":{\"npc_total\":" << residents.size() + 1 << ",\"npc_alive\":" << npcAlive
