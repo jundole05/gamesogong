@@ -418,7 +418,7 @@ namespace tutorial
         {
             target = hovered(statButtons, 100);
         }
-        if (travelOpen && screen == Screen::Play && TravelRowAt(position) >= 0)
+        if (travelOpen && screen == Screen::Play && health > 0 && TravelRowAt(position) >= 0)
         {
             target = 600 + TravelRowAt(position);
         }
@@ -473,7 +473,7 @@ namespace tutorial
         {
             return; // The cutscene or the full map owns the screen.
         }
-        if (travelOpen && screen == Screen::Play)
+        if (travelOpen && screen == Screen::Play && health > 0)
         {
             // The fast-travel panel owns the screen: a row travels, a click outside closes it.
             int row = TravelRowAt(position);

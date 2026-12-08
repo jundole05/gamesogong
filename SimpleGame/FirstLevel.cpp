@@ -806,7 +806,7 @@ namespace tutorial
             MenuKey(key);
             return;
         }
-        if (travelOpen && screen == Screen::Play)
+        if (travelOpen && screen == Screen::Play && health > 0)
         {
             TravelKey(key);
             return;
@@ -1264,6 +1264,7 @@ namespace tutorial
             slashPending = false;
             playerAttack = AttackAnimation();
             ClearInput();
+            travelOpen = false; // a fallen hero cannot fast-travel
             deathTime = deathTime < 0 ? 0 : deathTime + dt;
         }
         else
@@ -2162,7 +2163,7 @@ namespace tutorial
                        {
                            DrawFullMap(renderer);
                        }
-                       if (travelOpen && screen == Screen::Play)
+                       if (travelOpen && screen == Screen::Play && health > 0)
                        {
                            DrawTravelMenu(renderer);
                        }
