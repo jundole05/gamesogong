@@ -394,13 +394,33 @@ namespace tutorial
         }
     }
 
+    namespace
+    {
+        // Prefer the Python launcher, then a plain python on PATH.
+        const wchar_t* const ViewerInterpreters[] = {L"py -3", L"python"};
+        constexpr int ViewerInterpreterCount = 2;
+    } // namespace
+
     void WorldMonitor::OpenViewer()
     {
-        if (viewerOpened)
+        if (!viewerOpened)
         {
+            viewerOpened = true;
+            LaunchViewer(0);
             return;
         }
-        viewerOpened = true;
+        WatchViewer();
+    }
+
+    bool WorldMonitor::TakeViewerFailure()
+    {
+        bool failed = viewerFailed;
+        viewerFailed = false;
+        return failed;
+    }
+
+    void WorldMonitor::LaunchViewer(int firstInterpreter)
+    {
         wchar_t executable[32768]{};
         DWORD size = GetModuleFileNameW(nullptr, executable, 32768);
         if (size == 0 || size >= 32768)
@@ -412,22 +432,25 @@ namespace tutorial
         std::wstring script = folder + L"\\serve.py";
         if (GetFileAttributesW(script.c_str()) == INVALID_FILE_ATTRIBUTES)
         {
+            viewerFailed = true;
             return;
         }
-        HANDLE job = CreateJobObjectW(nullptr, nullptr);
-        if (job)
+        if (!viewerJob)
         {
-            JOBOBJECT_EXTENDED_LIMIT_INFORMATION limits{};
-            limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
-            SetInformationJobObject(job, JobObjectExtendedLimitInformation, &limits, sizeof(limits));
-            viewerJob = job;
+            HANDLE job = CreateJobObjectW(nullptr, nullptr);
+            if (job)
+            {
+                JOBOBJECT_EXTENDED_LIMIT_INFORMATION limits{};
+                limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+                SetInformationJobObject(job, JobObjectExtendedLimitInformation, &limits, sizeof(limits));
+                viewerJob = job;
+            }
         }
         std::wstring arguments =
             L" \"" + script + L"\" --open --snapshot \"" + folder + L"\\world-state.json\"";
-        // Prefer the Python launcher, then a plain python on PATH.
-        for (const wchar_t* interpreter : {L"py -3", L"python"})
+        for (int i = firstInterpreter; i < ViewerInterpreterCount; ++i)
         {
-            std::wstring command = std::wstring(interpreter) + arguments;
+            std::wstring command = std::wstring(ViewerInterpreters[i]) + arguments;
             STARTUPINFOW startup{sizeof(startup)};
             PROCESS_INFORMATION process{};
             if (CreateProcessW(nullptr,
@@ -441,15 +464,46 @@ namespace tutorial
                                &startup,
                                &process))
             {
-                if (job)
+                if (viewerJob)
                 {
-                    AssignProcessToJobObject(job, process.hProcess);
+                    AssignProcessToJobObject(static_cast<HANDLE>(viewerJob), process.hProcess);
                 }
                 ResumeThread(process.hThread);
                 CloseHandle(process.hThread);
-                CloseHandle(process.hProcess);
+                viewerProcess = process.hProcess;
+                viewerInterpreter = i;
+                viewerLaunched = std::chrono::steady_clock::now();
                 return;
             }
+        }
+        viewerFailed = true; // no interpreter could even be started
+    }
+
+    void WorldMonitor::WatchViewer()
+    {
+        if (!viewerProcess)
+        {
+            return;
+        }
+        HANDLE process = static_cast<HANDLE>(viewerProcess);
+        if (WaitForSingleObject(process, 0) == WAIT_OBJECT_0)
+        {
+            DWORD code = 1;
+            GetExitCodeProcess(process, &code);
+            CloseHandle(process);
+            viewerProcess = nullptr;
+            // serve.py exits with 0 when an earlier monitor already serves the page (it opens that one).
+            // Any other early exit means this interpreter cannot run it: try the next one.
+            if (code != 0)
+            {
+                LaunchViewer(viewerInterpreter + 1);
+            }
+            return;
+        }
+        if (std::chrono::steady_clock::now() - viewerLaunched > std::chrono::seconds(6))
+        {
+            CloseHandle(process); // still serving: the job object ends it with the game
+            viewerProcess = nullptr;
         }
     }
 
@@ -458,6 +512,10 @@ namespace tutorial
         if (viewerJob)
         {
             CloseHandle(static_cast<HANDLE>(viewerJob)); // ends the monitor server with the game
+        }
+        if (viewerProcess)
+        {
+            CloseHandle(static_cast<HANDLE>(viewerProcess));
         }
     }
 } // namespace tutorial

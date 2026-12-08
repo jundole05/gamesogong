@@ -54,6 +54,12 @@ namespace tutorial
         void PointerDown(Vec2 position);
         void PointerUp();
         std::string MonitoringSnapshot(bool focused) const;
+
+        void ShowNotice(const std::wstring& message)
+        {
+            Notify(message);
+        }
+
         void VisitActors(const ActorVisitor& visitor);
         Actor* FindActor(ActorId id);
 

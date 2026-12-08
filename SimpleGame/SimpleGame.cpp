@@ -302,6 +302,11 @@ namespace
             if (!testMode && firstLevel.InSession())
             {
                 monitor.OpenViewer();
+                if (monitor.TakeViewerFailure())
+                {
+                    firstLevel.ShowNotice(
+                        L"월드 모니터를 열지 못했습니다. 모니터 화면은 Python 3이 설치된 PC에서 열립니다.");
+                }
             }
         }
     }
