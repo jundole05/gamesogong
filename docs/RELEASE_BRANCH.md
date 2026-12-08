@@ -10,8 +10,10 @@
 `DevTools`가 끄는 것:
 
 - 디버그 순간이동 키(1~5 마을, Shift+1~4 새 지역)
-- 브라우저 월드 모니터(`monitoring/world-state.json` 기록과 메인 게임 진입 시 브라우저 자동 열기)
 - 성능 로그 기본 기록(`performance-logs`). 꺼진 상태에서도 환경 변수 `ERMARIN_PROFILE=1`이면 기록한다.
+
+브라우저 월드 모니터(`monitoring/world-state.json` 기록과 메인 게임 진입 시 브라우저 자동 열기)는
+`DevTools`와 상관없이 두 브랜치 모두에서 동작한다. Python(`py -3` 또는 `python`)이 있어야 화면이 열린다.
 
 ## 규칙
 
