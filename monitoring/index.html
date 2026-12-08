@@ -17,6 +17,12 @@
         select, input, button { background: #233744; color: inherit; border: 1px solid #4c6778; border-radius: 6px; padding: 9px; }
         #connection { padding: 8px 12px; border-radius: 8px; background: #584628; }
         #connection.live { background: #194a3f; }
+        #regions { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+        .stage { display: inline-block; padding: 6px 10px; margin: 8px 0; border-radius: 8px; background: #33404a; }
+        .stage.active { background: #5a4a22; color: #f3dd9b; } .stage.ready { background: #1f5045; color: #b8f0d8; } .stage.done { background: #24433a; color: #9bdfca; }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .chip { padding: 6px 10px; border-radius: 999px; background: #233744; font-size: 13px; }
+        .chip.on { background: #1f5045; color: #b8f0d8; }
         #villages { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
         .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .metric { border-bottom: 1px solid #364753; padding: 8px 0; }
@@ -52,6 +58,13 @@
         <h2>진행 중인 일</h2>
         <div id="quests"></div>
     </section>
+    <section>
+        <h2>탐험 현황</h2>
+        <div id="exploration" class="cards"></div>
+        <div id="regions"></div>
+        <h2>빠른 이동 표지석</h2>
+        <div id="waystones" class="chips"></div>
+    </section>
     <h2>마을별 상태</h2>
     <div id="villages"></div>
     <section>
@@ -86,6 +99,8 @@
             postponed: '연기', cancelled: '취소', held_later: '재예약 후 개최',
             open: '개방', restricted: '제한', community_rules: '공동 규칙', closed_temporarily: '채집 임시 중단',
             inactive: '비활성', active: '진행 중', npc_resolved: '주민 대응', player_resolved: '플레이어 대응', observed: '관측됨',
+            REGION_QUEST_0: '지역 의뢰 · 성채 망루 정찰', REGION_QUEST_1: '지역 의뢰 · 추락지 수정 조사',
+            REGION_QUEST_2: '지역 의뢰 · 옛 나루 확인', REGION_QUEST_3: '지역 의뢰 · 잿불 동굴 정찰',
             EVENT_HERB_PATH: '사라진 약초 길', EVENT_LANTERN_FESTIVAL: '등불 축제', EVENT_RELIC_OBSERVATION: '잔해 관측'
         };
         const label = value => names[value] ?? value ?? '—';
@@ -101,6 +116,44 @@
             if (all) select.append(new Option('모든 마을', ''));
             values.forEach(([id, name]) => select.append(new Option(name, id)));
             if ([...select.options].some(option => option.value === previous)) select.value = previous;
+        }
+        function regionStage(region) {
+            if (region.quest_stage === 'done') return ['완료', 'done'];
+            if (region.quest_ready) return ['게시판에 보고할 차례', 'ready'];
+            if (region.quest_stage === 'active') return ['진행 중', 'active'];
+            return ['게시판에서 받기 전', ''];
+        }
+        function renderExploration(world) {
+            const e = world.exploration;
+            $('exploration').replaceChildren();
+            $('regions').replaceChildren();
+            $('waystones').replaceChildren();
+            if (!e) return;
+            for (const [title, value] of [['지역 의뢰 완료', `${e.region_quests_done} / ${e.region_quests_total}`],
+                ['활성화한 표지석', `${e.waystones_active} / ${e.waystones_total}`], ['연 보물 상자', `${e.chests_opened} / ${e.chests_total}`]]) {
+                const card = el('div', title, 'card');
+                card.append(el('strong', value, 'number'));
+                $('exploration').append(card);
+            }
+            for (const region of world.regions ?? []) {
+                names[region.region_id] = region.name;
+                const card = el('section');
+                const [stageText, stageClass] = regionStage(region);
+                card.append(el('h2', region.name), el('div', `${region.region_id} · ${label(region.from_village_id)}에서 가는 길`, 'muted'));
+                card.append(el('div', `${region.quest_title} · ${stageText}`, `stage ${stageClass}`));
+                const metrics = el('div', undefined, 'metrics');
+                metrics.append(el('div', `랜드마크 조사  ${region.quest_found ? '완료' : '아직'}`, 'metric'),
+                    el('div', `짐승 처치  ${region.quest_kills} / ${region.quest_kill_target}`, 'metric'),
+                    el('div', `보물 상자  ${region.chests_opened} / ${region.chests_total}`, 'metric'),
+                    el('div', `표지석  ${region.waystone_active ? '활성' : '미활성'}`, 'metric'));
+                card.append(metrics, el('p', `랜드마크 위치 (${region.landmark.x.toFixed(1)}, ${region.landmark.y.toFixed(1)})`, 'muted'));
+                $('regions').append(card);
+            }
+            for (const stone of world.waystones ?? []) {
+                const chip = el('span', `${stone.active ? '● ' : '○ '}${stone.name}${stone.kind === 'region' ? ' (새 지역)' : ''}`, stone.active ? 'chip on' : 'chip');
+                chip.title = `(${stone.position.x.toFixed(1)}, ${stone.position.y.toFixed(1)})`;
+                $('waystones').append(chip);
+            }
         }
         function render() {
             if (!snapshot) return;
@@ -132,6 +185,7 @@
                 card.append(el('strong', `${mob.alive} / ${mob.total}`, 'number'));
                 $('counts').append(card);
             }
+            renderExploration(world);
             $('villages').replaceChildren();
             for (const village of world.villages) {
                 const card = el('section');
@@ -175,7 +229,7 @@
                 for (const key of ['wealth', 'goods', 'insight', 'raid_index', 'affinity', 'trust', 'fear', 'resentment']) row.append(el('td', npc[key]));
                 $('npcs').append(row);
             }
-            $('events').replaceChildren(...world.events.map(event => el('p', `${label(event.event_id)} · ${label(event.state)} (${event.event_id})`)));
+            $('events').replaceChildren(...world.events.filter(event => !/^REGION_QUEST_\d+_KILLS$/.test(event.event_id)).map(event => el('p', `${label(event.event_id)} · ${label(event.state)} (${event.event_id})`)));
             $('raw').textContent = JSON.stringify(snapshot, null, 2);
         }
         async function receive() {

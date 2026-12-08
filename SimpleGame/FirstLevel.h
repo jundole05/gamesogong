@@ -670,6 +670,8 @@ namespace tutorial
         bool RegionQuestInteract();
         void RegionQuestKill(Vec2 position);
         void AppendRegionQuestLines(std::vector<QuestLine>& lines) const;
+        static const wchar_t* RegionQuestTitle(int region);
+        static int RegionQuestTarget();
         void Panel(TutorialRenderer& renderer, float x, float y, float width, float height);
         void EffectQuad(TutorialRenderer& renderer,
                         Vec2 centre,

@@ -1,5 +1,4 @@
 #include "WorldMonitor.h"
-#include "BuildOptions.h"
 #include "FirstLevel.h"
 #include "PerformanceProfiler.h"
 #include <windows.h>
@@ -206,6 +205,71 @@ namespace tutorial
             }
             json << "]}";
         }
+        int chestsOpened = 0;
+        for (char opened : chestOpened)
+        {
+            chestsOpened += opened ? 1 : 0;
+        }
+        int waystonesActive = 0;
+        for (size_t i = 0; i < waystones.size(); ++i)
+        {
+            waystonesActive += WaystoneActive(i) ? 1 : 0;
+        }
+        int questsDone = 0;
+        for (int r = 0; r < int(RegionDefinitions().size()); ++r)
+        {
+            questsDone += RegionQuestStage(r) == "done" ? 1 : 0;
+        }
+        json << "],\"exploration\":{\"chests_total\":" << chests.size()
+             << ",\"chests_opened\":" << chestsOpened << ",\"waystones_total\":" << waystones.size()
+             << ",\"waystones_active\":" << waystonesActive
+             << ",\"region_quests_total\":" << RegionDefinitions().size()
+             << ",\"region_quests_done\":" << questsDone << "},\"regions\":[";
+        for (int r = 0; r < int(RegionDefinitions().size()); ++r)
+        {
+            const auto& definition = RegionDefinitions()[r];
+            int regionChests = 0, regionOpened = 0;
+            for (size_t c = 0; c < chests.size() && c < chestRegions.size(); ++c)
+            {
+                if (chestRegions[c] == r)
+                {
+                    ++regionChests;
+                    regionOpened += c < chestOpened.size() && chestOpened[c] ? 1 : 0;
+                }
+            }
+            bool waystoneActive = false;
+            for (size_t i = 0; i < waystones.size(); ++i)
+            {
+                if (waystones[i].village < 0 && waystones[i].region == r)
+                {
+                    waystoneActive = WaystoneActive(i);
+                }
+            }
+            json << (r ? "," : "") << "{\"region_id\":" << Quote(std::string(definition.id))
+                 << ",\"name\":" << Quote(std::wstring(definition.name)) << ",\"from_village_id\":"
+                 << Quote(std::string(VillageDefinitions()[definition.fromVillage].id))
+                 << ",\"centre\":{\"x\":" << definition.centre.x << ",\"y\":" << definition.centre.y << '}'
+                 << ",\"landmark\":{\"x\":" << LandmarkSites()[r].position.x
+                 << ",\"y\":" << LandmarkSites()[r].position.y << '}'
+                 << ",\"quest_title\":" << Quote(std::wstring(RegionQuestTitle(r)))
+                 << ",\"quest_stage\":" << Quote(RegionQuestStage(r)) << ",\"quest_found\":"
+                 << (world.memories.count("region_quest_" + std::to_string(r) + "_found") ? "true" : "false")
+                 << ",\"quest_kills\":" << (std::min)(RegionQuestKills(r), RegionQuestTarget())
+                 << ",\"quest_kill_target\":" << RegionQuestTarget()
+                 << ",\"quest_ready\":" << (RegionQuestReady(r) ? "true" : "false")
+                 << ",\"chests_total\":" << regionChests << ",\"chests_opened\":" << regionOpened
+                 << ",\"waystone_active\":" << (waystoneActive ? "true" : "false") << '}';
+        }
+        json << "],\"waystones\":[";
+        for (size_t i = 0; i < waystones.size(); ++i)
+        {
+            const auto& stone = waystones[i];
+            Vec2 p = stone.actor.GetPosition();
+            json << (i ? "," : "") << "{\"name\":" << Quote(stone.name) << ",\"kind\":\""
+                 << (stone.village >= 0 ? "village" : "region")
+                 << "\",\"active\":" << (WaystoneActive(i) ? "true" : "false")
+                 << ",\"position\":{\"x\":" << p.x << ",\"y\":" << p.y << "}}";
+        }
         json << "],\"events\":[";
         bool comma = false;
         for (const auto& event : world.events)
@@ -277,10 +341,6 @@ namespace tutorial
 
     void WorldMonitor::Publish(const FirstLevel& level, bool focused, bool force, bool running)
     {
-        if (!build::DevTools)
-        {
-            return; // the shipped game writes no monitor snapshot
-        }
         auto now = std::chrono::steady_clock::now();
         if (!force && now < nextPublish)
         {
@@ -336,7 +396,7 @@ namespace tutorial
 
     void WorldMonitor::OpenViewer()
     {
-        if (!build::DevTools || viewerOpened)
+        if (viewerOpened)
         {
             return;
         }

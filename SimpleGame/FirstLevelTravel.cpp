@@ -312,6 +312,16 @@ namespace tutorial
         return false;
     }
 
+    const wchar_t* FirstLevel::RegionQuestTitle(int region)
+    {
+        return region >= 0 && region < int(std::size(RegionQuests)) ? RegionQuests[region].title : L"";
+    }
+
+    int FirstLevel::RegionQuestTarget()
+    {
+        return RegionQuestKillTarget;
+    }
+
     void FirstLevel::AppendRegionQuestLines(std::vector<QuestLine>& lines) const
     {
         for (int region = 0; region < 4 && region < int(RegionDefinitions().size()); ++region)
