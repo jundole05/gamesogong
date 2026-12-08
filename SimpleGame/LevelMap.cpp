@@ -831,8 +831,10 @@ namespace tutorial
                 // Themed footprints can extend beyond the old 22-tile spawn exclusion.
                 Vec2 point(x + .5f, y + .5f);
                 float spawnExclusion = NearestVillage(point) == 0 ? 22.f : 42.f;
+                // Landmark clearings stay free of enemy homes: a monster standing there would block
+                // the landmark (field props keep clear of enemy positions).
                 if (!RoadSignPad(x, y) && VillageAt(point, spawnExclusion) < 0 && roadDistance < 24 &&
-                    Walkable(x + 1, y) && Walkable(x, y + 1))
+                    !LandmarkClearingAt(point) && Walkable(x + 1, y) && Walkable(x, y + 1))
                 {
                     spawnCells.push_back({x + .5f, y + .5f});
                 }
