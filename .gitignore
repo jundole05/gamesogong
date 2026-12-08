@@ -33,3 +33,6 @@ audio-settings.json
 audio-settings.json.*.tmp
 
 _film_assets/
+
+# Submission package built by tools/release/PackageRelease.ps1
+/dist/
