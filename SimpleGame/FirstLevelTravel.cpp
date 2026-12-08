@@ -139,6 +139,7 @@ namespace tutorial
             else
             {
                 travelOpen = true;
+                uiHover = -1;
                 GameAudio().Play("ui_open");
             }
             return true;
@@ -159,6 +160,46 @@ namespace tutorial
         {
             TravelTo(destinations[key - '1']);
         }
+    }
+
+    namespace
+    {
+        // Shared layout of the fast-travel panel (DrawTravelMenu and TravelRowAt).
+        struct TravelLayout
+        {
+            float x, y, w, h;
+
+            explicit TravelLayout(size_t rows) : x(440), y(0), w(400), h(96 + rows * 34.f)
+            {
+                y = 360 - h / 2;
+            }
+
+            float Row(size_t n) const
+            {
+                return y + 60 + n * 34.f;
+            }
+        };
+    } // namespace
+
+    int FirstLevel::TravelRowAt(Vec2 position) const
+    {
+        auto destinations = TravelDestinations();
+        TravelLayout layout(destinations.size());
+        if (position.x < layout.x || position.x >= layout.x + layout.w || position.y < layout.y ||
+            position.y >= layout.y + layout.h)
+        {
+            return -2;
+        }
+        for (size_t n = 0; n < destinations.size(); ++n)
+        {
+            float row = layout.Row(n);
+            if (position.x >= layout.x + 20 && position.x < layout.x + layout.w - 20 &&
+                position.y >= row - 7 && position.y < row + 27)
+            {
+                return int(n);
+            }
+        }
+        return -1;
     }
 
     void FirstLevel::TravelTo(size_t index)
@@ -196,8 +237,8 @@ namespace tutorial
     void FirstLevel::DrawTravelMenu(TutorialRenderer& renderer)
     {
         auto destinations = TravelDestinations();
-        float h = 96 + destinations.size() * 34.f;
-        float x = 440, y = 360 - h / 2, w = 400;
+        TravelLayout layout(destinations.size());
+        float x = layout.x, y = layout.y, w = layout.w, h = layout.h;
         renderer.Rect(0, 0, 1280, 720, Color(0x050a10, .45f));
         if (!renderer.NineSlice("Resources/UI/Inventory_v001/Frames/panel_frame.png", x, y, w, h, 32))
         {
@@ -209,7 +250,11 @@ namespace tutorial
         {
             const auto& stone = waystones[destinations[n]];
             bool here = Squared(hero, stone.actor.GetPosition()) <= 3.5f * 3.5f;
-            float row = y + 60 + n * 34.f;
+            float row = layout.Row(n);
+            if (uiHover == 600 + int(n))
+            {
+                renderer.Rect(x + 20, row - 7, w - 40, 34, Color(0xf1d39c, here ? .06f : .14f));
+            }
             renderer.Text(x + 34, row, std::to_wstring(n + 1), 17, Color(0xf1d39c));
             renderer.Text(x + 64,
                           row,
@@ -217,7 +262,7 @@ namespace tutorial
                           17,
                           Color(here ? 0x8a9290 : (stone.region >= 0 ? 0xc4f0f4 : 0xece5d2)));
         }
-        renderer.Text(640, y + h - 30, L"숫자 키로 이동 · E / Esc 닫기", 13, Color(0x9a9c96), true);
+        renderer.Text(640, y + h - 30, L"숫자 키나 클릭으로 이동 · E / Esc 닫기", 13, Color(0x9a9c96), true);
     }
 
     std::string FirstLevel::RegionQuestStage(int region) const
