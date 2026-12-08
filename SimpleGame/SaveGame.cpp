@@ -87,6 +87,7 @@ namespace tutorial
             FIELD(residents);
             FIELD(explored);
             FIELD(openedChests);
+            FIELD(droppedLoot);
         }
 
         template <class Archive, class Value> void Fields(Archive& archive, Value& value, const SaveSummary*)

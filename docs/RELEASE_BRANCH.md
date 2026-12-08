@@ -45,6 +45,7 @@ Python을 찾지 못하면 게임 안에 "월드 모니터를 열지 못했습�
      코드가 경로로 직접 쓰는 리소스 누락이 있으면 경고를 출력한다. 경고가 없어야 한다.
 4. `dist\Ermarin\SimpleGame.exe`를 직접 실행해 새로 시작 → 저장 → 이어하기, 모니터 열림,
    디버그 키(1~5, Shift+1~4)가 듣지 않는지 확인한 뒤 zip을 제출한다.
+   자세한 순서는 [REGRESSION_CHECKLIST.md](REGRESSION_CHECKLIST.md).
 
 ## 주의: 이름이 `Release` 폴더와 겹친다
 
