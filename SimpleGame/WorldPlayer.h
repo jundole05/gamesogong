@@ -29,7 +29,7 @@ namespace tutorial
             return footContact;
         }
 
-        bool ready = false, visible = true, grip = true, debugProjection = false;
+        bool ready = false, visible = true, grip = true;
         skeletal::MeshRenderer renderer;
 
     private:

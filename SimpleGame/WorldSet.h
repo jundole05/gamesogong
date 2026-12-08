@@ -183,7 +183,6 @@ namespace tutorial
         void Shutdown();
         std::wstring PlayerPath() const;
         bool Enabled(int category) const;
-        bool Toggle(unsigned char key);
         void Build(LevelMap& map,
                    std::vector<Actor>& buildings,
                    const std::vector<Vec2>& protectedPoints,

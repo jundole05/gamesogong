@@ -462,30 +462,6 @@ namespace tutorial
         return true;
     }
 
-    bool WorldSet::Toggle(unsigned char key)
-    {
-        if (key == '`')
-        {
-            occluderFadeEnabled = !occluderFadeEnabled;
-            PerformanceProfiler::Get().WorldEvent("{\"event\":\"occluder_fade_toggle\",\"enabled\":" +
-                                                  std::string(occluderFadeEnabled ? "true" : "false") + "}");
-            return true;
-        }
-        const char* keys = "67890-=[]\\,./;\'kl";
-        for (int i = 0; i < CategoryCount; ++i)
-        {
-            if (key == keys[i])
-            {
-                enabled[i] = !enabled[i];
-                PerformanceProfiler::Get().WorldEvent(
-                    "{\"event\":\"world_resource_toggle\",\"category\":" + std::to_string(i) +
-                    ",\"enabled\":" + (Enabled(i) ? "true" : "false") + "}");
-                return true;
-            }
-        }
-        return false;
-    }
-
     int WorldSet::LootResource(ItemKind kind, const EquipmentItem& item) const
     {
         if (!Enabled(Loot))

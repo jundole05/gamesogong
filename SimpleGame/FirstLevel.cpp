@@ -790,34 +790,6 @@ namespace tutorial
             TravelKey(key);
             return;
         }
-        if (!legacyRendering && worldSet.Toggle(key))
-        {
-            UpdateWorldVisuals(0);
-            Notify(
-                L"3D 종류별 표시 전환: 6 적 · 7 나무 · 8 바위 · 9 풀 · 0 길 · - 집 · = 지면 · [ 다리 · ] 야영지 · \\ 전리품 · , 물가 · . 표식 · / 등불 · ; 침엽수 · 작은따옴표 NPC · K 마을 소품 · L 필드 소품 · ` 가림 투명화");
-            return;
-        }
-        if (key == 'v')
-        {
-            player3D.visible = !player3D.visible;
-            PerformanceProfiler::Get().WorldEvent(
-                player3D.visible && player3D.ready && !legacyRendering
-                    ? "{\"event\":\"world_player_render\",\"mesh_enabled\":true}"
-                    : "{\"event\":\"world_player_render\",\"mesh_enabled\":false}");
-            Notify(player3D.visible ? L"플레이어 3D 표시" : L"플레이어 빌보드 표시");
-            return;
-        }
-        if (key == 'g')
-        {
-            player3D.grip = !player3D.grip;
-            Notify(player3D.grip ? L"검 손가락 보정 켜짐" : L"검 손가락 보정 꺼짐");
-            return;
-        }
-        if (key == 'y')
-        {
-            player3D.debugProjection = !player3D.debugProjection;
-            return;
-        }
         if (health <= 0)
         {
             return;
@@ -2087,20 +2059,6 @@ namespace tutorial
         }
         renderer.Composite();
         DrawHurtVignette(renderer);
-        if (player3D.debugProjection)
-        {
-            auto m = skeletal::WorldCamera(view.x, view.y);
-            auto point = player.GetPosition();
-            Vec2 projected((m.m[0] * point.x + m.m[8] * point.y + m.m[12] + 1) * 640,
-                           (1 - m.m[1] * point.x - m.m[9] * point.y - m.m[13]) * 360);
-            Vec2 expected = Project(point);
-            renderer.Line(expected - Vec2(6, 0), expected + Vec2(6, 0), 2, Color(0xffcc55));
-            renderer.Line(projected - Vec2(0, 6), projected + Vec2(0, 6), 2, Color(0x55ffff));
-            renderer.Text(20,
-                          145,
-                          L"발 투영 오차: " + std::to_wstring(Length(projected - expected)) + L" px",
-                          16);
-        }
         WorldLabels(renderer);
         if (!legacyRendering)
         {
