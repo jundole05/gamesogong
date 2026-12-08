@@ -41,7 +41,7 @@
 </head>
 <body>
     <h1>에르마린 · 월드 모니터</h1>
-    <div class="muted">읽기 전용 · JSON 스냅샷 / 1초 갱신 · 게임 창의 포커스를 잃으면 시뮬레이션은 정지합니다.</div>
+    <div class="muted">읽기 전용 · JSON 스냅샷 / 1초 갱신 · 다른 창을 보거나 게임을 최소화해도 시뮬레이션은 계속됩니다. 멈추려면 게임에서 Esc로 일시정지하세요.</div>
     <div class="toolbar">
         <span id="connection" role="status">게임 데이터 대기 중</span>
         <label>월드 <select id="world"></select></label>
@@ -160,7 +160,7 @@
             const world = snapshot.worlds.find(item => item.world_id === $('world').value);
             if (!world) return;
             for (const village of world.villages) names[village.village_id] = village.name;
-            $('clock').textContent = `${world.world_day}일 · ${['새벽', '아침', '낮', '저녁', '밤'][world.time_segment] ?? '—'} · ${label(world.simulation_status)} · 메시지 #${snapshot.sequence}`;
+            $('clock').textContent = `${world.world_day}일 · ${['새벽', '아침', '낮', '저녁', '밤'][world.time_segment] ?? '—'} · ${label(world.simulation_status)}${world.window_focused === false ? ' (게임 창 비활성)' : ''} · 메시지 #${snapshot.sequence}`;
             $('counts').replaceChildren();
             for (const [key, title] of [['npc_total', '등록 NPC'], ['npc_alive', '생존 NPC'], ['npc_dead', '사망 NPC'], ['mob_alive', '살아 있는 몹'], ['mob_respawning', '재등장 대기 몹'], ['mob_total', '전체 몹 슬롯']]) {
                 const card = el('div', title, 'card');

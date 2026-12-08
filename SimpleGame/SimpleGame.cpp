@@ -279,7 +279,9 @@ namespace
         auto now = Clock::now();
         float dt = std::chrono::duration<float>(now - previous).count();
         previous = now;
-        if (focused)
+        // The game world keeps running when another window has focus (the world monitor shows it
+        // live); only the 3D test scene stops. Keys held at focus loss are cleared in Focus().
+        if (focused || !testMode)
         {
             tutorial::PerformanceProfiler::Get().Count(tutorial::PerfCounter::Updates);
             if (testMode)
@@ -512,14 +514,12 @@ int main(int argc, char** argv)
         {
             break;
         }
-        if (framebufferWidth <= 0 || framebufferHeight <= 0 || glfwGetWindowAttrib(window, GLFW_ICONIFIED))
+        bool hidden =
+            framebufferWidth <= 0 || framebufferHeight <= 0 || glfwGetWindowAttrib(window, GLFW_ICONIFIED);
+        if (hidden && testMode)
         {
             ClearInput();
             previous = Clock::now();
-            if (!testMode)
-            {
-                monitor.Publish(firstLevel, false);
-            }
             glfwWaitEventsTimeout(.05);
             continue;
         }
@@ -536,6 +536,10 @@ int main(int argc, char** argv)
         }
         // The old timer scheduled 16ms after Update, before Present; retain that ordering.
         nextFrame = Clock::now() + WorldInterval;
+        if (hidden)
+        {
+            continue; // minimized: the world keeps simulating, nothing to draw
+        }
         Display();
         if (testMode && !focused)
         {
