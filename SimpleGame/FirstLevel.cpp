@@ -52,6 +52,7 @@ namespace tutorial
 
     void FirstLevel::ResetSession(std::optional<std::uint32_t> seed)
     {
+        auto loadStart = PerformanceProfiler::Clock::now(); // whole world (re)build, for loading time
         chestState.clear(); // a new world starts with every chest closed; RestoreSave reapplies saved ones
         chests.clear();
         chestRegions.clear();
@@ -76,6 +77,13 @@ namespace tutorial
         std::fill(explored.begin(), explored.end(), 0);
         exploredDirty = mapTextureDirty = true;
         mapOpen = false;
+        PerformanceProfiler::Get().WorldEvent(
+            "{\"event\":\"session_world_load\",\"visuals\":" +
+            std::string(worldSet.ready ? "true" : "false") + ",\"cpu_ms\":" +
+            std::to_string(
+                std::chrono::duration<double, std::milli>(PerformanceProfiler::Clock::now() - loadStart)
+                    .count()) +
+            "}");
     }
 
     void FirstLevel::GenerateMap(std::uint32_t seed)

@@ -70,6 +70,18 @@ namespace tutorial
         std::vector<unsigned char> housePlots = std::vector<unsigned char>(CellCount, 0);
         std::vector<unsigned char> propPlots = std::vector<unsigned char>(CellCount, 0);
         bool houseCollision = true;
+
+        // Tiles [x0,x1]x[y0,y1] whose walkability a reservation changes, with their walkable count before.
+        struct ChangedArea
+        {
+            int x0, y0, x1, y1, walkableBefore;
+        };
+
+        int CountWalkable(int x0, int y0, int x1, int y1) const;
+        bool LocalConnected(const ChangedArea& area) const;
+        // After `area` changed: true if every walkable tile is still connected (counts updated).
+        bool KeepsConnected(const ChangedArea& area);
+        bool ReservePropArea(Vec2 centre, Vec2 halfSize, const ChangedArea* changed);
         std::vector<unsigned char> roadCells; // tiles of the carved roads (fixed layout, not random)
         void BuildRoadCells();
         // Path search scratch reused between calls: a cell's cost/parent is valid only when its stamp

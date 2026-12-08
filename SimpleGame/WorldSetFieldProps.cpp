@@ -34,6 +34,60 @@ namespace tutorial
         {
             return NearestRoadPoint(p);
         }
+
+        // Road points bucketed in 8-tile cells. Placement asks "is a road within r tiles, and where?"
+        // for every tile of the map; scanning all road points for each was most of the loading time.
+        class RoadGrid
+        {
+        public:
+            static constexpr int Cell = 8;
+
+            RoadGrid() : columns(LevelMap::Width / Cell + 1), rows(LevelMap::Height / Cell + 1)
+            {
+                cells.resize(size_t(columns * rows));
+                for (const auto& path : RoadPaths())
+                {
+                    for (Vec2 q : path.points)
+                    {
+                        int cx = (std::max)(0, (std::min)(columns - 1, int(q.x) / Cell));
+                        int cy = (std::max)(0, (std::min)(rows - 1, int(q.y) / Cell));
+                        cells[size_t(cy * columns + cx)].push_back(q);
+                    }
+                }
+            }
+
+            // True when a road point lies closer than `radius`; `road` is then the nearest one.
+            bool Near(Vec2 p, float radius, Vec2& road) const
+            {
+                int x0 = (std::max)(0, int(std::floor((p.x - radius) / Cell)));
+                int x1 = (std::min)(columns - 1, int(std::floor((p.x + radius) / Cell)));
+                int y0 = (std::max)(0, int(std::floor((p.y - radius) / Cell)));
+                int y1 = (std::min)(rows - 1, int(std::floor((p.y + radius) / Cell)));
+                float best = radius * radius;
+                bool found = false;
+                for (int cy = y0; cy <= y1; ++cy)
+                {
+                    for (int cx = x0; cx <= x1; ++cx)
+                    {
+                        for (Vec2 q : cells[size_t(cy * columns + cx)])
+                        {
+                            float squared = Squared(p, q);
+                            if (squared < best)
+                            {
+                                best = squared;
+                                road = q;
+                                found = true;
+                            }
+                        }
+                    }
+                }
+                return found;
+            }
+
+        private:
+            int columns, rows;
+            std::vector<std::vector<Vec2>> cells;
+        };
     } // namespace
 
     void WorldSet::BuildFieldProps(LevelMap& map, const std::vector<Vec2>& protectedPoints)
@@ -43,6 +97,8 @@ namespace tutorial
             return;
         }
         auto buildStart = PerformanceProfiler::Clock::now();
+        const RoadGrid roads;
+        Vec2 nearestRoad;
         fieldProps.reserve(256); // Owners of the post and its arrow attachments must stay stable.
         signLabels.reserve(60);
 
@@ -75,6 +131,25 @@ namespace tutorial
         auto valid = [&](int resource, Vec2 p, Footprint box, bool sight)
         {
             Footprint collider = TileBounds(box);
+            // Cheapest test first: most candidates fail on the ground under them.
+            for (int y = int(collider.centre.y - collider.half.y);
+                 y < int(collider.centre.y + collider.half.y);
+                 ++y)
+            {
+                for (int x = int(collider.centre.x - collider.half.x);
+                     x < int(collider.centre.x + collider.half.x);
+                     ++x)
+                {
+                    Ground tile = map.At(x, y);
+                    if (x < 1 || y < 1 || x >= LevelMap::Width - 1 || y >= LevelMap::Height - 1 ||
+                        map.ProtectedRoad(x, y) || map.HousePlot(x, y) ||
+                        (tile != Ground::Grass && !(sight && tile == Ground::Tree)) ||
+                        (tile == Ground::Grass && !map.Walkable(x, y)))
+                    {
+                        return false;
+                    }
+                }
+            }
             for (Vec2 point : protectedPoints)
             {
                 if (collider.Distance(point) < 1.5f)
@@ -95,24 +170,6 @@ namespace tutorial
                     (sight && other.sight && Squared(p, other.point) < 1600))
                 {
                     return false;
-                }
-            }
-            for (int y = int(collider.centre.y - collider.half.y);
-                 y < int(collider.centre.y + collider.half.y);
-                 ++y)
-            {
-                for (int x = int(collider.centre.x - collider.half.x);
-                     x < int(collider.centre.x + collider.half.x);
-                     ++x)
-                {
-                    Ground tile = map.At(x, y);
-                    if (x < 1 || y < 1 || x >= LevelMap::Width - 1 || y >= LevelMap::Height - 1 ||
-                        map.ProtectedRoad(x, y) || map.HousePlot(x, y) ||
-                        (tile != Ground::Grass && !(sight && tile == Ground::Tree)) ||
-                        (tile == Ground::Grass && !map.Walkable(x, y)))
-                    {
-                        return false;
-                    }
                 }
             }
             return resources[resource]->loaded;
@@ -274,7 +331,7 @@ namespace tutorial
                         Vec2 p(x + .5f, y + .5f);
                         if (x < 2 || y < 2 || x >= LevelMap::Width - 2 || y >= LevelMap::Height - 2 ||
                             OuterRegionAt(p) != region || LandmarkClearingAt(p) ||
-                            Squared(p, NearestRoad(p)) < 64 || !openGround(p, 1))
+                            roads.Near(p, 8, nearestRoad) || !openGround(p, 1))
                         {
                             continue;
                         }
@@ -326,7 +383,7 @@ namespace tutorial
                     Vec2 p(x + .5f, y + .5f);
                     if (x < 4 || y < 4 || x >= LevelMap::Width - 4 || y >= LevelMap::Height - 4 ||
                         OuterRegionAt(p) != region || LandmarkClearingAt(p) ||
-                        map.At(x, y) != Ground::Grass || Squared(p, NearestRoad(p)) < 25)
+                        map.At(x, y) != Ground::Grass || roads.Near(p, 5, nearestRoad))
                     {
                         continue;
                     }
@@ -440,7 +497,7 @@ namespace tutorial
                         {
                             continue;
                         }
-                        Vec2 facing = NearestRoad(p) - p;
+                        Vec2 facing = (roads.Near(p, 16, nearestRoad) ? nearestRoad : NearestRoad(p)) - p;
                         int quarter = int(std::round(std::atan2(-facing.x, -facing.y) / (skeletal::Pi / 2)));
                         auto tie = Hash(map.Seed(), serial, int(p.y) * LevelMap::Width + int(p.x));
                         float score = std::abs(float(shift)) * .2f + float(tie & 65535u) / 65535.f * 3 +
@@ -508,11 +565,15 @@ namespace tutorial
                 for (int x = 3; x < LevelMap::Width - 3; ++x)
                 {
                     Vec2 p(x + .5f, y + .5f);
-                    Vec2 road = NearestRoad(p), facing = road - p;
-                    float distance = std::sqrt(Squared(p, road));
+                    float farthest = resource == AbandonedCart ? 8.f : 15.f;
                     if (map.At(x, y) != Ground::Grass || VillageAt(p, 32) >= 0 ||
-                        distance < (resource == AbandonedCart ? 4 : 6) ||
-                        distance > (resource == AbandonedCart ? 8 : 15))
+                        !roads.Near(p, farthest + .01f, nearestRoad))
+                    {
+                        continue;
+                    }
+                    Vec2 facing = nearestRoad - p;
+                    float distance = std::sqrt(Squared(p, nearestRoad));
+                    if (distance < (resource == AbandonedCart ? 4 : 6) || distance > farthest)
                     {
                         continue;
                     }

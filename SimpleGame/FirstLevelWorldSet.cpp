@@ -6,6 +6,7 @@ namespace tutorial
 {
     void FirstLevel::BuildWorldVisuals()
     {
+        auto buildStart = PerformanceProfiler::Clock::now();
         mapTextureDirty = true; // houses and props reshape the map; redraw the map picture
         std::unique_ptr<LevelMap> legacyMap;
         if (legacyRendering)
@@ -173,6 +174,12 @@ namespace tutorial
             flow = map.Distances(player.GetPosition(), 24);
         }
         UpdateWorldVisuals(0);
+        PerformanceProfiler::Get().WorldEvent(
+            "{\"event\":\"world_visuals_build\",\"cpu_ms\":" +
+            std::to_string(
+                std::chrono::duration<double, std::milli>(PerformanceProfiler::Clock::now() - buildStart)
+                    .count()) +
+            "}");
     }
 
     void FirstLevel::ResolveNpcSpacing()
