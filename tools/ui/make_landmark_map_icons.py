@@ -2,7 +2,7 @@
 
   python tools/ui/make_landmark_map_icons.py
 writes Resources/UI/Hud_v001/Map/map_landmark_<fortress|seraph|marsh|ember>_v001.png
-and map_chest_v001.png (an unopened reward chest)
+map_chest_v001.png (an unopened reward chest) and map_waystone[_off]_v001.png (active / not yet active)
 """
 
 import os
@@ -47,6 +47,24 @@ CHEST = [
     "..kkkkkkkkkkkk..",
     "................",
     "................",
+    "................",
+]
+WAYSTONE = [
+    "................",
+    ".......kk.......",
+    "......kCck......",
+    "......kcck......",
+    ".......kk.......",
+    "......kSSk......",
+    "......kScSk.....",
+    "......kSSSk.....",
+    ".....kSdSSk.....",
+    ".....kSSSSk.....",
+    ".....kSdSSk.....",
+    "....kSSSSSSk....",
+    "...kssssssssk...",
+    "..kssssssssssk..",
+    "..kkkkkkkkkkkk..",
     "................",
 ]
 ICONS = {
@@ -128,6 +146,8 @@ ICONS = {
 def main():
     os.makedirs(OUT, exist_ok=True)
     ICONS["chest"] = CHEST
+    ICONS["waystone"] = WAYSTONE
+    ICONS["waystone_off"] = [row.replace("C", "S").replace("c", "s") for row in WAYSTONE]
     for name, rows in ICONS.items():
         assert len(rows) == 16 and all(len(r) == 16 for r in rows), name
         image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
@@ -135,7 +155,8 @@ def main():
             for x, ch in enumerate(row):
                 if PALETTE[ch]:
                     image.putpixel((x, y), PALETTE[ch])
-        file = "map_chest_v001.png" if name == "chest" else "map_landmark_" + name + "_v001.png"
+        plain = name in ("chest", "waystone", "waystone_off")
+        file = "map_" + name + "_v001.png" if plain else "map_landmark_" + name + "_v001.png"
         image.save(os.path.join(OUT, file))
         print("ICON", name)
 

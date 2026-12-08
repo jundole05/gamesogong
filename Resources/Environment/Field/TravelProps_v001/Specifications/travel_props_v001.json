@@ -1,0 +1,35 @@
+{
+  "waystone": {
+    "title": "fast-travel waystone with a cyan crystal",
+    "triangles": 308,
+    "materials": [
+      "game_stone_bld_v001",
+      "travel_crystal_v001",
+      "bld_dark_v001",
+      "game_needles_bld_v001"
+    ],
+    "footprint_m": [
+      2.02,
+      1.74
+    ],
+    "height_m": 3.44
+  },
+  "quest_board": {
+    "title": "region quest notice board",
+    "triangles": 300,
+    "materials": [
+      "game_planks_bld_v001",
+      "game_tile_red_bld_v001",
+      "game_paper_bld_v001",
+      "bld_dark_v001",
+      "bld_iron_v001",
+      "bld_lamp_v001",
+      "game_stone_bld_v001"
+    ],
+    "footprint_m": [
+      2.38,
+      0.8
+    ],
+    "height_m": 2.35
+  }
+}
