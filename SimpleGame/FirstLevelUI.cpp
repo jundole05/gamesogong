@@ -418,6 +418,10 @@ namespace tutorial
         {
             target = hovered(statButtons, 100);
         }
+        if (travelOpen && screen == Screen::Play && TravelRowAt(position) >= 0)
+        {
+            target = 600 + TravelRowAt(position);
+        }
         int choice = DialogueChoiceAt(position);
         if (target < 0 && choice >= 0)
         {
@@ -468,6 +472,21 @@ namespace tutorial
         if ((cutscene.kind != 0 || mapOpen) && screen == Screen::Play)
         {
             return; // The cutscene or the full map owns the screen.
+        }
+        if (travelOpen && screen == Screen::Play)
+        {
+            // The fast-travel panel owns the screen: a row travels, a click outside closes it.
+            int row = TravelRowAt(position);
+            auto destinations = TravelDestinations();
+            if (row >= 0 && size_t(row) < destinations.size())
+            {
+                TravelTo(destinations[row]);
+            }
+            else if (row == -2)
+            {
+                TravelKey(27);
+            }
+            return;
         }
         if (health <= 0)
         {

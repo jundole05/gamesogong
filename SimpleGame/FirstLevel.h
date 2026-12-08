@@ -663,6 +663,7 @@ namespace tutorial
         void TravelKey(unsigned char key);
         void TravelTo(size_t index);
         void DrawTravelMenu(TutorialRenderer& renderer);
+        int TravelRowAt(Vec2 position) const; // -1 none, -2 outside the panel
         void ArriveAt(Vec2 destination);
         std::string RegionQuestStage(int region) const;
         int RegionQuestKills(int region) const;

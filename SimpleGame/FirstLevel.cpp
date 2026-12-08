@@ -52,6 +52,7 @@ namespace tutorial
 
     void FirstLevel::ResetSession(std::optional<std::uint32_t> seed)
     {
+        auto loadStart = PerformanceProfiler::Clock::now(); // whole world (re)build, for loading time
         chestState.clear(); // a new world starts with every chest closed; RestoreSave reapplies saved ones
         chests.clear();
         chestRegions.clear();
@@ -76,6 +77,13 @@ namespace tutorial
         std::fill(explored.begin(), explored.end(), 0);
         exploredDirty = mapTextureDirty = true;
         mapOpen = false;
+        PerformanceProfiler::Get().WorldEvent(
+            "{\"event\":\"session_world_load\",\"visuals\":" +
+            std::string(worldSet.ready ? "true" : "false") + ",\"cpu_ms\":" +
+            std::to_string(
+                std::chrono::duration<double, std::milli>(PerformanceProfiler::Clock::now() - loadStart)
+                    .count()) +
+            "}");
     }
 
     void FirstLevel::GenerateMap(std::uint32_t seed)
@@ -533,7 +541,15 @@ namespace tutorial
         {
             return;
         }
-        if (OpenNearbyChest() || TravelInteract() || RegionQuestInteract())
+        auto reachable = [this](const Loot& item)
+        {
+            return item.IsActive() && Length(item.GetPosition() - player.GetPosition()) <= 1.8f &&
+                   ClearLine(player.GetPosition(), item.GetPosition());
+        };
+        // Loot within reach comes first, so drops next to a chest, waystone or quest board can be
+        // picked up; with nothing to pick up, E reaches those objects instead.
+        bool lootInReach = std::any_of(loot.begin(), loot.end(), reachable);
+        if (!lootInReach && (OpenNearbyChest() || TravelInteract() || RegionQuestInteract()))
         {
             return;
         }
@@ -541,8 +557,7 @@ namespace tutorial
         bool bagFull = false;
         for (auto& item : loot)
         {
-            if (!item.IsActive() || Length(item.GetPosition() - player.GetPosition()) > 1.8f ||
-                !ClearLine(player.GetPosition(), item.GetPosition()))
+            if (!reachable(item))
             {
                 continue;
             }
@@ -568,6 +583,11 @@ namespace tutorial
             }
         }
 
+        // Only equipment that did not fit was in reach: let E still use the object beside it.
+        if (picked == 0 && bagFull && (OpenNearbyChest() || TravelInteract() || RegionQuestInteract()))
+        {
+            return;
+        }
         if (bagFull)
         {
             GameAudio().Play("ui_error");

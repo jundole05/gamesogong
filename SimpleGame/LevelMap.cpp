@@ -66,6 +66,7 @@ namespace tutorial
         housePlots.assign(CellCount, 0);
         propPlots.assign(CellCount, 0);
         houseCollision = collision;
+        reachableCount = -1; // walkability changed: the next reservation re-counts the whole map
     }
 
     bool LevelMap::ProtectedRoad(int x, int y) const
@@ -139,6 +140,7 @@ namespace tutorial
                 return false;
             }
         }
+        ChangedArea area{x0, y0, x1, y1, CountWalkable(x0, y0, x1, y1)};
         for (int y = y0; y <= y1; ++y)
         {
             for (int x = x0; x <= x1; ++x)
@@ -146,23 +148,7 @@ namespace tutorial
                 housePlots[y * Width + x] = 1;
             }
         }
-        auto distance = Distances(Camp());
-        int reachable = 0, walkable = 0;
-        for (int y = 0; y < Height; ++y)
-        {
-            for (int x = 0; x < Width; ++x)
-            {
-                if (Walkable(x, y))
-                {
-                    ++walkable;
-                }
-                if (distance[y * Width + x] >= 0)
-                {
-                    ++reachable;
-                }
-            }
-        }
-        if (reachable != walkable)
+        if (!KeepsConnected(area))
         {
             for (int y = y0; y <= y1; ++y)
             {
@@ -173,12 +159,124 @@ namespace tutorial
             }
             return false;
         }
+        return true;
+    }
+
+    int LevelMap::CountWalkable(int x0, int y0, int x1, int y1) const
+    {
+        int count = 0;
+        for (int y = y0; y <= y1; ++y)
+        {
+            for (int x = x0; x <= x1; ++x)
+            {
+                count += Walkable(x, y);
+            }
+        }
+        return count;
+    }
+
+    bool LevelMap::LocalConnected(const ChangedArea& area) const
+    {
+        // Any old route through the changed tiles entered and left it through the ring of tiles
+        // around it, so if every walkable tile of that ring (and of the area) still reaches the others
+        // nearby, the whole map is still connected. Unproven cases fall back to the full search.
+        constexpr int Margin = 16;
+        int wx0 = (std::max)(0, area.x0 - Margin), wx1 = (std::min)(Width - 1, area.x1 + Margin);
+        int wy0 = (std::max)(0, area.y0 - Margin), wy1 = (std::min)(Height - 1, area.y1 + Margin);
+        int ww = wx1 - wx0 + 1;
+        std::vector<int> seeds;
+        int ringSeed = -1;
+        for (int y = area.y0 - 1; y <= area.y1 + 1; ++y)
+        {
+            for (int x = area.x0 - 1; x <= area.x1 + 1; ++x)
+            {
+                if (x < wx0 || y < wy0 || x > wx1 || y > wy1 || !Walkable(x, y))
+                {
+                    continue;
+                }
+                int at = (y - wy0) * ww + (x - wx0);
+                seeds.push_back(at);
+                if (ringSeed < 0 && (x < area.x0 || x > area.x1 || y < area.y0 || y > area.y1))
+                {
+                    ringSeed = at;
+                }
+            }
+        }
+        if (seeds.empty())
+        {
+            return true;
+        }
+        if (ringSeed < 0)
+        {
+            return false; // only changed tiles are walkable here: let the full search decide
+        }
+        std::vector<unsigned char> seen(size_t(ww * (wy1 - wy0 + 1)), 0);
+        std::vector<int> pending{ringSeed};
+        seen[ringSeed] = 1;
+        while (!pending.empty())
+        {
+            int at = pending.back();
+            pending.pop_back();
+            int x = wx0 + at % ww, y = wy0 + at / ww;
+            for (int k = 0; k < 4; ++k)
+            {
+                int nx = x + (k == 0) - (k == 1), ny = y + (k == 2) - (k == 3);
+                if (nx < wx0 || ny < wy0 || nx > wx1 || ny > wy1 || !Walkable(nx, ny))
+                {
+                    continue;
+                }
+                int next = (ny - wy0) * ww + (nx - wx0);
+                if (!seen[next])
+                {
+                    seen[next] = 1;
+                    pending.push_back(next);
+                }
+            }
+        }
+        for (int at : seeds)
+        {
+            if (!seen[at])
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    bool LevelMap::KeepsConnected(const ChangedArea& area)
+    {
+        int walkableAfter =
+            walkableCount - area.walkableBefore + CountWalkable(area.x0, area.y0, area.x1, area.y1);
+        if (reachableCount == walkableCount && LocalConnected(area))
+        {
+            walkableCount = reachableCount = walkableAfter;
+            return true;
+        }
+        auto distance = Distances(Camp());
+        int reachable = 0, walkable = 0;
+        for (int y = 0; y < Height; ++y)
+        {
+            for (int x = 0; x < Width; ++x)
+            {
+                walkable += Walkable(x, y);
+                reachable += distance[y * Width + x] >= 0;
+            }
+        }
+        if (reachable != walkable)
+        {
+            return false;
+        }
         reachableCount = reachable;
         walkableCount = walkable;
         return true;
     }
 
     bool LevelMap::ReserveProp(Vec2 centre, Vec2 halfSize)
+    {
+        return ReservePropArea(centre, halfSize, nullptr);
+    }
+
+    bool LevelMap::ReservePropArea(Vec2 centre, Vec2 halfSize, const ChangedArea* changed)
     {
         int x0 = int(std::floor(centre.x - halfSize.x)), x1 = int(std::ceil(centre.x + halfSize.x)) - 1;
         int y0 = int(std::floor(centre.y - halfSize.y)), y1 = int(std::ceil(centre.y + halfSize.y)) - 1;
@@ -201,6 +299,8 @@ namespace tutorial
                 land += tile != Ground::Water;
             }
         }
+        // A caller that already changed tiles (cleared trees) passes the larger area it touched.
+        ChangedArea area = changed ? *changed : ChangedArea{x0, y0, x1, y1, CountWalkable(x0, y0, x1, y1)};
         for (int y = y0; y <= y1; ++y)
         {
             for (int x = x0; x <= x1; ++x)
@@ -208,21 +308,11 @@ namespace tutorial
                 propPlots[y * Width + x] = 1;
             }
         }
-        if (!land)
+        if (!land && !changed)
         {
             return true; // Water remains water; no walkability changed.
         }
-        auto distance = Distances(Camp());
-        int reachable = 0, walkable = 0;
-        for (int y = 0; y < Height; ++y)
-        {
-            for (int x = 0; x < Width; ++x)
-            {
-                walkable += Walkable(x, y);
-                reachable += distance[y * Width + x] >= 0;
-            }
-        }
-        if (reachable != walkable)
+        if (!KeepsConnected(area))
         {
             for (int y = y0; y <= y1; ++y)
             {
@@ -233,8 +323,6 @@ namespace tutorial
             }
             return false;
         }
-        reachableCount = reachable;
-        walkableCount = walkable;
         return true;
     }
 
@@ -251,6 +339,7 @@ namespace tutorial
         {
             return false;
         }
+        ChangedArea area{x0, y0, x1, y1, CountWalkable(x0, y0, x1, y1)};
         std::vector<int> cleared;
         for (int y = y0; y <= y1; ++y)
         {
@@ -271,7 +360,7 @@ namespace tutorial
         {
             cells[at] = Ground::Grass;
         }
-        if (!ReserveProp(centre, halfSize))
+        if (!ReservePropArea(centre, halfSize, &area))
         {
             for (int at : cleared)
             {
@@ -831,8 +920,10 @@ namespace tutorial
                 // Themed footprints can extend beyond the old 22-tile spawn exclusion.
                 Vec2 point(x + .5f, y + .5f);
                 float spawnExclusion = NearestVillage(point) == 0 ? 22.f : 42.f;
+                // Landmark clearings stay free of enemy homes: a monster standing there would block
+                // the landmark (field props keep clear of enemy positions).
                 if (!RoadSignPad(x, y) && VillageAt(point, spawnExclusion) < 0 && roadDistance < 24 &&
-                    Walkable(x + 1, y) && Walkable(x, y + 1))
+                    !LandmarkClearingAt(point) && Walkable(x + 1, y) && Walkable(x, y + 1))
                 {
                     spawnCells.push_back({x + .5f, y + .5f});
                 }
