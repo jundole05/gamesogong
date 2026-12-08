@@ -65,12 +65,13 @@ namespace tutorial
 
         std::vector<Placed> placed;
         unsigned clearedTrees = 0;
-        const wchar_t* names[] = {L"이정표",         L"방향 화살표",        L"돌무더기",       L"길가 쉼터",
-                                  L"탑 폐허",        L"돌 원형 제단",       L"버려진 수레",    L"사당",
-                                  L"옛 성채 망루",   L"세라프 잔해",        L"물에 잠긴 나루", L"잿불 동굴",
-                                  L"무너진 성벽",    L"부서진 투석기",      L"수정 무리",      L"선체 조각",
-                                  L"물에 잠긴 고목", L"버려진 수상 오두막", L"잿불 분화구",    L"현무암 기둥",
-                                  L"보물상자",       L"열린 보물상자"};
+        const wchar_t* names[] = {
+            L"이정표",         L"방향 화살표",        L"돌무더기",         L"길가 쉼터",
+            L"탑 폐허",        L"돌 원형 제단",       L"버려진 수레",      L"사당",
+            L"옛 성채 망루",   L"세라프 잔해",        L"물에 잠긴 나루",   L"잿불 동굴",
+            L"무너진 성벽",    L"부서진 투석기",      L"수정 무리",        L"선체 조각",
+            L"물에 잠긴 고목", L"버려진 수상 오두막", L"잿불 분화구",      L"현무암 기둥",
+            L"보물상자",       L"열린 보물상자",      L"빠른 이동 표지석", L"지역 의뢰 게시판"};
         auto valid = [&](int resource, Vec2 p, Footprint box, bool sight)
         {
             Footprint collider = TileBounds(box);
@@ -165,6 +166,64 @@ namespace tutorial
                 PerformanceProfiler::Get().WorldEvent(
                     "{\"event\":\"landmark_placement_failed\",\"resource\":\"" +
                     std::string(ResourceKey(LandmarkFortress + int(i))) + "\"}");
+            }
+        }
+
+        // Fast-travel waystones and region quest boards. In a village: the nearest free spot to a point
+        // beside the centre; in a region: beside the landmark, across from its chest.
+        auto placeNear = [&](int resource, Vec2 around, float from, float to, TravelSite& site)
+        {
+            for (float radius = from; radius <= to && !site.placed; radius += 1)
+            {
+                int steps = (std::max)(8, int(radius * 4));
+                for (int k = 0; k < steps && !site.placed; ++k)
+                {
+                    float angle = k * 2 * skeletal::Pi / steps;
+                    Vec2 p(std::floor(around.x + std::cos(angle) * radius) + .5f,
+                           std::floor(around.y + std::sin(angle) * radius) + .5f);
+                    Vec2 toward = around - p;
+                    int quarter = int(std::round(std::atan2(-toward.x, -toward.y) / (skeletal::Pi / 2)));
+                    if (place(resource, p, (quarter + 4) % 4, false))
+                    {
+                        site.position = p;
+                        site.placed = true;
+                    }
+                }
+            }
+        };
+        if (resources[Waystone]->loaded)
+        {
+            for (int village = 0; village < int(VillageDefinitions().size()); ++village)
+            {
+                TravelSite site;
+                site.village = village;
+                placeNear(Waystone, VillageDefinitions()[village].centre, 4, 18, site);
+                waystoneSites.push_back(site);
+            }
+            for (int region = 0; region < int(LandmarkSites().size()) && region < 4; ++region)
+            {
+                const auto& landmark = LandmarkSites()[region];
+                Vec2 side(-landmark.facing.y, landmark.facing.x);
+                TravelSite site;
+                site.region = region;
+                placeNear(Waystone, landmark.position + landmark.facing * 9.5f - side * 3.5f, 0, 5, site);
+                waystoneSites.push_back(site);
+            }
+        }
+        if (resources[QuestBoard]->loaded)
+        {
+            for (int region = 0; region < int(RegionDefinitions().size()) && region < 4; ++region)
+            {
+                TravelSite site;
+                site.region = region;
+                site.village = RegionDefinitions()[region].fromVillage;
+                const auto& village = VillageDefinitions()[site.village];
+                // Toward the region road, so the board stands on the way out.
+                Vec2 out = RoadPaths()[VillageRoads().size() + region].At(14) - village.centre;
+                float length = std::sqrt(out.x * out.x + out.y * out.y);
+                Vec2 around = village.centre + (length > .01f ? out * (8 / length) : Vec2(0, 8));
+                placeNear(QuestBoard, around, 0, 14, site);
+                questBoardSites.push_back(site);
             }
         }
 
@@ -517,8 +576,14 @@ namespace tutorial
             ",\"sights_target\":" + std::to_string(target) + ",\"sights_placed\":" + std::to_string(sights) +
             ",\"cleared_tree_tiles\":" + std::to_string(clearedTrees) + ",\"landmarks\":" +
             std::to_string(landmarks) + ",\"region_props\":" + std::to_string(regionProps) +
-            ",\"chests\":" + std::to_string(chestSites.size()) + ",\"sight_type_counts\":" + typeCounts +
-            ",\"complete\":" + (complete ? "true" : "false") +
+            ",\"chests\":" + std::to_string(chestSites.size()) + ",\"waystones\":" +
+            std::to_string(std::count_if(waystoneSites.begin(),
+                                         waystoneSites.end(),
+                                         [](const TravelSite& t)
+                                         {
+                                             return t.placed;
+                                         })) +
+            ",\"sight_type_counts\":" + typeCounts + ",\"complete\":" + (complete ? "true" : "false") +
             ",\"placement_cpu_ms\":" + std::to_string(placementMs) + ",\"spawn_candidates_pruned\":" +
             std::to_string(spawnBefore - map.SpawnCells().size()) + ",\"all_walkable_connected\":" +
             (map.WalkableCount() == map.ReachableCount() ? "true" : "false") + "}");

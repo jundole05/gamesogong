@@ -55,6 +55,9 @@ namespace tutorial
         chests.clear();
         chestRegions.clear();
         chestOpened.clear();
+        waystones.clear();
+        questBoards.clear();
+        travelOpen = false;
         progress = RpgProgress();
         time = 0;
         allocatedPoint = false;
@@ -459,6 +462,7 @@ namespace tutorial
         enemy.windup = 0;
         enemy.respawn = MonsterRespawnSeconds;
         ++progress.kills;
+        RegionQuestKill(enemy.GetPosition());
         int experience = 20 + enemy.level * 5 + enemy.kind * 5;
         bool levelUp = progress.GainExperience(experience);
         effects.push_back({enemy.GetPosition(),
@@ -528,7 +532,7 @@ namespace tutorial
         {
             return;
         }
-        if (OpenNearbyChest())
+        if (OpenNearbyChest() || TravelInteract() || RegionQuestInteract())
         {
             return;
         }
@@ -714,6 +718,14 @@ namespace tutorial
             Notify(L"디버그 순간이동: " + name + L" 근처에 안전한 도착 위치가 없습니다.");
             return;
         }
+        ArriveAt(destination);
+        keys[key] = true; // Consume keyboard repeat until this key is released.
+        Notify(L"디버그 순간이동: " + name);
+        PerformanceProfiler::Get().WorldEvent("{\"event\":\"debug_teleport\",\"place\":\"" + id + "\"}");
+    }
+
+    void FirstLevel::ArriveAt(Vec2 destination)
+    {
         player.SetPosition(destination);
         camera = destination;
         shakeTime = 0;
@@ -728,10 +740,8 @@ namespace tutorial
         flowTimer = .25f;
         world.region = RegionAt(destination);
         ClearInput();
-        keys[key] = true; // Consume keyboard repeat until this key is released.
         UpdateWorldVisuals(0);
-        Notify(L"디버그 순간이동: " + name);
-        PerformanceProfiler::Get().WorldEvent("{\"event\":\"debug_teleport\",\"place\":\"" + id + "\"}");
+        MarkExplored();
     }
 
     void FirstLevel::KeyDown(unsigned char raw)
@@ -773,6 +783,11 @@ namespace tutorial
         if (HasSaveMenu())
         {
             MenuKey(key);
+            return;
+        }
+        if (travelOpen && screen == Screen::Play)
+        {
+            TravelKey(key);
             return;
         }
         if (!legacyRendering && worldSet.Toggle(key))
@@ -1236,6 +1251,7 @@ namespace tutorial
 
         camera = camera + (player.GetPosition() - camera) * (1 - std::exp(-6 * dt));
         MarkExplored();
+        UpdateWaystones();
         if (cutscene.kind != 0)
         {
             camera = CutsceneCamera();
@@ -2166,6 +2182,10 @@ namespace tutorial
                        if (mapOpen && screen == Screen::Play)
                        {
                            DrawFullMap(renderer);
+                       }
+                       if (travelOpen && screen == Screen::Play)
+                       {
+                           DrawTravelMenu(renderer);
                        }
                        // The inventory and stats panels fill the screen; the action bar would cover them.
                        if (screen == Screen::Play || screen == Screen::Pause)

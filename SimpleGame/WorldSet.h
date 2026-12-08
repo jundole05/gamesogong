@@ -121,6 +121,8 @@ namespace tutorial
             RegionEmberPillars,
             ChestClosed,
             ChestOpen,
+            Waystone,
+            QuestBoard,
             LootWeaponGuardianT1,
             LootWeaponGuardianT2,
             LootWeaponGuardianT3,
@@ -217,6 +219,25 @@ namespace tutorial
         const std::vector<ChestSite>& ChestSites() const
         {
             return chestSites;
+        }
+
+        // Fast-travel waystones (one per village, then one per outer region) and the region quest boards
+        // (index = outer region, in the village its road starts from). `placed` is false if no spot was free.
+        struct TravelSite
+        {
+            Vec2 position;
+            int village = -1, region = -1;
+            bool placed = false;
+        };
+
+        const std::vector<TravelSite>& WaystoneSites() const
+        {
+            return waystoneSites;
+        }
+
+        const std::vector<TravelSite>& QuestBoardSites() const
+        {
+            return questBoardSites;
         }
 
         struct OcclusionTarget
@@ -363,6 +384,7 @@ namespace tutorial
 
         std::vector<Festival> festival;
         std::vector<ChestSite> chestSites;
+        std::vector<TravelSite> waystoneSites, questBoardSites;
         std::vector<Faded> faded;
         std::vector<OcclusionTarget> occlusionTargets;
         std::map<std::uint64_t, float> occluderAlphas;

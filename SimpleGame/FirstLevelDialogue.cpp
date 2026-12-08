@@ -152,6 +152,8 @@ namespace tutorial
             lines.push_back({L"잔해 관측", L"관측한 것을 전달했습니다", QuestState::Done});
         }
 
+        AppendRegionQuestLines(lines);
+
         // Things to do first, finished lines last.
         std::stable_sort(lines.begin(),
                          lines.end(),

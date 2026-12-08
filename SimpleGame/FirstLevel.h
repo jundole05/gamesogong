@@ -636,6 +636,40 @@ namespace tutorial
         std::vector<int> chestRegions;
         std::vector<char> chestOpened;
         std::string chestState; // '0'/'1' per chest, applied when the chests are (re)created
+
+        // Fast-travel waystones and region quests (FirstLevelTravel.cpp). Waystone activation and quest
+        // progress live in world.memories / world.events, so they are saved with the world state.
+        struct Waystone
+        {
+            Actor actor;
+            std::wstring name;
+            int village, region;
+        };
+
+        struct QuestBoard
+        {
+            Actor actor;
+            int region;
+        };
+
+        std::vector<Waystone> waystones;
+        std::vector<QuestBoard> questBoards;
+        bool travelOpen = false;
+        void CreateTravelSites();
+        bool WaystoneActive(size_t index) const;
+        std::vector<size_t> TravelDestinations() const;
+        void UpdateWaystones();
+        bool TravelInteract();
+        void TravelKey(unsigned char key);
+        void TravelTo(size_t index);
+        void DrawTravelMenu(TutorialRenderer& renderer);
+        void ArriveAt(Vec2 destination);
+        std::string RegionQuestStage(int region) const;
+        int RegionQuestKills(int region) const;
+        bool RegionQuestReady(int region) const;
+        bool RegionQuestInteract();
+        void RegionQuestKill(Vec2 position);
+        void AppendRegionQuestLines(std::vector<QuestLine>& lines) const;
         void Panel(TutorialRenderer& renderer, float x, float y, float width, float height);
         void EffectQuad(TutorialRenderer& renderer,
                         Vec2 centre,

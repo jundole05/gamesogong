@@ -348,6 +348,31 @@ namespace tutorial
                 icon(landmarkIcons[i], site, full ? 18.f : 14.f, 0xd8c08a);
             }
         }
+        for (size_t i = 0; i < waystones.size(); ++i) // waystones, once their spot is seen
+        {
+            Vec2 at = waystones[i].actor.GetPosition();
+            if (revealed(at))
+            {
+                icon(WaystoneActive(i) ? "waystone" : "waystone_off", at, full ? 14.f : 11.f, 0x62e4ff);
+            }
+        }
+        for (const auto& board : questBoards) // region quests: offer and report at the board
+        {
+            const auto& stage = RegionQuestStage(board.region);
+            if (stage == "inactive" || RegionQuestReady(board.region))
+            {
+                icon(stage == "inactive" ? "quest" : "turnin",
+                     board.actor.GetPosition(),
+                     full ? 14.f : 12.f,
+                     0xf1d39c);
+            }
+            else if (stage == "active" &&
+                     !world.memories.count("region_quest_" + std::to_string(board.region) + "_found") &&
+                     board.region < int(LandmarkSites().size()))
+            {
+                icon("quest", LandmarkSites()[board.region].position, full ? 14.f : 12.f, 0xf1d39c);
+            }
+        }
         for (size_t i = 0; i < chests.size(); ++i) // unopened reward chests, once their spot is seen
         {
             if (!chestOpened[i] && revealed(chests[i].GetPosition()))
