@@ -1,6 +1,8 @@
 #include "FirstLevel.h"
 #include "GameAudio.h"
 #include <chrono>
+#include <locale>
+#include <sstream>
 
 namespace tutorial
 {
@@ -48,6 +50,7 @@ namespace tutorial
         save.herbRegrow = herbRegrow;
         save.explored = EncodeExplored();
         save.openedChests = EncodeChests();
+        save.droppedLoot = EncodeLoot();
         save.allocatedPoint = allocatedPoint;
         for (const auto& npc : residents)
         {
@@ -189,9 +192,69 @@ namespace tutorial
         return result;
     }
 
+    std::string FirstLevel::EncodeLoot() const
+    {
+        std::ostringstream text;
+        text.imbue(std::locale::classic());
+        for (const auto& item : loot)
+        {
+            if (!item.IsActive())
+            {
+                continue;
+            }
+            Vec2 p = item.GetPosition();
+            text << int(item.kind) << ',' << item.value << ',' << item.equipment.variant << ',' << p.x << ','
+                 << p.y << ',' << item.GetLifetime() << ';';
+        }
+        return text.str();
+    }
+
+    void FirstLevel::DecodeLoot(const std::string& text)
+    {
+        std::istringstream entries(text);
+        entries.imbue(std::locale::classic());
+        std::string entry;
+        while (std::getline(entries, entry, ';'))
+        {
+            std::replace(entry.begin(), entry.end(), ',', ' ');
+            std::istringstream fields(entry);
+            fields.imbue(std::locale::classic());
+            int kind = 0, value = 0, variant = 0;
+            float x = 0, y = 0, life = 0;
+            if (!(fields >> kind >> value >> variant >> x >> y >> life) || kind < 0 ||
+                kind > int(ItemKind::Armor) || !InMap({x, y}) || life == 0)
+            {
+                continue;
+            }
+            loot.push_back({{x, y}, ItemKind(kind), value, life});
+            if (loot.back().kind == ItemKind::Weapon || loot.back().kind == ItemKind::Armor)
+            {
+                // Same item as before saving: its stats follow from kind, tier and variant.
+                loot.back().equipment =
+                    EquipmentItem::Create(ItemKind(kind), value, unsigned((std::max)(0, variant)));
+            }
+        }
+    }
+
     void FirstLevel::RestoreSave(SaveGame save)
     {
         ResetSession(save.worldSeed);
+        // Saves made before the map grew (328x194) hold positions for a different layout: keep the
+        // character, story and world state, but start from the village and the generated places.
+        bool sameMap = save.mapWidth == LevelMap::Width && save.mapHeight == LevelMap::Height;
+        if (!sameMap)
+        {
+            save.player.position.reset();
+            save.explored.clear();
+            save.openedChests.clear();
+            save.droppedLoot.clear();
+            for (auto& entry : save.residents)
+            {
+                entry.second.position.reset();
+                entry.second.home.reset();
+                entry.second.destination.reset();
+            }
+        }
         time = save.summary.playSeconds;
         progress = save.progress;
         world = std::move(save.world);
@@ -200,6 +263,7 @@ namespace tutorial
         DecodeChests(save.openedChests);
         allocatedPoint = save.allocatedPoint;
         loot.clear();
+        DecodeLoot(save.droppedLoot);
         conversation.clear();
         for (auto& enemy : enemies)
         {

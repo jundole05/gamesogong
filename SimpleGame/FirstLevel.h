@@ -636,6 +636,9 @@ namespace tutorial
         // Reward chests in the outer regions (spots from WorldSet::ChestSites).
         void CreateChests();
         std::string EncodeChests() const;
+        // Loot still lying on the ground (chest rewards, drops, the starter cache), kept in saves.
+        std::string EncodeLoot() const;
+        void DecodeLoot(const std::string& text);
         void DecodeChests(const std::string& text);
         bool OpenNearbyChest();
         std::vector<Actor> chests;

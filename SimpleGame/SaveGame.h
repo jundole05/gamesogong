@@ -51,6 +51,7 @@ namespace tutorial
         std::map<std::string, SavedResident> residents;
         std::string explored;     // revealed map cells, run-length text (FirstLevel::EncodeExplored)
         std::string openedChests; // '0'/'1' per reward chest (FirstLevel::EncodeChests)
+        std::string droppedLoot;  // ground loot "kind,value,variant,x,y,life;" (FirstLevel::EncodeLoot)
     };
 
     std::string EncodeSaveGame(const SaveGame& save);
