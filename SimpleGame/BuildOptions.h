@@ -6,5 +6,5 @@ namespace tutorial::build
     // monitor (world-state.json + auto-opened viewer) and performance logs written by default.
     // main keeps them on; the release branch only flips this to false for the shipped game.
     // With it off, performance logs can still be turned on with ERMARIN_PROFILE=1.
-    constexpr bool DevTools = true;
+    constexpr bool DevTools = false;
 } // namespace tutorial::build
