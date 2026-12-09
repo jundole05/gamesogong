@@ -183,6 +183,9 @@
     <ClCompile Include="FirstLevelTravel.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
+    <ClCompile Include="FirstLevelShop.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
     <ClCompile Include="FirstLevelWorld.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>

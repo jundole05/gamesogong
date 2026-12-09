@@ -60,6 +60,7 @@ namespace tutorial
         waystones.clear();
         questBoards.clear();
         travelOpen = false;
+        shopMerchant.clear();
         progress = RpgProgress();
         time = 0;
         allocatedPoint = false;
@@ -485,11 +486,12 @@ namespace tutorial
         {
             loot.push_back({enemy.GetPosition(), ItemKind::Potion, 1});
         }
-        if (progress.kills % 4 == 0)
+        // Equipment drops are rarer now that shops sell it; coins buy the rest.
+        if (progress.kills % 8 == 0)
         {
             loot.push_back({enemy.GetPosition(), ItemKind::Weapon, 1 + enemy.level / 3});
         }
-        if (progress.kills % 6 == 0)
+        if (progress.kills % 12 == 0)
         {
             loot.push_back({enemy.GetPosition(), ItemKind::Armor, 1 + enemy.level / 3});
         }
@@ -809,6 +811,11 @@ namespace tutorial
         if (travelOpen && screen == Screen::Play && health > 0)
         {
             TravelKey(key);
+            return;
+        }
+        if (!shopMerchant.empty() && screen == Screen::Play && health > 0)
+        {
+            ShopKey(key);
             return;
         }
         if (health <= 0)
@@ -1210,8 +1217,10 @@ namespace tutorial
         invulnerable = (std::max)(0.f, invulnerable - dt);
         dodgeProtection = (std::max)(0.f, dodgeProtection - dt);
         noticeTimer = (std::max)(0.f, noticeTimer - dt);
-        float sx = screen == Screen::Play ? float(keys['d']) - float(keys['a']) : 0;
-        float sy = screen == Screen::Play ? float(keys['s']) - float(keys['w']) : 0;
+        // The shop uses W/A/S/D to choose goods, so the hero stands still while it is open.
+        bool walk = screen == Screen::Play && shopMerchant.empty();
+        float sx = walk ? float(keys['d']) - float(keys['a']) : 0;
+        float sy = walk ? float(keys['s']) - float(keys['w']) : 0;
         Vec2 direction = Unit({sx + sy * 2, sy * 2 - sx});
         float walkScale = 1;
         if (cutscene.kind != 0)
@@ -1245,6 +1254,7 @@ namespace tutorial
         camera = camera + (player.GetPosition() - camera) * (1 - std::exp(-6 * dt));
         MarkExplored();
         UpdateWaystones();
+        UpdateShop();
         if (cutscene.kind != 0)
         {
             camera = CutsceneCamera();
@@ -2166,6 +2176,10 @@ namespace tutorial
                        if (travelOpen && screen == Screen::Play && health > 0)
                        {
                            DrawTravelMenu(renderer);
+                       }
+                       if (!shopMerchant.empty() && screen == Screen::Play)
+                       {
+                           DrawShop(renderer);
                        }
                        // The inventory and stats panels fill the screen; the action bar would cover them.
                        if (screen == Screen::Play || screen == Screen::Pause)

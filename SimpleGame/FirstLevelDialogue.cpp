@@ -215,7 +215,6 @@ namespace tutorial
                                                             std::array<bool, 4>& enabled) const
     {
         enabled = {true, true, true, true};
-        int supplyFood = npc.homeVillage == 0 ? world.food : world.villages[npc.homeVillage].food;
         if (npc.storyId == "NPC_MIRA")
         {
             enabled[2] = progress.coins >= 10;
@@ -223,14 +222,9 @@ namespace tutorial
         }
         if (npc.job == Profession::Merchant)
         {
-            // Same price rule as WorldChoice.
-            int price = 8 + (100 - supplyFood) / 10 + (npc.trust < 0 ? 5 : 0);
-            enabled[1] = progress.coins >= price && npc.trust >= -30;
+            enabled[1] = npc.trust >= -30;
             enabled[2] = world.herbs > 0 && npc.wealth >= 5;
-            return {L"이야기",
-                    L"물약 구매 (" + std::to_wstring(price) + L"금화)",
-                    L"약초 판매 (5금화)",
-                    L"닫기"};
+            return {L"이야기", L"상점 (물약·장비 사고팔기)", L"약초 판매 (5금화)", L"닫기"};
         }
         if (npc.job == Profession::Healer)
         {

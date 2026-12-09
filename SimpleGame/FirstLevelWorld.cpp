@@ -1039,23 +1039,13 @@ namespace tutorial
         {
             if (npc->job == Profession::Merchant)
             {
-                int price = 8 + (100 - supplyFood) / 10 + (npc->trust < 0 ? 5 : 0);
                 if (npc->trust < -30)
                 {
                     Notify(L"상인이 거래를 거절했습니다. 관계와 손해를 회복해야 합니다.");
                 }
-                else if (progress.coins < price || supplyMedicine < 2)
-                {
-                    GameAudio().Play("ui_error");
-                    Notify(L"금화 또는 마을 치료 물자가 부족합니다.");
-                }
                 else
                 {
-                    progress.coins -= price;
-                    npc->wealth += price;
-                    ++progress.potions;
-                    supplyMedicine -= 2;
-                    Notify(L"물약을 구입했습니다.");
+                    OpenShop(*npc);
                 }
             }
             else if (npc->job == Profession::Healer)

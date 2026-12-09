@@ -422,6 +422,11 @@ namespace tutorial
         {
             target = 600 + TravelRowAt(position);
         }
+        if (!shopMerchant.empty() && screen == Screen::Play)
+        {
+            int side = -1, row = ShopRowAt(position, side);
+            target = row >= 0 ? (side == 0 ? 700 : 800) + row : -1;
+        }
         int choice = DialogueChoiceAt(position);
         if (target < 0 && choice >= 0)
         {
@@ -472,6 +477,11 @@ namespace tutorial
         if ((cutscene.kind != 0 || mapOpen) && screen == Screen::Play)
         {
             return; // The cutscene or the full map owns the screen.
+        }
+        if (!shopMerchant.empty() && screen == Screen::Play && health > 0)
+        {
+            ShopClick(position); // the shop panel owns the screen; a click outside closes it
+            return;
         }
         if (travelOpen && screen == Screen::Play && health > 0)
         {

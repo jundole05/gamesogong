@@ -114,8 +114,10 @@ namespace tutorial
              << ",\"next_experience\":" << nextExperience << ",\"health\":" << health
              << ",\"max_health\":" << progress.MaxHealth() << ",\"attack\":" << progress.AttackPower()
              << ",\"defense\":" << progress.Defense() << ",\"unspent_points\":" << progress.points
-             << ",\"coins\":" << progress.coins << ",\"potions\":" << progress.potions
-             << ",\"herbs\":" << world.herbs << ",\"kills\":" << progress.kills << ",\"bag_used\":"
+             << ",\"coins\":" << progress.coins << ",\"shop_spent\":" << progress.shopSpent
+             << ",\"shop_earned\":" << progress.shopEarned << ",\"shop_trades\":" << progress.shopTrades
+             << ",\"potions\":" << progress.potions << ",\"herbs\":" << world.herbs
+             << ",\"kills\":" << progress.kills << ",\"bag_used\":"
              << (int(progress.bag.size()) - std::count_if(progress.bag.begin(),
                                                           progress.bag.end(),
                                                           [](const EquipmentItem& item)

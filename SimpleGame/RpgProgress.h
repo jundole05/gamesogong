@@ -90,6 +90,7 @@ namespace tutorial
         std::array<EquipmentItem, BagSize> bag{};
         std::array<EquipmentItem, 2> equipped{};
         int kills = 0;
+        int shopSpent = 0, shopEarned = 0, shopTrades = 0; // coins paid to / received from shops
 
         int EmptyBagSlot() const
         {

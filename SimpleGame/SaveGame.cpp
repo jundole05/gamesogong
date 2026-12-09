@@ -123,6 +123,9 @@ namespace tutorial
             FIELD(bag);
             FIELD(equipped);
             FIELD(kills);
+            FIELD(shopSpent);
+            FIELD(shopEarned);
+            FIELD(shopTrades);
         }
 
         template <class Archive, class Value>

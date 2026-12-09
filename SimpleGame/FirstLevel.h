@@ -673,6 +673,38 @@ namespace tutorial
         void TravelTo(size_t index);
         void DrawTravelMenu(TutorialRenderer& renderer);
         int TravelRowAt(Vec2 position) const; // -1 none, -2 outside the panel
+
+        // Village shops (FirstLevelShop.cpp): opened from a merchant's dialogue. Row 0 is the potion,
+        // then the day's equipment; the right side sells equipment from the bag.
+        struct ShopOffer
+        {
+            EquipmentItem item;
+            bool potion = false;
+            int slot = 0;
+            int price = 0;
+            bool soldOut = false;
+        };
+
+        std::string shopMerchant; // storyId of the merchant whose shop is open; empty when closed
+        int shopSide = 0, shopRow = 0;
+        const Resident* ShopKeeper() const;
+        void OpenShop(const Resident& merchant);
+        void CloseShop();
+        static int EquipmentValue(const EquipmentItem& item);
+        static int ShopSellPrice(const EquipmentItem& item);
+        int ShopPrice(const Resident& merchant, int base) const;
+        int PotionPrice(const Resident& merchant) const;
+        std::vector<ShopOffer> ShopOffers(const Resident& merchant) const;
+        std::string ShopSoldKey(int village, int slot) const;
+        std::vector<int> ShopSellable() const;
+        void ShopBuy(size_t row);
+        void ShopSell(size_t row);
+        void ShopKey(unsigned char key);
+        void UpdateShop();
+        int ShopSellOffset() const;
+        int ShopRowAt(Vec2 position, int& side) const; // -1 none, -2 outside the panel
+        void ShopClick(Vec2 position);
+        void DrawShop(TutorialRenderer& renderer);
         void ArriveAt(Vec2 destination);
         std::string RegionQuestStage(int region) const;
         int RegionQuestKills(int region) const;

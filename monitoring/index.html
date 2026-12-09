@@ -177,7 +177,7 @@
                     card.append(el('strong', value, 'number'));
                     $('player').append(card);
                 }
-                $('player-detail').textContent = `무기 ${p.weapon} · 갑옷 ${p.armor} · 미배분 ${p.unspent_points} · ${label(p.region_id)} (${p.position.x.toFixed(1)}, ${p.position.y.toFixed(1)})`;
+                $('player-detail').textContent = `무기 ${p.weapon} · 갑옷 ${p.armor} · 미배분 ${p.unspent_points} · 상점 구매 ${p.shop_spent ?? 0}금화 · 판매 ${p.shop_earned ?? 0}금화 (${p.shop_trades ?? 0}회) · ${label(p.region_id)} (${p.position.x.toFixed(1)}, ${p.position.y.toFixed(1)})`;
             }
             $('quests').replaceChildren(...(world.quests ?? []).map(q => el('p', `[${label(q.state)}] ${q.title} — ${q.objective}`)));
             for (const mob of world.mobs_by_kind ?? []) {
