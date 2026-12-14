@@ -105,8 +105,18 @@ namespace tutorial
                 SetLifetime(lifetime);
                 if (kind == ItemKind::Weapon || kind == ItemKind::Armor)
                 {
-                    equipment = EquipmentItem::Create(kind, value, static_cast<unsigned>(GetId()));
+                    equipment = value >= LegendValue
+                                    ? EquipmentItem::Legend(kind, value - LegendValue)
+                                    : EquipmentItem::Create(kind, value, static_cast<unsigned>(GetId()));
                 }
+            }
+
+            // Equipment loot carries its tier, or this number plus the boss for a legendary piece.
+            static constexpr int LegendValue = 100;
+
+            static int EquipmentValue(const EquipmentItem& item)
+            {
+                return item.Legendary() ? LegendValue + item.variant : item.tier;
             }
 
             ItemKind kind;
@@ -140,9 +150,9 @@ namespace tutorial
 
         struct HitFx : Actor
         {
-            HitFx(const char* key, Vec2 position, float height, Vec2 direction, float lifetime)
+            HitFx(const char* key, Vec2 position, float height, Vec2 direction, float lifetime, unsigned tint)
                 : Actor(ActorKind::Effect, position, L"전투 효과"), key(key), height(height),
-                  direction(direction), duration(lifetime)
+                  direction(direction), duration(lifetime), tint(tint)
             {
                 SetLifetime(lifetime);
             }
@@ -151,11 +161,16 @@ namespace tutorial
             float height;
             Vec2 direction;
             float duration;
+            unsigned tint;
         };
 
         void InitializeHitFx(TutorialRenderer& renderer);
         void UpdateHitFx(float dt);
-        void AddHitFx(const char* key, Vec2 position, float height = 0, Vec2 direction = {1, 0});
+        void AddHitFx(const char* key,
+                      Vec2 position,
+                      float height = 0,
+                      Vec2 direction = {1, 0},
+                      unsigned tint = 0xffffff);
         void AddImpact(Vec2 position, float height, const char* burst);
         void AddEnemyImpact(const Enemy& enemy);
         void PlayerTookHit(Vec2 from);
@@ -526,6 +541,7 @@ namespace tutorial
                                 Resident* witness = nullptr);
         Resident* ResidentById(const std::string& id);
         std::mt19937 random;
+        float legendHealing = 0; // part of a health point gathered by the slime king's armour
         std::uint32_t fixedWorldSeed = 0;
         bool hasFixedWorldSeed = false;
         std::vector<Enemy> enemies;
@@ -610,6 +626,9 @@ namespace tutorial
         void EndBoss(const char* result);
         void UpdateBoss();
         void BossDefeated(const Enemy& enemy);
+        void StrikeEnemy(Enemy& enemy, int damage, bool critical);
+        void UpdateLegendArmor(float dt);
+        void DebugNextEquipment();
         void BossSummon(Enemy& boss);
         void BossHitPlayer(const Enemy& boss, BossAttack attack);
         void UpdateBossAttack(Enemy& boss, float dt);

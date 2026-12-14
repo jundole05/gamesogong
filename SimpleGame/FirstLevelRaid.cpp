@@ -424,7 +424,8 @@ namespace tutorial
                 }
                 return true;
             }
-            int damage = (std::min)(health, (std::max)(1, DefenderDamage(npc) + 3 - progress.Defense()));
+            int damage =
+                (std::min)(health, progress.DamageTaken(DefenderDamage(npc) + 3 - progress.Defense()));
             health -= damage;
             PlayerTookHit(npc.GetPosition());
             GameAudio().Play("player_hurt");

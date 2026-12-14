@@ -234,8 +234,15 @@ namespace tutorial
         };
         drop({1, 0}, ItemKind::Weapon, tier);
         drop({-1, 0}, ItemKind::Armor, tier);
-        drop({0, 1}, ItemKind::Potion, 1);
-        drop({0, -1}, ItemKind::Potion, 1);
+        drop({.8f, -1}, ItemKind::Potion, 1);
+        drop({-.8f, -1}, ItemKind::Potion, 1);
+        // Always one of the boss's own legendary pieces, first the one the player does not have yet.
+        const int legend = enemy.kind - MonsterKinds;
+        const bool hasWeapon = progress.OwnsLegend(ItemKind::Weapon, legend);
+        const bool hasArmor = progress.OwnsLegend(ItemKind::Armor, legend);
+        const bool weapon = hasWeapon == hasArmor ? random() % 2 == 0 : !hasWeapon;
+        drop({0, 1}, weapon ? ItemKind::Weapon : ItemKind::Armor, Loot::LegendValue + legend);
+        const std::wstring prize = loot.back().equipment.Name();
 
         int nearest = NearestVillage(at);
         auto& village = world.villages[nearest];
@@ -263,7 +270,7 @@ namespace tutorial
         std::wstring message = WithParticle(enemy.GetName(), L"을", L"를") + L" 쓰러뜨렸습니다! " +
                                VillageDefinitions()[nearest].name + L"이(가) 안도합니다.";
         RecordWorld("FIELD_BOSS_DEFEATED", message, nearest);
-        Notify(message + L" 보상을 E로 주우세요.");
+        Notify(message + L" " + WithParticle(prize, L"을", L"를") + L" 떨어뜨렸습니다. E로 주우세요.");
     }
 
     // Ordinary monsters of the boss's family are drawn from far away to its side.
@@ -320,7 +327,7 @@ namespace tutorial
             }
             return;
         }
-        int damage = (std::max)(1, BossDamage(boss.kind, boss.level, attack) - progress.Defense());
+        int damage = progress.DamageTaken(BossDamage(boss.kind, boss.level, attack) - progress.Defense());
         damage = (std::min)(damage, health);
         health -= damage;
         PlayerTookHit(boss.GetPosition());

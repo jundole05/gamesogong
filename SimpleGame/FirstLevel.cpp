@@ -429,6 +429,7 @@ namespace tutorial
         }
         swingStop = 0;
         AttackResident();
+        std::vector<std::ptrdiff_t> struck;
 
         for (auto& enemy : enemies)
         {
@@ -441,23 +442,32 @@ namespace tutorial
                 continue;
             }
 
-            int damage = (std::min)(enemy.health, progress.AttackPower());
-            enemy.health -= damage;
-            PlayWorldSound("hit_flesh", enemy.GetPosition());
-            recentCombat = 4.f;
-            PlayerLandedHit(enemy.reaction,
-                            enemy.health <= 0,
-                            IsBoss(enemy.kind) ? 0.f
-                            : enemy.kind == 2  ? .5f
-                                               : 1.f);
-            AddEnemyImpact(enemy);
-            AddDamageNumber(enemy,
-                            enemy.health <= 0 ? DamageKind::Critical : DamageKind::Normal,
-                            damage,
-                            EnemyEffectHeight(enemy.kind));
-            if (enemy.health <= 0)
+            // The shadow lord's blade sometimes strikes twice as hard.
+            const bool critical = progress.Wears(ItemKind::Weapon, 1) && random() % 5 == 0;
+            StrikeEnemy(enemy, progress.AttackPower() * (critical ? 2 : 1), critical);
+            struck.push_back(&enemy - enemies.data());
+        }
+        if (progress.Wears(ItemKind::Weapon, 2)) // the ember axe bursts among those standing close
+        {
+            const std::vector<std::ptrdiff_t> direct = struck;
+            for (std::ptrdiff_t index : direct)
             {
-                Defeat(enemy);
+                const Vec2 centre = enemies[index].GetPosition();
+                AddHitFx("defeat_dust", centre, .35f, {1, 0}, 0xff9a3c);
+                AddHitFx("hit_flash", centre, .6f, {1, 0}, 0xffb050);
+                for (auto& enemy : enemies)
+                {
+                    const std::ptrdiff_t at = &enemy - enemies.data();
+                    if (!enemy.IsActive() || enemy.health <= 0 ||
+                        Length(enemy.GetPosition() - centre) > 2.4f ||
+                        std::find(struck.begin(), struck.end(), at) != struck.end() ||
+                        !ClearLine(centre, enemy.GetPosition()))
+                    {
+                        continue;
+                    }
+                    struck.push_back(at);
+                    StrikeEnemy(enemy, (std::max)(1, progress.AttackPower() * 35 / 100), false);
+                }
             }
         }
         if (swingStop > 0)
@@ -465,6 +475,71 @@ namespace tutorial
             playerReaction.Stop(swingStop);
             ShakeCamera(swingStop > .05f ? 3.f : 2.f, .08f);
         }
+    }
+
+    void FirstLevel::StrikeEnemy(Enemy& enemy, int damage, bool critical)
+    {
+        damage = (std::min)(enemy.health, damage);
+        enemy.health -= damage;
+        PlayWorldSound("hit_flesh", enemy.GetPosition());
+        recentCombat = 4.f;
+        PlayerLandedHit(enemy.reaction,
+                        enemy.health <= 0,
+                        IsBoss(enemy.kind) ? 0.f
+                        : enemy.kind == 2  ? .5f
+                                           : 1.f);
+        AddEnemyImpact(enemy);
+        AddDamageNumber(enemy,
+                        critical || enemy.health <= 0 ? DamageKind::Critical : DamageKind::Normal,
+                        damage,
+                        EnemyEffectHeight(enemy.kind));
+        if (progress.Wears(ItemKind::Weapon, 0)) // the slime king's sceptre drinks the damage
+        {
+            const int healed = (std::min)(progress.MaxHealth() - health, (std::max)(1, damage * 6 / 100));
+            if (healed > 0)
+            {
+                health += healed;
+                AddDamageNumber(player, DamageKind::Heal, healed, 87);
+            }
+        }
+        if (enemy.health <= 0)
+        {
+            Defeat(enemy);
+        }
+    }
+
+    void FirstLevel::UpdateLegendArmor(float dt)
+    {
+        if (!progress.Wears(ItemKind::Armor, 0) || health <= 0 || health >= progress.MaxHealth())
+        {
+            legendHealing = 0;
+            return;
+        }
+        legendHealing += dt * progress.MaxHealth() * .006f;
+        const int whole = int(legendHealing);
+        legendHealing -= whole;
+        health = (std::min)(progress.MaxHealth(), health + whole);
+    }
+
+    // Development only: puts on the next set so that every look can be checked in the game.
+    void FirstLevel::DebugNextEquipment()
+    {
+        static int next = 0;
+        constexpr int Ordinary = EquipmentItem::Variants * (EquipmentItem::LegendTier - 1);
+        const int set = next++ % (Ordinary + EquipmentItem::LegendVariants);
+        for (ItemKind kind : {ItemKind::Weapon, ItemKind::Armor})
+        {
+            // The legendary sets come first.
+            progress.equipped[kind == ItemKind::Weapon ? 0 : 1] =
+                set < EquipmentItem::LegendVariants
+                    ? EquipmentItem::Legend(kind, set)
+                    : EquipmentItem::Create(
+                          kind,
+                          (set - EquipmentItem::LegendVariants) % (EquipmentItem::LegendTier - 1) + 1,
+                          unsigned((set - EquipmentItem::LegendVariants) / (EquipmentItem::LegendTier - 1)));
+        }
+        health = (std::min)(health, progress.MaxHealth());
+        Notify(L"디버그: " + progress.equipped[0].Name() + L" / " + progress.equipped[1].Name());
     }
 
     void FirstLevel::Defeat(Enemy& enemy)
@@ -908,6 +983,11 @@ namespace tutorial
                 Notify(L"디버그: 나흘이 지났습니다.");
                 return;
             }
+            if (debugKeys && key == '(') // Shift+9: wear the next equipment set (replaces what is worn)
+            {
+                DebugNextEquipment();
+                return;
+            }
             static const char RegionKeys[] = "!@#$"; // Shift+1..4
             const char* regionKey = key != 0 ? std::strchr(RegionKeys, key) : nullptr;
             if (DebugVillageTeleportEnabled && talkingTo.empty() && !world.journalOpen && regionKey)
@@ -1022,8 +1102,8 @@ namespace tutorial
                     {
                         if (invulnerable <= 0)
                         {
-                            int damage =
-                                (std::max)(1, MonsterDamage(enemy.kind, enemy.level) - progress.Defense());
+                            int damage = progress.DamageTaken(MonsterDamage(enemy.kind, enemy.level) -
+                                                              progress.Defense());
                             damage = (std::min)(damage, health);
                             health -= damage;
                             PlayerTookHit(enemy.GetPosition());
@@ -1273,7 +1353,13 @@ namespace tutorial
         if (slashPending && playerAttack.elapsed >= .08f)
         {
             slashPending = false;
-            AddHitFx("slash_trail", player.GetPosition() + facing * .55f, 1.08f, facing);
+            const auto& weapon = progress.equipped[0];
+            const unsigned trails[] = {0xd9a8ff, 0x7fe8ff, 0xff9a3c};
+            AddHitFx("slash_trail",
+                     player.GetPosition() + facing * .55f,
+                     1.08f,
+                     facing,
+                     weapon.Legendary() ? trails[weapon.variant] : 0xffffff);
         }
         if (strike)
         {
@@ -1282,6 +1368,7 @@ namespace tutorial
         invulnerable = (std::max)(0.f, invulnerable - dt);
         dodgeProtection = (std::max)(0.f, dodgeProtection - dt);
         noticeTimer = (std::max)(0.f, noticeTimer - dt);
+        UpdateLegendArmor(dt);
         // The shop uses W/A/S/D to choose goods, so the hero stands still while it is open.
         bool walk = screen == Screen::Play && shopMerchant.empty();
         float sx = walk ? float(keys['d']) - float(keys['a']) : 0;
@@ -2123,9 +2210,10 @@ namespace tutorial
                                    player.GetRotation(),
                                    {}))
             {
-                auto draw = player3D.DrawItem(player.GetPosition());
-                draw.flash = playerReaction.FlashStrength();
-                meshes.push_back(draw);
+                player3D.Wear(progress.equipped[0].IconKey(),
+                              progress.equipped[1].IconKey(),
+                              worldSet.EquipmentFolder());
+                player3D.Draw(player.GetPosition(), playerReaction.FlashStrength(), meshes);
             }
             for (const auto& enemy : enemies)
             {
@@ -2289,7 +2377,7 @@ namespace tutorial
                        }
                        DrawSaveIndicator(renderer);
                    });
-        renderer.End(player3D.renderer.BufferBytes() + worldSet.BufferBytes(),
+        renderer.End(player3D.BufferBytes() + worldSet.BufferBytes(),
                      skeletal::TextureSet::SharedPayloadBytes());
     }
 } // namespace tutorial

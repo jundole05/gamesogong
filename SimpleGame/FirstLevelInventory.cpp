@@ -194,7 +194,7 @@ namespace tutorial
                 GameAudio().Play("ui_error");
                 return;
             }
-            loot.emplace_back(player.GetPosition(), item.kind, item.tier);
+            loot.emplace_back(player.GetPosition(), item.kind, Loot::EquipmentValue(item));
             loot.back().equipment = item;
             item = EquipmentItem{};
             GameAudio().Play("item_drop");
@@ -249,7 +249,7 @@ namespace tutorial
         {
             renderer.Rect((8 + i * 7) * s, 50 * s, 4 * s, 2 * s, Color(accent));
         }
-        const wchar_t* marks[] = {L"수", L"민", L"힘"};
+        const wchar_t* marks[] = {L"수", L"민", L"힘", L"파", L"집", L"방"};
         renderer.Text(size - 10, 2, marks[item.variant], int(12 * s), Color(accent), true);
     }
 
@@ -304,7 +304,11 @@ namespace tutorial
         frame("tooltip_frame.png", portrait, 20);
         Vec2 feet(portrait[0] + portrait[2] / 2, portrait[1] + portrait[3] - 36);
         renderer.SoftEllipse(feet, 40, 5, Color(0, .45f));
-        if (!renderer.ImageFit("Resources/UI/Portrait_v001/player_portrait_full_v001.png",
+        // With armour on, the portrait shows the hero wearing it.
+        const auto& worn = progress.equipped[1];
+        if (!renderer.ImageFit(worn.Empty()
+                                   ? "Resources/UI/Portrait_v001/player_portrait_full_v001.png"
+                                   : "Resources/UI/Portrait_v001/Armor/portrait_" + worn.IconKey() + ".png",
                                portrait[0] + 12,
                                portrait[1] + 12,
                                portrait[2] - 24,
@@ -372,15 +376,18 @@ namespace tutorial
                       hints[1],
                       L"클릭: 장착·해제    드래그: 정리    삭제 키: 바닥에 놓기    Q: 물약    I / Esc: 닫기",
                       15);
-        const wchar_t* grades[] = {L"일반", L"고급", L"희귀", L"영웅"};
-        for (int i = 0; i < 4; ++i)
+        const wchar_t* grades[] = {L"일반", L"고급", L"희귀", L"영웅", L"전설"};
+        for (int i = 0; i < EquipmentItem::LegendTier; ++i)
         {
-            float x = hints[0] + i * 96;
-            renderer.Rect(x,
-                          hints[1] + 30,
-                          12,
-                          12,
-                          Color(EquipmentItem::Create(ItemKind::Weapon, i + 1, 0).BorderColor()));
+            float x = hints[0] + i * 80;
+            renderer.Rect(
+                x,
+                hints[1] + 30,
+                12,
+                12,
+                Color((i + 1 == EquipmentItem::LegendTier ? EquipmentItem::Legend(ItemKind::Weapon, 0)
+                                                          : EquipmentItem::Create(ItemKind::Weapon, i + 1, 0))
+                          .BorderColor()));
             renderer.Text(x + 18, hints[1] + 26, grades[i], 14);
         }
         int hovered = -1;
@@ -514,9 +521,18 @@ namespace tutorial
         DrawEquipmentIcon(renderer, *item, 56);
         renderer.PopActorTransform();
         renderer.TextFit(x + 96, y + 18, tip[2] - 116, 24, item->Name(), 16, Color(item->BorderColor()));
-        renderer.Text(x + 96, y + 44, item->kind == ItemKind::Weapon ? L"무기 · 검" : L"방어구 · 갑옷", 15);
-        const wchar_t* families[] = {L"체력 계열", L"민첩 계열", L"힘 계열"};
-        renderer.Text(x + 96, y + 66, families[item->variant], 15);
+        renderer.Text(x + 96,
+                      y + 44,
+                      (item->kind == ItemKind::Weapon ? L"무기 · " : L"방어구 · ") +
+                          std::wstring(item->TypeName()),
+                      15);
+        const wchar_t* families[] = {L"체력 계열",
+                                     L"민첩 계열",
+                                     L"힘 계열",
+                                     item->kind == ItemKind::Weapon ? L"공격력 계열" : L"방어력 계열",
+                                     L"힘·체력 계열",
+                                     item->kind == ItemKind::Weapon ? L"민첩·힘 계열" : L"민첩·체력 계열"};
+        renderer.Text(x + 96, y + 66, item->Legendary() ? L"필드 보스의 유산" : families[item->variant], 15);
         int bonuses[] = {item->attack, item->defense, item->vitality, item->agility, item->strength};
         int used = 0;
         const wchar_t* bonusLabels[] = {L"공격력", L"방어력", L"체력", L"민첩", L"힘"};
@@ -533,6 +549,16 @@ namespace tutorial
             renderer
                 .TextFit(sx + 86, sy, columnWidth - 94, 20, Signed(bonuses[i]), 13, Color(0xa7d2b5), true);
             ++used;
+        }
+        if (item->Legendary())
+        {
+            renderer.TextFit(x + 20,
+                             y + 148,
+                             tip[2] - 40,
+                             20,
+                             std::wstring(L"◆ ") + item->Passive(),
+                             13,
+                             Color(item->BorderColor()));
         }
         renderer.Line({x + 18, y + 170}, {x + tip[2] - 18, y + 170}, 1, Color(0x766540));
         renderer.Text(x + 20, y + 178, hovered < 24 ? L"장착 시 변화" : L"해제 시 변화", 15, Color(0xf1d39c));

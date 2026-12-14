@@ -303,7 +303,7 @@ namespace tutorial
             int stolen = (std::min)(5, progress.coins);
             progress.coins -= stolen;
             npc.wealth += stolen;
-            int damage = (std::min)(health, 9 + (npc.weaponTier - 1) * 2);
+            int damage = (std::min)(health, progress.DamageTaken(9 + (npc.weaponTier - 1) * 2));
             health -= damage;
             PlayerTookHit(npc.GetPosition());
             GameAudio().Play("player_hurt");

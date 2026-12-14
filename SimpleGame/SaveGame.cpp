@@ -602,7 +602,9 @@ namespace tutorial
 
         void ValidateEquipment(const EquipmentItem& item)
         {
-            Require(item.tier >= 0 && item.tier <= 4 && item.variant >= 0 && item.variant <= 2);
+            Require(item.tier >= 0 && item.tier <= EquipmentItem::LegendTier && item.variant >= 0 &&
+                    item.variant <
+                        (item.Legendary() ? EquipmentItem::LegendVariants : EquipmentItem::Variants));
             Require(item.Empty() || item.kind == ItemKind::Weapon || item.kind == ItemKind::Armor);
             for (int stat : {item.attack, item.defense, item.strength, item.vitality, item.agility})
             {

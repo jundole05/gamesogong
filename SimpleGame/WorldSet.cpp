@@ -103,6 +103,21 @@ namespace tutorial
                                       "loot_weapon_vanguard_t2",
                                       "loot_weapon_vanguard_t3",
                                       "loot_weapon_vanguard_t4",
+                                      "loot_weapon_breaker_t1",
+                                      "loot_weapon_breaker_t2",
+                                      "loot_weapon_breaker_t3",
+                                      "loot_weapon_breaker_t4",
+                                      "loot_weapon_warden_t1",
+                                      "loot_weapon_warden_t2",
+                                      "loot_weapon_warden_t3",
+                                      "loot_weapon_warden_t4",
+                                      "loot_weapon_wanderer_t1",
+                                      "loot_weapon_wanderer_t2",
+                                      "loot_weapon_wanderer_t3",
+                                      "loot_weapon_wanderer_t4",
+                                      "loot_weapon_king_t5",
+                                      "loot_weapon_shadow_t5",
+                                      "loot_weapon_ember_t5",
                                       "loot_armor_guardian_t1",
                                       "loot_armor_guardian_t2",
                                       "loot_armor_guardian_t3",
@@ -114,7 +129,22 @@ namespace tutorial
                                       "loot_armor_vanguard_t1",
                                       "loot_armor_vanguard_t2",
                                       "loot_armor_vanguard_t3",
-                                      "loot_armor_vanguard_t4"};
+                                      "loot_armor_vanguard_t4",
+                                      "loot_armor_breaker_t1",
+                                      "loot_armor_breaker_t2",
+                                      "loot_armor_breaker_t3",
+                                      "loot_armor_breaker_t4",
+                                      "loot_armor_warden_t1",
+                                      "loot_armor_warden_t2",
+                                      "loot_armor_warden_t3",
+                                      "loot_armor_warden_t4",
+                                      "loot_armor_wanderer_t1",
+                                      "loot_armor_wanderer_t2",
+                                      "loot_armor_wanderer_t3",
+                                      "loot_armor_wanderer_t4",
+                                      "loot_armor_king_t5",
+                                      "loot_armor_shadow_t5",
+                                      "loot_armor_ember_t5"};
         constexpr int ChunkSize = 16, ChunkColumns = (LevelMap::Width + 15) / 16,
                       ChunkRows = (LevelMap::Height + 15) / 16;
 
@@ -149,6 +179,11 @@ namespace tutorial
         return root + L"/" + Wide(path);
     }
 
+    std::wstring WorldSet::EquipmentFolder() const
+    {
+        return root + L"/Resources/Characters/Human/Equipment_v001/Exports/";
+    }
+
     std::wstring WorldSet::PlayerPath() const
     {
         return ready ? ResourcePath(manifest.At("resources").At("player_adult_sword")) : L"";
@@ -168,7 +203,7 @@ namespace tutorial
             }
             root.assign(executable, size);
             root.resize(root.find_last_of(L"\\/"));
-            std::wstring file = root + L"/Resources/Game/WorldSet_v025/world_set_manifest_v025.json";
+            std::wstring file = root + L"/Resources/Game/WorldSet_v026/world_set_manifest_v026.json";
             HANDLE handle = CreateFileW(file.c_str(),
                                         GENERIC_READ,
                                         FILE_SHARE_READ,
@@ -194,7 +229,7 @@ namespace tutorial
                 throw std::runtime_error("manifest read");
             }
             manifest = ManifestJson::Parse(source);
-            if (manifest.At("version").String() != "world_set_v025")
+            if (manifest.At("version").String() != "world_set_v026")
             {
                 throw std::runtime_error("manifest version");
             }
@@ -278,12 +313,14 @@ namespace tutorial
                 {
                     throw std::runtime_error("economy resource use");
                 }
-                if (i >= LootWeaponGuardianT1)
+                if (i >= LootWeaponFirst)
                 {
-                    int offset = i - LootWeaponGuardianT1;
-                    if (r.config.At("kind").String() != (offset < 12 ? "weapon" : "armor") ||
-                        r.config.At("variant").Number() != (offset % 12) / 4 ||
-                        r.config.At("tier").Number() != offset % 4 + 1)
+                    const int offset = (i - LootWeaponFirst) % LootPerKind;
+                    const bool legend = offset >= LootPerKind - EquipmentItem::LegendVariants;
+                    const int first = LootPerKind - EquipmentItem::LegendVariants;
+                    if (r.config.At("kind").String() != (i < LootArmorFirst ? "weapon" : "armor") ||
+                        r.config.At("variant").Number() != (legend ? offset - first : offset / 4) ||
+                        r.config.At("tier").Number() != (legend ? EquipmentItem::LegendTier : offset % 4 + 1))
                     {
                         throw std::runtime_error("equipment loot identity");
                     }
@@ -480,10 +517,11 @@ namespace tutorial
                                                   : Weapon;
         if ((kind == ItemKind::Weapon || kind == ItemKind::Armor) && !item.Empty())
         {
-            int variant = (std::max)(0, (std::min)(2, item.variant)),
-                tier = (std::max)(1, (std::min)(4, item.tier));
-            int resource = LootWeaponGuardianT1 + (kind == ItemKind::Armor ? 12 : 0) + variant * 4 + tier - 1;
-            if (resources[resource]->loaded)
+            const int offset = item.Legendary()
+                                   ? LootPerKind - EquipmentItem::LegendVariants + item.variant
+                                   : item.variant * (EquipmentItem::LegendTier - 1) + item.tier - 1;
+            const int resource = (kind == ItemKind::Armor ? LootArmorFirst : LootWeaponFirst) + offset;
+            if (offset >= 0 && offset < LootPerKind && resources[resource]->loaded)
             {
                 return resource;
             }
@@ -1253,7 +1291,7 @@ namespace tutorial
 {
     int WorldSet::Category(int resource)
     {
-        if (resource >= LootWeaponGuardianT1 && resource <= LootArmorVanguardT4)
+        if (resource >= LootWeaponFirst && resource < ResourceCount)
         {
             return Loot;
         }

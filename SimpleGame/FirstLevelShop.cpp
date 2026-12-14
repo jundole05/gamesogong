@@ -88,8 +88,8 @@ namespace tutorial
 
     int FirstLevel::EquipmentValue(const EquipmentItem& item)
     {
-        const int base[] = {0, 24, 60, 140, 300};
-        int value = base[(std::min)(4, (std::max)(0, item.tier))];
+        const int base[] = {0, 24, 60, 140, 300, 900};
+        int value = base[(std::min)(EquipmentItem::LegendTier, (std::max)(0, item.tier))];
         return item.kind == ItemKind::Armor ? value * 9 / 10 : value;
     }
 
@@ -140,7 +140,8 @@ namespace tutorial
                 low + int(hash % 2) + (slot == ShopEquipmentSlots - 1 ? 1 : 0); // last slot: a rarer piece
             // Skilled smiths sometimes put a better piece on the shelf.
             tier += int((hash >> 16) % 5) < TechLevel(world.villages[village], VillageTech::Smithing) ? 1 : 0;
-            offer.item = EquipmentItem::Create(kind, (std::min)(4, tier), (hash >> 8) % 3);
+            offer.item =
+                EquipmentItem::Create(kind, (std::min)(4, tier), (hash >> 8) % EquipmentItem::Variants);
             offer.price = ShopPrice(merchant, EquipmentValue(offer.item));
             offer.soldOut = world.memories.count(ShopSoldKey(village, slot)) > 0;
             offers.push_back(offer);

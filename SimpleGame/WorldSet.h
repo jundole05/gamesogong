@@ -125,31 +125,11 @@ namespace tutorial
             Waystone,
             QuestBoard,
             VillageTreasury,
-            LootWeaponGuardianT1,
-            LootWeaponGuardianT2,
-            LootWeaponGuardianT3,
-            LootWeaponGuardianT4,
-            LootWeaponTrackerT1,
-            LootWeaponTrackerT2,
-            LootWeaponTrackerT3,
-            LootWeaponTrackerT4,
-            LootWeaponVanguardT1,
-            LootWeaponVanguardT2,
-            LootWeaponVanguardT3,
-            LootWeaponVanguardT4,
-            LootArmorGuardianT1,
-            LootArmorGuardianT2,
-            LootArmorGuardianT3,
-            LootArmorGuardianT4,
-            LootArmorTrackerT1,
-            LootArmorTrackerT2,
-            LootArmorTrackerT3,
-            LootArmorTrackerT4,
-            LootArmorVanguardT1,
-            LootArmorVanguardT2,
-            LootArmorVanguardT3,
-            LootArmorVanguardT4,
-            ResourceCount
+            // Ground equipment, weapons then armour: six variants of four tiers, then the three legends.
+            LootWeaponFirst,
+            LootArmorFirst = LootWeaponFirst + 27,
+            ResourceCount = LootArmorFirst + 27,
+            LootPerKind = LootArmorFirst - LootWeaponFirst
         };
 
         void UpdateNpc(const std::string& story,
@@ -184,6 +164,7 @@ namespace tutorial
         bool Initialize(std::wstring& error, bool layoutOnly = false);
         void Shutdown();
         std::wstring PlayerPath() const;
+        std::wstring EquipmentFolder() const; // models the hero wears (WorldPlayer::Wear)
         bool Enabled(int category) const;
         void Build(LevelMap& map,
                    std::vector<Actor>& buildings,

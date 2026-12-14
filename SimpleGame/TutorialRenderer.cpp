@@ -1175,7 +1175,7 @@ namespace tutorial
         LoadPlayerPortrait();
         // Warm all armor colors so equipping an item never generates a sprite sheet mid-frame.
         RpgProgress appearance;
-        for (int tier = 0; tier <= 4; ++tier)
+        for (int tier = 0; tier <= EquipmentItem::LegendTier; ++tier)
         {
             appearance.equipped[1].tier = tier;
             LoadCharacter(appearance.BodyColor(), CharacterAppearance::Adventurer);

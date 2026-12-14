@@ -4,10 +4,10 @@ param([Parameter(Mandatory=$true)][string]$Repository,
 $ErrorActionPreference = 'Stop'
 $repositoryRoot = [IO.Path]::GetFullPath($Repository)
 $outputRoot = [IO.Path]::GetFullPath($OutputDirectory)
-$manifestRelative = 'Resources/Game/WorldSet_v025/world_set_manifest_v025.json'
+$manifestRelative = 'Resources/Game/WorldSet_v026/world_set_manifest_v026.json'
 $manifestPath = Join-Path $repositoryRoot $manifestRelative
 $manifest = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
-if ($manifest.version -ne 'world_set_v025') { throw 'Unsupported world-set manifest version.' }
+if ($manifest.version -ne 'world_set_v026') { throw 'Unsupported world-set manifest version.' }
 $assetPaths = @($manifestRelative) + @($manifest.resources.PSObject.Properties | ForEach-Object { $_.Value.glb })
 $uiRoot = Join-Path $repositoryRoot 'Resources/UI'
 if (Test-Path -LiteralPath $uiRoot -PathType Container) {
@@ -15,6 +15,10 @@ if (Test-Path -LiteralPath $uiRoot -PathType Container) {
         $_.FullName.Substring($repositoryRoot.TrimEnd('\','/').Length + 1).Replace('\','/')
     })
 }
+$equipmentRoot = Join-Path $repositoryRoot 'Resources/Characters/Human/Equipment_v001/Exports'
+$assetPaths += @(Get-ChildItem -LiteralPath $equipmentRoot -File -Filter '*.glb' | ForEach-Object {
+    'Resources/Characters/Human/Equipment_v001/Exports/' + $_.Name
+})
 $fontsRoot = Join-Path $repositoryRoot 'Resources/Fonts'
 if (Test-Path -LiteralPath $fontsRoot -PathType Container) {
     $assetPaths += @(Get-ChildItem -LiteralPath $fontsRoot -Recurse -File | ForEach-Object {

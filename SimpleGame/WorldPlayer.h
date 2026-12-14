@@ -22,7 +22,11 @@ namespace tutorial
                     bool dodging,
                     bool hit,
                     bool dead);
-        skeletal::MeshDraw DrawItem(Vec2 position);
+        // Puts on the models of these equipment keys (EquipmentItem::IconKey, empty for none). Only the two
+        // pieces in use stay loaded.
+        void Wear(const std::string& weapon, const std::string& armor, const std::wstring& folder);
+        void Draw(Vec2 position, float flash, std::vector<skeletal::MeshDraw>& meshes);
+        std::uint64_t BufferBytes() const;
 
         bool FootContact() const
         {
@@ -33,6 +37,21 @@ namespace tutorial
         skeletal::MeshRenderer renderer;
 
     private:
+        struct Piece
+        {
+            std::string key;
+            bool ready = false;
+            skeletal::Asset asset;
+            skeletal::Pose pose;
+            skeletal::MeshRenderer renderer;
+            std::vector<int> bones; // the hero's node that moves each node of the piece, or -1
+        };
+
+        bool Load(Piece& piece, const std::string& key, const std::wstring& folder);
+        int FindNode(const std::string& name) const;
+
+        std::array<Piece, 2> worn; // weapon, armour
+        skeletal::NodeVisibility hidden;
         skeletal::Asset asset;
         skeletal::Pose pose;
         std::vector<skeletal::Transform> previous, target, second, gripPose;

@@ -81,7 +81,7 @@ namespace tutorial
                     hitFx.end());
     }
 
-    void FirstLevel::AddHitFx(const char* key, Vec2 position, float height, Vec2 direction)
+    void FirstLevel::AddHitFx(const char* key, Vec2 position, float height, Vec2 direction, unsigned tint)
     {
         auto sheet = hitFxSheets.find(key);
         float duration = sheet == hitFxSheets.end() ? .22f : sheet->second.frames / sheet->second.fps;
@@ -89,7 +89,7 @@ namespace tutorial
         {
             hitFx.erase(hitFx.begin());
         }
-        hitFx.emplace_back(key, position, height, direction, duration);
+        hitFx.emplace_back(key, position, height, direction, duration, tint);
     }
 
     void FirstLevel::AddImpact(Vec2 position, float height, const char* burst)
@@ -243,7 +243,7 @@ namespace tutorial
                                effect.height,
                                effect.direction,
                                (std::max)(0.f, effect.duration - effect.GetLifetime()),
-                               Color()))
+                               Color(effect.tint)))
             {
                 continue;
             }

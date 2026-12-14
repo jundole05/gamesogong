@@ -231,7 +231,8 @@ namespace tutorial
                 continue;
             }
             loot.push_back({{x, y}, ItemKind(kind), value, life});
-            if (loot.back().kind == ItemKind::Weapon || loot.back().kind == ItemKind::Armor)
+            if ((loot.back().kind == ItemKind::Weapon || loot.back().kind == ItemKind::Armor) &&
+                value < Loot::LegendValue)
             {
                 // Same item as before saving: its stats follow from kind, tier and variant.
                 loot.back().equipment =
