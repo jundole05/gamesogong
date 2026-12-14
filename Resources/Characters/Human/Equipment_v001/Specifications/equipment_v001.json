@@ -1,0 +1,326 @@
+{
+ "armor_breaker_t1": {
+  "triangles": 21044,
+  "loot_triangles": 3598,
+  "helmet": false,
+  "materials": 8
+ },
+ "armor_breaker_t2": {
+  "triangles": 22520,
+  "loot_triangles": 3596,
+  "helmet": false,
+  "materials": 10
+ },
+ "armor_breaker_t3": {
+  "triangles": 32306,
+  "loot_triangles": 3597,
+  "helmet": true,
+  "materials": 9
+ },
+ "armor_breaker_t4": {
+  "triangles": 33518,
+  "loot_triangles": 3597,
+  "helmet": true,
+  "materials": 9
+ },
+ "armor_ember_t5": {
+  "triangles": 33629,
+  "loot_triangles": 3597,
+  "helmet": true,
+  "materials": 10
+ },
+ "armor_guardian_t1": {
+  "triangles": 18281,
+  "loot_triangles": 3597,
+  "helmet": false,
+  "materials": 5
+ },
+ "armor_guardian_t2": {
+  "triangles": 26989,
+  "loot_triangles": 3597,
+  "helmet": false,
+  "materials": 7
+ },
+ "armor_guardian_t3": {
+  "triangles": 31243,
+  "loot_triangles": 3598,
+  "helmet": true,
+  "materials": 6
+ },
+ "armor_guardian_t4": {
+  "triangles": 32847,
+  "loot_triangles": 3597,
+  "helmet": true,
+  "materials": 8
+ },
+ "armor_king_t5": {
+  "triangles": 34498,
+  "loot_triangles": 3585,
+  "helmet": false,
+  "materials": 9
+ },
+ "armor_shadow_t5": {
+  "triangles": 41611,
+  "loot_triangles": 3595,
+  "helmet": true,
+  "materials": 7
+ },
+ "armor_tracker_t1": {
+  "triangles": 17033,
+  "loot_triangles": 3595,
+  "helmet": false,
+  "materials": 6
+ },
+ "armor_tracker_t2": {
+  "triangles": 23551,
+  "loot_triangles": 3591,
+  "helmet": false,
+  "materials": 9
+ },
+ "armor_tracker_t3": {
+  "triangles": 25747,
+  "loot_triangles": 3591,
+  "helmet": true,
+  "materials": 9
+ },
+ "armor_tracker_t4": {
+  "triangles": 29375,
+  "loot_triangles": 3586,
+  "helmet": true,
+  "materials": 10
+ },
+ "armor_vanguard_t1": {
+  "triangles": 18655,
+  "loot_triangles": 3597,
+  "helmet": false,
+  "materials": 7
+ },
+ "armor_vanguard_t2": {
+  "triangles": 18957,
+  "loot_triangles": 3597,
+  "helmet": false,
+  "materials": 10
+ },
+ "armor_vanguard_t3": {
+  "triangles": 34359,
+  "loot_triangles": 3598,
+  "helmet": true,
+  "materials": 10
+ },
+ "armor_vanguard_t4": {
+  "triangles": 36275,
+  "loot_triangles": 3597,
+  "helmet": true,
+  "materials": 10
+ },
+ "armor_wanderer_t1": {
+  "triangles": 24809,
+  "loot_triangles": 3592,
+  "helmet": false,
+  "materials": 6
+ },
+ "armor_wanderer_t2": {
+  "triangles": 27399,
+  "loot_triangles": 3592,
+  "helmet": false,
+  "materials": 6
+ },
+ "armor_wanderer_t3": {
+  "triangles": 28441,
+  "loot_triangles": 3592,
+  "helmet": false,
+  "materials": 9
+ },
+ "armor_wanderer_t4": {
+  "triangles": 29223,
+  "loot_triangles": 3593,
+  "helmet": false,
+  "materials": 9
+ },
+ "armor_warden_t1": {
+  "triangles": 30475,
+  "loot_triangles": 3598,
+  "helmet": false,
+  "materials": 6
+ },
+ "armor_warden_t2": {
+  "triangles": 33627,
+  "loot_triangles": 3592,
+  "helmet": true,
+  "materials": 9
+ },
+ "armor_warden_t3": {
+  "triangles": 35025,
+  "loot_triangles": 3592,
+  "helmet": true,
+  "materials": 8
+ },
+ "armor_warden_t4": {
+  "triangles": 35105,
+  "loot_triangles": 3587,
+  "helmet": true,
+  "materials": 8
+ },
+ "weapon_breaker_t1": {
+  "triangles": 464,
+  "loot_triangles": 464,
+  "helmet": false,
+  "materials": 4
+ },
+ "weapon_breaker_t2": {
+  "triangles": 504,
+  "loot_triangles": 504,
+  "helmet": false,
+  "materials": 5
+ },
+ "weapon_breaker_t3": {
+  "triangles": 804,
+  "loot_triangles": 804,
+  "helmet": false,
+  "materials": 5
+ },
+ "weapon_breaker_t4": {
+  "triangles": 804,
+  "loot_triangles": 804,
+  "helmet": false,
+  "materials": 5
+ },
+ "weapon_ember_t5": {
+  "triangles": 1004,
+  "loot_triangles": 1004,
+  "helmet": false,
+  "materials": 5
+ },
+ "weapon_guardian_t1": {
+  "triangles": 564,
+  "loot_triangles": 564,
+  "helmet": false,
+  "materials": 2
+ },
+ "weapon_guardian_t2": {
+  "triangles": 604,
+  "loot_triangles": 604,
+  "helmet": false,
+  "materials": 3
+ },
+ "weapon_guardian_t3": {
+  "triangles": 856,
+  "loot_triangles": 856,
+  "helmet": false,
+  "materials": 4
+ },
+ "weapon_guardian_t4": {
+  "triangles": 890,
+  "loot_triangles": 890,
+  "helmet": false,
+  "materials": 5
+ },
+ "weapon_king_t5": {
+  "triangles": 2180,
+  "loot_triangles": 2180,
+  "helmet": false,
+  "materials": 5
+ },
+ "weapon_shadow_t5": {
+  "triangles": 1340,
+  "loot_triangles": 1340,
+  "helmet": false,
+  "materials": 4
+ },
+ "weapon_tracker_t1": {
+  "triangles": 366,
+  "loot_triangles": 366,
+  "helmet": false,
+  "materials": 3
+ },
+ "weapon_tracker_t2": {
+  "triangles": 386,
+  "loot_triangles": 386,
+  "helmet": false,
+  "materials": 4
+ },
+ "weapon_tracker_t3": {
+  "triangles": 512,
+  "loot_triangles": 512,
+  "helmet": false,
+  "materials": 5
+ },
+ "weapon_tracker_t4": {
+  "triangles": 572,
+  "loot_triangles": 572,
+  "helmet": false,
+  "materials": 6
+ },
+ "weapon_vanguard_t1": {
+  "triangles": 550,
+  "loot_triangles": 550,
+  "helmet": false,
+  "materials": 3
+ },
+ "weapon_vanguard_t2": {
+  "triangles": 570,
+  "loot_triangles": 570,
+  "helmet": false,
+  "materials": 4
+ },
+ "weapon_vanguard_t3": {
+  "triangles": 696,
+  "loot_triangles": 696,
+  "helmet": false,
+  "materials": 5
+ },
+ "weapon_vanguard_t4": {
+  "triangles": 782,
+  "loot_triangles": 782,
+  "helmet": false,
+  "materials": 6
+ },
+ "weapon_wanderer_t1": {
+  "triangles": 624,
+  "loot_triangles": 624,
+  "helmet": false,
+  "materials": 5
+ },
+ "weapon_wanderer_t2": {
+  "triangles": 644,
+  "loot_triangles": 644,
+  "helmet": false,
+  "materials": 6
+ },
+ "weapon_wanderer_t3": {
+  "triangles": 770,
+  "loot_triangles": 770,
+  "helmet": false,
+  "materials": 6
+ },
+ "weapon_wanderer_t4": {
+  "triangles": 820,
+  "loot_triangles": 820,
+  "helmet": false,
+  "materials": 7
+ },
+ "weapon_warden_t1": {
+  "triangles": 742,
+  "loot_triangles": 742,
+  "helmet": false,
+  "materials": 3
+ },
+ "weapon_warden_t2": {
+  "triangles": 762,
+  "loot_triangles": 762,
+  "helmet": false,
+  "materials": 4
+ },
+ "weapon_warden_t3": {
+  "triangles": 928,
+  "loot_triangles": 928,
+  "helmet": false,
+  "materials": 5
+ },
+ "weapon_warden_t4": {
+  "triangles": 988,
+  "loot_triangles": 988,
+  "helmet": false,
+  "materials": 5
+ }
+}

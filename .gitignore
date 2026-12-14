@@ -36,3 +36,6 @@ _film_assets/
 
 # Submission package built by tools/release/PackageRelease.ps1
 /dist/
+
+# Textures written while building equipment models (embedded in the GLBs)
+/Resources/Characters/Human/Equipment_v001/Textures/
