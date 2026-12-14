@@ -3,7 +3,7 @@
   python tools/ui/make_landmark_map_icons.py
 writes Resources/UI/Hud_v001/Map/map_landmark_<fortress|seraph|marsh|ember>_v001.png
 map_chest_v001.png (an unopened reward chest) and map_waystone[_off]_v001.png (active / not yet active)
-and map_treasury_v001.png (a village tax treasury)
+map_treasury_v001.png (a village tax treasury) and map_boss_v001.png (the field boss)
 """
 
 import os
@@ -84,6 +84,24 @@ TREASURY = [
     "...kkyyddyykk...",
     "...k.kyyyyk.k...",
     "..kkkkkkkkkkkk..",
+    "................",
+]
+BOSS = [
+    "................",
+    ".k............k.",
+    ".kk..........kk.",
+    ".khk........khk.",
+    ".khhkkkkkkkkhhk.",
+    "..khhhhhhhhhhk..",
+    "..khhhhhhhhhhk..",
+    "..khrrhhhhrrhk..",
+    "..khrdrhhrdrhk..",
+    "..khhrrhhrrhhk..",
+    "...khhhkkhhhk...",
+    "....khhhhhhk....",
+    "....khkhhkhk....",
+    "....khkhhkhk....",
+    ".....kkkkkk.....",
     "................",
 ]
 ICONS = {
@@ -167,6 +185,7 @@ def main():
     ICONS["chest"] = CHEST
     ICONS["waystone"] = WAYSTONE
     ICONS["treasury"] = TREASURY
+    ICONS["boss"] = BOSS
     ICONS["waystone_off"] = [row.replace("C", "S").replace("c", "s") for row in WAYSTONE]
     for name, rows in ICONS.items():
         assert len(rows) == 16 and all(len(r) == 16 for r in rows), name
@@ -175,7 +194,7 @@ def main():
             for x, ch in enumerate(row):
                 if PALETTE[ch]:
                     image.putpixel((x, y), PALETTE[ch])
-        plain = name in ("chest", "waystone", "waystone_off", "treasury")
+        plain = name in ("chest", "waystone", "waystone_off", "treasury", "boss")
         file = "map_" + name + "_v001.png" if plain else "map_landmark_" + name + "_v001.png"
         image.save(os.path.join(OUT, file))
         print("ICON", name)

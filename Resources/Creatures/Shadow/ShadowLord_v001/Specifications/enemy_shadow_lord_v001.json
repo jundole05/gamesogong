@@ -1,0 +1,18 @@
+{
+  "kind": "shadow_lord",
+  "triangles": 14824,
+  "materials": [
+    "enemy_shadow_lord_v001_hide",
+    "enemy_shadow_lord_v001_wisp",
+    "enemy_shadow_lord_v001_accent",
+    "enemy_shadow_lord_v001_eye"
+  ],
+  "clips": [
+    "canine_attack_bite",
+    "canine_death",
+    "canine_hit_react",
+    "canine_idle_relaxed",
+    "canine_run",
+    "canine_walk"
+  ]
+}

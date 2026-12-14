@@ -1,0 +1,18 @@
+{
+  "kind": "brute_lord",
+  "triangles": 6766,
+  "materials": [
+    "enemy_brute_lord_v001_hide",
+    "enemy_brute_lord_v001_accent",
+    "enemy_brute_lord_v001_wisp",
+    "enemy_brute_lord_v001_eye"
+  ],
+  "clips": [
+    "canine_attack_bite",
+    "canine_death",
+    "canine_hit_react",
+    "canine_idle_relaxed",
+    "canine_run",
+    "canine_walk"
+  ]
+}
