@@ -16,8 +16,8 @@ namespace tutorial
         constexpr float ShopReach = 3.f;
 
         // Panel layout shared by DrawShop and ShopRowAt.
-        constexpr float PanelX = 190, PanelY = 96, PanelW = 900, PanelH = 528;
-        constexpr float ColumnY = 196, RowH = 52;
+        constexpr float PanelX = 190, PanelY = 40, PanelW = 900, PanelH = 580;
+        constexpr float ColumnY = 188, RowH = 56;
         constexpr float BuyX = PanelX + 34, SellX = PanelX + PanelW / 2 + 10, ColumnW = PanelW / 2 - 44;
 
         std::uint32_t Mix(std::uint32_t value)
@@ -415,11 +415,26 @@ namespace tutorial
                        const std::wstring& price,
                        unsigned nameColor)
         {
+            // Every item is its own card: a framed plate, with a coloured edge showing the grade.
+            const float left = x - 8, width = ColumnW + 16, height = RowH - 6;
+            renderer.Rect(left, y, width, height, Color(0x14212c, .92f));
             if (selected || hovered)
             {
-                renderer.Rect(x - 8, y, ColumnW + 16, RowH - 4, Color(0xf1d39c, selected ? .16f : .08f));
+                renderer.Rect(left, y, width, height, Color(0xf1d39c, selected ? .16f : .08f));
             }
-            icon(x, y + 4);
+            Color edge = selected ? Color(0xf1d39c) : Color(hovered ? 0xc9b27c : 0x6d6246);
+            float line = selected ? 2.f : 1.f;
+            renderer.Rect(left, y, width, line, edge);
+            renderer.Rect(left, y + height - line, width, line, edge);
+            renderer.Rect(left, y, line, height, edge);
+            renderer.Rect(left + width - line, y, line, height, edge);
+            renderer.Rect(left + line,
+                          y + line,
+                          3,
+                          height - line * 2,
+                          Color(nameColor, enabled ? .9f : .35f));
+            renderer.Rect(x + 1, y + 4, 42, 42, Color(0x0a121a, .9f));
+            icon(x + 2, y + 5);
             renderer
                 .TextFit(x + 52, y + 4, ColumnW - 150, 22, name, 16, Color(enabled ? nameColor : 0x7c807a));
             renderer.TextFit(x + 52, y + 26, ColumnW - 150, 18, detail, 12, Color(0x9a9c96));
