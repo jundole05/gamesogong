@@ -172,5 +172,10 @@ namespace tutorial
         int taxDay = 1; // the last day taxes were settled
         float nextRaid = 360;
         int raidVillage = -1, raidStolen = 0; // the treasury raid going on, if any
+        int monsterGrowth = 0;                // the highest growth step announced so far
+        float nextBoss = 420, bossUntil = 0;
+        int bossKind = -1, bossHealth = 0; // the field boss in the world, if any
+        float bossX = 0, bossY = 0;
+        int bossesSeen = 0, bossesDefeated = 0;
     };
 } // namespace tutorial

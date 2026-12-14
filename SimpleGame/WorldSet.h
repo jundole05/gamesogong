@@ -1,4 +1,5 @@
 #pragma once
+#include "MonsterGrowth.h"
 #include "ManifestJson.h"
 #include "LevelMap.h"
 #include "SkinnedRenderer.h"
@@ -265,7 +266,8 @@ namespace tutorial
                         int health,
                         float dt,
                         bool visible);
-        bool WolfDraw(ActorId id, Vec2 position, int kind, float flash, skeletal::MeshDraw& draw) const;
+        bool WolfDraw(ActorId id, Vec2 position, int kind, float size, float flash, skeletal::MeshDraw& draw)
+            const;
         bool EnemyMeshEnabled(int kind) const;
         bool EnemyUsesWolf(int kind) const;
         float WolfHeight(int kind) const;
@@ -441,7 +443,7 @@ namespace tutorial
             std::array<float, 4> tint{{1, 1, 1, 1}};
         };
 
-        std::array<std::unique_ptr<EnemyAsset>, 3> enemyAssets;
+        std::array<std::unique_ptr<EnemyAsset>, EnemyKinds> enemyAssets;
         EnemyAnimation wolfAnimation;
         void LoadEnemies(std::wstring& error);
         EnemyAnimation ReadEnemyAnimation(const Resource& resource) const;

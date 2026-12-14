@@ -319,9 +319,7 @@ namespace tutorial
         }
         enemy.SetPosition(enemy.home);
         enemy.SetVisible(true);
-        enemy.level = (std::max)(1, progress.level - 1 + enemy.kind);
-        enemy.maxHealth = 34 + enemy.level * 8 + enemy.kind * 10;
-        enemy.health = enemy.maxHealth;
+        SetEnemyStrength(enemy);
         enemy.deathElapsed = -1;
         enemy.windup = enemy.respawn = 0;
         enemy.reaction = {};
@@ -436,7 +434,8 @@ namespace tutorial
         {
             Vec2 difference = enemy.GetPosition() - player.GetPosition();
             float dot = difference.x * facing.x + difference.y * facing.y;
-            if (!enemy.IsActive() || enemy.health <= 0 || Length(difference) >= 1.9f || dot < -.15f ||
+            if (!enemy.IsActive() || enemy.health <= 0 ||
+                Length(difference) >= (IsBoss(enemy.kind) ? 3.1f : 1.9f) || dot < -.15f ||
                 !ClearLine(player.GetPosition(), enemy.GetPosition()))
             {
                 continue;
@@ -446,7 +445,11 @@ namespace tutorial
             enemy.health -= damage;
             PlayWorldSound("hit_flesh", enemy.GetPosition());
             recentCombat = 4.f;
-            PlayerLandedHit(enemy.reaction, enemy.health <= 0, enemy.kind == 2 ? .5f : 1.f);
+            PlayerLandedHit(enemy.reaction,
+                            enemy.health <= 0,
+                            IsBoss(enemy.kind) ? 0.f
+                            : enemy.kind == 2  ? .5f
+                                               : 1.f);
             AddEnemyImpact(enemy);
             AddDamageNumber(enemy,
                             enemy.health <= 0 ? DamageKind::Critical : DamageKind::Normal,
@@ -476,14 +479,14 @@ namespace tutorial
         enemy.respawn = MonsterRespawnSeconds;
         ++progress.kills;
         RegionQuestKill(enemy.GetPosition());
-        int experience = 20 + enemy.level * 5 + enemy.kind * 5;
+        int experience = MonsterExperience(enemy.kind, enemy.level);
         bool levelUp = progress.GainExperience(experience);
         effects.push_back({enemy.GetPosition(),
                            L"경험치 +" + std::to_wstring(experience),
                            0x95dab4,
                            1.5f,
                            EnemyEffectHeight(enemy.kind) - 18});
-        loot.push_back({enemy.GetPosition(), ItemKind::Coin, 4 + enemy.level * 2});
+        loot.push_back({enemy.GetPosition(), ItemKind::Coin, MonsterCoins(enemy.kind, enemy.level)});
 
         if (progress.kills % 3 == 0)
         {
@@ -507,6 +510,10 @@ namespace tutorial
             effects.push_back({player.GetPosition(), L"레벨 상승", 0xffe29b, 2});
             Notify(L"레벨 " + std::to_wstring(progress.level) +
                    L"! 체력이 회복되었습니다. C를 열어 능력치 포인트를 배분하세요.");
+        }
+        if (IsBoss(enemy.kind))
+        {
+            BossDefeated(enemy);
         }
     }
 
@@ -886,6 +893,21 @@ namespace tutorial
                 Notify(L"디버그: 하루 세금 정산");
                 return;
             }
+            if (debugKeys && key == '&') // Shift+7: a field boss close by
+            {
+                if (!StartBoss(true))
+                {
+                    Notify(world.bossKind >= 0 ? L"디버그: 이미 보스가 있습니다."
+                                               : L"디버그: 마을에서 더 떨어진 곳에서 눌러 주세요.");
+                }
+                return;
+            }
+            if (debugKeys && key == '*') // Shift+8: four world days pass (one monster growth step)
+            {
+                world.elapsed += 720;
+                Notify(L"디버그: 나흘이 지났습니다.");
+                return;
+            }
             static const char RegionKeys[] = "!@#$"; // Shift+1..4
             const char* regionKey = key != 0 ? std::strchr(RegionKeys, key) : nullptr;
             if (DebugVillageTeleportEnabled && talkingTo.empty() && !world.journalOpen && regionKey)
@@ -948,8 +970,6 @@ namespace tutorial
     void FirstLevel::UpdateEnemies(float dt)
     {
         ProfileScope profileScope(PerfStage::EnemyAI);
-        constexpr int dx[] = {1, -1, 0, 0};
-        constexpr int dy[] = {0, 0, 1, -1};
         for (auto& enemy : enemies)
         {
             if (!enemy.IsActive())
@@ -984,6 +1004,11 @@ namespace tutorial
                 continue;
             }
 
+            if (IsBoss(enemy.kind))
+            {
+                UpdateBossAttack(enemy, enemyDt);
+                continue;
+            }
             enemy.cooldown = (std::max)(0.f, enemy.cooldown - enemyDt);
             if (enemy.windup > 0)
             {
@@ -998,7 +1023,7 @@ namespace tutorial
                         if (invulnerable <= 0)
                         {
                             int damage =
-                                (std::max)(1, 10 + enemy.level * 2 + enemy.kind * 3 - progress.Defense());
+                                (std::max)(1, MonsterDamage(enemy.kind, enemy.level) - progress.Defense());
                             damage = (std::min)(damage, health);
                             health -= damage;
                             PlayerTookHit(enemy.GetPosition());
@@ -1036,47 +1061,54 @@ namespace tutorial
                 continue;
             }
 
-            Vec2 destination = player.GetPosition();
-            if (!ClearLine(enemy.GetPosition(), player.GetPosition()))
+            ChasePlayer(enemy, enemy.speed, enemyDt);
+        }
+    }
+
+    // One step toward the hero, around obstacles with the flow field.
+    void FirstLevel::ChasePlayer(Enemy& enemy, float speed, float dt)
+    {
+        constexpr int dx[] = {1, -1, 0, 0};
+        constexpr int dy[] = {0, 0, 1, -1};
+        Vec2 destination = player.GetPosition();
+        if (!ClearLine(enemy.GetPosition(), player.GetPosition()))
+        {
+            int x = int(enemy.GetPosition().x);
+            int y = int(enemy.GetPosition().y);
+            if (!map.Walkable(x, y))
             {
-                int x = int(enemy.GetPosition().x);
-                int y = int(enemy.GetPosition().y);
-                if (!map.Walkable(x, y))
+                return;
+            }
+            int best = flow[y * LevelMap::Width + x];
+            destination = enemy.GetPosition();
+            for (int i = 0; i < 4; ++i)
+            {
+                int nx = x + dx[i];
+                int ny = y + dy[i];
+                if (!map.Walkable(nx, ny))
                 {
                     continue;
                 }
-                int best = flow[y * LevelMap::Width + x];
-                destination = enemy.GetPosition();
-                for (int i = 0; i < 4; ++i)
+                int value = flow[ny * LevelMap::Width + nx];
+                if (value >= 0 && (best < 0 || value < best))
                 {
-                    int nx = x + dx[i];
-                    int ny = y + dy[i];
-                    if (!map.Walkable(nx, ny))
-                    {
-                        continue;
-                    }
-                    int value = flow[ny * LevelMap::Width + nx];
-                    if (value >= 0 && (best < 0 || value < best))
-                    {
-                        destination = {nx + .5f, ny + .5f};
-                        best = value;
-                    }
-                }
-                Vec2 centre(x + .5f, y + .5f);
-                if (!ClearLine(enemy.GetPosition(), destination))
-                {
-                    destination = centre;
+                    destination = {nx + .5f, ny + .5f};
+                    best = value;
                 }
             }
-
-            Vec2 delta = destination - enemy.GetPosition();
-            float speed = 1.5f + enemy.kind * .23f;
-            float step = (std::min)(Length(delta), speed * enemyDt);
-            Vec2 next = map.Move(enemy.GetPosition(), Unit(delta) * step);
-            if (VillageAt(next) < 0)
+            Vec2 centre(x + .5f, y + .5f);
+            if (!ClearLine(enemy.GetPosition(), destination))
             {
-                enemy.SetPosition(next);
+                destination = centre;
             }
+        }
+
+        Vec2 delta = destination - enemy.GetPosition();
+        float step = (std::min)(Length(delta), speed * dt);
+        Vec2 next = map.Move(enemy.GetPosition(), Unit(delta) * step);
+        if (VillageAt(next) < 0)
+        {
+            enemy.SetPosition(next);
         }
     }
 
@@ -1095,7 +1127,8 @@ namespace tutorial
             Vec2 delta = enemy.GetPosition() - position;
             float distance2 = delta.x * delta.x + delta.y * delta.y;
             threats.targeted |= !inSafeVillage && distance2 <= 81.f;
-            threats.danger |= enemy.kind == 2 && distance2 <= 196.f;
+            threats.danger |=
+                (enemy.kind == 2 && distance2 <= 196.f) || (IsBoss(enemy.kind) && distance2 <= 484.f);
         }
         for (const auto& npc : residents)
         {
@@ -1301,6 +1334,11 @@ namespace tutorial
         }
 
         UpdateEnemies(dt);
+        if (cutscene.kind == 0)
+        {
+            UpdateMonsterGrowth();
+            UpdateBoss();
+        }
         if (player.IsActive() && health <= 0)
         {
             moving = false;
@@ -1513,10 +1551,7 @@ namespace tutorial
                              Project(enemy.GetPosition()),
                              [&]()
                              {
-                                 Vec2 p = Project(enemy.aim);
-                                 renderer.Ellipse(p, 68, 34, Color(0xed7869, .22f));
-                                 float charge = 1 - enemy.windup / EnemyWindupSeconds;
-                                 renderer.Ellipse(p, 68 * charge, 34 * charge, Color(0xffab7a, .4f));
+                                 DrawEnemyWarning(renderer, enemy);
                              });
             }
         }
@@ -1626,9 +1661,10 @@ namespace tutorial
                              Project(enemy.GetPosition()),
                              [&]()
                              {
+                                 float shadow = IsBoss(enemy.kind) ? 2.4f : enemy.size;
                                  renderer.SoftEllipse(Project(enemy.GetPosition()) + Vec2(10, 4),
-                                                      27,
-                                                      12,
+                                                      27 * shadow,
+                                                      12 * shadow,
                                                       Color(0x11202a, .5f));
                              });
             }
@@ -1759,8 +1795,8 @@ namespace tutorial
                             return;
                         }
                         float pulse = std::sin(enemy.poseTime * 5 + item.index) * .04f;
-                        float elite = enemy.kind == 2 ? 1.22f : 1;
-                        renderer.Model(enemy.kind == 0 ? ModelKind::Slime : ModelKind::Shadow,
+                        float elite = IsBoss(enemy.kind) ? 2.2f : enemy.kind == 2 ? 1.22f : enemy.size;
+                        renderer.Model(enemy.kind % MonsterKinds == 0 ? ModelKind::Slime : ModelKind::Shadow,
                                        p,
                                        {elite + pulse, elite - pulse},
                                        Color(),
@@ -1936,6 +1972,8 @@ namespace tutorial
 
         DrawQuestTracker(renderer);
 
+        DrawBossBar(renderer);
+
         DrawMinimap(renderer);
 
         if (noticeTimer > 0)
@@ -2097,6 +2135,7 @@ namespace tutorial
                     if (worldSet.WolfDraw(enemy.GetId(),
                                           enemy.GetPosition(),
                                           enemy.kind,
+                                          enemy.size,
                                           enemy.reaction.FlashStrength(),
                                           wolf))
                     {
@@ -2144,23 +2183,33 @@ namespace tutorial
         {
             for (const auto& enemy : enemies)
             {
-                if (enemy.health > 0)
+                if (enemy.health > 0 && !IsBoss(enemy.kind)) // the boss has its own bar at the top
                 {
-                    enemy.Render(renderer,
-                                 Project(enemy.GetPosition()),
-                                 [&]()
-                                 {
-                                     Vec2 p = Project(enemy.GetPosition());
-                                     float bar = worldSet.EnemyMeshEnabled(enemy.kind)
-                                                     ? worldSet.WolfHeight(enemy.kind) * 47.76505f + 8
-                                                     : 67;
-                                     renderer.Rect(p.x - 22, p.y - bar, 44, 4, Color(0x253c43));
-                                     renderer.Rect(p.x - 22,
-                                                   p.y - bar,
-                                                   44.f * enemy.health / enemy.maxHealth,
-                                                   4,
-                                                   Color(0xd28b9b));
-                                 });
+                    enemy.Render(
+                        renderer,
+                        Project(enemy.GetPosition()),
+                        [&]()
+                        {
+                            Vec2 p = Project(enemy.GetPosition());
+                            float bar = worldSet.EnemyMeshEnabled(enemy.kind)
+                                            ? worldSet.WolfHeight(enemy.kind) * enemy.size * 47.76505f + 8
+                                            : 67;
+                            renderer.Rect(p.x - 22, p.y - bar, 44, 4, Color(0x253c43));
+                            renderer.Rect(p.x - 22,
+                                          p.y - bar,
+                                          44.f * enemy.health / enemy.maxHealth,
+                                          4,
+                                          Color(0xd28b9b));
+                            if (Length(enemy.GetPosition() - player.GetPosition()) < 7)
+                            {
+                                std::wstring level = std::to_wstring(enemy.level);
+                                renderer.Text(p.x - 25 - renderer.MeasureText(level, 11).x,
+                                              p.y - bar - 5,
+                                              level,
+                                              11,
+                                              Color(enemy.level >= progress.level + 4 ? 0xff8a78 : 0xe6dcc4));
+                            }
+                        });
                 }
             }
             for (const auto& npc : residents)

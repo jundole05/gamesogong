@@ -1,5 +1,6 @@
 #pragma once
 
+#include "MonsterGrowth.h"
 #include "LevelMap.h"
 #include "WorldPlayer.h"
 #include "WorldSet.h"
@@ -84,6 +85,16 @@ namespace tutorial
             HitReaction reaction;
             float deathElapsed = -1;
             float poseTime = 0;
+            float speed = 1.5f, size = 1;
+
+            // Boss only (FirstLevelBoss.cpp).
+            BossAttack attack = BossAttack::Bite;
+            float windupTotal = EnemyWindupSeconds;
+            float charge = 0; // seconds of the rush left
+            Vec2 chargeDirection;
+            bool chargeHit = false;
+            int summons = 0;
+            float heal = 0;
         };
 
         struct Loot : Actor
@@ -587,6 +598,24 @@ namespace tutorial
         void CreateActors();
         void WorldLabels(TutorialRenderer& renderer);
         void Respawn(Enemy& enemy);
+
+        // Monster growth and the field boss (FirstLevelBoss.cpp).
+        Enemy* Boss();
+        const Enemy* Boss() const;
+        void SetEnemyStrength(Enemy& enemy) const;
+        void UpdateMonsterGrowth();
+        void AddBoss(int kind, Vec2 position);
+        void RemoveBoss();
+        bool StartBoss(bool nearby);
+        void EndBoss(const char* result);
+        void UpdateBoss();
+        void BossDefeated(const Enemy& enemy);
+        void BossSummon(Enemy& boss);
+        void BossHitPlayer(const Enemy& boss, BossAttack attack);
+        void UpdateBossAttack(Enemy& boss, float dt);
+        void ChasePlayer(Enemy& enemy, float speed, float dt);
+        void DrawEnemyWarning(TutorialRenderer& renderer, const Enemy& enemy) const;
+        void DrawBossBar(TutorialRenderer& renderer);
         void Defeat(Enemy& enemy);
         void UpdateEnemies(float dt);
         void Interact();

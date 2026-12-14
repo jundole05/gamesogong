@@ -11,6 +11,7 @@
 
 - 디버그 순간이동 키(1~5 마을, Shift+1~4 새 지역)
 - 디버그 경제 키(Shift+5 가까운 마을 금고 약탈 시작, Shift+6 하루 세금 정산)
+- 디버그 전투 키(Shift+7 가까이에 보스 등장, Shift+8 나흘 지나기: 몬스터 성장 확인)
 - 성능 로그 기본 기록(`performance-logs`). 꺼진 상태에서도 환경 변수 `ERMARIN_PROFILE=1`이면 기록한다.
 
 브라우저 월드 모니터(`monitoring/world-state.json` 기록과 메인 게임 진입 시 브라우저 자동 열기)는
@@ -45,7 +46,7 @@ Python을 찾지 못하면 게임 안에 "월드 모니터를 열지 못했습�
    - release 브랜치가 아님, `DevTools`가 false가 아님, 커밋 안 한 변경, 실행 파일보다 새 소스,
      코드가 경로로 직접 쓰는 리소스 누락이 있으면 경고를 출력한다. 경고가 없어야 한다.
 4. `dist\Ermarin\SimpleGame.exe`를 직접 실행해 새로 시작 → 저장 → 이어하기, 모니터 열림,
-   디버그 키(1~5, Shift+1~6)가 듣지 않는지 확인한 뒤 zip을 제출한다.
+   디버그 키(1~5, Shift+1~8)가 듣지 않는지 확인한 뒤 zip을 제출한다.
    자세한 순서는 [REGRESSION_CHECKLIST.md](REGRESSION_CHECKLIST.md).
 
 ## 주의: 이름이 `Release` 폴더와 겹친다

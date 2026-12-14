@@ -371,6 +371,22 @@ namespace tutorial
                 icon("treasury", treasury.actor.GetPosition(), full ? 14.f : 11.f, 0xe2b84c);
             }
         }
+        if (const Enemy* boss = Boss(); boss && boss->health > 0)
+        {
+            Vec2 mark = view.Screen(boss->GetPosition()); // at the map's edge when it is further away
+            const float margin = full ? 12.f : 10.f;
+            mark.x = (std::max)(view.x + margin, (std::min)(view.x + view.w - margin, mark.x));
+            mark.y = (std::max)(view.y + margin, (std::min)(view.y + view.h - margin, mark.y));
+            float pulse = .5f + .5f * std::sin(time * 5);
+            float radius = (full ? 12.f : 9.f) + pulse * 4;
+            renderer.Ellipse(mark, radius, radius, Color(0xb03ae0, .3f + pulse * .3f), 20);
+            float size = full ? 18.f : 15.f;
+            if (!renderer
+                     .Image(Art("Map/map_boss_v001.png"), mark.x - size / 2, mark.y - size / 2, size, size))
+            {
+                renderer.Ellipse(mark, size / 3, size / 3, Color(0xe25a7a), 12);
+            }
+        }
         for (const auto& board : questBoards) // region quests: offer and report at the board
         {
             const auto& stage = RegionQuestStage(board.region);

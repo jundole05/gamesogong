@@ -269,6 +269,7 @@ namespace tutorial
         loot.clear();
         DecodeLoot(save.droppedLoot);
         conversation.clear();
+        RemoveBoss(); // UpdateBoss puts the saved one back
         for (auto& enemy : enemies)
         {
             // Reapply the spawn rules with the restored player level.

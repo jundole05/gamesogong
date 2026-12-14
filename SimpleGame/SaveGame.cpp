@@ -1,7 +1,9 @@
 #include "stdafx.h"
 #include "SaveGame.h"
+#include "MonsterGrowth.h"
 #include "LevelMap.h"
 #include "ManifestJson.h"
+#include <cmath>
 #include <windows.h>
 #include <charconv>
 #include <iomanip>
@@ -181,6 +183,15 @@ namespace tutorial
             FIELD(nextRaid);
             FIELD(raidVillage);
             FIELD(raidStolen);
+            FIELD(monsterGrowth);
+            FIELD(nextBoss);
+            FIELD(bossUntil);
+            FIELD(bossKind);
+            FIELD(bossHealth);
+            FIELD(bossX);
+            FIELD(bossY);
+            FIELD(bossesSeen);
+            FIELD(bossesDefeated);
         }
 
         template <class Archive, class Value> void Fields(Archive& archive, Value& value, const VillageState*)
@@ -630,6 +641,10 @@ namespace tutorial
                     world.simulationAccumulator >= 0 && world.simulationAccumulator < .2f &&
                     world.news.size() <= 256 && world.journal.size() <= 32 && world.nextNews > 0);
             Require(world.raidVillage >= -1 && world.raidVillage < villageCount && world.raidStolen >= 0);
+            Require(
+                world.monsterGrowth >= 0 && world.bossHealth >= 0 && world.bossesSeen >= 0 &&
+                world.bossesDefeated >= 0 && std::isfinite(world.bossX) && std::isfinite(world.bossY) &&
+                (world.bossKind == -1 || (world.bossKind >= MonsterKinds && world.bossKind < EnemyKinds)));
             for (const auto& village : world.villages)
             {
                 Require(village.treasury >= 0 && village.taxRate >= 0 && village.taxRate <= 50 &&

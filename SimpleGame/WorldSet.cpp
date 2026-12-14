@@ -168,7 +168,7 @@ namespace tutorial
             }
             root.assign(executable, size);
             root.resize(root.find_last_of(L"\\/"));
-            std::wstring file = root + L"/Resources/Game/WorldSet_v024/world_set_manifest_v024.json";
+            std::wstring file = root + L"/Resources/Game/WorldSet_v025/world_set_manifest_v025.json";
             HANDLE handle = CreateFileW(file.c_str(),
                                         GENERIC_READ,
                                         FILE_SHARE_READ,
@@ -194,7 +194,7 @@ namespace tutorial
                 throw std::runtime_error("manifest read");
             }
             manifest = ManifestJson::Parse(source);
-            if (manifest.At("version").String() != "world_set_v024")
+            if (manifest.At("version").String() != "world_set_v025")
             {
                 throw std::runtime_error("manifest version");
             }

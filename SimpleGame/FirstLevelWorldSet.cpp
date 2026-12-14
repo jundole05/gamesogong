@@ -393,13 +393,21 @@ namespace tutorial
                 continue;
             }
             Vec2 screenPosition = Project(enemy.GetPosition());
-            bool visible = enemy.IsVisible() && screenPosition.x > -160 && screenPosition.x < 1440 &&
-                           screenPosition.y > -160 && screenPosition.y < 880;
+            const float margin = IsBoss(enemy.kind) ? 320.f : 160.f;
+            bool visible = enemy.IsVisible() && screenPosition.x > -margin &&
+                           screenPosition.x < 1280 + margin && screenPosition.y > -margin &&
+                           screenPosition.y < 720 + margin;
+            // The attack clip is timed for an ordinary windup: a boss starts it late in its longer one,
+            // and runs instead when it charges.
+            float windup = enemy.windup > EnemyWindupSeconds ||
+                                   (IsBoss(enemy.kind) && enemy.attack == BossAttack::Charge)
+                               ? 0
+                               : enemy.windup;
             worldSet.UpdateWolf(enemy.GetId(),
                                 enemy.kind,
                                 enemy.GetPosition(),
                                 enemy.windup > 0 ? enemy.aim : player.GetPosition(),
-                                enemy.windup,
+                                windup,
                                 enemy.health,
                                 enemyDt,
                                 visible);

@@ -90,7 +90,11 @@ namespace tutorial
         int mobsByKind[3] = {}, mobsAliveByKind[3] = {};
         for (const auto& mob : enemies)
         {
-            int kind = (std::max)(0, (std::min)(2, mob.kind));
+            if (IsBoss(mob.kind))
+            {
+                continue;
+            }
+            int kind = (std::max)(0, mob.kind);
             ++mobsByKind[kind];
             mobsAliveByKind[kind] += mob.health > 0 ? 1 : 0;
         }
@@ -103,15 +107,24 @@ namespace tutorial
              << ",\"npc_dead\":" << residents.size() + 1 - npcAlive << ",\"mob_total\":" << enemies.size()
              << ",\"mob_alive\":" << mobAlive << ",\"mob_respawning\":" << enemies.size() - mobAlive << "}"
              << ",\"mobs_by_kind\":[";
-        static const wchar_t* mobNames[] = {L"슬라임", L"그림자 짐승", L"큰 그림자"};
         for (int k = 0; k < 3; ++k)
         {
-            json << (k ? "," : "") << "{\"kind\":" << k << ",\"name\":" << Quote(std::wstring(mobNames[k]))
+            json << (k ? "," : "") << "{\"kind\":" << k << ",\"name\":" << Quote(std::wstring(MonsterName(k)))
                  << ",\"total\":" << mobsByKind[k] << ",\"alive\":" << mobsAliveByKind[k] << '}';
         }
         Vec2 hero = player.GetPosition();
         int nextExperience = progress.NextLevelExperience();
-        json << "],\"player\":{\"level\":" << progress.level << ",\"experience\":" << progress.experience
+        const Enemy* boss = world.bossKind >= 0 ? Boss() : nullptr;
+        json << "],\"monster_growth\":" << MonsterGrowth(world.day, progress.level)
+             << ",\"boss\":{\"active\":" << (boss ? "true" : "false")
+             << ",\"name\":" << Quote(boss ? boss->GetName() : std::wstring())
+             << ",\"place\":" << Quote(boss ? PlaceName(boss->GetPosition()) : std::wstring())
+             << ",\"level\":" << (boss ? boss->level : 0) << ",\"health\":" << (boss ? boss->health : 0)
+             << ",\"max_health\":" << (boss ? boss->maxHealth : 0)
+             << ",\"seconds_left\":" << (boss ? (std::max)(0, int(world.bossUntil - world.elapsed)) : 0)
+             << ",\"next_in\":" << (boss ? 0 : (std::max)(0, int(world.nextBoss - world.elapsed)))
+             << ",\"defeated\":" << world.bossesDefeated << "}";
+        json << ",\"player\":{\"level\":" << progress.level << ",\"experience\":" << progress.experience
              << ",\"next_experience\":" << nextExperience << ",\"health\":" << health
              << ",\"max_health\":" << progress.MaxHealth() << ",\"attack\":" << progress.AttackPower()
              << ",\"defense\":" << progress.Defense() << ",\"unspent_points\":" << progress.points

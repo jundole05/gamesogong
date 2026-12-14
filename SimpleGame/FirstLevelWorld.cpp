@@ -528,7 +528,7 @@ namespace tutorial
                             for (const auto& enemy : enemies)
                             {
                                 float distance = Distance(npc.GetPosition(), enemy.GetPosition());
-                                if (enemy.health > 0 && distance < best)
+                                if (enemy.health > 0 && !IsBoss(enemy.kind) && distance < best)
                                 {
                                     target = enemy.GetPosition();
                                     best = distance;
@@ -579,7 +579,7 @@ namespace tutorial
             {
                 for (auto& enemy : enemies)
                 {
-                    if (enemy.health > 0 && enemy.IsActive() &&
+                    if (enemy.health > 0 && enemy.IsActive() && !IsBoss(enemy.kind) &&
                         Distance(enemy.GetPosition(), npc.GetPosition()) <= 7.5f &&
                         ClearLine(npc.GetPosition(), enemy.GetPosition()))
                     {

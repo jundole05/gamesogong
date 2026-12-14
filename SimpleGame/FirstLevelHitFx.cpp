@@ -104,7 +104,7 @@ namespace tutorial
         {
             return "burst_fur";
         }
-        return kind == 0 ? "burst_jelly" : "burst_smoke";
+        return kind % MonsterKinds == 0 ? "burst_jelly" : "burst_smoke";
     }
 
     void FirstLevel::AddEnemyImpact(const Enemy& enemy)
@@ -114,7 +114,7 @@ namespace tutorial
                   EnemyBurst(enemy.kind));
         if (enemy.health <= 0)
         {
-            bool shadow = enemy.kind != 0 && !worldSet.EnemyUsesWolf(enemy.kind);
+            bool shadow = enemy.kind % MonsterKinds != 0 && !worldSet.EnemyUsesWolf(enemy.kind);
             AddHitFx(shadow ? "defeat_smoke" : "defeat_dust", enemy.GetPosition(), .28f);
         }
     }

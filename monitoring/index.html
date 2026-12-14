@@ -180,6 +180,16 @@
                 $('player-detail').textContent = `무기 ${p.weapon} · 갑옷 ${p.armor} · 미배분 ${p.unspent_points} · 상점 구매 ${p.shop_spent ?? 0}금화 · 판매 ${p.shop_earned ?? 0}금화 (${p.shop_trades ?? 0}회) · ${label(p.region_id)} (${p.position.x.toFixed(1)}, ${p.position.y.toFixed(1)})`;
             }
             $('quests').replaceChildren(...(world.quests ?? []).map(q => el('p', `[${label(q.state)}] ${q.title} — ${q.objective}`)));
+            if (world.boss) {
+                const boss = world.boss;
+                const card = el('div', `필드 보스 · 처치 ${boss.defeated}`, 'card');
+                card.append(el('strong', boss.active ? `${boss.name} 레벨 ${boss.level}` : '없음', 'number'));
+                card.append(el('p', boss.active
+                    ? `${boss.place} · 체력 ${boss.health}/${boss.max_health} · ${boss.seconds_left}초 뒤 떠남`
+                    : `다음 등장까지 약 ${boss.next_in}초`));
+                card.append(el('p', `몬스터 성장 ${world.monster_growth}단계`));
+                $('counts').append(card);
+            }
             for (const mob of world.mobs_by_kind ?? []) {
                 const card = el('div', `${mob.name} 생존`, 'card');
                 card.append(el('strong', `${mob.alive} / ${mob.total}`, 'number'));
