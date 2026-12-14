@@ -46,6 +46,10 @@ namespace tutorial
         int trust = 0;
         int fear = 0;
         int resentment = 0;
+        int weaponTier = 1; // 1..4, bought with savings as the home village's smiths improve
+        // Treasury raid: 0 none, 1 marching, 2 breaking in, 3 fleeing (FirstLevelRaid.cpp).
+        int raidPhase = 0, raidVillage = -1, stolenTax = 0;
+        float raidTimer = 0;
         float actionTimer = 0;
         float thinkTimer = 0;
         bool walking = false;
@@ -87,6 +91,9 @@ namespace tutorial
         int treasury = 60, taxRate = 10;
         int lastTax = 0, salesTax = 0; // the last settled day, and shop tax since then
         std::array<int, VillageTechCount> techs{};
+        int raidLost = 0;                      // coins raids have taken in total
+        int playerLoot = 0, playerRaidDay = 0; // the player's own robbery: coins at stake, last day
+        float wantedUntil = 0;                 // villagers attack the player until then
     };
 
     struct WorldNews
@@ -163,5 +170,7 @@ namespace tutorial
         float nextVillageUpdate = 12;
         float nextVillageNews = 45;
         int taxDay = 1; // the last day taxes were settled
+        float nextRaid = 360;
+        int raidVillage = -1, raidStolen = 0; // the treasury raid going on, if any
     };
 } // namespace tutorial

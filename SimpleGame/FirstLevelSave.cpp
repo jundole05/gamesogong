@@ -68,6 +68,10 @@ namespace tutorial
             entry.trust = npc.trust;
             entry.fear = npc.fear;
             entry.resentment = npc.resentment;
+            entry.weaponTier = npc.weaponTier;
+            entry.raidPhase = npc.raidPhase;
+            entry.raidVillage = npc.raidVillage;
+            entry.stolenTax = npc.stolenTax;
             entry.actionTimer = npc.actionTimer;
             entry.thinkTimer = npc.thinkTimer;
             entry.visitUntil = npc.visitUntil;
@@ -293,6 +297,10 @@ namespace tutorial
             npc.trust = entry.trust;
             npc.fear = entry.fear;
             npc.resentment = entry.resentment;
+            npc.weaponTier = entry.weaponTier;
+            npc.raidPhase = entry.raidPhase;
+            npc.raidVillage = entry.raidVillage;
+            npc.stolenTax = entry.stolenTax;
             npc.actionTimer = entry.actionTimer;
             npc.thinkTimer = entry.thinkTimer;
             npc.visitUntil = entry.visitUntil;

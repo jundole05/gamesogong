@@ -62,7 +62,8 @@ namespace tutorial
         travelOpen = false;
         shopMerchant.clear();
         treasuries.clear();
-        treasuryOpen = -1;
+        treasuryOpen = playerRaidVillage = -1;
+        raidAlarm = false;
         progress = RpgProgress();
         time = 0;
         allocatedPoint = false;
@@ -828,6 +829,10 @@ namespace tutorial
             {
                 CloseTreasury();
             }
+            else if (key == 'r')
+            {
+                StartPlayerRaid(treasuryOpen);
+            }
             return;
         }
         if (health <= 0)
@@ -864,6 +869,21 @@ namespace tutorial
                 key <= '5')
             {
                 DebugTeleportToVillage(key - '1');
+                return;
+            }
+            const bool debugKeys = DebugVillageTeleportEnabled && talkingTo.empty() && !world.journalOpen;
+            if (debugKeys && key == '%') // Shift+5: raiders attack the nearest village's treasury
+            {
+                if (!StartTreasuryRaid(NearestVillage(player.GetPosition()), true))
+                {
+                    Notify(L"디버그: 지금은 금고 약탈을 시작할 수 없습니다.");
+                }
+                return;
+            }
+            if (debugKeys && key == '^') // Shift+6: settle a day's taxes on the next world step
+            {
+                world.taxDay = world.day - 1;
+                Notify(L"디버그: 하루 세금 정산");
                 return;
             }
             static const char RegionKeys[] = "!@#$"; // Shift+1..4
@@ -1268,6 +1288,7 @@ namespace tutorial
         UpdateWaystones();
         UpdateShop();
         UpdateTreasuryPanel();
+        UpdatePlayerRaid(dt);
         if (cutscene.kind != 0)
         {
             camera = CutsceneCamera();
@@ -1849,6 +1870,7 @@ namespace tutorial
                 renderer.Text(p.x - 38, p.y, L"E 금고 살펴보기", 14, Color(0xf0d29e));
             }
         }
+        DrawPlayerRaid(renderer);
         label(herbSite);
         label(relicSite);
         for (const auto& effect : effects)

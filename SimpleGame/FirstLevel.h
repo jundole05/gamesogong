@@ -725,6 +725,26 @@ namespace tutorial
         void UpdateTreasuryPanel();
         void TreasuryClick(Vec2 position);
         void DrawTreasuryPanel(TutorialRenderer& renderer);
+
+        // Treasury raids by raiders and by the player (FirstLevelRaid.cpp).
+        bool raidAlarm = false;     // raiders are close to the treasury they march on
+        int playerRaidVillage = -1; // treasury the player is breaking into
+        float playerRaidTime = 0;
+        const Treasury* TreasuryOf(int village) const;
+        Vec2 TreasurySpot(const Treasury& treasury) const;
+        int ResidentHealthLimit(const Resident& npc) const;
+        int DefenderDamage(const Resident& npc) const;
+        bool PlayerWanted(int village) const;
+        bool StartTreasuryRaid(int village, bool nearby);
+        void SettleRaiderDeath(Resident& npc, bool byPlayer);
+        void UpdateTreasuryRaids();
+        bool UpdateTreasuryRaider(Resident& npc, float step);
+        bool DefendVillage(Resident& npc);
+        bool ResolveDefenderHit(Resident& npc);
+        void ReviveRaiders();
+        void StartPlayerRaid(int village);
+        void UpdatePlayerRaid(float dt);
+        void DrawPlayerRaid(TutorialRenderer& renderer);
         void ArriveAt(Vec2 destination);
         std::string RegionQuestStage(int region) const;
         int RegionQuestKills(int region) const;

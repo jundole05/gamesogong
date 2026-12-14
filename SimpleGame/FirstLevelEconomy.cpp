@@ -15,6 +15,12 @@ namespace tutorial
 
         // Treasury panel layout shared by drawing and clicks.
         constexpr float PanelX = 270, PanelY = 34, PanelW = 740, PanelH = 586;
+        constexpr float RobX = 520, RobY = PanelY + PanelH - 80, RobW = 240, RobH = 34;
+
+        bool OnRobButton(Vec2 p)
+        {
+            return p.x >= RobX && p.x < RobX + RobW && p.y >= RobY && p.y < RobY + RobH;
+        }
 
         float Squared(Vec2 a, Vec2 b)
         {
@@ -83,6 +89,7 @@ namespace tutorial
             return;
         }
         world.taxDay = world.day; // one settlement even after a jump in time
+        ReviveRaiders();
         for (int i = 0; i < int(world.villages.size()); ++i)
         {
             auto& village = world.villages[i];
@@ -102,6 +109,29 @@ namespace tutorial
                     npc.wealth -= tax;
                     collected += tax;
                 }
+            }
+            // After taxes: recover, forgive a little, and buy a better weapon if the smiths offer one.
+            int weaponSales = 0;
+            for (auto& npc : residents)
+            {
+                if (npc.homeVillage != i || npc.health <= 0 || !npc.IsActive() ||
+                    npc.job == Profession::Child)
+                {
+                    continue;
+                }
+                npc.health = (std::min)(ResidentHealthLimit(npc), npc.health + 10);
+                npc.trust = npc.trust < 0 ? (std::min)(0, npc.trust + 5) : npc.trust;
+                int cost = ResidentWeaponCost(npc.weaponTier + 1);
+                if (npc.weaponTier < WeaponTierLimit(village) && npc.wealth >= cost + 10)
+                {
+                    npc.wealth -= cost;
+                    ++npc.weaponTier;
+                    weaponSales += cost;
+                }
+            }
+            if (Resident* seller = VillageBuyer(i))
+            {
+                seller->wealth += weaponSales;
             }
             village.treasury += collected;
             village.lastTax = collected + village.salesTax;
@@ -188,6 +218,10 @@ namespace tutorial
             position.y >= PanelY + PanelH)
         {
             CloseTreasury();
+        }
+        else if (OnRobButton(position))
+        {
+            StartPlayerRaid(treasuryOpen);
         }
     }
 
@@ -276,11 +310,28 @@ namespace tutorial
             renderer.Rect(left + 1, barY + 27, (width - 2) * filled, 10, Color(0xe2b84c));
         }
         renderer.Text(640,
-                      PanelY + PanelH - 62,
+                      PanelY + PanelH - 104,
                       L"세금은 날마다 주민과 상점에서 걷고, 촌장이 하루에 한 번 기술에 씁니다.",
                       13,
                       Color(0x9a9c96),
                       true);
-        renderer.Text(640, PanelY + PanelH - 38, L"E / Esc 닫기", 13, Color(0x9a9c96), true);
+        const bool canRob = world.pkEnabled && village.treasury > 0 && village.playerRaidDay != world.day;
+        const bool hover = canRob && pointerValid && OnRobButton(pointer);
+        renderer.Rect(RobX, RobY, RobW, RobH, Color(canRob ? 0xb0553c : 0x4a4a46));
+        renderer.Rect(RobX + 1,
+                      RobY + 1,
+                      RobW - 2,
+                      RobH - 2,
+                      Color(hover    ? 0x5a281e
+                            : canRob ? 0x3a1c18
+                                     : 0x141a20));
+        renderer.Text(640, RobY + 7, L"R 금고 털기", 16, Color(canRob ? 0xf6c3a8 : 0x7c807a), true);
+        renderer.Text(640,
+                      PanelY + PanelH - 38,
+                      world.pkEnabled ? L"훔치면 마을의 신뢰를 잃고 수배됩니다 · E / Esc 닫기"
+                                      : L"금고를 털려면 먼저 P로 주민 공격을 켜야 합니다 · E / Esc 닫기",
+                      13,
+                      Color(0x9a9c96),
+                      true);
     }
 } // namespace tutorial

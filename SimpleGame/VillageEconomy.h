@@ -2,6 +2,7 @@
 
 #include "OpenWorldState.h"
 #include <algorithm>
+#include <string>
 
 // Village economy rules without any game object, so they can be tuned and tested on their own.
 namespace tutorial
@@ -124,6 +125,77 @@ namespace tutorial
         {
             village.taxRate = (std::min)(15, village.taxRate + 1);
         }
+    }
+
+    // Residents buy better weapons as their village's smiths improve: tier 1 to 4.
+    inline int WeaponTierLimit(const VillageState& village)
+    {
+        return 1 + TechLevel(village, VillageTech::Smithing);
+    }
+
+    inline int ResidentWeaponCost(int tier)
+    {
+        static const int costs[] = {0, 0, 30, 50, 80};
+        return costs[(std::max)(0, (std::min)(4, tier))];
+    }
+
+    inline std::wstring ResidentWeaponName(Profession job, int tier)
+    {
+        if (job == Profession::Child)
+        {
+            return L"없음";
+        }
+        static const wchar_t* grades[] = {L"낡은 ", L"쇠 ", L"강철 ", L"명장의 "};
+        static const wchar_t* slings[] = {L"돌팔매", L"가죽 투석구", L"쇠구슬 투석구", L"명장의 투석구"};
+        int grade = (std::max)(1, (std::min)(4, tier)) - 1;
+        if (job != Profession::Hunter && job != Profession::Raider)
+        {
+            return slings[grade];
+        }
+        return std::wstring(grades[grade]) + (job == Profession::Hunter ? L"화살과 활" : L"단검");
+    }
+
+    inline int ResidentMaxHealth(Profession job, int weaponTier, const VillageState& village)
+    {
+        if (job == Profession::Raider) // raiders live off their loot, not off the village's skills
+        {
+            return 100 + (weaponTier - 1) * 10;
+        }
+        return 100 + TechLevel(village, VillageTech::Medicine) * 10 +
+               TechLevel(village, VillageTech::Guard) * 5;
+    }
+
+    // Against raiders and thieves in the village.
+    inline int VillagerDamage(Profession job, int weaponTier, const VillageState& village)
+    {
+        return (job == Profession::Hunter ? 10 : 4) + (weaponTier - 1) +
+               TechLevel(village, VillageTech::Guard);
+    }
+
+    inline int HunterDamage(int weaponTier) // against monsters
+    {
+        return 22 + (weaponTier - 1) * 6;
+    }
+
+    // How tempting a treasury is to raiders: guarded and safe villages are left alone for longer.
+    inline int RaidAppeal(const VillageState& village)
+    {
+        return village.treasury - TechLevel(village, VillageTech::Guard) * 50 - village.safety / 2;
+    }
+
+    inline int RaidHaul(const VillageState& village, int percent)
+    {
+        return (std::min)(village.treasury, (std::max)(10, village.treasury * percent / 100));
+    }
+
+    inline int RaiderHaul(const VillageState& village) // each raider
+    {
+        return RaidHaul(village, 24 - TechLevel(village, VillageTech::Guard) * 4);
+    }
+
+    inline int PlayerHaul(const VillageState& village)
+    {
+        return RaidHaul(village, 45 - TechLevel(village, VillageTech::Guard) * 8);
     }
 
     inline void ApplyDailyTechEffects(VillageState& village)

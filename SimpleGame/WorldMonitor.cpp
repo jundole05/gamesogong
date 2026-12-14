@@ -189,6 +189,9 @@ namespace tutorial
                  << ",\"present_npcs\":" << present << ",\"traveling_couriers\":" << traveling
                  << ",\"treasury\":" << village.treasury << ",\"tax_rate\":" << village.taxRate
                  << ",\"last_tax\":" << village.lastTax << ",\"sales_tax_today\":" << village.salesTax
+                 << ",\"raid_lost\":" << village.raidLost
+                 << ",\"under_raid\":" << (world.raidVillage == i ? "true" : "false")
+                 << ",\"player_wanted\":" << (PlayerWanted(i) ? "true" : "false")
                  << ",\"plan\":" << Quote(VillagePlanText(i))
                  << ",\"chief\":" << Quote(chief ? chief->GetName() : std::wstring(L"공석")) << ",\"techs\":["
                  << techs.str() << "],\"news_known_count\":" << village.knownNews.size()
@@ -307,11 +310,12 @@ namespace tutorial
             }
             comma = true;
             Vec2 p = npc.GetPosition();
-            std::wstring activity =
-                npc.health <= 0 ? L"사망 · 활동 중단"
-                : npc.attack.active
-                    ? npc.attack.weapon == AttackWeapon::Bow ? L"활 조준·발사·복귀" : L"단검 공격·복귀"
-                    : npc.activity;
+            std::wstring activity = npc.health <= 0     ? L"사망 · 활동 중단"
+                                    : npc.attack.active ? npc.attack.weapon == AttackWeapon::Bow
+                                                              ? L"활 조준·발사·복귀"
+                                                          : npc.job == Profession::Raider ? L"단검 공격·복귀"
+                                                                                          : L"돌 던지기"
+                                                        : npc.activity;
             std::string region = RegionAt(p);
             json << "{\"npc_id\":" << Quote(npc.storyId) << ",\"name\":" << Quote(npc.GetName())
                  << ",\"home_village_id\":" << Quote(std::string(VillageDefinitions()[npc.homeVillage].id))
@@ -323,7 +327,10 @@ namespace tutorial
                  << ",\"profession\":" << Quote(std::wstring(jobs[static_cast<int>(npc.job)]))
                  << ",\"alive\":" << (npc.health > 0 ? "true" : "false")
                  << ",\"active\":" << (npc.IsActive() ? "true" : "false") << ",\"health\":" << npc.health
-                 << ",\"max_health\":100,\"wealth\":" << npc.wealth << ",\"goods\":" << npc.goods
+                 << ",\"max_health\":" << ResidentHealthLimit(npc)
+                 << ",\"weapon\":" << Quote(ResidentWeaponName(npc.job, npc.weaponTier))
+                 << ",\"weapon_tier\":" << (npc.job == Profession::Child ? 0 : npc.weaponTier)
+                 << ",\"wealth\":" << npc.wealth << ",\"goods\":" << npc.goods
                  << ",\"insight\":" << npc.insight << ",\"raid_index\":" << npc.raidIndex
                  << ",\"affinity\":" << npc.affinity << ",\"trust\":" << npc.trust << ",\"fear\":" << npc.fear
                  << ",\"resentment\":" << npc.resentment << ",\"activity\":" << Quote(activity)

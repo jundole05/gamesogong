@@ -199,8 +199,10 @@
                 card.append(metrics, el('p', `소속 NPC ${residents.length}명 · 생존 ${residents.filter(npc => npc.alive).length}명`),
                     el('p', `축제: ${label(village.festival_status)} / 약초 길: ${label(village.path_access)}`));
                 if (village.techs) {
-                    card.append(el('p', `금고 ${village.treasury}금화 · 세율 ${village.tax_rate}% · 지난 세수 ${village.last_tax} · 오늘 상점 세금 ${village.sales_tax_today}`),
+                    card.append(el('p', `금고 ${village.treasury}금화 · 세율 ${village.tax_rate}% · 지난 세수 ${village.last_tax} · 오늘 상점 세금 ${village.sales_tax_today} · 누적 약탈 피해 ${village.raid_lost ?? 0}금화`),
                         el('p', `촌장 ${village.chief} — ${village.plan}`, 'muted'));
+                    if (village.under_raid) card.append(el('p', '⚠ 약탈자 무리가 금고를 노리고 있습니다'));
+                    if (village.player_wanted) card.append(el('p', '⚠ 플레이어 수배 중'));
                     const techs = el('div', undefined, 'metrics');
                     for (const tech of village.techs) techs.append(el('div', `${tech.name}  ${'■'.repeat(tech.level)}${'□'.repeat(tech.max - tech.level)}`, 'metric'));
                     card.append(techs);
@@ -225,7 +227,9 @@
                 const row = el('tr', undefined, npc.alive ? '' : 'dead');
                 const identity = el('td', npc.name);
                 identity.append(el('div', npc.npc_id, 'muted'));
-                row.append(identity, el('td', npc.profession));
+                const job = el('td', npc.profession);
+                if (npc.weapon_tier) job.append(el('div', npc.weapon, 'muted'));
+                row.append(identity, job);
                 const hp = el('td', npc.health === null ? '해당 없음' : `${npc.health}/${npc.max_health} `);
                 if (npc.health !== null) {
                     const bar = el('progress'); bar.max = npc.max_health; bar.value = Math.max(0, npc.health); hp.append(bar);

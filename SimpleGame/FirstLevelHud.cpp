@@ -358,7 +358,15 @@ namespace tutorial
         }
         for (const auto& treasury : treasuries)
         {
-            if (revealed(treasury.actor.GetPosition()))
+            const bool raided = treasury.village == world.raidVillage;
+            Vec2 mark = view.Screen(treasury.actor.GetPosition());
+            if (raided && view.Inside(mark)) // an alarm: shown even where the map is still dark
+            {
+                float pulse = .5f + .5f * std::sin(time * 6);
+                float radius = (full ? 12.f : 9.f) + pulse * 4;
+                renderer.Ellipse(mark, radius, radius, Color(0xe0442e, .35f + pulse * .3f), 20);
+            }
+            if (raided || revealed(treasury.actor.GetPosition()))
             {
                 icon("treasury", treasury.actor.GetPosition(), full ? 14.f : 11.f, 0xe2b84c);
             }
