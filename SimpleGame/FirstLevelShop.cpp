@@ -2,6 +2,7 @@
 #include "FirstLevel.h"
 #include "GameAudio.h"
 #include "PerformanceProfiler.h"
+#include "VillageEconomy.h"
 #include <algorithm>
 #include <cmath>
 #include <functional>
@@ -94,10 +95,11 @@ namespace tutorial
 
     int FirstLevel::ShopPrice(const Resident& merchant, int base) const
     {
-        // A merchant who distrusts the player charges more. Village taxes and trade skills will
-        // adjust this one rule later.
-        int markup = merchant.trust < 0 ? 15 : 0;
-        return (std::max)(1, (base * (100 + markup) + 50) / 100);
+        // A merchant who distrusts the player charges more, a trading village less; the village tax is
+        // added on top and goes to the treasury.
+        const auto& village = world.villages[merchant.homeVillage];
+        int percent = 100 + (merchant.trust < 0 ? 15 : 0) - TechLevel(village, VillageTech::Trade) * 4;
+        return (std::max)(1, (base * percent * (100 + village.taxRate) + 5000) / 10000);
     }
 
     int FirstLevel::ShopSellPrice(const EquipmentItem& item)
@@ -108,7 +110,10 @@ namespace tutorial
     int FirstLevel::PotionPrice(const Resident& merchant) const
     {
         int food = merchant.homeVillage == 0 ? world.food : world.villages[merchant.homeVillage].food;
-        return 8 + (100 - food) / 10 + (merchant.trust < 0 ? 5 : 0);
+        const auto& village = world.villages[merchant.homeVillage];
+        int price = 8 + (100 - food) / 10 + (merchant.trust < 0 ? 5 : 0);
+        price = (std::max)(4, price - TechLevel(village, VillageTech::Medicine));
+        return (price * (100 + village.taxRate) + 50) / 100;
     }
 
     std::vector<FirstLevel::ShopOffer> FirstLevel::ShopOffers(const Resident& merchant) const
@@ -133,6 +138,8 @@ namespace tutorial
             ItemKind kind = slot % 2 == 0 ? ItemKind::Weapon : ItemKind::Armor;
             int tier =
                 low + int(hash % 2) + (slot == ShopEquipmentSlots - 1 ? 1 : 0); // last slot: a rarer piece
+            // Skilled smiths sometimes put a better piece on the shelf.
+            tier += int((hash >> 16) % 5) < TechLevel(world.villages[village], VillageTech::Smithing) ? 1 : 0;
             offer.item = EquipmentItem::Create(kind, (std::min)(4, tier), (hash >> 8) % 3);
             offer.price = ShopPrice(merchant, EquipmentValue(offer.item));
             offer.soldOut = world.memories.count(ShopSoldKey(village, slot)) > 0;
@@ -208,7 +215,11 @@ namespace tutorial
         progress.coins -= offer.price;
         progress.shopSpent += offer.price;
         ++progress.shopTrades;
-        merchant->wealth += offer.price;
+        auto& village = world.villages[merchant->homeVillage];
+        int tax = SalesTax(offer.price, village.taxRate);
+        village.treasury += tax;
+        village.salesTax += tax;
+        merchant->wealth += offer.price - tax;
         GameAudio().Play("pickup_coin");
         PerformanceProfiler::Get().WorldEvent(
             "{\"event\":\"shop_buy\",\"village\":" + std::to_string(merchant->homeVillage) +
@@ -378,7 +389,9 @@ namespace tutorial
         renderer.Text(640, PanelY - 14, L"상점", 26, Color(0xf1d39c), true);
         renderer.Text(PanelX + 34,
                       PanelY + 46,
-                      merchant->GetName() + L" · " + VillageDefinitions()[merchant->homeVillage].name,
+                      merchant->GetName() + L" · " + VillageDefinitions()[merchant->homeVillage].name +
+                          L" · 세금 " + std::to_wstring(world.villages[merchant->homeVillage].taxRate) +
+                          L"% 포함",
                       18,
                       Color(0xece5d2));
         if (!renderer.ItemIcon("coin", PanelX + PanelW - 210, PanelY + 42, 26, 26))

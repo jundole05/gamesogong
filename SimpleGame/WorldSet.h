@@ -123,6 +123,7 @@ namespace tutorial
             ChestOpen,
             Waystone,
             QuestBoard,
+            VillageTreasury,
             LootWeaponGuardianT1,
             LootWeaponGuardianT2,
             LootWeaponGuardianT3,
@@ -237,6 +238,11 @@ namespace tutorial
         const std::vector<TravelSite>& QuestBoardSites() const
         {
             return questBoardSites;
+        }
+
+        const std::vector<TravelSite>& TreasurySites() const // one per village
+        {
+            return treasurySites;
         }
 
         struct OcclusionTarget
@@ -383,7 +389,7 @@ namespace tutorial
 
         std::vector<Festival> festival;
         std::vector<ChestSite> chestSites;
-        std::vector<TravelSite> waystoneSites, questBoardSites;
+        std::vector<TravelSite> waystoneSites, questBoardSites, treasurySites;
         std::vector<Faded> faded;
         std::vector<OcclusionTarget> occlusionTargets;
         std::map<std::uint64_t, float> occluderAlphas;

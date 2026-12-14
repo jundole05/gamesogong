@@ -61,6 +61,8 @@ namespace tutorial
         questBoards.clear();
         travelOpen = false;
         shopMerchant.clear();
+        treasuries.clear();
+        treasuryOpen = -1;
         progress = RpgProgress();
         time = 0;
         allocatedPoint = false;
@@ -551,7 +553,8 @@ namespace tutorial
         // Loot within reach comes first, so drops next to a chest, waystone or quest board can be
         // picked up; with nothing to pick up, E reaches those objects instead.
         bool lootInReach = std::any_of(loot.begin(), loot.end(), reachable);
-        if (!lootInReach && (OpenNearbyChest() || TravelInteract() || RegionQuestInteract()))
+        if (!lootInReach &&
+            (OpenNearbyChest() || TravelInteract() || RegionQuestInteract() || TreasuryInteract()))
         {
             return;
         }
@@ -586,7 +589,8 @@ namespace tutorial
         }
 
         // Only equipment that did not fit was in reach: let E still use the object beside it.
-        if (picked == 0 && bagFull && (OpenNearbyChest() || TravelInteract() || RegionQuestInteract()))
+        if (picked == 0 && bagFull &&
+            (OpenNearbyChest() || TravelInteract() || RegionQuestInteract() || TreasuryInteract()))
         {
             return;
         }
@@ -816,6 +820,14 @@ namespace tutorial
         if (!shopMerchant.empty() && screen == Screen::Play && health > 0)
         {
             ShopKey(key);
+            return;
+        }
+        if (treasuryOpen >= 0 && screen == Screen::Play && health > 0)
+        {
+            if (key == 27 || key == 'e')
+            {
+                CloseTreasury();
+            }
             return;
         }
         if (health <= 0)
@@ -1255,6 +1267,7 @@ namespace tutorial
         MarkExplored();
         UpdateWaystones();
         UpdateShop();
+        UpdateTreasuryPanel();
         if (cutscene.kind != 0)
         {
             camera = CutsceneCamera();
@@ -1823,6 +1836,19 @@ namespace tutorial
                                    renderer.Text(x, p.y, name, 14, Color(0xf2dbaf));
                                });
         }
+        for (const auto& treasury : treasuries)
+        {
+            float distance = Length(treasury.actor.GetPosition() - player.GetPosition());
+            if (distance < 9)
+            {
+                label(treasury.actor, 140);
+            }
+            if (distance < 2.6f && treasuryOpen < 0)
+            {
+                Vec2 p = Project(treasury.actor.GetPosition(), 120);
+                renderer.Text(p.x - 38, p.y, L"E 금고 살펴보기", 14, Color(0xf0d29e));
+            }
+        }
         label(herbSite);
         label(relicSite);
         for (const auto& effect : effects)
@@ -2180,6 +2206,10 @@ namespace tutorial
                        if (!shopMerchant.empty() && screen == Screen::Play)
                        {
                            DrawShop(renderer);
+                       }
+                       if (treasuryOpen >= 0 && screen == Screen::Play)
+                       {
+                           DrawTreasuryPanel(renderer);
                        }
                        // The inventory and stats panels fill the screen; the action bar would cover them.
                        if (screen == Screen::Play || screen == Screen::Pause)

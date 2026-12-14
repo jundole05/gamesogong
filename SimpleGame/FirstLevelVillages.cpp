@@ -337,6 +337,7 @@ namespace tutorial
                 village.mood = VillageMood(village);
             }
         }
+        UpdateVillageEconomy();
         if (world.elapsed >= world.nextVillageNews)
         {
             world.nextVillageNews = world.elapsed + 45;

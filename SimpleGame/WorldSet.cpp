@@ -90,6 +90,7 @@ namespace tutorial
                                       "chest_open",
                                       "waystone",
                                       "quest_board",
+                                      "village_treasury",
                                       "loot_weapon_guardian_t1",
                                       "loot_weapon_guardian_t2",
                                       "loot_weapon_guardian_t3",
@@ -167,7 +168,7 @@ namespace tutorial
             }
             root.assign(executable, size);
             root.resize(root.find_last_of(L"\\/"));
-            std::wstring file = root + L"/Resources/Game/WorldSet_v023/world_set_manifest_v023.json";
+            std::wstring file = root + L"/Resources/Game/WorldSet_v024/world_set_manifest_v024.json";
             HANDLE handle = CreateFileW(file.c_str(),
                                         GENERIC_READ,
                                         FILE_SHARE_READ,
@@ -193,7 +194,7 @@ namespace tutorial
                 throw std::runtime_error("manifest read");
             }
             manifest = ManifestJson::Parse(source);
-            if (manifest.At("version").String() != "world_set_v023")
+            if (manifest.At("version").String() != "world_set_v024")
             {
                 throw std::runtime_error("manifest version");
             }
@@ -272,6 +273,10 @@ namespace tutorial
                 if ((i == Waystone || i == QuestBoard) && r.config.At("use").String() != "travel")
                 {
                     throw std::runtime_error("travel resource use");
+                }
+                if (i == VillageTreasury && r.config.At("use").String() != "economy")
+                {
+                    throw std::runtime_error("economy resource use");
                 }
                 if (i >= LootWeaponGuardianT1)
                 {
@@ -378,6 +383,7 @@ namespace tutorial
         chestSites.clear();
         waystoneSites.clear();
         questBoardSites.clear();
+        treasurySites.clear();
         signLabels.clear();
         occlusionUpdated.clear();
         wolves.clear();
@@ -444,7 +450,7 @@ namespace tutorial
             {
                 if ((category == House          ? BuildingResource(i)
                      : category == VillageProps ? i >= PineMushrooms && i <= EmberCart
-                                                : i >= SignPost && i <= QuestBoard) &&
+                                                : i >= SignPost && i <= VillageTreasury) &&
                     resources[i]->loaded)
                 {
                     return true;
@@ -597,6 +603,7 @@ namespace tutorial
         chestSites.clear();
         waystoneSites.clear();
         questBoardSites.clear();
+        treasurySites.clear();
         signLabels.clear();
         occlusionUpdated.clear();
         decorations.reserve(LevelMap::CellCount);
@@ -1250,7 +1257,7 @@ namespace tutorial
         {
             return Loot;
         }
-        if (resource >= SignPost && resource <= QuestBoard)
+        if (resource >= SignPost && resource <= VillageTreasury)
         {
             return FieldProps;
         }
@@ -1450,7 +1457,7 @@ namespace tutorial
             yaw = 0; // Arrow boards inherit the post's footprint and fade, not their thin rotated bounds.
         }
         bool tallProp = ((boundsResource >= PineMushrooms && boundsResource <= EmberCart) ||
-                         (boundsResource >= SignPost && boundsResource <= QuestBoard)) &&
+                         (boundsResource >= SignPost && boundsResource <= VillageTreasury)) &&
                         resources[boundsResource]->height > 2;
         if (!(tallProp || BuildingResource(resource) || resource == Tree || resource == Conifer ||
               resource == Tent || resource == Lantern))

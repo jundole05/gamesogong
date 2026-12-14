@@ -3,6 +3,7 @@
 #include "Actor.h"
 #include "CharacterAppearance.h"
 #include "WorldLayout.h"
+#include <array>
 #include <deque>
 #include <map>
 #include <set>
@@ -62,6 +63,19 @@ namespace tutorial
         std::set<std::uint64_t> knownNews;
     };
 
+    // Technologies a village chief develops with taxes (rules in VillageEconomy.h).
+    enum class VillageTech
+    {
+        Farming,
+        Medicine,
+        Smithing,
+        Trade,
+        Guard,
+        Count
+    };
+
+    constexpr int VillageTechCount = static_cast<int>(VillageTech::Count);
+
     struct VillageState
     {
         int safety = 70, food = 55, medicine = 40, tension = 45, morale = 60, corruption = 25;
@@ -70,6 +84,9 @@ namespace tutorial
         float lastArrival = -1;
         std::string lastCarrier;
         std::wstring mood = L"평온";
+        int treasury = 60, taxRate = 10;
+        int lastTax = 0, salesTax = 0; // the last settled day, and shop tax since then
+        std::array<int, VillageTechCount> techs{};
     };
 
     struct WorldNews
@@ -145,5 +162,6 @@ namespace tutorial
         std::set<std::uint64_t> playerKnownNews;
         float nextVillageUpdate = 12;
         float nextVillageNews = 45;
+        int taxDay = 1; // the last day taxes were settled
     };
 } // namespace tutorial

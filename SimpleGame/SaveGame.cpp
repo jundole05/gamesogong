@@ -177,6 +177,7 @@ namespace tutorial
             FIELD(playerKnownNews);
             FIELD(nextVillageUpdate);
             FIELD(nextVillageNews);
+            FIELD(taxDay);
         }
 
         template <class Archive, class Value> void Fields(Archive& archive, Value& value, const VillageState*)
@@ -192,6 +193,11 @@ namespace tutorial
             FIELD(lastArrival);
             FIELD(lastCarrier);
             FIELD(mood);
+            FIELD(treasury);
+            FIELD(taxRate);
+            FIELD(lastTax);
+            FIELD(salesTax);
+            FIELD(techs);
         }
 
         template <class Archive, class Value> void Fields(Archive& archive, Value& value, const WorldNews*)
@@ -612,6 +618,15 @@ namespace tutorial
             Require(world.elapsed >= 0 && world.day >= 1 && world.segment >= 0 && world.segment < 5 &&
                     world.simulationAccumulator >= 0 && world.simulationAccumulator < .2f &&
                     world.news.size() <= 256 && world.journal.size() <= 32 && world.nextNews > 0);
+            for (const auto& village : world.villages)
+            {
+                Require(village.treasury >= 0 && village.taxRate >= 0 && village.taxRate <= 50 &&
+                        village.lastTax >= 0 && village.salesTax >= 0);
+                for (int level : village.techs)
+                {
+                    Require(level >= 0 && level <= 3);
+                }
+            }
             for (const auto& news : world.news)
             {
                 Require(news.origin >= 0 && news.origin < villageCount && news.id > 0 &&

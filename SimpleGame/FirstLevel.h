@@ -705,6 +705,26 @@ namespace tutorial
         int ShopRowAt(Vec2 position, int& side) const; // -1 none, -2 outside the panel
         void ShopClick(Vec2 position);
         void DrawShop(TutorialRenderer& renderer);
+
+        // Village economy (FirstLevelEconomy.cpp): daily income and taxes, the treasury each village keeps
+        // them in, and the technologies its chief buys. The state lives in world.villages.
+        struct Treasury
+        {
+            Actor actor;
+            int village;
+        };
+
+        std::vector<Treasury> treasuries;
+        int treasuryOpen = -1; // village whose treasury panel is open
+        void CreateTreasuries();
+        const Resident* VillageChief(int village) const;
+        std::wstring VillagePlanText(int village) const;
+        void UpdateVillageEconomy();
+        bool TreasuryInteract();
+        void CloseTreasury();
+        void UpdateTreasuryPanel();
+        void TreasuryClick(Vec2 position);
+        void DrawTreasuryPanel(TutorialRenderer& renderer);
         void ArriveAt(Vec2 destination);
         std::string RegionQuestStage(int region) const;
         int RegionQuestKills(int region) const;

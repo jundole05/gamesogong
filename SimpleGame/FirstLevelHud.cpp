@@ -356,6 +356,13 @@ namespace tutorial
                 icon(WaystoneActive(i) ? "waystone" : "waystone_off", at, full ? 14.f : 11.f, 0x62e4ff);
             }
         }
+        for (const auto& treasury : treasuries)
+        {
+            if (revealed(treasury.actor.GetPosition()))
+            {
+                icon("treasury", treasury.actor.GetPosition(), full ? 14.f : 11.f, 0xe2b84c);
+            }
+        }
         for (const auto& board : questBoards) // region quests: offer and report at the board
         {
             const auto& stage = RegionQuestStage(board.region);

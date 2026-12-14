@@ -1,6 +1,7 @@
 #include "WorldMonitor.h"
 #include "FirstLevel.h"
 #include "PerformanceProfiler.h"
+#include "VillageEconomy.h"
 #include <windows.h>
 #include <algorithm>
 #include <fstream>
@@ -172,6 +173,13 @@ namespace tutorial
                     ++traveling;
                 }
             }
+            const Resident* chief = VillageChief(i);
+            std::ostringstream techs;
+            for (int t = 0; t < VillageTechCount; ++t)
+            {
+                techs << (t ? "," : "") << "{\"name\":" << Quote(std::wstring(VillageTechs()[t].name))
+                      << ",\"level\":" << village.techs[t] << ",\"max\":" << VillageTechMaxLevel << '}';
+            }
             json << "{\"village_id\":" << Quote(std::string(definition.id))
                  << ",\"name\":" << Quote(std::wstring(definition.name)) << ",\"safety\":" << village.safety
                  << ",\"food\":" << village.food << ",\"medicine\":" << village.medicine
@@ -179,7 +187,11 @@ namespace tutorial
                  << ",\"forest_corruption\":" << village.corruption
                  << ",\"mood\":" << Quote(VillageMood(village)) << ",\"residents_alive\":" << population
                  << ",\"present_npcs\":" << present << ",\"traveling_couriers\":" << traveling
-                 << ",\"news_known_count\":" << village.knownNews.size()
+                 << ",\"treasury\":" << village.treasury << ",\"tax_rate\":" << village.taxRate
+                 << ",\"last_tax\":" << village.lastTax << ",\"sales_tax_today\":" << village.salesTax
+                 << ",\"plan\":" << Quote(VillagePlanText(i))
+                 << ",\"chief\":" << Quote(chief ? chief->GetName() : std::wstring(L"공석")) << ",\"techs\":["
+                 << techs.str() << "],\"news_known_count\":" << village.knownNews.size()
                  << ",\"last_news_arrival_seconds\":" << village.lastArrival
                  << ",\"last_carrier_npc_id\":" << Quote(village.lastCarrier)
                  << ",\"centre\":{\"x\":" << definition.centre.x << ",\"y\":" << definition.centre.y << '}'

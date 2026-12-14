@@ -483,6 +483,11 @@ namespace tutorial
             ShopClick(position); // the shop panel owns the screen; a click outside closes it
             return;
         }
+        if (treasuryOpen >= 0 && screen == Screen::Play && health > 0)
+        {
+            TreasuryClick(position); // information only; a click outside closes it
+            return;
+        }
         if (travelOpen && screen == Screen::Play && health > 0)
         {
             // The fast-travel panel owns the screen: a row travels, a click outside closes it.

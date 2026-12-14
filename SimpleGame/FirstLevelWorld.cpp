@@ -983,7 +983,15 @@ namespace tutorial
         {
             conversation += L" 지금은 당신에게 중요한 물자를 맡기기 어렵습니다.";
         }
-        if (nearest->courier || nearest->homeVillage > 0)
+        if (nearest == VillageChief(nearest->homeVillage))
+        {
+            if (nearest->homeVillage > 0)
+            {
+                conversation = nearest->GetName() + L": 마을 살림과 금고를 맡고 있어요.";
+            }
+            conversation += L" " + VillagePlanText(nearest->homeVillage);
+        }
+        else if (nearest->courier || nearest->homeVillage > 0)
         {
             for (auto it = world.news.rbegin(); it != world.news.rend(); ++it)
             {
