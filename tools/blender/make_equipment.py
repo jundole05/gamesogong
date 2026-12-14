@@ -1333,26 +1333,96 @@ def pose(action, t):
     bpy.context.scene.frame_set(int(a + (b - a) * t))
 
 
+PAINTED = ROOT + "Resources/UI/Portrait_v001/player_portrait_head_v001.png"
+PX, CHIN, CHIN_Z = 0.00042, (655, 795), 1.53  # metres per painted pixel; the painted chin and where it goes
+
+
+def painted_head(name, outline):
+    """The painted face of the plain portraits on a card; outline (pixels) leaves out the shirt, and the hair
+    where a helmet covers it."""
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata([((CHIN[0] - x) * PX, 0, CHIN_Z + (CHIN[1] - y) * PX) for x, y in outline], [], [range(len(outline))])
+    uv = mesh.uv_layers.new()
+    for loop, (x, y) in zip(uv.data, outline):
+        loop.uv = (x / 1254, 1 - y / 1254)
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    image = nt.nodes.new("ShaderNodeTexImage")
+    image.image = bpy.data.images.load(PAINTED, check_existing=True)
+    glow, clear = nt.nodes.new("ShaderNodeEmission"), nt.nodes.new("ShaderNodeBsdfTransparent")
+    mix, out = nt.nodes.new("ShaderNodeMixShader"), nt.nodes.new("ShaderNodeOutputMaterial")
+    nt.links.new(image.outputs["Color"], glow.inputs["Color"])
+    nt.links.new(image.outputs["Alpha"], mix.inputs[0])
+    nt.links.new(clear.outputs[0], mix.inputs[1])
+    nt.links.new(glow.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    mesh.materials.append(mat)
+    card = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(card)
+    card.visible_shadow = card.visible_diffuse = card.visible_glossy = False
+    return card
+
+
+NECK = [(757, 775), (757, 880), (700, 985), (560, 985), (478, 860), (478, 775)]
+CARDS = {  # the whole head; the head under a wide hat; in a hood; the face in a helmet
+    "hair": [(150, 775), (150, 20), (1100, 20), (1100, 775)] + NECK,
+    "hat": [(330, 775), (215, 480), (260, 330), (990, 330), (1000, 480), (880, 775)] + NECK,
+    "hood": [(440, 775), (365, 560), (350, 360), (470, 190), (820, 190), (950, 360), (935, 560), (860, 775)] + NECK,
+    "face": [(478, 775), (430, 560), (440, 340), (870, 340), (872, 560), (800, 775)] + NECK,
+}
+
+
 def portraits(keys):
+    """The painted hero in each armour: whole figure for the bag, head and shoulders for the status bar."""
     scene, cam = items.setup_scene()
     scene.cycles.samples = 40
-    bpy.data.objects["prop_sword_common_v001"].hide_render = True
+    scene.view_settings.view_transform = "Standard"
+    scene.world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.8
+    for o in bpy.data.objects:
+        if o.name.startswith(("hum_adult_head", "hum_adult_hair", "prop_sword")):
+            o.hide_render = True
+        elif o.name.startswith(("hum_adult_hand", "hum_adult_arm", "hum_adult_torso", "hum_adult_leg")):
+            o.data = o.data.copy()  # bare skin in the colour of the painted face
+            o.data.materials.clear()
+            o.data.materials.append(v1.constant_material("painted_skin", "#e9b184", 0.8))
+    cards = {name: painted_head("painted_" + name, outline) for name, outline in CARDS.items()}
     os.makedirs(PORTRAITS, exist_ok=True)
     for key in keys:
         if not key.startswith("armor"):
             continue
         RIG.animation_data.action = None
+        bpy.context.view_layer.update()
         obj, helmet = build(key)
-        show_body(helmet)
+        for part in ("top", "bottom", "shoe_L", "shoe_R"):
+            BODY[part].hide_render = True
+        variant, tier = key.split("_")[1], int(key[-1])
+        style = "hood" if helmet and variant in ("tracker", "shadow") else "face" if helmet else "hat" if variant == "wanderer" and tier >= 3 else "hair"
+        # The painted head is larger than the model's: headgear grows with it.
+        grow, lift = {"face": (1.17, 0.0), "hood": (1.17, 0.0), "hat": (1.3, -0.02), "hair": (1.36, -0.005)}[style]
+        group = obj.vertex_groups.get("head")
+        for v in obj.data.vertices:
+            if group and any(g.group == group.index and g.weight > 0.9 for g in v.groups):
+                v.co = SKULL + (v.co - SKULL) * grow + Vector((0, 0, lift))
         pose("hum_idle_relaxed", 0.0)
-        scene.render.resolution_x, scene.render.resolution_y = 420, 720
-        scene.render.resolution_percentage = 100
-        cam.rotation_euler = (math.radians(86), 0, math.radians(196))
+        bpy.context.view_layer.update()
+        bone = RIG.pose.bones["head"]
+        for name, card in cards.items():
+            card.hide_render = name != style
+            card.location = bone.head - bone.bone.head_local + Vector((0, 0.056, 0))
+        cam.rotation_euler = (math.radians(88), 0, math.radians(184))
         view = cam.rotation_euler.to_matrix() @ Vector((0, 0, -1))
-        cam.location = Vector((0, 0, 0.98)) - view * 10
-        cam.data.ortho_scale = 2.12
-        scene.render.filepath = os.path.join(PORTRAITS, "portrait_" + key + ".png")
-        bpy.ops.render.render(write_still=True)
+        # Room for crowns, hats and antlers; otherwise the figure is as large as in the plain portrait.
+        full = {"king": (0.97, 2.04), "shadow": (1.06, 2.24)}.get(variant, (0.95, 1.99) if style == "hat" else (0.92, 1.95))
+        face = (1.65, 0.64) if style == "hat" or variant == "king" else (1.615, 0.57)
+        for name, size, (centre, scale) in (("portrait_", (440, 740), full), ("head_", (256, 256), face)):
+            scene.render.resolution_x, scene.render.resolution_y = size
+            scene.render.resolution_percentage = 100
+            cam.location = Vector((0, 0, centre)) - view * 10
+            cam.data.ortho_scale = scale
+            scene.render.filepath = os.path.join(PORTRAITS, name + key + ".png")
+            bpy.ops.render.render(write_still=True)
         bpy.data.objects.remove(obj, do_unlink=True)
         print("PORTRAIT_DONE", key, flush=True)
 

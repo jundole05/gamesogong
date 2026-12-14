@@ -104,7 +104,7 @@ namespace tutorial
 
         renderer.Ellipse(portrait + Vec2(3, 3), 48, 48, Color(0x000509, .55f), 64);
         renderer.Ellipse(portrait, 40, 40, Color(0x151d24), 64);
-        renderer.PlayerPortrait(portrait, 37);
+        renderer.PlayerPortrait(portrait, 37, progress.equipped[1].IconKey());
         if (!renderer.Image(Art("portrait_ring_v001.png"), portrait.x - 50, portrait.y - 50, 100, 100))
         {
             renderer.Ellipse(portrait, 43, 43, Color(0x9c8449, .6f), 64);
