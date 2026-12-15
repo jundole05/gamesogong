@@ -1,0 +1,19 @@
+{
+  "treasury": {
+    "title": "village tax treasury strongbox under a small roof",
+    "triangles": 1062,
+    "materials": [
+      "game_stone_bld_v001",
+      "game_planks_bld_v001",
+      "bld_iron_v001",
+      "village_gold_v001",
+      "bld_dark_v001",
+      "game_tile_red_bld_v001"
+    ],
+    "footprint_m": [
+      2.38,
+      1.73
+    ],
+    "height_m": 2.67
+  }
+}

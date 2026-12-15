@@ -1,4 +1,5 @@
 #include "FirstLevel.h"
+#include "VillageEconomy.h"
 #include <algorithm>
 #include <cmath>
 
@@ -215,7 +216,6 @@ namespace tutorial
                                                             std::array<bool, 4>& enabled) const
     {
         enabled = {true, true, true, true};
-        int supplyFood = npc.homeVillage == 0 ? world.food : world.villages[npc.homeVillage].food;
         if (npc.storyId == "NPC_MIRA")
         {
             enabled[2] = progress.coins >= 10;
@@ -223,14 +223,9 @@ namespace tutorial
         }
         if (npc.job == Profession::Merchant)
         {
-            // Same price rule as WorldChoice.
-            int price = 8 + (100 - supplyFood) / 10 + (npc.trust < 0 ? 5 : 0);
-            enabled[1] = progress.coins >= price && npc.trust >= -30;
+            enabled[1] = npc.trust >= -30;
             enabled[2] = world.herbs > 0 && npc.wealth >= 5;
-            return {L"이야기",
-                    L"물약 구매 (" + std::to_wstring(price) + L"금화)",
-                    L"약초 판매 (5금화)",
-                    L"닫기"};
+            return {L"이야기", L"상점 (물약·장비 사고팔기)", L"약초 판매 (5금화)", L"닫기"};
         }
         if (npc.job == Profession::Healer)
         {
@@ -273,10 +268,19 @@ namespace tutorial
                          18,
                          Color(0xf1d39c));
         renderer.Image(Art("divider_v001.png"), 394, 60, 512, 12);
+        std::wstring wanted;
+        for (int i = 0; i < int(world.villages.size()); ++i)
+        {
+            if (PlayerWanted(i))
+            {
+                wanted = L"   수배 " + std::wstring(VillageDefinitions()[i].name) + L" " +
+                         std::to_wstring(int(world.villages[i].wantedUntil - world.elapsed) + 1) + L"초";
+            }
+        }
         renderer.Text(394,
                       76,
                       L"P 주민 공격 " + std::wstring(world.pkEnabled ? L"켜짐" : L"꺼짐") + L"   약탈 " +
-                          std::to_wstring(world.playerRaidIndex),
+                          std::to_wstring(world.playerRaidIndex) + wanted,
                       14,
                       Color(world.pkEnabled ? 0xdc9682 : 0xc4d6cc));
         if (!renderer.ItemIcon("herb", 742, 72, 22, 22))
@@ -487,7 +491,9 @@ namespace tutorial
                          446,
                          838,
                          20,
-                         npc.activity + L"   체력 " + std::to_wstring(npc.health) + L"   금화 " +
+                         npc.activity + L"   체력 " + std::to_wstring(npc.health) + L"/" +
+                             std::to_wstring(ResidentHealthLimit(npc)) + L"   무기 " +
+                             ResidentWeaponName(npc.job, npc.weaponTier) + L"   금화 " +
                              std::to_wstring(npc.wealth) + L"   깨달음 " + std::to_wstring(npc.insight) +
                              L"   신뢰 " + std::to_wstring(npc.trust),
                          13,

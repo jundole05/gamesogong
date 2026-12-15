@@ -1148,8 +1148,13 @@ namespace tutorial
         return playerPortrait;
     }
 
-    void TutorialRenderer::PlayerPortrait(Vec2 centre, float radius)
+    void TutorialRenderer::PlayerPortrait(Vec2 centre, float radius, const std::string& armor)
     {
+        if (!armor.empty() &&
+            ImageCircle("Resources/UI/Portrait_v001/Armor/head_" + armor + ".png", centre, radius))
+        {
+            return;
+        }
         if (ImageCircle("Resources/UI/Portrait_v001/player_portrait_head_v001.png", centre, radius))
         {
             return;
@@ -1175,7 +1180,7 @@ namespace tutorial
         LoadPlayerPortrait();
         // Warm all armor colors so equipping an item never generates a sprite sheet mid-frame.
         RpgProgress appearance;
-        for (int tier = 0; tier <= 4; ++tier)
+        for (int tier = 0; tier <= EquipmentItem::LegendTier; ++tier)
         {
             appearance.equipped[1].tier = tier;
             LoadCharacter(appearance.BodyColor(), CharacterAppearance::Adventurer);

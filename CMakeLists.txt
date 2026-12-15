@@ -40,6 +40,10 @@ add_executable(SimpleGame
     SimpleGame/FirstLevelMenu.cpp
     SimpleGame/FirstLevelSave.cpp
     SimpleGame/FirstLevelHitFx.cpp
+    SimpleGame/FirstLevelEconomy.cpp
+    SimpleGame/FirstLevelBoss.cpp
+    SimpleGame/FirstLevelRaid.cpp
+    SimpleGame/FirstLevelShop.cpp
     SimpleGame/FirstLevelTravel.cpp
     SimpleGame/FirstLevelDamage.cpp
     SimpleGame/FirstLevelWorld.cpp

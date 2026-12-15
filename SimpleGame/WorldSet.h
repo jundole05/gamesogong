@@ -1,4 +1,5 @@
 #pragma once
+#include "MonsterGrowth.h"
 #include "ManifestJson.h"
 #include "LevelMap.h"
 #include "SkinnedRenderer.h"
@@ -123,31 +124,12 @@ namespace tutorial
             ChestOpen,
             Waystone,
             QuestBoard,
-            LootWeaponGuardianT1,
-            LootWeaponGuardianT2,
-            LootWeaponGuardianT3,
-            LootWeaponGuardianT4,
-            LootWeaponTrackerT1,
-            LootWeaponTrackerT2,
-            LootWeaponTrackerT3,
-            LootWeaponTrackerT4,
-            LootWeaponVanguardT1,
-            LootWeaponVanguardT2,
-            LootWeaponVanguardT3,
-            LootWeaponVanguardT4,
-            LootArmorGuardianT1,
-            LootArmorGuardianT2,
-            LootArmorGuardianT3,
-            LootArmorGuardianT4,
-            LootArmorTrackerT1,
-            LootArmorTrackerT2,
-            LootArmorTrackerT3,
-            LootArmorTrackerT4,
-            LootArmorVanguardT1,
-            LootArmorVanguardT2,
-            LootArmorVanguardT3,
-            LootArmorVanguardT4,
-            ResourceCount
+            VillageTreasury,
+            // Ground equipment, weapons then armour: six variants of four tiers, then the three legends.
+            LootWeaponFirst,
+            LootArmorFirst = LootWeaponFirst + 27,
+            ResourceCount = LootArmorFirst + 27,
+            LootPerKind = LootArmorFirst - LootWeaponFirst
         };
 
         void UpdateNpc(const std::string& story,
@@ -182,6 +164,7 @@ namespace tutorial
         bool Initialize(std::wstring& error, bool layoutOnly = false);
         void Shutdown();
         std::wstring PlayerPath() const;
+        std::wstring EquipmentFolder() const; // models the hero wears (WorldPlayer::Wear)
         bool Enabled(int category) const;
         void Build(LevelMap& map,
                    std::vector<Actor>& buildings,
@@ -239,6 +222,11 @@ namespace tutorial
             return questBoardSites;
         }
 
+        const std::vector<TravelSite>& TreasurySites() const // one per village
+        {
+            return treasurySites;
+        }
+
         struct OcclusionTarget
         {
             Vec2 position;
@@ -259,7 +247,8 @@ namespace tutorial
                         int health,
                         float dt,
                         bool visible);
-        bool WolfDraw(ActorId id, Vec2 position, int kind, float flash, skeletal::MeshDraw& draw) const;
+        bool WolfDraw(ActorId id, Vec2 position, int kind, float size, float flash, skeletal::MeshDraw& draw)
+            const;
         bool EnemyMeshEnabled(int kind) const;
         bool EnemyUsesWolf(int kind) const;
         float WolfHeight(int kind) const;
@@ -383,7 +372,7 @@ namespace tutorial
 
         std::vector<Festival> festival;
         std::vector<ChestSite> chestSites;
-        std::vector<TravelSite> waystoneSites, questBoardSites;
+        std::vector<TravelSite> waystoneSites, questBoardSites, treasurySites;
         std::vector<Faded> faded;
         std::vector<OcclusionTarget> occlusionTargets;
         std::map<std::uint64_t, float> occluderAlphas;
@@ -435,7 +424,7 @@ namespace tutorial
             std::array<float, 4> tint{{1, 1, 1, 1}};
         };
 
-        std::array<std::unique_ptr<EnemyAsset>, 3> enemyAssets;
+        std::array<std::unique_ptr<EnemyAsset>, EnemyKinds> enemyAssets;
         EnemyAnimation wolfAnimation;
         void LoadEnemies(std::wstring& error);
         EnemyAnimation ReadEnemyAnimation(const Resource& resource) const;

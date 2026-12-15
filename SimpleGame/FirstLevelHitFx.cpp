@@ -81,7 +81,7 @@ namespace tutorial
                     hitFx.end());
     }
 
-    void FirstLevel::AddHitFx(const char* key, Vec2 position, float height, Vec2 direction)
+    void FirstLevel::AddHitFx(const char* key, Vec2 position, float height, Vec2 direction, unsigned tint)
     {
         auto sheet = hitFxSheets.find(key);
         float duration = sheet == hitFxSheets.end() ? .22f : sheet->second.frames / sheet->second.fps;
@@ -89,7 +89,7 @@ namespace tutorial
         {
             hitFx.erase(hitFx.begin());
         }
-        hitFx.emplace_back(key, position, height, direction, duration);
+        hitFx.emplace_back(key, position, height, direction, duration, tint);
     }
 
     void FirstLevel::AddImpact(Vec2 position, float height, const char* burst)
@@ -104,7 +104,7 @@ namespace tutorial
         {
             return "burst_fur";
         }
-        return kind == 0 ? "burst_jelly" : "burst_smoke";
+        return kind % MonsterKinds == 0 ? "burst_jelly" : "burst_smoke";
     }
 
     void FirstLevel::AddEnemyImpact(const Enemy& enemy)
@@ -114,7 +114,7 @@ namespace tutorial
                   EnemyBurst(enemy.kind));
         if (enemy.health <= 0)
         {
-            bool shadow = enemy.kind != 0 && !worldSet.EnemyUsesWolf(enemy.kind);
+            bool shadow = enemy.kind % MonsterKinds != 0 && !worldSet.EnemyUsesWolf(enemy.kind);
             AddHitFx(shadow ? "defeat_smoke" : "defeat_dust", enemy.GetPosition(), .28f);
         }
     }
@@ -243,7 +243,7 @@ namespace tutorial
                                effect.height,
                                effect.direction,
                                (std::max)(0.f, effect.duration - effect.GetLifetime()),
-                               Color()))
+                               Color(effect.tint)))
             {
                 continue;
             }

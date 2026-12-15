@@ -1,5 +1,6 @@
 #pragma once
 
+#include "MonsterGrowth.h"
 #include "LevelMap.h"
 #include "WorldPlayer.h"
 #include "WorldSet.h"
@@ -84,6 +85,16 @@ namespace tutorial
             HitReaction reaction;
             float deathElapsed = -1;
             float poseTime = 0;
+            float speed = 1.5f, size = 1;
+
+            // Boss only (FirstLevelBoss.cpp).
+            BossAttack attack = BossAttack::Bite;
+            float windupTotal = EnemyWindupSeconds;
+            float charge = 0; // seconds of the rush left
+            Vec2 chargeDirection;
+            bool chargeHit = false;
+            int summons = 0;
+            float heal = 0;
         };
 
         struct Loot : Actor
@@ -94,8 +105,18 @@ namespace tutorial
                 SetLifetime(lifetime);
                 if (kind == ItemKind::Weapon || kind == ItemKind::Armor)
                 {
-                    equipment = EquipmentItem::Create(kind, value, static_cast<unsigned>(GetId()));
+                    equipment = value >= LegendValue
+                                    ? EquipmentItem::Legend(kind, value - LegendValue)
+                                    : EquipmentItem::Create(kind, value, static_cast<unsigned>(GetId()));
                 }
+            }
+
+            // Equipment loot carries its tier, or this number plus the boss for a legendary piece.
+            static constexpr int LegendValue = 100;
+
+            static int EquipmentValue(const EquipmentItem& item)
+            {
+                return item.Legendary() ? LegendValue + item.variant : item.tier;
             }
 
             ItemKind kind;
@@ -129,9 +150,9 @@ namespace tutorial
 
         struct HitFx : Actor
         {
-            HitFx(const char* key, Vec2 position, float height, Vec2 direction, float lifetime)
+            HitFx(const char* key, Vec2 position, float height, Vec2 direction, float lifetime, unsigned tint)
                 : Actor(ActorKind::Effect, position, L"전투 효과"), key(key), height(height),
-                  direction(direction), duration(lifetime)
+                  direction(direction), duration(lifetime), tint(tint)
             {
                 SetLifetime(lifetime);
             }
@@ -140,11 +161,16 @@ namespace tutorial
             float height;
             Vec2 direction;
             float duration;
+            unsigned tint;
         };
 
         void InitializeHitFx(TutorialRenderer& renderer);
         void UpdateHitFx(float dt);
-        void AddHitFx(const char* key, Vec2 position, float height = 0, Vec2 direction = {1, 0});
+        void AddHitFx(const char* key,
+                      Vec2 position,
+                      float height = 0,
+                      Vec2 direction = {1, 0},
+                      unsigned tint = 0xffffff);
         void AddImpact(Vec2 position, float height, const char* burst);
         void AddEnemyImpact(const Enemy& enemy);
         void PlayerTookHit(Vec2 from);
@@ -515,6 +541,7 @@ namespace tutorial
                                 Resident* witness = nullptr);
         Resident* ResidentById(const std::string& id);
         std::mt19937 random;
+        float legendHealing = 0; // part of a health point gathered by the slime king's armour
         std::uint32_t fixedWorldSeed = 0;
         bool hasFixedWorldSeed = false;
         std::vector<Enemy> enemies;
@@ -587,6 +614,27 @@ namespace tutorial
         void CreateActors();
         void WorldLabels(TutorialRenderer& renderer);
         void Respawn(Enemy& enemy);
+
+        // Monster growth and the field boss (FirstLevelBoss.cpp).
+        Enemy* Boss();
+        const Enemy* Boss() const;
+        void SetEnemyStrength(Enemy& enemy) const;
+        void UpdateMonsterGrowth();
+        void AddBoss(int kind, Vec2 position);
+        void RemoveBoss();
+        bool StartBoss(bool nearby);
+        void EndBoss(const char* result);
+        void UpdateBoss();
+        void BossDefeated(const Enemy& enemy);
+        void StrikeEnemy(Enemy& enemy, int damage, bool critical);
+        void UpdateLegendArmor(float dt);
+        void DebugNextEquipment();
+        void BossSummon(Enemy& boss);
+        void BossHitPlayer(const Enemy& boss, BossAttack attack);
+        void UpdateBossAttack(Enemy& boss, float dt);
+        void ChasePlayer(Enemy& enemy, float speed, float dt);
+        void DrawEnemyWarning(TutorialRenderer& renderer, const Enemy& enemy) const;
+        void DrawBossBar(TutorialRenderer& renderer);
         void Defeat(Enemy& enemy);
         void UpdateEnemies(float dt);
         void Interact();
@@ -673,6 +721,78 @@ namespace tutorial
         void TravelTo(size_t index);
         void DrawTravelMenu(TutorialRenderer& renderer);
         int TravelRowAt(Vec2 position) const; // -1 none, -2 outside the panel
+
+        // Village shops (FirstLevelShop.cpp): opened from a merchant's dialogue. Row 0 is the potion,
+        // then the day's equipment; the right side sells equipment from the bag.
+        struct ShopOffer
+        {
+            EquipmentItem item;
+            bool potion = false;
+            int slot = 0;
+            int price = 0;
+            bool soldOut = false;
+        };
+
+        std::string shopMerchant; // storyId of the merchant whose shop is open; empty when closed
+        int shopSide = 0, shopRow = 0;
+        const Resident* ShopKeeper() const;
+        void OpenShop(const Resident& merchant);
+        void CloseShop();
+        static int EquipmentValue(const EquipmentItem& item);
+        static int ShopSellPrice(const EquipmentItem& item);
+        int ShopPrice(const Resident& merchant, int base) const;
+        int PotionPrice(const Resident& merchant) const;
+        std::vector<ShopOffer> ShopOffers(const Resident& merchant) const;
+        std::string ShopSoldKey(int village, int slot) const;
+        std::vector<int> ShopSellable() const;
+        void ShopBuy(size_t row);
+        void ShopSell(size_t row);
+        void ShopKey(unsigned char key);
+        void UpdateShop();
+        int ShopSellOffset() const;
+        int ShopRowAt(Vec2 position, int& side) const; // -1 none, -2 outside the panel
+        void ShopClick(Vec2 position);
+        void DrawShop(TutorialRenderer& renderer);
+
+        // Village economy (FirstLevelEconomy.cpp): daily income and taxes, the treasury each village keeps
+        // them in, and the technologies its chief buys. The state lives in world.villages.
+        struct Treasury
+        {
+            Actor actor;
+            int village;
+        };
+
+        std::vector<Treasury> treasuries;
+        int treasuryOpen = -1; // village whose treasury panel is open
+        void CreateTreasuries();
+        const Resident* VillageChief(int village) const;
+        std::wstring VillagePlanText(int village) const;
+        void UpdateVillageEconomy();
+        bool TreasuryInteract();
+        void CloseTreasury();
+        void UpdateTreasuryPanel();
+        void TreasuryClick(Vec2 position);
+        void DrawTreasuryPanel(TutorialRenderer& renderer);
+
+        // Treasury raids by raiders and by the player (FirstLevelRaid.cpp).
+        bool raidAlarm = false;     // raiders are close to the treasury they march on
+        int playerRaidVillage = -1; // treasury the player is breaking into
+        float playerRaidTime = 0;
+        const Treasury* TreasuryOf(int village) const;
+        Vec2 TreasurySpot(const Treasury& treasury) const;
+        int ResidentHealthLimit(const Resident& npc) const;
+        int DefenderDamage(const Resident& npc) const;
+        bool PlayerWanted(int village) const;
+        bool StartTreasuryRaid(int village, bool nearby);
+        void SettleRaiderDeath(Resident& npc, bool byPlayer);
+        void UpdateTreasuryRaids();
+        bool UpdateTreasuryRaider(Resident& npc, float step);
+        bool DefendVillage(Resident& npc);
+        bool ResolveDefenderHit(Resident& npc);
+        void ReviveRaiders();
+        void StartPlayerRaid(int village);
+        void UpdatePlayerRaid(float dt);
+        void DrawPlayerRaid(TutorialRenderer& renderer);
         void ArriveAt(Vec2 destination);
         std::string RegionQuestStage(int region) const;
         int RegionQuestKills(int region) const;

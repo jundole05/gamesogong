@@ -9,7 +9,7 @@ Resources/UI/Inventory_v001:
                               leather with a bronze double border and corner studs
   Frames/tooltip_frame.png    9-slice tooltip (corner 20 px)
   Frames/header_ribbon.png    title ribbon
-  Frames/slot_t0..t4.png      item slots 96 px: empty, common, fine, rare, heroic
+  Frames/slot_t0..t5.png      item slots 96 px: empty, common, fine, rare, heroic, legendary
                               (tier colour rim, inner glow from fine up)
   Frames/slot_hover.png       hover / drop-target overlay
   Frames/slot_weapon_empty.png, slot_armor_empty.png  faded silhouettes
@@ -29,10 +29,11 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 ICONS = os.path.join(ROOT, "Resources", "UI", "Items_v001", "Icons")
+ICONS_V2 = os.path.join(ROOT, "Resources", "UI", "Items_v002", "Icons")  # equipment; wins over v001
 OUT = os.path.join(ROOT, "Resources", "UI", "Inventory_v001")
 FONT = "C:/Windows/Fonts/malgun.ttf"
 FONT_B = "C:/Windows/Fonts/malgunbd.ttf"
-TIER = {0: (72, 90, 101), 1: (181, 184, 173), 2: (101, 191, 130), 3: (103, 159, 231), 4: (180, 123, 226)}
+TIER = {0: (72, 90, 101), 1: (181, 184, 173), 2: (101, 191, 130), 3: (103, 159, 231), 4: (180, 123, 226), 5: (242, 145, 58)}
 BRONZE, BRONZE_D, GOLD_T = (176, 138, 82), (96, 72, 44), (241, 211, 156)
 INK = (10, 16, 24)
 
@@ -149,7 +150,10 @@ def ribbon(w=360, h=56):
 
 
 def icon(name, size):
-    return Image.open(os.path.join(ICONS, "icon_" + name + ".png")).convert("RGBA").resize((size, size), Image.LANCZOS)
+    path = os.path.join(ICONS_V2, "icon_" + name + ".png")
+    if not os.path.exists(path):
+        path = os.path.join(ICONS, "icon_" + name + ".png")
+    return Image.open(path).convert("RGBA").resize((size, size), Image.LANCZOS)
 
 
 def put(canvas, img, x, y):
@@ -271,7 +275,7 @@ def main():
     panel(256, 256).save(os.path.join(OUT, "Frames", "panel_frame.png"))
     panel(128, 128, 20, seed=7).save(os.path.join(OUT, "Frames", "tooltip_frame.png"))
     ribbon().save(os.path.join(OUT, "Frames", "header_ribbon.png"))
-    for t in range(5):
+    for t in range(6):
         slot(t).save(os.path.join(OUT, "Frames", "slot_t%d.png" % t))
     hover = Image.new("RGBA", (96, 96), (255, 255, 255, 22))
     ImageDraw.Draw(hover).rectangle([0, 0, 95, 95], outline=(243, 213, 139, 255), width=3)
@@ -282,7 +286,7 @@ def main():
         stat_icon(k).save(os.path.join(OUT, "Icons", "stat_%s.png" % k))
 
     # Item atlas: 128 px cells, 8 columns.
-    names = sorted(f[5:-4] for f in os.listdir(ICONS) if f.startswith("icon_") and f.endswith(".png"))
+    names = sorted({f[5:-4] for d in (ICONS, ICONS_V2) for f in os.listdir(d) if f.startswith("icon_") and f.endswith(".png")})
     cols = 8
     rows = math.ceil(len(names) / cols)
     atlas = Image.new("RGBA", (cols * 128, rows * 128), (0, 0, 0, 0))

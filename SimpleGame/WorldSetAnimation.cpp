@@ -6,7 +6,12 @@ namespace tutorial
 {
     namespace
     {
-        const char* EnemyKeys[] = {"enemy_slime", "enemy_shadow", "enemy_brute"};
+        const char* EnemyKeys[EnemyKinds] = {"enemy_slime",
+                                             "enemy_shadow",
+                                             "enemy_brute",
+                                             "boss_slime_king",
+                                             "boss_shadow_lord",
+                                             "boss_brute_lord"};
 
         std::array<float, 4> EnemyTint(const ManifestJson& kind)
         {
@@ -92,7 +97,7 @@ namespace tutorial
                 PerformanceProfiler::Get().WorldEvent("{\"event\":\"enemy_fallback_load_failed\"}");
             }
         }
-        for (int kind = 0; kind < 3; ++kind)
+        for (int kind = 0; kind < EnemyKinds; ++kind)
         {
             enemyAssets[kind] = std::make_unique<EnemyAsset>();
             auto& model = *enemyAssets[kind];
@@ -152,7 +157,7 @@ namespace tutorial
 
     WorldSet::EnemyVisual WorldSet::EnemyResource(int kind) const
     {
-        if (!renderEnabled || kind < 0 || kind >= 3)
+        if (!renderEnabled || kind < 0 || kind >= EnemyKinds)
         {
             return {};
         }
@@ -163,7 +168,11 @@ namespace tutorial
         }
         if (resources[Wolf] && resources[Wolf]->loaded)
         {
-            return {resources[Wolf].get(), &wolfAnimation, wolfScale[kind], wolfTint[kind]};
+            const int family = kind % MonsterKinds;
+            return {resources[Wolf].get(),
+                    &wolfAnimation,
+                    wolfScale[family] * (IsBoss(kind) ? 1.9f : 1.f),
+                    wolfTint[family]};
         }
         return {};
     }
@@ -209,6 +218,10 @@ namespace tutorial
         Vec2 delta = position - state.position;
         float distance = std::sqrt(delta.x * delta.x + delta.y * delta.y);
         float speed = dt > 0 ? distance / dt : 0;
+        if (IsBoss(kind)) // longer legs: fewer steps for the same way
+        {
+            speed /= (std::max)(1.f, visual.scale);
+        }
         if (windup > 0 && !state.windup)
         {
             state.attack = 0;
@@ -307,7 +320,12 @@ namespace tutorial
         state.poseReady = true;
     }
 
-    bool WorldSet::WolfDraw(ActorId id, Vec2 position, int kind, float flash, skeletal::MeshDraw& draw) const
+    bool WorldSet::WolfDraw(ActorId id,
+                            Vec2 position,
+                            int kind,
+                            float size,
+                            float flash,
+                            skeletal::MeshDraw& draw) const
     {
         if (!EnemyMeshEnabled(kind))
         {
@@ -325,7 +343,7 @@ namespace tutorial
         {
             return false;
         }
-        float scale = visual.scale;
+        float scale = visual.scale * size;
         draw = {&resource.renderer,
                 &resource.asset,
                 &state.pose,

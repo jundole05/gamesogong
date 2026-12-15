@@ -98,6 +98,12 @@
     <ClInclude Include="OpenWorldState.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+    <ClInclude Include="MonsterGrowth.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="VillageEconomy.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
     <ClInclude Include="LevelMap.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
@@ -181,6 +187,18 @@
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="FirstLevelTravel.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="FirstLevelEconomy.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="FirstLevelBoss.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="FirstLevelRaid.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="FirstLevelShop.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="FirstLevelWorld.cpp">

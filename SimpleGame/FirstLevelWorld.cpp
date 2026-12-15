@@ -1,4 +1,5 @@
 #include "FirstLevel.h"
+#include "VillageEconomy.h"
 #include "GameAudio.h"
 #include "PerformanceProfiler.h"
 #include <algorithm>
@@ -223,9 +224,15 @@ namespace tutorial
             return;
         }
         Actor* target = FindActor(npc.attackTarget);
-        float range = npc.attack.weapon == AttackWeapon::Bow ? 7.5f : 1.8f;
+        bool defender = npc.job != Profession::Raider;
+        float range = npc.attack.weapon == AttackWeapon::Bow ? 7.5f : defender ? 6.5f : 1.8f;
         if (!target || !target->IsActive() || Distance(npc.GetPosition(), target->GetPosition()) > range ||
             !ClearLine(npc.GetPosition(), target->GetPosition()))
+        {
+            return;
+        }
+        // Villagers defending their treasury: a stone or arrow misses a target that moved away in time.
+        if (defender && (Distance(npc.attackAim, target->GetPosition()) > .9f || ResolveDefenderHit(npc)))
         {
             return;
         }
@@ -241,7 +248,7 @@ namespace tutorial
                 {
                     continue;
                 }
-                int damage = (std::min)(enemy.health, 22);
+                int damage = (std::min)(enemy.health, HunterDamage(npc.weaponTier));
                 enemy.health -= damage;
                 AddDamageNumber(enemy,
                                 enemy.health <= 0 ? DamageKind::Critical : DamageKind::Normal,
@@ -296,7 +303,7 @@ namespace tutorial
             int stolen = (std::min)(5, progress.coins);
             progress.coins -= stolen;
             npc.wealth += stolen;
-            int damage = (std::min)(health, 9);
+            int damage = (std::min)(health, progress.DamageTaken(9 + (npc.weaponTier - 1) * 2));
             health -= damage;
             PlayerTookHit(npc.GetPosition());
             GameAudio().Play("player_hurt");
@@ -318,7 +325,10 @@ namespace tutorial
                 int stolen = (std::min)(8, victim.wealth);
                 victim.wealth -= stolen;
                 npc.wealth += stolen;
-                int damage = (std::min)(victim.health, 12);
+                // The village's training and weapons protect its people on the road as well.
+                int guard = TechLevel(world.villages[victim.homeVillage], VillageTech::Guard);
+                int damage =
+                    (std::min)(victim.health, (std::max)(4, 12 + (npc.weaponTier - 1) * 3 - guard * 2));
                 victim.health -= damage;
                 AddDamageNumber(victim,
                                 victim.health <= 0 ? DamageKind::Critical : DamageKind::Normal,
@@ -331,7 +341,7 @@ namespace tutorial
                           victim.job == Profession::Raider ? "burst_spark" : "burst_chip");
                 PlayWorldSound(victim.job == Profession::Raider ? "hit_armour" : "hit_flesh",
                                victim.GetPosition());
-                int retaliation = (std::min)(npc.health, 8);
+                int retaliation = (std::min)(npc.health, 8 + (victim.weaponTier - 1) * 3);
                 npc.health -= retaliation;
                 AddDamageNumber(npc,
                                 npc.health <= 0 ? DamageKind::Critical : DamageKind::Normal,
@@ -393,7 +403,7 @@ namespace tutorial
             Vec2 look = npc.heading;
             if (!npc.staysAtHome)
             {
-                float budget = 2.2f * npcDt;
+                float budget = (npc.raidPhase ? 2.9f : 2.2f) * npcDt;
                 while (budget > 0 && npc.routeIndex < npc.route.size())
                 {
                     Vec2 delta = npc.route[npc.routeIndex] - npc.GetPosition();
@@ -462,6 +472,7 @@ namespace tutorial
         float step = world.simulationAccumulator;
         world.simulationAccumulator = 0;
         UpdateVillageNetwork(step);
+        UpdateTreasuryRaids();
         PerformanceProfiler::Get().Count(PerfCounter::ResidentDecisions, residents.size());
         for (auto& npc : residents)
         {
@@ -471,7 +482,7 @@ namespace tutorial
             }
             npc.thinkTimer -= step;
             npc.actionTimer = (std::max)(0.f, npc.actionTimer - step);
-            if (npc.attack.active)
+            if (npc.attack.active || UpdateTreasuryRaider(npc, step) || DefendVillage(npc))
             {
                 continue;
             }
@@ -490,7 +501,7 @@ namespace tutorial
                 }
                 if (Distance(npc.GetPosition(), npc.home) < .8f && npc.actionTimer <= 0)
                 {
-                    npc.health = (std::min)(100, npc.health + 8);
+                    npc.health = (std::min)(ResidentHealthLimit(npc), npc.health + 8);
                     npc.actionTimer = 3;
                 }
                 continue;
@@ -517,7 +528,7 @@ namespace tutorial
                             for (const auto& enemy : enemies)
                             {
                                 float distance = Distance(npc.GetPosition(), enemy.GetPosition());
-                                if (enemy.health > 0 && distance < best)
+                                if (enemy.health > 0 && !IsBoss(enemy.kind) && distance < best)
                                 {
                                     target = enemy.GetPosition();
                                     best = distance;
@@ -568,7 +579,7 @@ namespace tutorial
             {
                 for (auto& enemy : enemies)
                 {
-                    if (enemy.health > 0 && enemy.IsActive() &&
+                    if (enemy.health > 0 && enemy.IsActive() && !IsBoss(enemy.kind) &&
                         Distance(enemy.GetPosition(), npc.GetPosition()) <= 7.5f &&
                         ClearLine(npc.GetPosition(), enemy.GetPosition()))
                     {
@@ -631,7 +642,7 @@ namespace tutorial
                             Distance(patient.GetPosition(), npc.GetPosition()) < 3)
                         {
                             --world.villages[npc.homeVillage].medicine;
-                            patient.health = (std::min)(100, patient.health + 15);
+                            patient.health = (std::min)(ResidentHealthLimit(patient), patient.health + 15);
                             break;
                         }
                     }
@@ -795,21 +806,31 @@ namespace tutorial
             {
                 AddHitFx("defeat_dust", npc.GetPosition(), .28f);
                 PlayWorldSound("enemy_defeat", npc.GetPosition());
+                const bool raiding = npc.raidPhase > 0;
+                SettleRaiderDeath(npc, true);
+                const std::wstring raidNotice = raiding ? notice : std::wstring();
                 loot.push_back({npc.GetPosition(), ItemKind::Coin, npc.wealth, 600});
                 npc.wealth = 0;
                 auto& village = world.villages[NearestVillage(npc.GetPosition())];
                 village.safety = Clamp(village.safety - 5);
                 SyncStoryVillage(false);
                 RecordWorld("DEATH_" + npc.storyId,
-                            npc.GetName() + L"이 쓰러졌습니다. 맡던 활동은 중단되고 재등장하지 않습니다.",
+                            npc.GetName() +
+                                (npc.job == Profession::Raider && npc.storyId != "NPC_RAIDER_A"
+                                     ? L"이 쓰러졌습니다. 며칠 뒤 다른 약탈자가 나타날 수 있습니다."
+                                     : L"이 쓰러졌습니다. 맡던 활동은 중단되고 재등장하지 않습니다."),
                             NearestVillage(npc.GetPosition()),
                             &npc);
+                if (raiding)
+                {
+                    Notify(raidNotice); // the rescued taxes matter more than the general message
+                }
                 if (talkingTo == npc.storyId)
                 {
                     talkingTo.clear();
                 }
             }
-            else
+            else if (npc.raidPhase == 0)
             {
                 PlanRoute(npc, npc.home);
             }
@@ -983,7 +1004,15 @@ namespace tutorial
         {
             conversation += L" 지금은 당신에게 중요한 물자를 맡기기 어렵습니다.";
         }
-        if (nearest->courier || nearest->homeVillage > 0)
+        if (nearest == VillageChief(nearest->homeVillage))
+        {
+            if (nearest->homeVillage > 0)
+            {
+                conversation = nearest->GetName() + L": 마을 살림과 금고를 맡고 있어요.";
+            }
+            conversation += L" " + VillagePlanText(nearest->homeVillage);
+        }
+        else if (nearest->courier || nearest->homeVillage > 0)
         {
             for (auto it = world.news.rbegin(); it != world.news.rend(); ++it)
             {
@@ -1039,23 +1068,13 @@ namespace tutorial
         {
             if (npc->job == Profession::Merchant)
             {
-                int price = 8 + (100 - supplyFood) / 10 + (npc->trust < 0 ? 5 : 0);
                 if (npc->trust < -30)
                 {
                     Notify(L"상인이 거래를 거절했습니다. 관계와 손해를 회복해야 합니다.");
                 }
-                else if (progress.coins < price || supplyMedicine < 2)
-                {
-                    GameAudio().Play("ui_error");
-                    Notify(L"금화 또는 마을 치료 물자가 부족합니다.");
-                }
                 else
                 {
-                    progress.coins -= price;
-                    npc->wealth += price;
-                    ++progress.potions;
-                    supplyMedicine -= 2;
-                    Notify(L"물약을 구입했습니다.");
+                    OpenShop(*npc);
                 }
             }
             else if (npc->job == Profession::Healer)
@@ -1252,8 +1271,17 @@ namespace tutorial
                                   Color(0xe4eddf));
                 }
             }
-            else if (npc.attack.weapon == AttackWeapon::Dagger && phase >= daggerStrike &&
-                     phase < daggerStrike + .3f)
+            else if (npc.attack.weapon == AttackWeapon::Dagger && npc.job != Profession::Raider &&
+                     phase >= .2f && phase < daggerStrike + .05f) // a villager's thrown stone
+            {
+                Vec2 from = p + Vec2(0, -44), to = Project(npc.attackAim, 36);
+                float travel = (std::min)(1.f, (phase - .2f) / (daggerStrike - .2f));
+                Vec2 stone = from + (to - from) * travel - Vec2(0, std::sin(travel * 3.14159f) * 14);
+                renderer.Ellipse(stone, 4, 4, Color(0x3a3a38));
+                renderer.Ellipse(stone, 3, 3, Color(0xb4b0a4));
+            }
+            else if (npc.attack.weapon == AttackWeapon::Dagger && npc.job == Profession::Raider &&
+                     phase >= daggerStrike && phase < daggerStrike + .3f)
             {
                 EffectQuad(renderer,
                            p + Vec2(std::cos(angle) * 23, -30 + std::sin(angle) * 16),
@@ -1265,7 +1293,11 @@ namespace tutorial
             renderer.TransparentEffect(false);
             if (legacyRendering && npc.health > 0)
             {
-                renderer.Rect(p.x - 20, p.y - 80, 40.f * npc.health / 100, 3, Color(0x91c994));
+                renderer.Rect(p.x - 20,
+                              p.y - 80,
+                              40.f * npc.health / ResidentHealthLimit(npc),
+                              3,
+                              Color(0x91c994));
             }
         }
         else if (kind == 8)

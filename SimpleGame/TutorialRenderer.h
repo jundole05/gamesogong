@@ -103,7 +103,8 @@ namespace tutorial
                        float attackPhase = -1,
                        float flash = 0);
         void PrepareLevelAssets();
-        void PlayerPortrait(Vec2 centre, float radius);
+        // armor: icon key of the worn armour, empty for the plain clothes.
+        void PlayerPortrait(Vec2 centre, float radius, const std::string& armor);
         void Model(ModelKind kind, Vec2 feet, Vec2 scale = Vec2(1, 1), Color tint = Color(), float flash = 0);
         std::wstring CacheSummary() const;
         bool Image(const std::string& name, float x, float y, float w, float h, Color tint = Color());

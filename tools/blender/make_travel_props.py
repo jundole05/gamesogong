@@ -25,11 +25,12 @@ import make_village_buildings as mvb  # noqa: E402
 from make_village_buildings import blob, box, cyl, gable, tube  # noqa: E402
 
 VERSION = "v001"
+PREFIX = "travel"  # file and material name prefix; make_village_treasury.py sets its own
 
 
 def flat(key, colour, roughness, metallic=0.0):
     if key not in mvb.MATS:
-        mvb.MATS[key] = v1.constant_material("travel_" + key + "_" + VERSION, colour, roughness, metallic)
+        mvb.MATS[key] = v1.constant_material(PREFIX + "_" + key + "_" + VERSION, colour, roughness, metallic)
     return key
 
 
@@ -93,7 +94,7 @@ def main():
     report = {}
     for key in keys:
         obj = mvb.build(key)
-        obj.name = obj.data.name = "travel_" + key + "_" + VERSION
+        obj.name = obj.data.name = PREFIX + "_" + key + "_" + VERSION
         pts = np.array([v.co[:] for v in obj.data.vertices])
         lo, hi = pts.min(0), pts.max(0)
         for o in bpy.context.selected_objects:
@@ -115,7 +116,7 @@ def main():
         obj.hide_render = True
         print("TRAVEL_DONE", key, len(obj.data.polygons), [round(float(v), 2) for v in (*lo, *hi)], flush=True)
     os.makedirs(os.path.join(mvb.OUT, "Specifications"), exist_ok=True)
-    spec = os.path.join(mvb.OUT, "Specifications", "travel_props_" + VERSION + ".json")
+    spec = os.path.join(mvb.OUT, "Specifications", PREFIX + "_props_" + VERSION + ".json")
     old = json.load(open(spec, encoding="utf-8")) if os.path.exists(spec) else {}
     old.update(report)
     with open(spec, "w", encoding="utf-8") as f:

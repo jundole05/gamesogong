@@ -1,6 +1,7 @@
 #include "WorldMonitor.h"
 #include "FirstLevel.h"
 #include "PerformanceProfiler.h"
+#include "VillageEconomy.h"
 #include <windows.h>
 #include <algorithm>
 #include <fstream>
@@ -89,7 +90,11 @@ namespace tutorial
         int mobsByKind[3] = {}, mobsAliveByKind[3] = {};
         for (const auto& mob : enemies)
         {
-            int kind = (std::max)(0, (std::min)(2, mob.kind));
+            if (IsBoss(mob.kind))
+            {
+                continue;
+            }
+            int kind = (std::max)(0, mob.kind);
             ++mobsByKind[kind];
             mobsAliveByKind[kind] += mob.health > 0 ? 1 : 0;
         }
@@ -102,20 +107,31 @@ namespace tutorial
              << ",\"npc_dead\":" << residents.size() + 1 - npcAlive << ",\"mob_total\":" << enemies.size()
              << ",\"mob_alive\":" << mobAlive << ",\"mob_respawning\":" << enemies.size() - mobAlive << "}"
              << ",\"mobs_by_kind\":[";
-        static const wchar_t* mobNames[] = {L"슬라임", L"그림자 짐승", L"큰 그림자"};
         for (int k = 0; k < 3; ++k)
         {
-            json << (k ? "," : "") << "{\"kind\":" << k << ",\"name\":" << Quote(std::wstring(mobNames[k]))
+            json << (k ? "," : "") << "{\"kind\":" << k << ",\"name\":" << Quote(std::wstring(MonsterName(k)))
                  << ",\"total\":" << mobsByKind[k] << ",\"alive\":" << mobsAliveByKind[k] << '}';
         }
         Vec2 hero = player.GetPosition();
         int nextExperience = progress.NextLevelExperience();
-        json << "],\"player\":{\"level\":" << progress.level << ",\"experience\":" << progress.experience
+        const Enemy* boss = world.bossKind >= 0 ? Boss() : nullptr;
+        json << "],\"monster_growth\":" << MonsterGrowth(world.day, progress.level)
+             << ",\"boss\":{\"active\":" << (boss ? "true" : "false")
+             << ",\"name\":" << Quote(boss ? boss->GetName() : std::wstring())
+             << ",\"place\":" << Quote(boss ? PlaceName(boss->GetPosition()) : std::wstring())
+             << ",\"level\":" << (boss ? boss->level : 0) << ",\"health\":" << (boss ? boss->health : 0)
+             << ",\"max_health\":" << (boss ? boss->maxHealth : 0)
+             << ",\"seconds_left\":" << (boss ? (std::max)(0, int(world.bossUntil - world.elapsed)) : 0)
+             << ",\"next_in\":" << (boss ? 0 : (std::max)(0, int(world.nextBoss - world.elapsed)))
+             << ",\"defeated\":" << world.bossesDefeated << "}";
+        json << ",\"player\":{\"level\":" << progress.level << ",\"experience\":" << progress.experience
              << ",\"next_experience\":" << nextExperience << ",\"health\":" << health
              << ",\"max_health\":" << progress.MaxHealth() << ",\"attack\":" << progress.AttackPower()
              << ",\"defense\":" << progress.Defense() << ",\"unspent_points\":" << progress.points
-             << ",\"coins\":" << progress.coins << ",\"potions\":" << progress.potions
-             << ",\"herbs\":" << world.herbs << ",\"kills\":" << progress.kills << ",\"bag_used\":"
+             << ",\"coins\":" << progress.coins << ",\"shop_spent\":" << progress.shopSpent
+             << ",\"shop_earned\":" << progress.shopEarned << ",\"shop_trades\":" << progress.shopTrades
+             << ",\"potions\":" << progress.potions << ",\"herbs\":" << world.herbs
+             << ",\"kills\":" << progress.kills << ",\"bag_used\":"
              << (int(progress.bag.size()) - std::count_if(progress.bag.begin(),
                                                           progress.bag.end(),
                                                           [](const EquipmentItem& item)
@@ -170,6 +186,13 @@ namespace tutorial
                     ++traveling;
                 }
             }
+            const Resident* chief = VillageChief(i);
+            std::ostringstream techs;
+            for (int t = 0; t < VillageTechCount; ++t)
+            {
+                techs << (t ? "," : "") << "{\"name\":" << Quote(std::wstring(VillageTechs()[t].name))
+                      << ",\"level\":" << village.techs[t] << ",\"max\":" << VillageTechMaxLevel << '}';
+            }
             json << "{\"village_id\":" << Quote(std::string(definition.id))
                  << ",\"name\":" << Quote(std::wstring(definition.name)) << ",\"safety\":" << village.safety
                  << ",\"food\":" << village.food << ",\"medicine\":" << village.medicine
@@ -177,7 +200,14 @@ namespace tutorial
                  << ",\"forest_corruption\":" << village.corruption
                  << ",\"mood\":" << Quote(VillageMood(village)) << ",\"residents_alive\":" << population
                  << ",\"present_npcs\":" << present << ",\"traveling_couriers\":" << traveling
-                 << ",\"news_known_count\":" << village.knownNews.size()
+                 << ",\"treasury\":" << village.treasury << ",\"tax_rate\":" << village.taxRate
+                 << ",\"last_tax\":" << village.lastTax << ",\"sales_tax_today\":" << village.salesTax
+                 << ",\"raid_lost\":" << village.raidLost
+                 << ",\"under_raid\":" << (world.raidVillage == i ? "true" : "false")
+                 << ",\"player_wanted\":" << (PlayerWanted(i) ? "true" : "false")
+                 << ",\"plan\":" << Quote(VillagePlanText(i))
+                 << ",\"chief\":" << Quote(chief ? chief->GetName() : std::wstring(L"공석")) << ",\"techs\":["
+                 << techs.str() << "],\"news_known_count\":" << village.knownNews.size()
                  << ",\"last_news_arrival_seconds\":" << village.lastArrival
                  << ",\"last_carrier_npc_id\":" << Quote(village.lastCarrier)
                  << ",\"centre\":{\"x\":" << definition.centre.x << ",\"y\":" << definition.centre.y << '}'
@@ -293,11 +323,12 @@ namespace tutorial
             }
             comma = true;
             Vec2 p = npc.GetPosition();
-            std::wstring activity =
-                npc.health <= 0 ? L"사망 · 활동 중단"
-                : npc.attack.active
-                    ? npc.attack.weapon == AttackWeapon::Bow ? L"활 조준·발사·복귀" : L"단검 공격·복귀"
-                    : npc.activity;
+            std::wstring activity = npc.health <= 0     ? L"사망 · 활동 중단"
+                                    : npc.attack.active ? npc.attack.weapon == AttackWeapon::Bow
+                                                              ? L"활 조준·발사·복귀"
+                                                          : npc.job == Profession::Raider ? L"단검 공격·복귀"
+                                                                                          : L"돌 던지기"
+                                                        : npc.activity;
             std::string region = RegionAt(p);
             json << "{\"npc_id\":" << Quote(npc.storyId) << ",\"name\":" << Quote(npc.GetName())
                  << ",\"home_village_id\":" << Quote(std::string(VillageDefinitions()[npc.homeVillage].id))
@@ -309,7 +340,10 @@ namespace tutorial
                  << ",\"profession\":" << Quote(std::wstring(jobs[static_cast<int>(npc.job)]))
                  << ",\"alive\":" << (npc.health > 0 ? "true" : "false")
                  << ",\"active\":" << (npc.IsActive() ? "true" : "false") << ",\"health\":" << npc.health
-                 << ",\"max_health\":100,\"wealth\":" << npc.wealth << ",\"goods\":" << npc.goods
+                 << ",\"max_health\":" << ResidentHealthLimit(npc)
+                 << ",\"weapon\":" << Quote(ResidentWeaponName(npc.job, npc.weaponTier))
+                 << ",\"weapon_tier\":" << (npc.job == Profession::Child ? 0 : npc.weaponTier)
+                 << ",\"wealth\":" << npc.wealth << ",\"goods\":" << npc.goods
                  << ",\"insight\":" << npc.insight << ",\"raid_index\":" << npc.raidIndex
                  << ",\"affinity\":" << npc.affinity << ",\"trust\":" << npc.trust << ",\"fear\":" << npc.fear
                  << ",\"resentment\":" << npc.resentment << ",\"activity\":" << Quote(activity)

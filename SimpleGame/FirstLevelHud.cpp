@@ -104,7 +104,7 @@ namespace tutorial
 
         renderer.Ellipse(portrait + Vec2(3, 3), 48, 48, Color(0x000509, .55f), 64);
         renderer.Ellipse(portrait, 40, 40, Color(0x151d24), 64);
-        renderer.PlayerPortrait(portrait, 37);
+        renderer.PlayerPortrait(portrait, 37, progress.equipped[1].IconKey());
         if (!renderer.Image(Art("portrait_ring_v001.png"), portrait.x - 50, portrait.y - 50, 100, 100))
         {
             renderer.Ellipse(portrait, 43, 43, Color(0x9c8449, .6f), 64);
@@ -354,6 +354,37 @@ namespace tutorial
             if (revealed(at))
             {
                 icon(WaystoneActive(i) ? "waystone" : "waystone_off", at, full ? 14.f : 11.f, 0x62e4ff);
+            }
+        }
+        for (const auto& treasury : treasuries)
+        {
+            const bool raided = treasury.village == world.raidVillage;
+            Vec2 mark = view.Screen(treasury.actor.GetPosition());
+            if (raided && view.Inside(mark)) // an alarm: shown even where the map is still dark
+            {
+                float pulse = .5f + .5f * std::sin(time * 6);
+                float radius = (full ? 12.f : 9.f) + pulse * 4;
+                renderer.Ellipse(mark, radius, radius, Color(0xe0442e, .35f + pulse * .3f), 20);
+            }
+            if (raided || revealed(treasury.actor.GetPosition()))
+            {
+                icon("treasury", treasury.actor.GetPosition(), full ? 14.f : 11.f, 0xe2b84c);
+            }
+        }
+        if (const Enemy* boss = Boss(); boss && boss->health > 0)
+        {
+            Vec2 mark = view.Screen(boss->GetPosition()); // at the map's edge when it is further away
+            const float margin = full ? 12.f : 10.f;
+            mark.x = (std::max)(view.x + margin, (std::min)(view.x + view.w - margin, mark.x));
+            mark.y = (std::max)(view.y + margin, (std::min)(view.y + view.h - margin, mark.y));
+            float pulse = .5f + .5f * std::sin(time * 5);
+            float radius = (full ? 12.f : 9.f) + pulse * 4;
+            renderer.Ellipse(mark, radius, radius, Color(0xb03ae0, .3f + pulse * .3f), 20);
+            float size = full ? 18.f : 15.f;
+            if (!renderer
+                     .Image(Art("Map/map_boss_v001.png"), mark.x - size / 2, mark.y - size / 2, size, size))
+            {
+                renderer.Ellipse(mark, size / 3, size / 3, Color(0xe25a7a), 12);
             }
         }
         for (const auto& board : questBoards) // region quests: offer and report at the board

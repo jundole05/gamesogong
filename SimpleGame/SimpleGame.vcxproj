@@ -203,6 +203,8 @@
     <ClInclude Include="OpeningVideo.h" />
     <ClInclude Include="WorldMonitor.h" />
     <ClInclude Include="OpenWorldState.h" />
+    <ClInclude Include="MonsterGrowth.h" />
+    <ClInclude Include="VillageEconomy.h" />
     <ClInclude Include="LevelMap.h" />
     <ClInclude Include="WorldLayout.h" />
     <ClInclude Include="BuildOptions.h" />
@@ -247,6 +249,22 @@
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
     <ClCompile Include="FirstLevelTravel.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="FirstLevelEconomy.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="FirstLevelBoss.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="FirstLevelRaid.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="FirstLevelShop.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>

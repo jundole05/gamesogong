@@ -1,7 +1,9 @@
 #include "stdafx.h"
 #include "SaveGame.h"
+#include "MonsterGrowth.h"
 #include "LevelMap.h"
 #include "ManifestJson.h"
+#include <cmath>
 #include <windows.h>
 #include <charconv>
 #include <iomanip>
@@ -123,6 +125,9 @@ namespace tutorial
             FIELD(bag);
             FIELD(equipped);
             FIELD(kills);
+            FIELD(shopSpent);
+            FIELD(shopEarned);
+            FIELD(shopTrades);
         }
 
         template <class Archive, class Value>
@@ -174,6 +179,19 @@ namespace tutorial
             FIELD(playerKnownNews);
             FIELD(nextVillageUpdate);
             FIELD(nextVillageNews);
+            FIELD(taxDay);
+            FIELD(nextRaid);
+            FIELD(raidVillage);
+            FIELD(raidStolen);
+            FIELD(monsterGrowth);
+            FIELD(nextBoss);
+            FIELD(bossUntil);
+            FIELD(bossKind);
+            FIELD(bossHealth);
+            FIELD(bossX);
+            FIELD(bossY);
+            FIELD(bossesSeen);
+            FIELD(bossesDefeated);
         }
 
         template <class Archive, class Value> void Fields(Archive& archive, Value& value, const VillageState*)
@@ -189,6 +207,15 @@ namespace tutorial
             FIELD(lastArrival);
             FIELD(lastCarrier);
             FIELD(mood);
+            FIELD(treasury);
+            FIELD(taxRate);
+            FIELD(lastTax);
+            FIELD(salesTax);
+            FIELD(techs);
+            FIELD(raidLost);
+            FIELD(playerLoot);
+            FIELD(playerRaidDay);
+            FIELD(wantedUntil);
         }
 
         template <class Archive, class Value> void Fields(Archive& archive, Value& value, const WorldNews*)
@@ -216,6 +243,10 @@ namespace tutorial
             FIELD(trust);
             FIELD(fear);
             FIELD(resentment);
+            FIELD(weaponTier);
+            FIELD(raidPhase);
+            FIELD(raidVillage);
+            FIELD(stolenTax);
             FIELD(actionTimer);
             FIELD(thinkTimer);
             FIELD(visitUntil);
@@ -571,7 +602,9 @@ namespace tutorial
 
         void ValidateEquipment(const EquipmentItem& item)
         {
-            Require(item.tier >= 0 && item.tier <= 4 && item.variant >= 0 && item.variant <= 2);
+            Require(item.tier >= 0 && item.tier <= EquipmentItem::LegendTier && item.variant >= 0 &&
+                    item.variant <
+                        (item.Legendary() ? EquipmentItem::LegendVariants : EquipmentItem::Variants));
             Require(item.Empty() || item.kind == ItemKind::Weapon || item.kind == ItemKind::Armor);
             for (int stat : {item.attack, item.defense, item.strength, item.vitality, item.agility})
             {
@@ -609,6 +642,21 @@ namespace tutorial
             Require(world.elapsed >= 0 && world.day >= 1 && world.segment >= 0 && world.segment < 5 &&
                     world.simulationAccumulator >= 0 && world.simulationAccumulator < .2f &&
                     world.news.size() <= 256 && world.journal.size() <= 32 && world.nextNews > 0);
+            Require(world.raidVillage >= -1 && world.raidVillage < villageCount && world.raidStolen >= 0);
+            Require(
+                world.monsterGrowth >= 0 && world.bossHealth >= 0 && world.bossesSeen >= 0 &&
+                world.bossesDefeated >= 0 && std::isfinite(world.bossX) && std::isfinite(world.bossY) &&
+                (world.bossKind == -1 || (world.bossKind >= MonsterKinds && world.bossKind < EnemyKinds)));
+            for (const auto& village : world.villages)
+            {
+                Require(village.treasury >= 0 && village.taxRate >= 0 && village.taxRate <= 50 &&
+                        village.lastTax >= 0 && village.salesTax >= 0 && village.raidLost >= 0 &&
+                        village.playerLoot >= 0);
+                for (int level : village.techs)
+                {
+                    Require(level >= 0 && level <= 3);
+                }
+            }
             for (const auto& news : world.news)
             {
                 Require(news.origin >= 0 && news.origin < villageCount && news.id > 0 &&
@@ -619,7 +667,10 @@ namespace tutorial
                 const auto& npc = entry.second;
                 int home = npc.homeVillage.value_or(0);
                 Require(home >= 0 && home < villageCount && npc.destinationVillage >= -1 &&
-                        npc.destinationVillage < villageCount && npc.health >= 0 && npc.health <= 100);
+                        npc.destinationVillage < villageCount && npc.health >= 0 && npc.health <= 200);
+                Require(npc.weaponTier >= 1 && npc.weaponTier <= 4 && npc.raidPhase >= 0 &&
+                        npc.raidPhase <= 3 && npc.raidVillage >= -1 && npc.raidVillage < villageCount &&
+                        npc.stolenTax >= 0 && (npc.raidPhase == 0 || npc.raidVillage >= 0));
             }
         }
     } // namespace

@@ -31,6 +31,7 @@ namespace tutorial
         Vec2 heading{1, 0};
         int health = 100, wealth = 40, goods = 0, insight = 0, raidIndex = 0;
         int affinity = 0, trust = 0, fear = 0, resentment = 0;
+        int weaponTier = 1, raidPhase = 0, raidVillage = -1, stolenTax = 0;
         float actionTimer = 0, thinkTimer = 0, visitUntil = 0;
         std::optional<std::wstring> activity;
         std::optional<int> homeVillage;

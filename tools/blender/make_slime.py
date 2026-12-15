@@ -1,7 +1,9 @@
 """The slime enemy: a glossy jelly blob with its own small rig and clips.
 
 Run headless:
-  blender -b --factory-startup --python tools/blender/make_slime.py -- <out_dir>
+  blender -b --factory-startup --python tools/blender/make_slime.py -- <out_dir> [king]
+
+`king` makes the field boss enemy_slime_king: violet jelly, a gold crown with gems and an angry brow.
 
 Rig (7 bones): root (ground, moves the whole blob), body (scales about the base
 for squash and stretch), top (the crown) and four side bones (bulge the lower
@@ -131,6 +133,41 @@ def build_face(body, eye_mat, shine_mat):
     return parts
 
 
+def build_crown(body):
+    """A gold crown resting on the slime's head: a band, eight points and gems."""
+    gold = v1.constant_material(NAME + "_gold", "#e0a52c", 0.28, 0.9)
+    gem = v1.constant_material(NAME + "_gem", "#e2304a", 0.12)
+    import npc_archery  # noqa: E402
+    z, r = 0.405, 0.135
+    ring = [Vector((math.cos(a / 24 * math.tau) * r, math.sin(a / 24 * math.tau) * r, z)) for a in range(25)]
+    parts = [npc_archery.tube("band", gold, ring, [0.016] * 25, segments=8),
+             npc_archery.tube("band", gold, [p + Vector((0, 0, 0.03)) for p in ring], [0.011] * 25, segments=6)]
+    for i in range(8):
+        d = Vector((math.cos(i / 8 * math.tau + math.pi / 2), math.sin(i / 8 * math.tau + math.pi / 2), 0))
+        tall = 0.125 if i % 2 == 0 else 0.085
+        base = d * r + Vector((0, 0, z))
+        parts.append(npc_archery.tube("point", gold, [base, base + d * 0.014 + Vector((0, 0, tall * 0.5)),
+                                                      base + d * 0.03 + Vector((0, 0, tall))],
+                                      [0.034, 0.02, 0.004], segments=6))
+        parts.append(blob("pearl", gold, base + d * 0.03 + Vector((0, 0, tall + 0.008)), (0.013,) * 3))
+        if i % 2 == 0:
+            parts.append(blob("gem", gem, base + d * 0.03 + Vector((0, 0, 0.018)), (0.017, 0.017, 0.022)))
+    return parts
+
+
+def build_brow(body, material):
+    import npc_archery  # noqa: E402
+    parts = []
+    for sd in (1, -1):
+        pts = []
+        for i in range(5):
+            t = i / 4
+            hit, n = surface_front(body, sd * (0.035 + 0.09 * t), 0.302 + 0.035 * t)
+            pts.append(hit + n * 0.004)
+        parts.append(npc_archery.tube("brow", material, pts, [0.006, 0.011, 0.012, 0.009, 0.003], segments=6))
+    return parts
+
+
 def weights_for(co):
     t = co.z / HEIGHT
     top = smooth((t - 0.5) / 0.3)
@@ -234,17 +271,25 @@ def make_clips(rig):
 
 
 def main():
-    out_dir = os.path.abspath(sys.argv[sys.argv.index("--") + 1])
+    global NAME
+    args = sys.argv[sys.argv.index("--") + 1:]
+    out_dir = os.path.abspath(args[0])
+    king = "king" in args[1:]
+    if king:
+        NAME = "enemy_slime_king_" + VERSION
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.scene.render.fps = FPS
-    jelly = v1.constant_material(NAME + "_jelly", JELLY, 0.12)
+    jelly = v1.constant_material(NAME + "_jelly", "#7d3fc4" if king else JELLY, 0.12)
     eye_mat = v1.constant_material(NAME + "_eye", EYE, 0.3)
     shine = v1.constant_material(NAME + "_shine", SHINE, 0.1)
     rig = build_rig()
     rig.animation_data_create()
     body = build_body(jelly)
     face = build_face(body, eye_mat, shine)
-    for p in face:
+    crown = build_crown(body) if king else []
+    if king:
+        face += build_brow(body, eye_mat)
+    for p in face + crown:
         p["grain"] = ""
     body["grain"] = ""
     v1.world_uv(body)
@@ -252,6 +297,10 @@ def main():
     for p in face:
         v1.world_uv(p)
         skin(p, rig, fixed={"body": 0.7, "top": 0.3})
+    for p in crown:  # rides on the crown of the head
+        v1.world_uv(p)
+        skin(p, rig, fixed={"top": 1.0})
+    face += crown
     for o in bpy.context.selected_objects:
         o.select_set(False)
     for p in [body] + face:

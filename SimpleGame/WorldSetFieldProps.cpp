@@ -127,7 +127,8 @@ namespace tutorial
             L"옛 성채 망루",   L"세라프 잔해",        L"물에 잠긴 나루",   L"잿불 동굴",
             L"무너진 성벽",    L"부서진 투석기",      L"수정 무리",        L"선체 조각",
             L"물에 잠긴 고목", L"버려진 수상 오두막", L"잿불 분화구",      L"현무암 기둥",
-            L"보물상자",       L"열린 보물상자",      L"빠른 이동 표지석", L"지역 의뢰 게시판"};
+            L"보물상자",       L"열린 보물상자",      L"빠른 이동 표지석", L"지역 의뢰 게시판",
+            L"마을 금고"};
         auto valid = [&](int resource, Vec2 p, Footprint box, bool sight)
         {
             Footprint collider = TileBounds(box);
@@ -281,6 +282,25 @@ namespace tutorial
                 Vec2 around = village.centre + (length > .01f ? out * (8 / length) : Vec2(0, 8));
                 placeNear(QuestBoard, around, 0, 14, site);
                 questBoardSites.push_back(site);
+            }
+        }
+
+        // Tax treasuries: in every village, near the centre but after the waystone and the quest boards, so
+        // those keep the spots they had before.
+        if (resources[VillageTreasury]->loaded)
+        {
+            for (int village = 0; village < int(VillageDefinitions().size()); ++village)
+            {
+                TravelSite site;
+                site.village = village;
+                placeNear(VillageTreasury, VillageDefinitions()[village].centre, 5, 18, site);
+                if (!site.placed)
+                {
+                    PerformanceProfiler::Get().WorldEvent(
+                        "{\"event\":\"treasury_placement_failed\",\"village\":" + std::to_string(village) +
+                        "}");
+                }
+                treasurySites.push_back(site);
             }
         }
 

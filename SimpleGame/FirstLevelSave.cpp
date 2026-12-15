@@ -68,6 +68,10 @@ namespace tutorial
             entry.trust = npc.trust;
             entry.fear = npc.fear;
             entry.resentment = npc.resentment;
+            entry.weaponTier = npc.weaponTier;
+            entry.raidPhase = npc.raidPhase;
+            entry.raidVillage = npc.raidVillage;
+            entry.stolenTax = npc.stolenTax;
             entry.actionTimer = npc.actionTimer;
             entry.thinkTimer = npc.thinkTimer;
             entry.visitUntil = npc.visitUntil;
@@ -227,7 +231,8 @@ namespace tutorial
                 continue;
             }
             loot.push_back({{x, y}, ItemKind(kind), value, life});
-            if (loot.back().kind == ItemKind::Weapon || loot.back().kind == ItemKind::Armor)
+            if ((loot.back().kind == ItemKind::Weapon || loot.back().kind == ItemKind::Armor) &&
+                value < Loot::LegendValue)
             {
                 // Same item as before saving: its stats follow from kind, tier and variant.
                 loot.back().equipment =
@@ -265,6 +270,7 @@ namespace tutorial
         loot.clear();
         DecodeLoot(save.droppedLoot);
         conversation.clear();
+        RemoveBoss(); // UpdateBoss puts the saved one back
         for (auto& enemy : enemies)
         {
             // Reapply the spawn rules with the restored player level.
@@ -293,6 +299,10 @@ namespace tutorial
             npc.trust = entry.trust;
             npc.fear = entry.fear;
             npc.resentment = entry.resentment;
+            npc.weaponTier = entry.weaponTier;
+            npc.raidPhase = entry.raidPhase;
+            npc.raidVillage = entry.raidVillage;
+            npc.stolenTax = entry.stolenTax;
             npc.actionTimer = entry.actionTimer;
             npc.thinkTimer = entry.thinkTimer;
             npc.visitUntil = entry.visitUntil;
